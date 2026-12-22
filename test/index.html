@@ -5304,6 +5304,8 @@ const AudioEngine = (function(){
     trainer:S(40,'min',126,['drive','gallop'],['drive','punk'],[1,3,7,6],"8-8-5-8-a---9-8- 7-7-5-7-a---c-a- 9-9-7-9-b---a-9- 8-6-8-a-d-c-a-8-",[4,1,6,7],"b-8-6-8-b---a-8- c-a-8-a-c---a-5- d-a-8-6-8-a-d--- e-b-9-7-9-b-e---"),
     intense:S(38,'phr',134,['thrash','gallop'],['metal','drive'],[1,2,1,7],"1121513185314321 2242624296426542 1151815183531531 779b975777247974",[6,7,1,1],"a-8-6-8-a-d-c-a- b-9-7-9-b-e-d-b- c---a-8-a-c-8--- 5-3-5-8-5-3-1---"),
     legend:S(37,'har',130,['gallop','thrash'],['metal','drive'],[1,6,4,5],"8---c-a-8-7-8-a- a---d-c-a-8-6-8- b---8-6-4-6-8-b- 9-b-9-7-5---7---",[1,5,6,4],"c-a-8-a-c-a-8-5- b-9-7-9-b-9-7-5- d-c-a-c-d-a-8-6- b---a---8---6---"),
+    // --- Mat, le Maître des Glaces : métal industriel, joué par playIce ---
+    ice:{key:38,bpm:126,heavy:1},
     // --- lieux particuliers ---
     mafia:S(40,'min',100,['funk','stomp'],['stomp','rock'],[1,1,4,1],"1-3-4-3-1---x--- 1-3-5-4-3-1-x-1- 4-6-8-6-4---3--- 5-4-3-1-x---1---",[6,5,1,1],"8---6---3---6--- 7---5---2---5--- 1-3-5-8-7-5-4-3- 1-------5-4-3---"),
     space:S(42,'min',106,['pulse','half'],['disco','rock'],[6,4,1,7],"8-a-d-a-8---a--- b-8-6-8-b---d--- c-a-8-5-8---a--- 9-b-e-b-9---7---",[1,7,6,7],"c---8---a---9-8- b---7---9---b--- a---6---8---a-c- b---9---7-------",{bell:1}),
@@ -5341,7 +5343,41 @@ const AudioEngine = (function(){
   const hat=(b,t,open)=>noise(b,t,open?.2:.04,open?.15:.12,'highpass',7800), crash=(b,t)=>noise(b,t,1.1,.3,'highpass',5200), tom=(b,t,f)=>tone(b,b.drums,f,t,.2,'sine',.75,{to:f*.55,sus:.4,dec:.07});
   const hold=(s,i,max)=>{ let n=1; while(i+n<max&&s[i+n]==='-') n++; return n; };
 
+  // --- le morceau de Mat : riff martelé, deux guitares saturées très graves (une par oreille), séquenceur, chœurs ---
+  // Notation des riffs : a = corde grave à vide, b = un demi-ton plus haut, etc. ; minuscule = étouffé, majuscule = tenu.
+  const ICE={
+    riff:["a.aaD-.aa.aaC-B-","a.aaD-.aa.aaF-D-","a.aaD-.aa.aaC-B-","a.aaD-.aG-F-D-B-"],
+    verse:["A-......a.a.....","A-......a.a.D-B-","A-......a.a.....","A-..A-..D-..B-aa"],
+    chorus:["A-----A-A---A-A-","I-----I-I---I-I-","D-----D-D---D-D-","K-----K-K---M-K-"],
+    stop:["A-.A-.A-....aaaa","B-.B-.B-....aaaa","D-.D-.D-....aaaa","G-G-F-F-D-D-B-B-"],
+    hook:["12.....15..14...","12.....10..8....","12.....15..17...","18.....17..15.13"],
+    choir:[[[0,8,15],[8,8,14]],[[0,12,12],[12,4,10]],[[0,8,7],[8,8,10]],[[0,8,14],[8,8,17]]],
+    seq:[0,12,0,0,7,0,12,0,0,12,0,3,0,12,1,0], form:['riff','riff','verse','chorus','chorus','stop'] };
+  const HOOK=ICE.hook.map(s=>{ const o={}; s.replace(/\d+/g,(m,i)=>{ o[i]=+m; return m; }); return o; });
+  function heavyBus(b){ if(b.hv) return b.hv; const ac=b.ac, f=(t,q,Q,db)=>{ const n=ac.createBiquadFilter(); n.type=t; n.frequency.value=q; if(Q) n.Q.value=Q; if(db) n.gain.value=db; return n; }, g=v=>{ const n=ac.createGain(); n.gain.value=v; return n; };
+    const side=(pan,k)=>{ const shp=ac.createWaveShaper(); shp.curve=curve(k); shp.oversample='2x'; const ns=[g(1.5),f('highpass',70),shp,f('peaking',420,.9,-3),f('peaking',1500,.7,6),f('peaking',2800,.9,6),f('lowpass',5200,.8),f('lowpass',6000,.6),f('highpass',85),g(.3)]; if(ac.createStereoPanner){ const p=ac.createStereoPanner(); p.pan.value=pan; ns.push(p); } ns.push(b.out); for(let i=1;i<ns.length;i++) ns[i-1].connect(ns[i]); return ns[0]; };
+    const syn=f('lowpass',1700,4), sg=g(.2); syn.connect(sg); sg.connect(b.out); const cho=f('lowpass',1500,.7), cg=g(.3), cw=g(.5); cho.connect(cg); cg.connect(b.out); cg.connect(cw); cw.connect(b.dl);
+    return b.hv={L:side(-.75,16),R:side(.75,20),syn,cho}; }
+  function playIce(b,song,n,t){
+    const H=heavyBus(b), sx=15/song.bpm, bar=Math.floor(n/16)%24, i=n%16, sec=Math.floor(bar/4), kind=ICE.form[sec], q=bar%4, key=song.key, line=ICE[kind][q], ch=line[i];
+    if(/[a-zA-Z]/.test(ch)){ const open=ch<'a'; let d=ch.toLowerCase().charCodeAt(0)-97; if(d>7) d-=12; const len=open?hold(line,i,16)*sx*.94:sx*.8, o=open?{sus:.9,dec:.8}:{sus:.22,dec:.06}, v=open?.42:.5;
+      [[H.L,-6,0],[H.R,7,.009]].forEach(([dest,det,late])=>[0,7,12].forEach((k,j)=>tone(b,dest,hz(key+d+k),t+late,len,'sawtooth',v*(j===2?.6:1),Object.assign({det:det+j*2},o))));
+      tone(b,b.bass,hz(key+d-(d<0?0:12)),t,len,'sawtooth',.46,{sus:open?.7:.35,dec:.1}); if(!open) tone(b,b.drums,hz(key+d),t,.07,'sine',.35,{sus:.2,dec:.03}); }
+    // séquenceur électronique, en sourdine derrière les guitares
+    if(kind!=='stop'||q===3) tone(b,H.syn,hz(key+24+ICE.seq[i]),t,sx*.7,'sawtooth',kind==='verse'?.5:.26,{sus:.25,dec:.05});
+    // batterie : grosse caisse sur tous les temps, caisse claire énorme
+    const big=v=>{ snare(b,t,1.05*v); noise(b,t+.012,.3,.3*v,'bandpass',1500); }, fill=q===3&&i>=12&&kind!=='verse';
+    if(i===0&&(q===0||kind==='chorus'&&q===2)) crash(b,t);
+    if(kind==='stop'&&q<3){ if(i===0||i===3||i===6){ kick(b,t); big(.8); } else if(i>=12) tom(b,t,[190,160,130,100][i-12]); }
+    else { if(i%4===0||(kind!=='verse'&&(i===10||i===3&&q%2===1))) kick(b,t); if(fill) big(.55+.12*(i-12)); else if(i===4||i===12) big(kind==='verse'?.7:1); if(kind==='verse'?i%4===2:i%2===0) hat(b,t,i%4===2); }
+    // mélodie froide au clavier, puis chœurs graves dans le refrain
+    if(sec===1&&i in HOOK[q]) [[0,'square',.2],[-12,'triangle',.3]].forEach(([o,w,v])=>tone(b,b.lead,hz(key+24+HOOK[q][i]+o),t,sx*3,w,v,{sus:.3,dec:.25}));
+    if(kind==='chorus') ICE.choir[q].forEach(([at,l,s])=>{ if(at===i) [[0,-9],[0,8],[-12,3],[-5,-4]].forEach(([o,det],j)=>tone(b,H.cho,hz(key+12+s+o),t,l*sx,'sawtooth',j===3?.12:.26,{det,vib:1,sus:.9,dec:.4})); });
+    if(sec===4&&i%8===0) tone(b,b.lead,hz(key+24+ICE.choir[q][i&&ICE.choir[q].length>1?1:0][2]),t,sx*7,'sawtooth',.26,{vib:1,sus:.8,dec:.4});
+  }
+
   function playStep(b,name,n,t,transpose){ // une double croche
+    if(SONGS[name].heavy) return playIce(b,SONGS[name],n,t);
     const song=SONGS[name], sx=15/song.bpm, bar=Math.floor(n/16)%24, i=n%16, sec=FORM[Math.floor(bar/4)], q=bar%4, isB=sec==='B', key=song.key+(transpose||0);
     const root=key+semi(song,(isB?song.cb:song.ca)[q]-1), low=root-key>7?root-12:root;
     const gp=GTR[song.g[isB?1:0]], dr=DRM[song.d[isB||sec==='S'?1:0]], fill=q===3&&i>=10&&bar%8===7;
@@ -5374,7 +5410,7 @@ const AudioEngine = (function(){
     timer=setTimeout(tick,90);
   }
   const AMB={caveA:'caveA',caveB:'caveB',caveC:'caveC',gymInterior:'gym',leagueRoom:'league',spaceRoom:'space',mafiaRoom:'mafia',iceRoom:'calm',fisherRoom:'calm',centerRoom:'calm'};
-  function songFor(name,situation){ if(name==='battle') return {gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
+  function songFor(name,situation){ if(name==='battle') return {ice:'ice',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
   const ZONE_SEMITONES=[0,2,-2,3,-3,1,-1,4];
   let lastArgs=[];
   function playTrack(name,situation,zoneIndex){
@@ -5831,7 +5867,7 @@ function openBattleUI(){
   const bs = document.getElementById('battleScreen');
   bs.classList.remove('hidden');
   const tr = state.battle && state.battle.trainer;
-  const situation = tr ? (tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss||tr.isIceMaster)?"intense":"trainer") : (state.battle.kind==="legendary"?"legend":"wild");
+  const situation = tr ? (tr.isIceMaster?"ice":tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss)?"intense":"trainer") : (state.battle.kind==="legendary"?"legend":"wild");
   const zoneIndex = state.currentMap==="world" ? zoneIndexForX(state.player.x) : undefined;
   AudioEngine.playTrack('battle', situation, zoneIndex);
   const b = state.battle, p = activeCreature();
