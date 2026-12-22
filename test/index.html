@@ -1659,10 +1659,10 @@ const POTION_TIERS = ["potion","superpotion","hyperpotion","maxpotion","fullheal
    ============================================================ */
 let creatureUidCounter = 0;
 const state = {
-  currentMap:"world", player:{x:2,y:8}, party:[], pc:[], badges:[],
-  battle:null, leagueIndex:0, lastSafeSpot:{x:2,y:8}, moving:false,
+  currentMap:"world", player:{x:6,y:7}, houseIndex:0, party:[], pc:[], badges:[],
+  battle:null, leagueIndex:0, lastSafeSpot:{x:6,y:7}, moving:false,
   money:200, inventory:{poke:5, super:0, hyper:0, master:0}, legendaryChosen:null, pokedex:{},
-  defeatedTrainers:[], malvoroDefeated:false, caveReturn:{x:2,y:8},
+  defeatedTrainers:[], malvoroDefeated:false, caveReturn:{x:6,y:6},
   collectedItems:[], canSurf:false, crawlHolderUid:null, resilienceHolderUid:null, hasBike:false, bikeActive:false, dayNightStartTime:Date.now(),
   hasRod:false, hasMagicRod:false,
   characterDesign:"M1", characterName:"Dresseur",
@@ -2129,6 +2129,106 @@ for(let y=Math.max(0,CORR_TOP-maxTopExtra); y<=Math.min(ROWS-1,CORR_BOTTOM+maxBo
     WORLD[y][x] = GROUND_BASE + zone*3 + variant;
   }
 }
+/* ============================================================
+   VAL-TRÈFLE — la zone 1 refaite comme une vraie carte : un village,
+   une route qui tourne, un bois avec un passage secret et l'Arène.
+   Tout est décrit ici ; paintVillage() se charge du dessin.
+   ============================================================ */
+const TOWN_SOLID_TILE=160, HOUSE_DOOR_TILE=161; // corps de bâtiment ou décor plein / porte d'une maison visitable
+const VILLAGE={w:44, kind:{}, path:new Set(), pave:new Set(), deco:[], builds:[], signs:{}, lab:{x:12,y:6}, start:{x:6,y:7}};
+const HOUSES=[
+  {x:5,y:6,tex:'home',look:'father',name:"Ton père",spot:{x:6,y:2},talk:()=>talkToFather(),
+    style:{col:'#ffc870',f1:'#c08a52',f2:'#b27e48',wall:'#a8c07a',trim:'#f0e8c8',wood:1,home:1}, props:[[1,1,'shelf'],[2,1,'tv'],[5,1,'stove'],[7,1,'plant'],[1,5,'lit'],[4,3,'table'],[7,5,'plant']]},
+  {x:16,y:6,tex:'voisine',look:'villagerF',name:"Mira, ta voisine",spot:{x:3,y:2},talk:()=>talkToNeighbour(),
+    style:{col:'#ff9ac0',f1:'#d8a878',f2:'#cb9a6a',wall:'#e8a0b4',trim:'#fff4f0',wood:1,home:1}, props:[[1,1,'plant'],[5,1,'tv'],[6,1,'shelf'],[7,1,'plant'],[1,4,'sofa'],[7,5,'lit'],[4,4,'table']]},
+  {x:5,y:20,tex:'collection',look:'villagerB',name:"Basile, le collectionneur",spot:{x:4,y:3},talk:()=>talkToCollector(),
+    style:{col:'#8ad0ff',f1:'#a87848',f2:'#9a6c3e',wall:'#6a86b0',trim:'#e0ecff',wood:1,home:1}, props:[[1,1,'shelf'],[2,1,'shelf'],[6,1,'shelf'],[7,1,'shelf'],[1,3,'statue'],[7,3,'statue'],[1,5,'crate'],[7,5,'lit']]},
+  {x:17,y:20,tex:'duel',look:null,name:null,spot:{x:4,y:2},talk:()=>enterDuelHouse(villageDuel()),
+    style:{col:'#ff8a5a',f1:'#c89860',f2:'#bc8c54',wall:'#a04838',trim:'#ffe0a0',rug:'#a82c38',field:1,home:1}, props:[[1,1,'statue'],[7,1,'statue'],[1,3,'barrel'],[7,3,'crate'],[1,6,'plant'],[7,6,'plant']]}
+];
+function villageDuel(){ return Object.values(DUEL_HOUSE_AT).find(d=>d.trainer.id==="duel0"); }
+{
+  const V=VILLAGE, W0=V.w, inZ=k=>parseInt(k,10)<W0, G=GROUND_BASE;
+  const R=(x0,y0,x1,y1,fn)=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) fn(x,y); };
+  const carve=(...r)=>R(...r,(x,y)=>{ WORLD[y][x]=G; delete V.kind[x+","+y]; });
+  const solid=(x,y,k)=>{ WORLD[y][x]=TOWN_SOLID_TILE; V.kind[x+","+y]=k; };
+  const tall=(...r)=>R(...r,(x,y)=>{ if(WORLD[y][x]===G) WORLD[y][x]=GRASS_BASE; });
+  const way=(...r)=>R(...r,(x,y)=>V.path.add(x+","+y));
+  // on repart d'une forêt pleine, puis on y creuse les lieux
+  R(0,0,W0-1,ROWS-1,(x,y)=>{ WORLD[y][x]=1; V.kind[x+","+y]='tree'; });
+  carve(4,3,22,22);                                    // le village
+  carve(23,13,31,16); carve(27,13,31,22); carve(27,18,41,22); carve(38,13,39,18); // la route fleurie
+  carve(23,7,26,8); carve(25,7,26,10); carve(25,9,30,10); carve(29,7,31,8); // le Bois de Mousse
+  carve(26,3,30,4); carve(30,5,30,6); V.kind["30,5"]=V.kind["30,6"]='tree'; // la clairière et son arbre sans épaisseur
+  carve(32,4,41,12); carve(42,7,43,10);                // l'esplanade de l'Arène, puis la sortie
+  // chemins
+  way(4,7,23,8); way(21,7,22,15); way(4,14,29,15); way(9,9,9,21); way(5,21,19,21); way(28,14,29,20); way(28,19,39,20); way(38,11,39,20); way(33,9,41,11); way(32,8,33,9); way(40,8,43,9);
+  R(9,9,15,13,(x,y)=>V.pave.add(x+","+y));
+  // bâtiments : porte sur la ligne du bas, trois cases pleines, et le haut du toit derrière lequel on peut passer
+  const build=(tex,x,y,w,door,tile)=>{ R(x,y-2,x+w-1,y,(a,b)=>solid(a,b,'build')); WORLD[y][x+door]=tile; V.builds.push({tex,x,y,w}); };
+  HOUSES.forEach(h=>{ build(h.tex,h.x,h.y,3,1,HOUSE_DOOR_TILE); h.door={x:h.x+1,y:h.y}; });
+  build('lab',10,6,4,2,LAB_TILE); build('center',5,13,4,2,6); build('shop',16,13,4,2,7); build('gym',34,8,5,2,3);
+  CENTER_AT[0]={x:7,y:13}; SHOP_AT[0]={x:18,y:13};
+  Object.keys(GYM_AT).forEach(k=>{ if(GYM_AT[k]===0) delete GYM_AT[k]; }); GYM_AT["36,8"]=0;
+  { const k=Object.keys(DUEL_HOUSE_AT).find(inZ), d=DUEL_HOUSE_AT[k]; delete DUEL_HOUSE_AT[k]; DUEL_HOUSE_AT["18,20"]=d; }
+  for(let i=DECOR_SPOTS.length-1;i>=0;i--) if(DECOR_SPOTS[i].x<W0) DECOR_SPOTS.splice(i,1);
+  for(let y=CORR_TOP;y<=CORR_BOTTOM;y++) if(y<7||y>10) WORLD[y][W0]=1; // la barrière ne reste que devant la sortie
+  // eau, fontaine, barrières, jardins, arbres isolés
+  R(11,18,14,20,(x,y)=>{ WORLD[y][x]=WATER_TILE; });
+  R(11,10,13,11,(x,y)=>solid(x,y,'fountain'));
+  [[10,17],[11,17],[12,17],[13,17],[14,17],[15,17],[20,17],[21,17],[22,17],[4,16],[5,16],[6,16],[7,16],[34,18],[35,18],[36,18]].forEach(([x,y])=>solid(x,y,'fence'));
+  R(20,18,22,19,(x,y)=>solid(x,y,'crop'));
+  [[20,4],[21,4],[20,5],[21,5],[9,4],[9,5],[14,4],[14,5],[33,5],[33,4],[40,5],[41,5],[40,4],[41,4],[30,21],[31,21],[30,22],[31,22]].forEach(([x,y])=>solid(x,y,'tree'));
+  [[33,8],[39,8]].forEach(([x,y])=>solid(x,y,'pot'));
+  [[24,16],[40,13],[41,13]].forEach(([x,y])=>{ if(WORLD[y][x]===G) solid(x,y,'rock'); }); solid(37,22,'stump');
+  // hautes herbes
+  tall(24,13,27,13); tall(30,13,31,18); tall(27,17,27,22); tall(32,21,36,22); tall(40,18,41,20); tall(38,21,39,22);
+  tall(24,8,24,8); tall(25,9,26,10); tall(27,9,30,9); tall(28,10,30,10); tall(29,7,29,8); tall(26,3,26,3);
+  // petites fleurs (on marche dessus)
+  [[4,9],[8,9],[16,9],[19,9],[20,10],[4,11],[11,16],[13,16],[16,16],[18,16],[8,18],[8,19],[16,18],[4,22],[7,22],[12,22],[20,21],[22,21],[25,16],[28,17],[33,18],[33,12],[36,12],[41,12],[32,10],[32,5],[27,4],[30,3],[29,4]].forEach(([x,y],i)=>{ if(WORLD[y][x]===G) V.deco.push([x,y,i%3?'flowers':'flowerR']); });
+  V.deco.push([30,7,'flowerB']); // l'indice du passage secret
+  // panneaux : on les lit en marchant vers eux
+  const sign=(x,y,text)=>{ solid(x,y,'sign'); V.signs[x+","+y]=text; };
+  sign(8,6,"Maison de {name}.");
+  sign(15,6,"Laboratoire du Professeur Olise. « Chaque monstre a une histoire, la vôtre commence ici. »");
+  sign(22,6,"BOIS DE MOUSSE. Un raccourci vers l'Arène... mais l'herbe y est haute et les monstres nombreux !");
+  sign(20,16,"VAL-TRÈFLE. À l'est par la rue du bas : la route fleurie, puis l'Arène. Par la rue du haut : le Bois de Mousse.");
+  sign(33,11,"ARÈNE DE VAL-TRÈFLE, spécialité Plante. Conseil aux dresseurs : le Feu et le Vol font des merveilles.");
+  sign(41,11,"Par ici, le Désert puis le Canyon Aride. Seuls les détenteurs du Badge Germination peuvent passer.");
+  solid(28,3,'stone'); V.signs["28,3"]="Une vieille pierre gravée... « Trois dragons dorment au pays des glaces. L'un joue, l'un jure, l'un rêve. Un seul voudra te suivre. »";
+  // objets
+  for(let i=ITEM_PLACEMENTS.length-1;i>=0;i--) if(ITEM_PLACEMENTS[i].x<W0){ delete ITEM_BY_POS[ITEM_PLACEMENTS[i].x+","+ITEM_PLACEMENTS[i].y]; ITEM_PLACEMENTS.splice(i,1); }
+  [[17,3,ITEM_POKEBALL],[41,22,ITEM_POTION],[26,4,ITEM_CANDY],[29,3,ITEM_SUPERBALL],[36,4,ITEM_POKEBALL]].forEach(([x,y,code])=>{ ITEM_PLACEMENTS.push({x,y,code}); ITEM_BY_POS[x+","+y]=code; });
+  // dresseurs : les mêmes qu'avant, à leur nouvelle place
+  const old=Object.keys(TRAINER_AT).filter(inZ).map(k=>{ const t=TRAINER_AT[k]; delete TRAINER_AT[k]; return t; });
+  [GAUNTLET_TRIGGER,TRANSITION_TRIGGER].forEach(d=>Object.keys(d).filter(inZ).forEach(k=>delete d[k]));
+  const guards=GYM_GUARD_IDS[0].map(id=>old.find(t=>t.id===id)), free=old.filter(t=>!t.isGymGuard&&!t.isMafia), thug=old.find(t=>t.isMafia);
+  const post=(t,x,y,facing,cells)=>{ t.facing=facing; TRAINER_AT[x+","+y]=t; WORLD[y][x]=G; cells.forEach(c=>{ (t.isGymGuard?GAUNTLET_TRIGGER:TRANSITION_TRIGGER)[c.join(",")]=t; }); };
+  post(guards[0],38,16,'down',[[38,17],[39,17]]); post(guards[1],39,13,'down',[[38,14],[39,14]]); post(guards[2],35,10,'down',[[36,9],[36,10],[35,11],[36,11]]);
+  post(free[0],25,16,'up',[[25,15],[25,14]]); post(free[1],33,21,'up',[[33,20],[33,19]]); post(thug,28,10,'left',[[27,10],[26,10],[27,9]]);
+  free[0].flavor="Tu sors du village ? Alors montre-moi ce que vaut ton compagnon !"; free[1].flavor="Cette route est magnifique, mais elle se mérite. En garde !"; thug.flavor="Ce bois appartient à la Team Mafia, gamin. Fais demi-tour, ou bats-toi !";
+  // habitants
+  for(let i=VILLAGER_SPOTS.length-1;i>=0;i--) if(VILLAGER_SPOTS[i].x<W0) VILLAGER_SPOTS.splice(i,1);
+  Object.keys(VILLAGER_AT).filter(inZ).forEach(k=>delete VILLAGER_AT[k]);
+  [[20,9,'down','villager',"Tonin","Au bout de la rue du bas commence la route fleurie. Garde toujours une Potion sur toi !"],
+   [10,13,'right','trainerC',"Lila","J'adore cette fontaine. On dit qu'elle n'a jamais gelé, même les hivers les plus durs."],
+   [16,17,'down','villagerB',"Firmin","Mon potager pousse tout seul ! Enfin... je crois que les monstres Plante m'aident la nuit."],
+   [23,9,'left','villagerF',"Garde du bois","Le bois va plus vite que la route. Et si tu vois une fleur bleue... regarde bien l'arbre juste au-dessus."]
+  ].forEach(([x,y,facing,look,name,line])=>{ if(x===23) carve(23,9,23,9); VILLAGER_SPOTS.push({x,y,facing,look,name,line}); });
+  VILLAGER_BLOCK_SET.clear(); VILLAGER_SPOTS.forEach(s=>VILLAGER_BLOCK_SET.add(s.x+","+s.y));
+}
+// Où remettre un joueur dont la place n'existe plus (la carte a changé depuis sa sauvegarde) ?
+let reachable=null;
+function openSpot(p){
+  const S=VILLAGE.start, bad=(x,y)=>!WORLD[y]||WORLD[y][x]===undefined||SOLID_TILES.has(WORLD[y][x])||VILLAGER_BLOCK_SET.has(x+","+y);
+  if(!reachable){ reachable=new Set([S.x+","+S.y]); const q=[[S.x,S.y]]; while(q.length){ const [x,y]=q.pop(); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{ const k=(x+a)+","+(y+b); if(!reachable.has(k)&&!bad(x+a,y+b)){ reachable.add(k); q.push([x+a,y+b]); } }); } }
+  if(!p||reachable.has(p.x+","+p.y)) return p?{...p}:{...S};
+  for(let r=1;r<30;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ const x=p.x+dx,y=p.y+dy; if(Math.max(Math.abs(dx),Math.abs(dy))===r&&(x<VILLAGE.w)===(p.x<VILLAGE.w)&&reachable.has(x+","+y)&&WORLD[y][x]!==WATER_TILE&&WORLD[y][x]!==8) return {x,y}; }
+  return {...S};
+}
+const HOUSE_ROOM_DIMS={c:9,r:8};
+const HOUSE_ROOMS=HOUSES.map(()=>{ const g=Array.from({length:8},(_,y)=>Array.from({length:9},(_,x)=>x===0||y===0||x===8||y===7?1:FISHER_ROOM_FLOOR_BASE)); g[6][4]=9; return g; });
+
 // grottes : décor neutre (indépendant des zones, ambiance souterraine)
 function decorateCaveGround(grid, caveIdx){
   for(let y=0;y<grid.length;y++){
@@ -2322,9 +2422,10 @@ const ROOM_PROPS = {
   gymInterior: GYM_ROOM_DIMS.map(d=>corner(d,'theme','statue')), leagueRoom: LEAGUE_ROOM_DIMS.map(d=>corner(d,'statue','statue')),
   mafiaRoom: [[...corner(MAFIA_ROOM_DIMS,'cage','crate'),[2,1,'crate'],[MAFIA_ROOM_DIMS.c-3,1,'cage'],[1,4,'cage'],[MAFIA_ROOM_DIMS.c-2,4,'crate'],[1,5,'crate'],[MAFIA_ROOM_DIMS.c-2,5,'cage']]],
   spaceRoom: [corner(SPACE_ROOM_DIMS,'crystal','crystal')], iceRoom: [[[1,1,'iceblock'],[7,1,'iceblock'],[1,6,'iceblock']]],
-  fisherRoom: [[[1,1,'barrel'],[7,1,'crate'],[7,6,'barrel']]], centerRoom: [[[1,1,'plant'],[7,1,'plant'],[7,6,'plant'],[7,4,'sofa']]]
+  houseRoom: HOUSES.map(h=>h.props), fisherRoom: [[[1,1,'barrel'],[7,1,'crate'],[7,6,'barrel']]], centerRoom: [[[1,1,'plant'],[7,1,'plant'],[7,6,'plant'],[7,4,'sofa']]]
 };
-{ const G={gymInterior:GYM_INTERIORS,leagueRoom:LEAGUE_ROOMS,mafiaRoom:[MAFIA_ROOM],spaceRoom:[SPACE_ROOM],iceRoom:[ICE_ROOM],fisherRoom:[FISHER_ROOM],centerRoom:[CENTER_ROOM]};
+ROOM_PROPS.gymInterior[0].push([1,3,'plant'],[7,3,'plant'],[1,4,'theme'],[7,4,'theme'],[2,1,'plant'],[6,1,'plant']); // l'Arène Plante est une vraie serre
+{ const G={gymInterior:GYM_INTERIORS,houseRoom:HOUSE_ROOMS,leagueRoom:LEAGUE_ROOMS,mafiaRoom:[MAFIA_ROOM],spaceRoom:[SPACE_ROOM],iceRoom:[ICE_ROOM],fisherRoom:[FISHER_ROOM],centerRoom:[CENTER_ROOM]};
   for(const m in ROOM_PROPS) ROOM_PROPS[m].forEach((list,i)=>list.forEach(([x,y])=>{ G[m][i][y][x]=1; })); }
 
 // Qui se tient dans la salle actuelle ? (case bloquante ; on lui parle depuis n'importe quel côté)
@@ -2337,11 +2438,12 @@ function roomOccupant(){
     case "iceRoom": return {spot:ICE_MASTER_SPOT, talk:talkToIceMaster};
     case "fisherRoom": return {spot:FISHERMAN_SPOT, talk:talkToFisherman};
     case "centerRoom": return {spot:NURSE_SPOT, talk:talkToNurse};
+    case "houseRoom": { const h=HOUSES[state.houseIndex||0]; return {spot:h.spot, talk:h.talk}; }
     case "caveA": case "caveB": case "caveC": return {spot:LEGENDARY_SPOTS[state.currentMap], talk:()=>approachLegendary(CAVE_LEGENDARY_KEY[state.currentMap])};
   }
   return null;
 }
-const SOLID_TILES = new Set([1,10,11,17,...DECOR_BUILDING_TILES,IGLOO_TILE,CAVE_CRYSTAL_TILE,ICE_ROOM_SKIS_TILE,ICE_ROOM_FIRE_TILE,ICE_ROOM_TORCH_TILE,FISHER_ROOM_FISH_TILE,FISHER_ROOM_ROD_RACK_TILE,
+const SOLID_TILES = new Set([1,10,11,17,TOWN_SOLID_TILE,...DECOR_BUILDING_TILES,IGLOO_TILE,CAVE_CRYSTAL_TILE,ICE_ROOM_SKIS_TILE,ICE_ROOM_FIRE_TILE,ICE_ROOM_TORCH_TILE,FISHER_ROOM_FISH_TILE,FISHER_ROOM_ROD_RACK_TILE,
   FISHERMAN_ROOF_TILE,FISHERMAN_WALL_TILE,SHOP_ROOF_TILE,SHOP_WALL_TILE,CENTER_ROOF_TILE,CENTER_WALL_TILE,LAB_ROOF_TILE,LAB_WALL_TILE,GYM_ROOF_TILE,GYM_WALL_TILE,CENTER_ROOM_BED_TILE,CENTER_ROOM_MACHINE_TILE]);
 function isSolid(x,y){ // vrai si on ne peut pas marcher sur cette case de la carte actuelle
   const g=currentGrid(); if(!g[y]||g[y][x]===undefined||SOLID_TILES.has(g[y][x])) return true;
@@ -2365,6 +2467,7 @@ function currentGrid(){
   if(state.currentMap==="iceRoom") return ICE_ROOM;
   if(state.currentMap==="fisherRoom") return FISHER_ROOM;
   if(state.currentMap==="centerRoom") return CENTER_ROOM;
+  if(state.currentMap==="houseRoom") return HOUSE_ROOMS[state.houseIndex||0];
   return WORLD;
 }
 function gridDims(){
@@ -2376,6 +2479,7 @@ function gridDims(){
   if(state.currentMap==="iceRoom") return ICE_ROOM_DIMS;
   if(state.currentMap==="fisherRoom") return FISHER_ROOM_DIMS;
   if(state.currentMap==="centerRoom") return CENTER_ROOM_DIMS;
+  if(state.currentMap==="houseRoom") return HOUSE_ROOM_DIMS;
   return {c:CAVE_COLS,r:CAVE_ROWS};
 }
 
@@ -2756,7 +2860,7 @@ function themeForX(x){
 }
 // Codes posés PAR-DESSUS le sol (bâtiments, eau, dresseurs, herbes...) : la case affichée
 // en dessous reprend simplement le sol de son ambiance.
-const ART_OVER_GROUND = new Set([0,3,6,7,13,14,21,GRASS_BASE,WATER_TILE,LAB_TILE,DUEL_BUILDING_TILE,FISHERMAN_HOUSE_TILE,FISHERMAN_ROOF_TILE,FISHERMAN_WALL_TILE,
+const ART_OVER_GROUND = new Set([TOWN_SOLID_TILE,HOUSE_DOOR_TILE,0,3,6,7,13,14,21,GRASS_BASE,WATER_TILE,LAB_TILE,DUEL_BUILDING_TILE,FISHERMAN_HOUSE_TILE,FISHERMAN_ROOF_TILE,FISHERMAN_WALL_TILE,
   SHOP_ROOF_TILE,SHOP_WALL_TILE,CENTER_ROOF_TILE,CENTER_WALL_TILE,LAB_ROOF_TILE,LAB_WALL_TILE,GYM_ROOF_TILE,GYM_WALL_TILE,IGLOO_TILE,SPECIAL_IGLOO_TILE,...DECOR_BUILDING_TILES]);
 function displayGridFor(grid){
   const cav=[CAVE_A,CAVE_B,CAVE_C].indexOf(grid); if(cav>=0) return grid.map(row=>row.map(v=>v===CAVE_CRYSTAL_TILE?CAVE_FLOOR_BASE+cav*3:v)); // le sol de la grotte passe sous son décor
@@ -2819,17 +2923,89 @@ function placeArtBuildings(){
   addBuildingTexture('art_casino','houseC',{smooth:true,tint:'#e8b0ff',sign:'C',sx:48,sy:52});
   addBuildingTexture('art_decor0','houseA',{smooth:true}); addBuildingTexture('art_decor1','houseB',{smooth:true}); addBuildingTexture('art_decor2','houseC',{smooth:true});
 
-  placeBuilding('art_lab',START_X0+2,9);
+  try{ paintVillage(); }catch(e){ console.error('Dessin du village',e); }
   placeBuilding('art_casino',CASINO_X+0.5,9,HOUSE_SCALE);
-  Object.keys(GYM_AT).forEach(k=>{ const [gx,gy]=k.split(',').map(Number); placeBuilding('art_gym',gx+0.5,gy+1,0.3); });
-  for(let i=0;i<8;i++){
+  Object.keys(GYM_AT).forEach(k=>{ const [gx,gy]=k.split(',').map(Number); if(GYM_AT[k]) placeBuilding('art_gym',gx+0.5,gy+1,0.3); });
+  for(let i=1;i<8;i++){ // la zone 1 est dessinée d'un bloc par paintVillage
     placeBuilding('art_shop',SHOP_AT[i].x,SHOP_AT[i].y+1);
     placeBuilding('art_center',CENTER_AT[i].x,CENTER_AT[i].y+1);
   }
   DECOR_SPOTS.forEach(s=>placeBuilding('art_decor'+DECOR_BUILDING_TILES.indexOf(s.tile),s.x+0.5,s.y+1,HOUSE_SCALE));
-  Object.keys(DUEL_HOUSE_AT).forEach(k=>{ const [dx,dy]=k.split(',').map(Number); placeBuilding('art_duel',dx+0.5,dy+1,HOUSE_SCALE); });
+  Object.keys(DUEL_HOUSE_AT).forEach(k=>{ const [dx,dy]=k.split(',').map(Number); if(dx>=VILLAGE.w) placeBuilding('art_duel',dx+0.5,dy+1,HOUSE_SCALE); });
   if(FISHERMAN_HOUSE_AT) placeBuilding('art_fisher',FISHERMAN_HOUSE_AT.x,FISHERMAN_HOUSE_AT.y+1);
 }
+// Dessin de Val-Trèfle, 32 px par case (la taille d'origine de la planche, donc parfaitement net).
+// Deux images : le décor sous le héros, et ce qui passe devant lui (hauts de toit, arbre secret).
+function paintVillage(){
+  const V=VILLAGE,P=32,W=V.w*P,H=ROWS*P, mk=()=>{ const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d'); c.imageSmoothingEnabled=false; return c; };
+  const lo=mk(), hi=mk(), K=(x,y)=>V.kind[x+","+y], nz=(x,y)=>{ const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=(a,b)=>seeded(a*57+b*131+17), q=u*u*(3-2*u),r=v*v*(3-2*v); return (s(i,j)*(1-q)+s(i+1,j)*q)*(1-r)+(s(i,j+1)*(1-q)+s(i+1,j+1)*q)*r; };
+  const data=(p)=>artPiece(p).getContext('2d').getImageData(0,0,32,32).data, sand=data('sand2'), pave=data('cobble');
+  // sol : herbe douce, chemins aux bords irréguliers, place pavée
+  const im=lo.createImageData(W,H), D=im.data;
+  const inP=(x,y)=>V.path.has(Math.min(x,V.w-1)+","+y)||V.pave.has(x+","+y), inS=(x,y)=>V.pave.has(x+","+y), inT=(x,y)=>x<0||y<0||y>=ROWS||K(Math.min(x,V.w-1),y)==='tree'?1:0;
+  const field=(f,px,py)=>{ const u=px/P-.5,v=py/P-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j; return (f(i,j)*(1-a)+f(i+1,j)*a)*(1-b)+(f(i,j+1)*(1-a)+f(i+1,j+1)*a)*b; };
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const q=(y*W+x)*4, bx=x>>1, by=y>>1, soft=nz(bx/26,by/26); let r=126,g=196,b=98;
+    if(soft>.62){ r=138; g=206; b=106; } else if(soft<.3){ r=116; g=186; b=92; }
+    const wood=field(inT,x,y); if(wood>0){ const m=wood+(nz(bx/4,by/4)-.5)*.5; if(m>.62){ r=79; g=154; b=76; } else if(m>.46){ r=98; g=174; b=84; } } // sous-bois
+    const w=field(inP,x,y); if(w>0){ const m=w+(nz(bx/3.2,by/3.2)-.5)*.34;
+      if(m>.5){ const s=(((y&31)<<5)+(x&31))*4; r=sand[s]; g=sand[s+1]; b=sand[s+2]; if(m<.6){ r*=.84; g*=.8; b*=.74; } const st=field(inS,x,y); if(st>.5){ r=pave[s]*.5+116; g=pave[s+1]*.5+108; b=pave[s+2]*.5+96; if(st<.6){ r*=.72; g*=.72; b*=.72; } } }
+      else if(m>.42){ r=92; g=160; b=74; } }
+    D[q]=r; D[q+1]=g; D[q+2]=b; D[q+3]=255; }
+  lo.putImageData(im,0,0);
+  const rect=(c,x,y,w,h,k)=>{ c.fillStyle=k; c.fillRect(x,y,w,h); };
+  for(let y=0;y<ROWS;y++) for(let x=0;x<V.w;x++){ const X=x*P,Y=y*P, n=seeded(x*37+y*91);
+    if(K(x,y)==='tree') continue;
+    if(!inP(x,y)&&n<.6) for(let i=0;i<2;i++){ const a=X+3+Math.floor(seeded(x*7+y*13+i*5)*24), b=Y+5+Math.floor(seeded(x*11+y*3+i*9)*20); rect(lo,a,b+2,1,3,'#5fa64c'); rect(lo,a+2,b,1,5,'#5fa64c'); rect(lo,a+4,b+2,1,3,'#5fa64c'); rect(lo,a+3,b+1,1,3,'#9adc78'); } }
+  V.deco.forEach(([x,y,p])=>{ const a=artPiece(p); lo.drawImage(a,0,0,Math.min(32,a.width),32,x*P,y*P,32,32); });
+  // chaque morceau d'objet va dessous si sa case est pleine, devant le héros sinon
+  const under=(x,y)=>{ const t=(WORLD[y]||[])[x]; return t===undefined||SOLID_TILES.has(t)||[3,6,7,LAB_TILE,HOUSE_DOOR_TILE].includes(t); };
+  const put=(img,left,bottom)=>{ const w=img.width,h=img.height,top=bottom-h; for(let cy=Math.floor(top/P);cy*P<bottom;cy++) for(let cx=Math.floor(left/P);cx*P<left+w;cx++){ const x0=Math.max(left,cx*P),x1=Math.min(left+w,cx*P+P),y0=Math.max(top,cy*P),y1=Math.min(bottom,cy*P+P); (under(cx,cy)?lo:hi).drawImage(img,x0-left,y0-top,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0); } };
+  const shade=(x,y,w,h)=>{ lo.fillStyle='rgba(24,60,40,.28)'; lo.beginPath(); lo.ellipse(x,y,w,h,0,0,7); lo.fill(); };
+  const jobs=[]; const job=(y,fn)=>jobs.push([y,fn]);
+  // forêt : grands arbres de 2x2 cases, sapins dans les creux étroits
+  const isT=(x,y)=>K(x,y)==='tree', used=new Set(), bush=artPiece('bush'), bush2=artPiece('bush','#d8f0b8'), pine=artPiece('pine'), take=(...c)=>c.forEach(k=>used.add(k.join()));
+  const fr=(x,y)=>isT(x,y)&&!used.has(x+","+y);
+  for(let y=0;y<ROWS;y++) for(let x=0;x<V.w;x++){ if(!fr(x,y)) continue; const X=x*P, v=seeded(x*17+y*71);
+    const big=(b)=>job(b,()=>{ shade(X+32,b*P+27,29,8); if(v<.16){ put(pine,X+1,b*P+31); put(pine,X+33,b*P+29); } else put(v<.45?bush2:bush,X+2,b*P+31); });
+    if(fr(x+1,y)&&fr(x,y+1)&&fr(x+1,y+1)){ take([x,y],[x+1,y],[x,y+1],[x+1,y+1]); big(y+1); }
+    else if(fr(x+1,y)&&isT(x,y-1)&&isT(x+1,y-1)){ take([x,y],[x+1,y]); big(y); }
+    else if(fr(x,y+1)){ take([x,y],[x,y+1]); job(y+1,()=>{ shade(X+16,(y+1)*P+27,14,6); put(pine,X+1,(y+1)*P+31); }); }
+    else { take([x,y]); job(y,()=>{ if(isT(x,y-1)) put(pine,X+1,y*P+31); else lo.drawImage(artPiece('fern'),X,y*P); }); } }
+  // bâtiments
+  const roof=(piece,mode)=>{ const cv=artPiece(piece), c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); if(!mode) return cv; const g=c.getImageData(0,0,cv.width,cv.height), d=g.data; for(let i=0;i<d.length;i+=4){ const y=(i/4/cv.width)|0, r=d[i],a=d[i+1],b=d[i+2]; if(y<82&&r>a+12&&r<142){ if(mode==='blue'){ d[i]=a; d[i+1]=a+12; d[i+2]=Math.min(255,r*1.25); } else if(mode==='green'){ d[i]=a*.95; d[i+1]=r*1.02; d[i+2]=b*.95; } } } c.putImageData(g,0,0); return cv; };
+  const gym=()=>{ const cv=artPiece('gym'), c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-atop'; c.fillStyle='rgba(60,150,60,.42)'; c.fillRect(0,0,160,95); c.globalCompositeOperation='source-over';
+    c.fillStyle='#4a7a34'; c.fillRect(54,96,52,11); c.fillStyle='#e8f8c0'; c.font="bold 9px 'Trebuchet MS',sans-serif"; c.textAlign='center'; c.fillText('ARÈNE',80,105); c.textAlign='left';
+    const leaf=(x,y,k)=>{ rect(c,x,y,5,4,'#1f5a2a'); rect(c,x,y,4,3,k?'#4fb04c':'#378a3c'); rect(c,x+1,y,1,1,'#9ae07a'); };
+    for(let i=0;i<150;i++){ const x=Math.floor(seeded(i*13+5)*154), s=seeded(i*7+3); if(s<.62) leaf(x,84+Math.floor(seeded(i*29)*9),i%2); else { const side=x<80?Math.floor(seeded(i*3)*13):144+Math.floor(seeded(i*3)*12); leaf(side,88+Math.floor(seeded(i*31)*50),i%2); } } // lierre le long du toit et des murs
+    [8,22,40,112,128,146].forEach((x,i)=>{ rect(c,x,88+i%3*2,4,4,['#ff7aa8','#ffe070','#ffffff'][i%3]); rect(c,x+1,89+i%3*2,2,2,'#e8a020'); });
+    c.fillStyle='#143a20'; c.beginPath(); c.ellipse(80,46,27,29,0,0,7); c.fill(); c.fillStyle='#e8f8c0'; c.beginPath(); c.ellipse(80,46,24,26,0,0,7); c.fill(); c.fillStyle='#2f8a40'; c.beginPath(); c.moveTo(80,24); c.quadraticCurveTo(102,42,80,68); c.quadraticCurveTo(58,42,80,24); c.fill(); rect(c,79,34,2,34,'#c8f0a0'); [[72,44],[82,44],[73,53],[82,53]].forEach(([x,y])=>rect(c,x,y,7,2,'#c8f0a0')); return cv; };
+  const tx=k=>scene.textures.get(k).getSourceImage(), TEX={home:()=>roof('houseA','green'),voisine:()=>roof('houseB'),collection:()=>roof('houseA','blue'),duel:()=>tx('art_duel'),lab:()=>tx('art_lab'),shop:()=>tx('art_shop'),center:()=>tx('art_center'),gym};
+  V.builds.forEach(b=>{ const img=TEX[b.tex](), key='village_'+b.tex; if(!scene.textures.exists(key)){ const cp=document.createElement('canvas'); cp.width=img.width; cp.height=img.height; cp.getContext('2d').drawImage(img,0,0); scene.textures.addCanvas(key,cp); }
+    job(b.y,()=>{ lo.fillStyle='rgba(24,50,50,.26)'; lo.fillRect(b.x*P+6,(b.y+1)*P,b.w*P,6); lo.fillRect((b.x+b.w)*P,(b.y-1)*P,7,2*P+6); put(img,b.x*P,(b.y+1)*P); });
+    const lit=scene.add.image((b.x+b.w/2)*TILE,(b.y+1)*TILE,litWindows(key)).setOrigin(.5,1).setScale(.5).setDepth(1.5).setAlpha(0); lit.strength=1; nightGlows.push(lit); });
+  // petit mobilier
+  for(let y=0;y<ROWS;y++) for(let x=0;x<V.w;x++){ const k=K(x,y),X=x*P,Y=y*P; if(!k||k==='tree'||k==='build'||k==='fountain') continue;
+    job(y,()=>{ const r=(a,b,w,h,col)=>rect(lo,X+a,Y+b,w,h,col);
+      if(k==='fence'){ const L=K(x-1,y)==='fence',R=K(x+1,y)==='fence'; r(0,25,32,4,'rgba(24,60,40,.25)'); [[10,'#c8b8a0'],[18,'#c8b8a0']].forEach(([b,c])=>{ r(L?0:4,b,(R?32:28)-(L?0:4),4,'#7a5a3e'); r(L?0:4,b,(R?32:28)-(L?0:4),3,'#f4ead8'); r(L?0:4,b+2,(R?32:28)-(L?0:4),1,c); }); [5,13,21].forEach(a=>{ r(a-1,5,8,22,'#7a5a3e'); r(a,6,6,20,'#fffaf0'); r(a+4,7,2,19,'#d8c8b0'); r(a+1,4,4,2,'#fffaf0'); }); }
+      else if(k==='sign'||k==='stone'){ shade(X+16,Y+28,12,4); if(k==='sign'){ r(14,16,5,13,'#4a2c18'); r(15,16,3,12,'#9a6a3a'); r(3,4,26,15,'#4a2c18'); r(4,5,24,13,'#c8925a'); r(4,5,24,2,'#e8b880'); [9,12,15].forEach((b,i)=>r(8,b,i===2?10:16,1,'#5a3a20')); } else { r(7,3,18,25,'#3a3c4c'); r(8,2,16,25,'#8a8ea2'); r(8,2,5,24,'#b4b8c8'); r(20,4,4,23,'#6a6e84'); ['#5ad0ff','#ffb04a','#c88aff'].forEach((c,i)=>r(13,7+i*6,6,3,c)); r(6,25,20,3,'#5a9a50'); } }
+      else if(k==='crop'){ lo.drawImage(artPiece('dirt'),X,Y); r(0,10,32,2,'rgba(40,20,10,.35)'); r(0,26,32,2,'rgba(40,20,10,.35)'); [[4,2],[19,2],[4,17],[19,17]].forEach(([a,b])=>{ r(a,b+3,10,6,'#1f6a34'); r(a+1,b+1,8,6,'#48b04e'); r(a+3,b,3,3,'#8ae070'); if((x+y)%2) r(a+3,b+3,4,4,'#ff8a3a'); }); }
+      else if(k==='pot'){ shade(X+16,Y+28,11,4); r(8,17,16,11,'#7a3a24'); r(9,18,14,9,'#c8683c'); r(7,15,18,4,'#e08a54'); lo.drawImage(artPiece('fern'),X+2,Y-6,28,24); [[8,2],[18,0],[14,8]].forEach(([a,b],i)=>r(a,b,5,5,['#ff7aa8','#fff0a0','#ff9a5a'][i])); }
+      else if(k==='rock'){ shade(X+16,Y+28,14,4); lo.drawImage(artPiece('mound'),X,Y); }
+      else if(k==='stump') lo.drawImage(artPiece('stump'),X,Y); }); }
+  // la fontaine de la place
+  job(11,()=>{ const X=11*P,Y=10*P,e=(x,y,a,b,k)=>{ lo.fillStyle=k; lo.beginPath(); lo.ellipse(X+x,Y+y,a,b,0,0,7); lo.fill(); }; e(48,38,47,27,'rgba(24,30,50,.3)'); e(48,34,46,27,'#4a4c62'); e(48,31,45,26,'#b8bccc'); e(48,30,42,23,'#e4e6ee'); e(48,31,37,19,'#2c66b4'); e(48,33,35,16,'#4a90dc'); e(40,29,12,3,'#9ad4ff'); e(62,38,9,2,'#9ad4ff'); e(48,30,12,6,'#4a4c62'); rect(lo,X+42,Y+4,12,26,'#9a9eb2'); rect(lo,X+42,Y+4,4,26,'#d4d8e4'); e(48,6,15,6,'#4a4c62'); e(48,5,14,5,'#d4d8e4'); e(48,5,10,3,'#5aa8ec'); });
+  jobs.sort((a,b)=>a[0]-b[0]).forEach(j=>j[1]());
+  const add=(c,key,depth)=>{ if(!scene.textures.exists(key)) scene.textures.addCanvas(key,c.canvas); scene.add.image(0,0,key).setOrigin(0,0).setScale(TILE/P).setDepth(depth); };
+  add(lo,'village_sol',.4); add(hi,'village_devant',11);
+  // l'eau de la fontaine jaillit vraiment
+  canvasTexture('fx_drop',4,4,c=>{ c.fillStyle='#e8f8ff'; c.fillRect(0,0,4,4); });
+  const jet=scene.add.particles(12.5*TILE,10.15*TILE,'fx_drop',{lifespan:760,frequency:45,speedX:{min:-13,max:13},speedY:{min:-30,max:-20},gravityY:78,scale:{start:.34,end:.16},alpha:{start:.95,end:.35},tint:[0xffffff,0xa8dcff,0x7ac0ff]}).setDepth(2.05); worldOnlySprites.push(jet);
+}
+// Hautes herbes de Val-Trèfle : des touffes serrées ; celles de devant cachent les pieds du héros.
+function tallGrassTexture(front){ return canvasTexture(front?'tall_front':'tall_back',36,36,c=>{ let s=front?91:7; const rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+  const row=(y,n,h)=>{ for(let i=0;i<n;i++){ const x=2+Math.floor(i*32/n+rnd()*2), k=h-2+Math.floor(rnd()*5), d=rnd()<.5?-1:1; c.fillStyle='#1f6438'; c.fillRect(x-1,y-k,4,k+1); c.fillRect(x-1+d,y-k-2,3,3); c.fillStyle=rnd()<.45?'#3fa050':'#2f8a46'; c.fillRect(x,y-k,2,k); c.fillRect(x+d,y-k-1,2,2); c.fillStyle='#8ad868'; c.fillRect(x+d,y-k-1,1,3); } };
+  if(!front){ c.fillStyle='#2c7a40'; c.fillRect(2,10,32,24); row(16,10,10); row(25,10,11); } row(34,11,front?10:12); }); }
 // Rives : chaque case d'eau en bordure reçoit le morceau de berge qui correspond à ses voisines.
 function placeShores(){
   const sh=artPiece('shore');
@@ -3464,7 +3640,7 @@ const BattleFX = (()=>{
 
   // --- décors ---
   const SKY={grass:['#6fc3e8','#d8f2e4'],sand:['#f0b46a','#fdebc0'],sand2:['#e8a060','#fce0b0'],ice:['#7aa8d8','#eaf6ff'],dirt:['#5a2430','#e8804a'],stone:['#6a5aa8','#e8c8e8'],cobble:['#7a8aa8','#dfe4e8']};
-  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],caveA:['#0c1038','#c07a98'],caveB:['#120d1e','#8a5a78'],caveC:['#0a0e34','#7a62c8']};
+  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],houseRoom:['#6a4030','#c89060'],caveA:['#0c1038','#c07a98'],caveB:['#120d1e','#8a5a78'],caveC:['#0a0e34','#7a62c8']};
   function piece(g,name,tint,x,y,s){ try{ const p=artPiece(name,tint); g.drawImage(p,Math.round(x-p.width*s/2),Math.round(y-p.height*s),Math.round(p.width*s),Math.round(p.height*s)); }catch(e){} }
   function makeBg(info){
     const b=document.createElement('canvas'); b.width=W+40; b.height=H; const g=b.getContext('2d'); g.imageSmoothingEnabled=false; const w=b.width;
@@ -3499,7 +3675,7 @@ const BattleFX = (()=>{
       g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,w,14); g.fillStyle=acc; g.globalAlpha=.7; g.fillRect(0,14,w,2); g.globalAlpha=1;
       if(info.map==='spaceRoom'||/^cave/.test(info.map)) for(let i=0;i<70;i++){ g.fillStyle=['#fff','#c8c8ff',acc][i%3]; g.globalAlpha=.3+r()*.7; const s=1+(i%6===0); g.fillRect(r()*w|0,r()*hz|0,s,s); } g.globalAlpha=1; }
     // sol : la vraie texture de la zone, resserrée vers l'horizon
-    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',caveA:'#4a4488',caveB:'#4a3a52',caveC:'#403c8a'};
+    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',houseRoom:'#c08a52',caveA:'#4a4488',caveB:'#4a3a52',caveC:'#403c8a'};
     let tex; if(room){ tex=document.createElement('canvas'); tex.width=tex.height=32; const t=tex.getContext('2d'); t.fillStyle=FL[info.map]||'#555'; t.fillRect(0,0,32,32); t.fillStyle='rgba(255,255,255,.08)'; t.fillRect(0,0,16,16); t.fillRect(16,16,16,16); } else tex=artPiece(th.g,th.t);
     if(info.water){ tex=artPiece('water'); }
     for(let y=hz;y<H;y++){ const d=(y-hz)/(H-hz), z=.42+d*1.25, ty=Math.floor((d*d*70+d*40))%32; const tw2=32*z; for(let x=(w/2)%tw2-tw2;x<w;x+=tw2) g.drawImage(tex,0,ty,32,1,Math.floor(x),y,Math.ceil(tw2)+1,1); }
@@ -3930,7 +4106,9 @@ function placeSpecialBuildingSpritesInner(){
   grassSprites=[];
   for(let y=0;y<WORLD.length;y++){
     for(let x=0;x<WORLD[y].length;x++){
-      if(WORLD[y][x]===GRASS_BASE){
+      if(WORLD[y][x]===GRASS_BASE && x<VILLAGE.w){
+        [false,true].forEach(front=>{ const s=scene.add.image(x*TILE+TILE/2,y*TILE+TILE,tallGrassTexture(front)).setOrigin(.5,.97).setScale(.5).setDepth(front?10.5:1+y*.0005); grassSprites.push(s); });
+      } else if(WORLD[y][x]===GRASS_BASE){
         const gs = scene.add.image(x*TILE+TILE/2, y*TILE+TILE/2, 'tile_grass').setOrigin(0.5,0.9).setScale(ART_SCALE).setDepth(1);
         gs.y += 6.4;
         grassSprites.push(gs);
@@ -4053,6 +4231,7 @@ function roomStyle(){
   if(m==='spaceRoom') return {i:0, col:'#8ac8ff', space:1};
   if(m==='iceRoom') return {i:0, col:'#ffb060', f1:'#eaf5fc', f2:'#dfeef8', wall:'#a8cce4', trim:'#f4fbff', bricks:1};
   if(m==='fisherRoom') return {i:0, col:'#ffc870', f1:'#b8834c', f2:'#ab7842', wall:'#80532f', trim:'#e4b878', rug:'#2f7a96', wood:1, lamp:'#ffc060'};
+  if(m==='houseRoom'){ const i=state.houseIndex||0; return {i, ...HOUSES[i].style}; }
   if(m==='centerRoom') return {i:0, col:'#ff8aa8', f1:'#fbf4f2', f2:'#f3e2e4', wall:'#ee9fb0', trim:'#ffffff', rug:'#e86a86', windows:1};
   return null;
 }
@@ -4065,6 +4244,11 @@ function drawRoomProp(c,kind,x,y,S){ // x,y : coin de la case, en unités (16 pa
   else if(kind==='cage'){ r(1,2,14,13,'#16181f'); r(2,3,12,11,'#5a6070'); r(3,5,10,7,'#0a0b10'); r(5,7.5,1.5,1.5,'#ff5a4a'); r(8.5,7.5,1.5,1.5,'#ff5a4a'); for(let i=0;i<5;i++) r(3.5+i*2.1,5,.8,7,'#8a92a6'); r(2,3,12,1,'#98a0b4'); r(6.5,11,3,3,'#e0b040'); }
   else if(kind==='crate'){ r(1,3,14,12,'#2c1a10'); r(1.5,3.5,13,11,'#9a6a3a'); r(1.5,3.5,13,2,'#c4925a'); r(1.5,12.5,13,2,'#7a4e28'); c.strokeStyle='#6a4222'; c.lineWidth=1.4; c.beginPath(); c.moveTo(x+2.5,y+6); c.lineTo(x+13.5,y+12.5); c.moveTo(x+13.5,y+6); c.lineTo(x+2.5,y+12.5); c.stroke(); }
   else if(kind==='barrel'){ c.fillStyle='#2c1a10'; c.beginPath(); c.ellipse(x+8,y+8.5,6.3,7,0,0,7); c.fill(); c.fillStyle='#8e5c30'; c.beginPath(); c.ellipse(x+8,y+8.5,5.6,6.3,0,0,7); c.fill(); r(5,3,1,11,'#a8743f'); r(9.5,3,1,11,'#704420'); r(2.6,5.2,10.8,1.2,'#8a92a6'); r(2.6,11,10.8,1.2,'#8a92a6'); c.fillStyle='#3f8ac0'; c.beginPath(); c.ellipse(x+8,y+3.2,4.4,1.7,0,0,7); c.fill(); }
+  else if(kind==='lit'){ r(1.5,0,13,15.4,'#4a2c18'); r(2,.4,12,2.4,'#b07a48'); r(2,13.4,12,1.6,'#8a5a34'); r(2.6,2.8,10.8,10.6,'#fffaf0'); r(4,3.4,8,3,'#dfe8f4'); r(2.6,7,10.8,6.4,S.col); r(2.6,7,10.8,1.4,mixHex(S.col,'#ffffff',.55)); r(2.6,10.6,10.8,.8,mixHex(S.col,'#40203a',.3)); }
+  else if(kind==='shelf'){ r(1,0,14,15,'#3a2414'); r(1.6,.6,12.8,13.6,'#8a5a34'); [1.6,6,10.4].forEach((b,j)=>{ r(2.4,b,11.2,3.6,'#4a2c18'); for(let k=0;k<6;k++) r(2.8+k*1.8,b+(k*7+j*3)%3*.4,1.4,3.6-(k*7+j*3)%3*.4,['#e05a4a','#4a90d8','#f0c04a','#5ab06a','#b070d0','#f0f0f0'][(k+j*2)%6]); }); }
+  else if(kind==='tv'){ r(1,10,14,5,'#5a3a22'); r(1.4,10,13.2,1.4,'#a87848'); r(2,1,12,9.4,'#24262e'); r(3,2,10,7,'#3a86c8'); r(3,6.4,10,2.6,'#5ab86a'); r(4.4,4.4,2.6,2.6,'#ffd84a'); r(3,2,4,1,'#c8ecff'); }
+  else if(kind==='stove'){ r(1,1,14,14,'#5a6070'); r(1.6,1.6,12.8,5,'#dfe4ec'); r(3,2.6,4,3,'#2a2c36'); r(9,2.6,4,3,'#2a2c36'); r(3.6,1,2.8,3,'#e07a4a'); r(1.6,7.2,12.8,7,'#b8c0cc'); r(3.4,9,9.2,4,'#2a2c36'); r(4,9.8,8,2.4,'#ff9a3a'); }
+  else if(kind==='table'){ r(2.4,9,2,6,'#5a3a22'); r(11.6,9,2,6,'#5a3a22'); r(.6,3,14.8,7.4,'#4a2c18'); r(1,3.4,14,6,'#c8925a'); r(1,3.4,14,1.2,'#e8b880'); r(3,4.6,4,2.6,'#ffffff'); r(3.8,5,2.4,1.6,'#e05a4a'); r(10,3.6,2.4,3.4,'#5ab0e0'); r(10.4,2,.7,2,'#3f9a4a'); r(9.8,1,2,1.6,'#ff8ab8'); }
   else if(kind==='sofa'){ r(1,2,14,13,'#7a2a44'); r(1.5,2.5,13,4.5,'#e0708e'); r(1.5,7,13,6,'#f08aa4'); r(1.5,2.5,2.4,11.5,'#c85a78'); r(12.1,2.5,2.4,11.5,'#c85a78'); r(7.7,7,.7,6,'#c85a78'); }
   else if(kind==='crystal'){ [[8,1,5,14],[4,6,3,9],[12,7,3,8]].forEach(([a,b,w,h])=>{ c.fillStyle='#142050'; c.beginPath(); c.moveTo(x+a,y+b-1); c.lineTo(x+a+w/2+.7,y+b+4); c.lineTo(x+a+w/2,y+b+h); c.lineTo(x+a-w/2,y+b+h); c.lineTo(x+a-w/2-.7,y+b+4); c.fill(); c.fillStyle='#5ab0ff'; c.beginPath(); c.moveTo(x+a,y+b); c.lineTo(x+a+w/2,y+b+4); c.lineTo(x+a+w/2-.6,y+b+h-.6); c.lineTo(x+a,y+b+h-.6); c.fill(); c.fillStyle='#c0e8ff'; c.beginPath(); c.moveTo(x+a,y+b); c.lineTo(x+a,y+b+h-.6); c.lineTo(x+a-w/2+.6,y+b+h-.6); c.lineTo(x+a-w/2,y+b+4); c.fill(); }); }
   else if(kind==='iceblock'){ r(1,3,14,12,'#5a90b8'); r(1.5,3.5,13,11,'#a8d8f2'); r(1.5,3.5,13,3,'#e8f8ff'); r(3,8,2,5,'#d0eefc'); r(10,7.5,1.2,3,'#ffffff'); r(9,11,4,1,'#88c0e0'); }
@@ -4098,6 +4282,7 @@ function paintRoom(c,grid,cols,rows,S,props){
       else for(let j=0;j<2;j++) for(let i=0;i<2;i++){ c.fillStyle=(x*2+i+y*2+j)%2?S.f1:S.f2; c.fillRect(X+i*8,Y+j*8,8,8); c.fillStyle='rgba(255,255,255,.14)'; c.fillRect(X+i*8,Y+j*8,8,.6); c.fillStyle='rgba(20,10,40,.14)'; c.fillRect(X+i*8,Y+j*8+7.4,8,.6); } }
     // tapis, de l'entrée jusqu'au personnage du fond
     if(S.rug){ const top=2*16+8, w=S.field?20:16, x=mid+8-w/2; c.fillStyle=mixHex(S.rug,'#000000',.35); c.fillRect(x-1,top,w+2,H-32-top+16); c.fillStyle=S.rug; c.fillRect(x,top,w,H-16-top); c.fillStyle=mixHex(S.trim,S.rug,.15); c.fillRect(x+1.4,top,.9,H-16-top); c.fillRect(x+w-2.3,top,.9,H-16-top); c.fillStyle='rgba(255,255,255,.10)'; for(let y=top+3;y<H-20;y+=6) c.fillRect(x+5,y,w-10,1); }
+    if(S.home&&!S.field){ const cy=H/2+4, q=mixHex(S.wall,'#803848',.45); [[25,17,mixHex(q,'#000000',.35)],[24,16,q],[20,12.6,mixHex(q,'#ffffff',.35)],[18.8,11.6,q]].forEach(([a,b,k])=>{ c.fillStyle=k; c.beginPath(); c.ellipse(mid+8,cy,a,b,0,0,7); c.fill(); }); } // tapis rond
     if(S.field){ const cy=H/2+7; c.fillStyle=mixHex(S.rug,'#ffffff',.18); c.beginPath(); c.ellipse(mid+8,cy,21,14,0,0,7); c.fill(); c.strokeStyle=S.trim; c.lineWidth=1.3; c.beginPath(); c.ellipse(mid+8,cy,21,14,0,0,7); c.stroke(); c.lineWidth=.7; c.beginPath(); c.ellipse(mid+8,cy,17.5,11,0,0,7); c.stroke(); drawCapsuleGem(c,mid+8,cy,6,S.col,mixHex(S.col,'#ffffff',.6),mixHex(S.col,'#101020',.5)); }
     if(S.plates){ c.save(); c.beginPath(); c.rect(mid-14,H-26,44,4); c.clip(); for(let i=0;i<14;i++){ c.fillStyle=i%2?'#e8b830':'#1a1a20'; c.beginPath(); c.moveTo(mid-20+i*5,H-21); c.lineTo(mid-15+i*5,H-21); c.lineTo(mid-11+i*5,H-27); c.lineTo(mid-16+i*5,H-27); c.fill(); } c.restore(); c.strokeStyle='rgba(220,50,70,.5)'; c.lineWidth=1.2; c.beginPath(); c.arc(mid+8,H/2+4,20,0,7); c.stroke(); c.font="900 24px 'Trebuchet MS',sans-serif"; c.textAlign='center'; c.fillStyle='rgba(220,50,70,.5)'; c.fillText('M',mid+8,H/2+12.5); c.textAlign='left'; }
     // murs : dessus, façade du fond, bordures
@@ -4111,7 +4296,8 @@ function paintRoom(c,grid,cols,rows,S,props){
     if(S.windows) [2,6].forEach(x=>{ const X=x*16+1; c.fillStyle='#fff'; c.fillRect(X,3.6,14,8.6); c.fillStyle='#8ad0f8'; c.fillRect(X+1,4.6,12,6.6); c.fillStyle='#d8f2ff'; c.fillRect(X+1,4.6,5,2); c.fillStyle='#74c078'; c.fillRect(X+1,9.4,12,1.8); c.fillStyle='#fff'; c.fillRect(X+6.6,4,1,8); });
     if(S.windows){ c.fillStyle='#fff'; c.fillRect(mid+3,3.4,10,8.8); c.fillStyle='#e83a5a'; c.fillRect(mid+6.8,4.4,2.4,6.8); c.fillRect(mid+4.6,6.6,6.8,2.4); }
     if(S.field) [Math.floor(cols/2)-1,Math.floor(cols/2)+1].forEach(x=>{ const X=x*16+4; c.fillStyle=mixHex(S.col,'#000000',.45); c.fillRect(X-.6,2.6,9.2,12.4); c.fillStyle=S.col; c.beginPath(); c.moveTo(X,3); c.lineTo(X+8,3); c.lineTo(X+8,14.4); c.lineTo(X+4,11.8); c.lineTo(X,14.4); c.fill(); c.fillStyle=S.trim; c.fillRect(X,3,8,1.2); c.beginPath(); c.moveTo(X+4,5); c.lineTo(X+6,7.6); c.lineTo(X+4,10.4); c.lineTo(X+2,7.6); c.fill(); });
-    if(S.wood){ c.fillStyle='#5a3a22'; c.fillRect(mid-13,4,12,7.6); c.fillStyle='#9ad4ec'; c.fillRect(mid-12,5,10,5.6); c.fillStyle='#4a90c8'; c.fillRect(mid-12,8.4,10,2.2); c.fillStyle='#d8a050'; c.fillRect(mid+16,4,13,7.6); c.fillStyle='#3a6a9a'; c.beginPath(); c.ellipse(mid+22,7.8,4.4,2,0,0,7); c.fill(); c.beginPath(); c.moveTo(mid+25,7.8); c.lineTo(mid+28,5.6); c.lineTo(mid+28,10); c.fill(); }
+    if(S.home&&!S.field) [3*16+1,4*16+1].forEach(X=>{ c.fillStyle='#fff8e8'; c.fillRect(X,3.6,14,8.6); c.fillStyle='#8ad0f8'; c.fillRect(X+1,4.6,12,6.6); c.fillStyle='#74c078'; c.fillRect(X+1,9.4,12,1.8); c.fillStyle='#fff8e8'; c.fillRect(X+6.6,4,1,8); });
+    else if(S.wood){ c.fillStyle='#5a3a22'; c.fillRect(mid-13,4,12,7.6); c.fillStyle='#9ad4ec'; c.fillRect(mid-12,5,10,5.6); c.fillStyle='#4a90c8'; c.fillRect(mid-12,8.4,10,2.2); c.fillStyle='#d8a050'; c.fillRect(mid+16,4,13,7.6); c.fillStyle='#3a6a9a'; c.beginPath(); c.ellipse(mid+22,7.8,4.4,2,0,0,7); c.fill(); c.beginPath(); c.moveTo(mid+25,7.8); c.lineTo(mid+28,5.6); c.lineTo(mid+28,10); c.fill(); }
   }
   // sortie : paillasson éclairé par la lumière du dehors
   const X=mid,Y=(rows-2)*16; const lg=c.createLinearGradient(0,Y+16,0,Y-6); lg.addColorStop(0,'rgba(255,248,200,.65)'); lg.addColorStop(1,'rgba(255,248,200,0)'); c.fillStyle=lg; c.beginPath(); c.moveTo(X,Y+16); c.lineTo(X+16,Y+16); c.lineTo(X+21,Y-6); c.lineTo(X-5,Y-6); c.fill();
@@ -4302,6 +4488,11 @@ function spawnFishermanSprite(){
 function clearFishermanSprite(){
   if(fishermanSprite){ try{ fishermanSprite.destroy(); }catch(e){} fishermanSprite=null; }
 }
+let houseNpcSprite=null;
+function spawnHouseNpc(){
+  const h=HOUSES[state.houseIndex||0], look=h.look||TrainerArt.lookFor(villageDuel().trainer);
+  houseNpcSprite=scene.add.image(h.spot.x*TILE+TILE/2,h.spot.y*TILE+TILE,lookTexture(look)).setOrigin(.5,1).setScale(.5).setDepth(2);
+}
 let nurseSprite=null;
 function spawnNurseSprite(){
   try{
@@ -4310,6 +4501,7 @@ function spawnNurseSprite(){
   }catch(e){ /* décoratif uniquement */ }
 }
 function clearNurseSprite(){
+  if(houseNpcSprite){ houseNpcSprite.destroy(); houseNpcSprite=null; }
   if(nurseSprite){ try{ nurseSprite.destroy(); }catch(e){} nurseSprite=null; }
 }
 let gymLeaderSprite=null;
@@ -4458,7 +4650,8 @@ function movePlayer(dx,dy){
   const nx=state.player.x+dx, ny=state.player.y+dy;
   if(nx<0||ny<0||nx>=cols||ny>=rows) return;
   const t = grid[ny][nx];
-  if(isSolid(nx,ny)) return;
+  if(isSolid(nx,ny)){ bumpTalk(nx,ny,dy<0?"up":dy>0?"down":dx<0?"left":"right"); return; }
+  if(state.party.length===0 && state.currentMap==="world" && nx>22 && nx>state.player.x){ showMsg("Attends ! Des monstres sauvages vivent hors du village. Va d'abord voir le Professeur Olise, au laboratoire marqué d'un « O »."); return; }
   if(t===WATER_TILE && !state.canSurf){
     showMsg("Il te faudrait un monstre sachant nager pour aller par là...");
     return;
@@ -4515,6 +4708,17 @@ function movePlayer(dx,dy){
   });
 }
 
+// Marcher contre un panneau ou un habitant suffit pour lire ou discuter.
+let bumpHold=null;
+function bumpTalk(x,y,dir){
+  playerSprite.setTexture('char_'+dir+'_idle'); playerAnim.dir=dir;
+  if(state.currentMap!=="world"||(heldDir&&heldDir===bumpHold)) return; // touche restée enfoncée : on ne relance pas la même phrase
+  const text=VILLAGE.signs[x+","+y];
+  if(text){ bumpHold=heldDir; openMsg(withName(text),[{label:"OK"}]); return; }
+  if(!VILLAGER_BLOCK_SET.has(x+","+y)) return;
+  const v=VILLAGER_SPOTS.find(s=>s.x===x&&s.y===y), w=v&&(v.line?v:Object.values(VILLAGER_AT).find(a=>a.anchorX===x&&a.anchorY===y));
+  if(w){ bumpHold=heldDir; openMsg("\""+w.line+"\"",[{label:"OK"}],{look:v.look,name:w.name}); }
+}
 const NEEDS_STARTER = new Set([3,4,5,6,7,10,11,12,13,14,15,16,17,21]);
 function spotTrainer(guard){
   const line = guard.isMafia ? "Tu ne passeras pas !" : "Hé, toi là-bas ! Un combat !";
@@ -4604,6 +4808,7 @@ function handleTile(t,x,y){
   if(!inWorld) return;
   if(t===6){ enterCenterRoom(x,y); return; }
   if(t===7){ enterShop(zoneIndexForX(x)); return; }
+  if(t===HOUSE_DOOR_TILE){ const i=HOUSES.findIndex(h=>h.door.x===x&&h.door.y===y); if(i>=0) enterHouse(i); return; }
   if(t===DUEL_BUILDING_TILE){
     const dh = DUEL_HOUSE_AT[x+","+y];
     if(dh) enterDuelHouse(dh);
@@ -4628,7 +4833,8 @@ function handleTile(t,x,y){
     const trainer = TRAINER_AT[x+","+y];
     if(trainer && !trainer.isSwimmer && !state.defeatedTrainers.includes(trainer.id)){
       const ready = !trainer.requires || state.defeatedTrainers.includes(trainer.requires);
-      if(ready) startTrainerBattle(trainer);
+      if(state.party.length===0) showMsg("Il te faut d'abord un monstre ! Le Professeur Olise t'attend à son laboratoire.");
+      else if(ready) startTrainerBattle(trainer);
       return;
     }
   }
@@ -4704,8 +4910,8 @@ function exitCave(){
     clearRivalSprite();
     clearMalvoroSprites(); clearIceMasterSprite(); clearCaveCrystals(); clearFishermanSprite(); clearNurseSprite();
     state.currentMap = "world";
-    const r = state.caveReturn || {x:4,y:8};
-    state.player = doorstep(r);
+    const r = state.caveReturn || VILLAGE.start;
+    state.player = openSpot(doorstep(r));
     buildMapLayer(WORLD, COLS, ROWS);
     clearFootprints();
     positionInstant(state.player.x, state.player.y);
@@ -5153,10 +5359,36 @@ function startLegendaryBattle(leg){
 const VENDOR_PORTRAIT = {look:'vendor', name:"Le Vendeur", bg:"#5a8ac2", skin:"#e0ac78", hair:"#2a2a2a", outfit:"#8bac0f", sideHair:false};
 const SCARLETT_PORTRAIT = {look:'nurse', name:"Infirmière Scarlett", bg:"#e07a7a", skin:"#f6cd9e", hair:"#e8c84a", outfit:"#ffffff", cap:"#ffffff", sideHair:true};
 
+function placeInHouse(i,spot){
+  clearLegendaryAura(); clearGymLeaderSprite(); clearLeagueMemberSprite(); clearRivalSprite();
+  clearMalvoroSprites(); clearIceMasterSprite(); clearCaveCrystals(); clearFishermanSprite(); clearNurseSprite();
+  setWorldSpritesVisible(false);
+  state.caveReturn={...HOUSES[i].door}; state.currentMap="houseRoom"; state.houseIndex=i; state.player=spot||{x:4,y:6};
+  buildMapLayer(currentGrid(), gridDims().c, gridDims().r);
+  clearFootprints(); positionInstant(state.player.x,state.player.y); spawnHouseNpc();
+}
+function enterHouse(i){ fadeTransition(()=>placeInHouse(i)); }
+function talkToFather(){
+  if(!state.party.length){ openMsg("Le Professeur Olise t'attend, {name} ! Son laboratoire est juste à droite en sortant : il y a un grand « O » sur le toit.",[{label:"J'y vais !"}],FATHER_PORTRAIT); return; }
+  openMsg("Te revoilà, {name} ! Tes monstres ont l'air fatigués. Vous voulez vous reposer un peu à la maison ?",[
+    {label:"Oui, on se repose",onClick:()=>{ healParty(); updateHud(); state.lastSafeSpot={x:HOUSES[0].door.x,y:HOUSES[0].door.y+1}; openMsg("Voilà, toute l'équipe est en pleine forme. Ta grand-mère serait fière de toi.",[{label:"Merci papa !"}],FATHER_PORTRAIT); }},
+    {label:"Pas maintenant"}],FATHER_PORTRAIT);
+}
+function talkToNeighbour(){
+  const who={look:'villagerF',name:"Mira, ta voisine"};
+  if(!state.collectedItems.includes('cadeau_mira')){ state.collectedItems.push('cadeau_mira'); state.items.potion+=2; updateHud(); openMsg("\"{name} ! Tu pars à l'aventure ? Tiens, prends ces 2 Potions. Et si tu passes derrière ma maison, j'y ai perdu une Capsule...\"",[{label:"Merci Mira !"}],who); }
+  else openMsg("\"La route fleurie est plus longue, mais plus tranquille que le bois. Reviens me raconter tes combats !\"",[{label:"Promis !"}],who);
+}
+function talkToCollector(){
+  const who={look:'villagerB',name:"Basile, le collectionneur"}, got=state.collectedItems.includes("29,3")||state.collectedItems.includes("26,4");
+  if(got&&!state.collectedItems.includes('cadeau_basile')){ state.collectedItems.push('cadeau_basile'); state.inventory.super+=2; updateHud(); openMsg("\"Tu as trouvé la clairière cachée du Bois de Mousse ?! Je la cherche depuis trente ans ! Prends ces 2 Capsules Azur, tu les as méritées.\"",[{label:"Génial !"}],who); }
+  else if(got) openMsg("\"Une pierre gravée, dis-tu ? Trois dragons au pays des glaces... Un jour, il faudra que tu ailles voir ça.\"",[{label:"Un jour, oui"}],who);
+  else openMsg("\"On raconte qu'une clairière se cache dans le Bois de Mousse. Un des arbres n'aurait pas d'épaisseur, juste au-dessus d'une fleur bleue... Je n'ai jamais osé vérifier.\"",[{label:"Intéressant..."}],who);
+}
 function enterDuelHouse(dh){
   const alreadyBeaten = state.defeatedTrainers.includes(dh.trainer.id);
   const opts = [];
-  if(!alreadyBeaten) opts.push({label:"Le défier en duel", onClick:()=>startTrainerBattle(dh.trainer)});
+  if(!alreadyBeaten && state.party.length) opts.push({label:"Le défier en duel", onClick:()=>startTrainerBattle(dh.trainer)});
   opts.push({label:"Discuter", onClick:()=>showMsg(dh.chat)});
   opts.push({label:"Partir"});
   openMsg(dh.greeting, opts, {look:TrainerArt.lookFor(dh.trainer), name:dh.trainer.name});
@@ -5402,6 +5634,7 @@ function startIntro(){
   document.getElementById('gameTitle').classList.add('hidden');
   document.getElementById('gameSubtitle').classList.add('hidden');
   updateHud();
+  if(phaserReady) placeInHouse(0,{x:2,y:5}); // l'aventure commence dans la chambre
   AudioEngine.playTrack('ambiance');
   openMsg(state.characterName+"... Te voilà réveillé. Il va falloir que tu fasses quelque chose de ta vie, tu ne crois pas ?",
     [{label:"Suivant", onClick:fatherLine2}], FATHER_PORTRAIT);
@@ -5668,7 +5901,7 @@ const AudioEngine = (function(){
     try{ while(nextT<ctx.currentTime+.32){ playStep(bus,playing.name,step,nextT,playing.tr); step=(step+1)%384; nextT+=sx; } }catch(e){ console.error('Musique',e); nextT+=sx; step++; }
     timer=setTimeout(tick,90);
   }
-  const AMB={caveA:'caveA',caveB:'caveB',caveC:'caveC',gymInterior:'gym',leagueRoom:'league',spaceRoom:'space',mafiaRoom:'mafia',iceRoom:'calm',fisherRoom:'calm',centerRoom:'calm'};
+  const AMB={caveA:'caveA',caveB:'caveB',caveC:'caveC',gymInterior:'gym',leagueRoom:'league',spaceRoom:'space',mafiaRoom:'mafia',iceRoom:'calm',fisherRoom:'calm',centerRoom:'calm',houseRoom:'calm'};
   function songFor(name,situation){ if(name==='battle') return {ice:'ice',dream:'dream',acte:'acte',oath:'oath',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
   const ZONE_SEMITONES=[0,2,-2,3,-3,1,-1,4];
   let lastArgs=[];
@@ -5835,7 +6068,7 @@ function snapshotState(){
     hasRod: state.hasRod, hasMagicRod: state.hasMagicRod,
     characterDesign: state.characterDesign, characterName: state.characterName,
     hasBike: state.hasBike, bikeActive: state.bikeActive, items: state.items, dayNightStartTime: state.dayNightStartTime,
-    currentGymIndex: state.currentGymIndex, leagueRoomIndex: state.leagueRoomIndex, pokedex: state.pokedex
+    houseIndex: state.houseIndex||0, currentGymIndex: state.currentGymIndex, leagueRoomIndex: state.leagueRoomIndex, pokedex: state.pokedex
   };
 }
 // La page de test (/test/) a ses propres emplacements : elle ne touche jamais aux vraies parties.
@@ -5914,7 +6147,9 @@ function applyLoadedState(data){
     if(c.family){ const n=c.family.stages[0].name; c.family = [...REG_FAMILIES,...STARTER_FAMILIES].find(f=>f.stages[0].name===n) || c.family; }
   });
   syncMalvoroGate();
-  if(isSolid(state.player.x,state.player.y) && state.currentMap==="world") state.player = {...(state.lastSafeSpot||{x:2,y:8})}; // la carte a pu bouger depuis la sauvegarde
+  state.houseIndex = HOUSES[data.houseIndex] ? data.houseIndex : 0;
+  state.lastSafeSpot = openSpot(state.lastSafeSpot);
+  if(state.currentMap==="world") state.player = openSpot(state.player); // la carte a pu bouger depuis la sauvegarde
   buildMapLayer(currentGrid(), gridDims().c, gridDims().r);
   refreshItemSprites();
   clearFootprints();
@@ -5925,6 +6160,7 @@ function applyLoadedState(data){
   } else if(state.currentMap==="iceRoom"){ spawnIceMasterSprite(); setWorldSpritesVisible(false);
   } else if(state.currentMap==="fisherRoom"){ spawnFishermanSprite(); setWorldSpritesVisible(false);
   } else if(state.currentMap==="centerRoom"){ spawnNurseSprite(); setWorldSpritesVisible(false);
+  } else if(state.currentMap==="houseRoom"){ spawnHouseNpc(); setWorldSpritesVisible(false);
   } else if(state.currentMap==="leagueRoom"){
     spawnLeagueMemberSprite(state.leagueRoomIndex);
     setWorldSpritesVisible(false);
