@@ -3060,8 +3060,8 @@ const TrainerArt = (()=>{
     villagerF:{b:4,skin:'#f4c8a0',hair:'#b05a2a',top:'#6ab08a',pants:'#7a5a48',cap:'#fff',shoe:'#5a3a2a'},
     swimmer:{b:3,skin:'#e8b088',hair:'#2a3a5a',top:'#e8b088',pants:'#e8503a',cap:'#2ab0d8',shoe:'#e8b088'},
     swimmerF:{b:4,skin:'#f0bc94',hair:'#2a6a9a',top:'#f05a7a',pants:'#f05a7a',cap:'#fff',shoe:'#f0bc94'},
-    mat:{b:2,skin:'#e4b08a',hair:'#553624',top:'#e4b08a',pants:'#5a4030',cap:'#fff',shoe:'#3e2a20',custom:'mat',
-      extra:{h:[122,82,54],L:[104,62,40],l:[66,38,28],F:[168,142,112],f:[122,98,76],M:[158,170,184],m:[98,108,126],W:[214,224,232],e:[74,134,178],r:[204,132,108]}},
+    mat:{b:2,skin:'#e4b08a',hair:'#8f6538',top:'#e4b08a',pants:'#5a4030',cap:'#fff',shoe:'#3e2a20',custom:'mat',
+      extra:{h:[196,152,92],g:[134,86,56],L:[104,62,40],l:[66,38,28],F:[168,142,112],f:[122,98,76],M:[158,170,184],m:[98,108,126],W:[214,224,232],e:[74,134,178],r:[204,132,108]}},
     ef0:{b:3,skin:'#e0a878',hair:'#2a4a2a',top:'#e8485a',pants:'#2f7a3f',cap:'#3f9a4a',shoe:'#1c3a24'},
     ef1:{b:4,skin:'#f6cda4',hair:'#d8402a',top:'#2a2a44',pants:'#e0b83a',cap:'#fff',shoe:'#c8302a'},
     ef2:{b:1,skin:'#c88a5a',hair:'#e8e0d0',top:'#7a4ac8',pants:'#2f2850',cap:'#f0c040',shoe:'#e0c83a'},
@@ -3098,15 +3098,40 @@ const TrainerArt = (()=>{
     c.putImageData(im,0,0); return cv; }
   const FR={down:[1,0,2],up:[4,3,5],left:[6,7,7],right:[8,9,9]};
   const cache={};
-  // Mat, le Maître des Glaces : cheveux bruns courts, barbe, torse nu, épaulière de cuir et de
+  // Mat, le Maître des Glaces : cheveux courts blond foncé, barbe, torse nu, épaulière de cuir et de
   // fourrure, brassards de métal. Dessiné à la main, au même format que la planche.
-  const MAT_DOWN=['0000011111100000','00001h4h44410000','00014h4444441000','0001444444441000','0001422222241000','0001222222221000','0001212222121000','0001422222241000','0000144224410000','00012l4444lLL100','0012FmMF2FMmLF10','0001222332221000','0001LLLMMLLL1000','0001FfFFFFfF1000','0000188118810000','00001aa11aa10000'].join('');
-  function matPortrait(){
-    const N=56, G=new Array(N*N).fill('0'), set=(x,y,ch)=>{ if(x>=0&&y>=0&&x<N&&y<N) G[y*N+x]=ch; };
-    const shape=(test,ch,line)=>{ const m=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(test(x+.5,y+.5)) m.push([x,y]); if(line!==0) m.forEach(([x,y])=>{ set(x-1,y,'1'); set(x+1,y,'1'); set(x,y-1,'1'); set(x,y+1,'1'); }); m.forEach(([x,y])=>set(x,y,ch)); };
+  function painter(N,H){
+    const G=new Array(N*H).fill('0'), set=(x,y,ch)=>{ if(x>=0&&y>=0&&x<N&&y<H) G[y*N+x]=ch; };
+    const shape=(test,ch,line)=>{ const m=[]; for(let y=0;y<H;y++) for(let x=0;x<N;x++) if(test(x+.5,y+.5)) m.push([x,y]); if(line!==0) m.forEach(([x,y])=>{ set(x-1,y,'1'); set(x+1,y,'1'); set(x,y-1,'1'); set(x,y+1,'1'); }); m.forEach(([x,y])=>set(x,y,ch)); };
     const P=(pts,ch,line)=>shape((x,y)=>{ let k=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [a,b]=pts[i],[c,d]=pts[j]; if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a) k=!k; } return k; },ch,line);
     const E=(cx,cy,rx,ry,ch,line)=>shape((x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1,ch,line);
     const B=(x,y,w,h,ch)=>{ for(let j=0;j<h;j++) for(let i=0;i<w;i++) set(x+i,y+j,ch); };
+    return {G,set,P,E,B}; }
+  // En pied, pour l'igloo : plus grand et plus détaillé, bras le long du corps pour bien voir la tenue
+  const MAT_W=34, MAT_H=40;
+  function matSprite(){
+    const {G,set,P,E,B}=painter(MAT_W,MAT_H);
+    P([[11,31],[17,31],[16.5,37],[10.5,37]],'8'); P([[17,31],[23,31],[23.5,37],[17.5,37]],'8');
+    P([[10,36],[16,36],[16,39],[9,39]],'a'); P([[18,36],[24,36],[25,39],[18,39]],'a'); B(10,35,6,1,'F'); B(18,35,6,1,'F');
+    // bras nus et brassards
+    [[5,1],[25,-1]].forEach(([x,k])=>{ B(x-1,19,6,12,'1'); B(x,31,4,1,'1'); B(x,19,4,6,'2'); B(x,25,4,4,'M'); B(x,24,4,1,'F'); B(x,28,4,1,'F'); set(x+1,26,'W'); set(x+2,27,'m'); B(x,29,4,2,'2'); });
+    // torse nu
+    P([[9,18],[25,18],[24.5,24],[23,30],[11,30],[9.5,24]],'2'); B(8,19,1,5,'2'); B(25,19,1,5,'2'); B(5,18,5,1,'1'); set(4,19,'1'); set(5,19,'1');
+    B(17,19,1,9,'3'); B(11,23,5,1,'3'); B(19,23,5,1,'3'); B(14,25,2,1,'3'); B(19,25,2,1,'3'); B(14,27,2,1,'3'); B(19,27,2,1,'3'); set(12,21,'r'); set(13,20,'r'); set(6,21,'r'); set(7,20,'r');
+    // sangle, ceinture, fourrure
+    for(let i=0;i<13;i++){ const y=26-(i*.62|0); B(10+i,y,1,2,'L'); set(10+i,y+2,'l'); } set(16,23,'M'); set(17,23,'W'); set(16,24,'m'); set(17,24,'M');
+    B(10,31,14,2,'F'); for(let x=10;x<24;x++) set(x,33,x%3?'F':'f'); B(11,29,12,2,'L'); B(11,30,12,1,'l'); B(15,29,4,2,'M'); set(16,30,'l'); set(17,30,'l'); set(15,29,'W');
+    // épaulière
+    P([[21.5,18],[24,16],[28,16],[31,18.5],[31,25],[24.5,25],[22,21]],'F'); B(24,17,5,2,'L'); B(24,19,6,1,'l'); B(25,20,6,1,'L'); B(25,21,6,1,'l'); B(25,22,6,1,'L'); B(25,23,6,1,'l'); B(24,17,2,2,'M'); set(24,17,'W'); [25,27,29].forEach(x=>set(x,24,'f')); set(29,20,'M'); set(29,22,'M');
+    // tête
+    E(8.6,10.5,1.2,1.7,'2'); E(25.4,10.5,1.2,1.7,'2');
+    P([[9.5,4],[24.5,4],[25,12],[22,17],[12,17],[9,12]],'2');
+    B(9,12,2,2,'4'); B(23,12,2,2,'4'); P([[9,13],[25,13],[23.6,15.6],[21,18],[13,18],[10.4,15.6]],'4',0); B(15,14,4,1,'r'); [[12,15],[21,15],[15,16],[18,16]].forEach(q=>set(q[0],q[1],'h'));
+    P([[8.6,8],[8.4,4],[11,1.8],[15,1],[21,1.2],[24.4,3],[25.6,5],[25,8],[23.6,7],[22.6,5.6],[16,5],[11.6,5.8],[10.4,7]],'4'); [[11,3],[12,2],[13,2],[15,3],[16,2],[17,2],[19,3],[20,2],[21,2],[23,4]].forEach(q=>set(q[0],q[1],'h'));
+    B(11,8,4,1,'5'); B(19,8,4,1,'5'); B(12,9,1,3,'b'); B(13,9,2,3,'e'); B(13,9,1,2,'1'); B(21,9,1,3,'b'); B(19,9,2,3,'e'); B(20,9,1,2,'1'); B(17,11,1,1,'3'); set(26,12,'W');
+    return G.join(''); }
+  function matPortrait(){
+    const {G,set,P,E,B}=painter(56,56);
     // jambes et bottes
     P([[20,43],[28,43],[27,52],[19,52]],'8'); P([[28,43],[36,43],[37,52],[29,52]],'8'); B(25,46,2,6,'9'); B(34,46,2,6,'9');
     P([[18,51],[27,51],[27,55],[17,55]],'a'); P([[29,51],[38,51],[39,55],[29,55]],'a'); B(18,50,9,2,'F'); B(29,50,9,2,'F'); [19,22,25,30,33,36].forEach(x=>set(x,51,'f'));
@@ -3125,7 +3150,7 @@ const TrainerArt = (()=>{
     E(20.5,33,2.6,2.4,'2'); B(19,33,1,2,'3'); B(21,33,1,2,'3');
     // épaulière
     P([[34,22],[37,20],[43,20],[47,23],[48.5,28],[48.5,34],[41,34],[39,29],[35,26]],'F'); for(let x=41;x<48;x+=2) B(x,33,1,1,'f'); [[34,23],[36,25],[38,27],[39,28]].forEach(q=>set(q[0],q[1],'f'));
-    P([[37,21],[43,20.5],[46.5,23],[47.5,26],[39,26]],'L',0); B(39,26,9,1,'l'); B(40,27,8,2,'L'); B(41,29,8,1,'l'); B(41,30,7,2,'L'); B(41,32,7,1,'l'); B(41,21,3,1,'h'); B(43,27,4,1,'h'); B(44,30,3,1,'h');
+    P([[37,21],[43,20.5],[46.5,23],[47.5,26],[39,26]],'L',0); B(39,26,9,1,'l'); B(40,27,8,2,'L'); B(41,29,8,1,'l'); B(41,30,7,2,'L'); B(41,32,7,1,'l'); B(41,21,3,1,'g'); B(43,27,4,1,'g'); B(44,30,3,1,'g');
     E(39.5,23.5,1.7,1.7,'M',0); set(39,22,'W'); set(40,24,'m'); [[45,24],[46,28],[46,31]].forEach(q=>set(q[0],q[1],'M'));
     // tête
     E(19.6,12.5,1.6,2.4,'2'); E(36.4,12.5,1.6,2.4,'2'); set(37,15,'W');
@@ -3134,7 +3159,7 @@ const TrainerArt = (()=>{
     P([[19.5,10],[18.6,5],[21,2.4],[25,1.2],[27,.6],[32,1],[36,3],[37.4,6],[36.5,10],[35,9],[34,6.4],[29,6],[24,6.6],[21.6,9]],'4'); [[22,4],[23,3],[24,2],[27,3],[28,2],[29,2],[32,3],[33,4],[26,4],[31,2]].forEach(q=>set(q[0],q[1],'h'));
     B(22,9,4,1,'4'); B(30,9,4,1,'4'); [[22,1],[30,-1]].forEach(([x,q])=>{ B(x,11,4,1,'1'); B(x,12,4,2,'b'); B(x+1,12,2,2,'e'); B(x+(q>0?2:1),12,1,1,'1'); }); B(28,11,1,3,'3'); B(27,14,2,1,'3');
     return G.join(''); }
-  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=LOOKS[look].custom&&dir==='down'?render(MAT_DOWN,16,16,0,16,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
+  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=LOOKS[look].custom&&dir==='down'?render(matSprite(),MAT_W,MAT_H,0,MAT_W,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
   function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
   function lookFor(tr){ if(!tr) return 'trainer'; if(tr.look&&LOOKS[tr.look]) return tr.look; if(tr.isIceMaster) return 'mat'; if(tr.isSwimmer) return /^Nageuse/.test(tr.name)?'swimmerF':'swimmer'; if(tr.isBoss) return 'boss'; if(tr.isMafia) return 'mafia'; if(tr.isRival) return 'rival'; if(tr.isOldFisherman) return 'fisher'; if(tr.isGymGuard) return 'gymguard';
     if(tr.isWinter) return 'winter'; if(tr.isGym&&LOOKS['gym'+tr.badgeIndex]) return 'gym'+tr.badgeIndex; if(tr.isLeague) return 'ef'+(tr.leagueIndex||0)%4;
@@ -3961,7 +3986,7 @@ let iceMasterSprite=null;
 function spawnIceMasterSprite(){
   try{
     const px = ICE_MASTER_SPOT.x*TILE+TILE/2, py = ICE_MASTER_SPOT.y*TILE+TILE;
-    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(NPC_SCALE).setDepth(2);
+    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(0.3).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 function clearIceMasterSprite(){
@@ -4567,7 +4592,7 @@ function enterIceRoom(x,y){
 function talkToIceMaster(){
   if(!state.defeatedTrainers.includes("iceMaster")){
     const lines = [
-      "Un aventurier aux cheveux bruns coupés court, torse nu malgré le froid, te sourit. \"Ah, un visiteur ! Ça faisait longtemps que j'attendais quelqu'un digne d'affronter mes monstres.\"",
+      "Un aventurier aux cheveux châtain clair coupés court, torse nu malgré le froid, te sourit. \"Ah, un visiteur ! Ça faisait longtemps que j'attendais quelqu'un digne d'affronter mes monstres.\"",
       "\"Ce que tu vois ici, c'est le fruit d'années d'entraînement. Pas de raccourci, pas de talent inné — juste de l'endurance, de la discipline, et de la régularité, jour après jour, par tous les temps.\"",
       "\"À force, j'ai fini par comprendre ce qu'était vraiment la résilience : la capacité à s'adapter, à rebondir, à retrouver son équilibre après un choc ou une épreuve qui aurait pu tout briser.\"",
       "\"J'ai transmis ça à mes monstres, entraînement après entraînement. Aujourd'hui, ce n'est plus juste un état d'esprit chez eux... c'en est devenu une attaque redoutable.\"",
