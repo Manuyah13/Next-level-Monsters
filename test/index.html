@@ -3060,7 +3060,8 @@ const TrainerArt = (()=>{
     villagerF:{b:4,skin:'#f4c8a0',hair:'#b05a2a',top:'#6ab08a',pants:'#7a5a48',cap:'#fff',shoe:'#5a3a2a'},
     swimmer:{b:3,skin:'#e8b088',hair:'#2a3a5a',top:'#e8b088',pants:'#e8503a',cap:'#2ab0d8',shoe:'#e8b088'},
     swimmerF:{b:4,skin:'#f0bc94',hair:'#2a6a9a',top:'#f05a7a',pants:'#f05a7a',cap:'#fff',shoe:'#f0bc94'},
-    mat:{b:5,skin:'#dca878',hair:'#f0cc58',top:'#dca878',pants:'#7a5434',cap:'#fff',shoe:'#5a3a22',deco:'mat'},
+    mat:{b:2,skin:'#e4b08a',hair:'#553624',top:'#e4b08a',pants:'#5a4030',cap:'#fff',shoe:'#3e2a20',custom:'mat',
+      extra:{h:[122,82,54],L:[104,62,40],l:[66,38,28],F:[168,142,112],f:[122,98,76],M:[158,170,184],m:[98,108,126],W:[214,224,232],e:[74,134,178],r:[204,132,108]}},
     ef0:{b:3,skin:'#e0a878',hair:'#2a4a2a',top:'#e8485a',pants:'#2f7a3f',cap:'#3f9a4a',shoe:'#1c3a24'},
     ef1:{b:4,skin:'#f6cda4',hair:'#d8402a',top:'#2a2a44',pants:'#e0b83a',cap:'#fff',shoe:'#c8302a'},
     ef2:{b:1,skin:'#c88a5a',hair:'#e8e0d0',top:'#7a4ac8',pants:'#2f2850',cap:'#f0c040',shoe:'#e0c83a'},
@@ -3083,7 +3084,7 @@ const TrainerArt = (()=>{
   const hx=h=>{ if(h.length===4) h='#'+[...h.slice(1)].map(x=>x+x).join(''); const n=parseInt(h.slice(1),16); return [n>>16,n>>8&255,n&255]; };
   const mul=(c,k,t)=>c.map((v,i)=>Math.round(v*k+(t?t[i]:0)));
   function palette(L){ const s=hx(L.skin),h=hx(L.hair),t=hx(L.top),p=hx(L.pants),c=hx(L.cap),sh=hx(L.shoe); const cool=[4,6,22];
-    return {1:[24,18,34],2:s,3:mul(s,.78,cool),4:h,5:mul(h,.8,[40,40,48]),6:t,7:mul(t,.74,cool),8:p,9:mul(p,.72,cool),a:sh,b:[250,250,246],c,d:mul(c,.7,cool)}; }
+    return {1:[24,18,34],2:s,3:mul(s,.78,cool),4:h,5:mul(h,.8,[40,40,48]),6:t,7:mul(t,.74,cool),8:p,9:mul(p,.72,cool),a:sh,b:[250,250,246],c,d:mul(c,.7,cool),...L.extra}; }
   // agrandissement x2 qui respecte les diagonales, puis ombre portée par les contours
   function render(src,w,h,sx,sw,L){
     const P=palette(L), g=(x,y)=>x<0||y<0||x>=sw||y>=h?'0':src[y*w+sx+x];
@@ -3097,22 +3098,44 @@ const TrainerArt = (()=>{
     c.putImageData(im,0,0); return cv; }
   const FR={down:[1,0,2],up:[4,3,5],left:[6,7,7],right:[8,9,9]};
   const cache={};
-  // Mat, le Maître des Glaces : longue chevelure blonde, torse nu et lanière de cuir, ajoutés
-  // par-dessus un personnage de la planche pour rester exactement au même format que les autres.
-  function decoMat(cv,dir){ const c=cv.getContext('2d'), O='#18121f',H='#f0cc58',D='#c4963a',K='#fff0a8',S='#b57f52',B='#6a3f22';
-    const R=(x,y,w,h,col)=>{ c.fillStyle=col; c.fillRect(x,y,w,h); };
-    const lock=(x,y,w,h,sway)=>{ for(let i=0;i<h;i+=2){ const dx=Math.round(Math.sin(i*.22)*sway/2)*2, k=i>h-8?Math.min(w-4,(i-(h-8))/2|0)&~1:0; R(x+dx-2,y+i,w+4-k,2,O); } for(let i=0;i<h-2;i+=2){ const dx=Math.round(Math.sin(i*.22)*sway/2)*2, k=i>h-8?Math.min(w-4,(i-(h-8))/2|0)&~1:0; R(x+dx,y+i,w-k,2,H); R(x+dx+w-k-2,y+i,2,2,D); if(i%8<4) R(x+dx+2,y+i,2,2,K); } };
-    if(!dir){ // grand portrait
-      R(62,50,8,2,S); R(76,50,10,2,S); R(72,52,2,12,S); R(66,58,4,2,S); R(76,58,4,2,S); // muscles
-      for(let i=0;i<13;i++){ R(58+i*2,40+i*2,4,2,B); } R(68,50,4,4,'#e8e0c8'); // lanière et croc
-      R(56,66,30,4,'#e8dcc0'); R(56,70,30,2,S); // ceinture de fourrure
-      lock(82,20,8,38,2); lock(50,24,6,26,1); return; }
-    if(dir==='up'){ R(6,12,20,12,O); R(8,12,16,10,H); for(let x=10;x<24;x+=4) R(x,14,2,8,D); }
-    else if(dir==='down'){ [[4,12],[24,12]].forEach(([x,y])=>{ R(x-1,y,6,11,O); R(x,y,4,10,x<10?H:D); }); R(14,21,2,2,B); R(16,23,2,2,B); }
-    else { const x=dir==='left'?18:7; R(x-1,11,9,13,O); R(x,11,7,12,H); R(x+2,13,2,9,D); } }
-  const deco=(look,dir,cv)=>{ if(LOOKS[look].deco==='mat') decoMat(cv,dir); return cv; };
-  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=deco(look,dir,render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look]))); }
-  function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=deco(look,null,render(port[LOOKS[look].b],56,56,0,56,LOOKS[look]))); }
+  // Mat, le Maître des Glaces : cheveux bruns courts, barbe, torse nu, épaulière de cuir et de
+  // fourrure, brassards de métal. Dessiné à la main, au même format que la planche.
+  const MAT_DOWN=['0000011111100000','00001h4h44410000','00014h4444441000','0001444444441000','0001422222241000','0001222222221000','0001212222121000','0001422222241000','0000144224410000','00012l4444lLL100','0012FmMF2FMmLF10','0001222332221000','0001LLLMMLLL1000','0001FfFFFFfF1000','0000188118810000','00001aa11aa10000'].join('');
+  function matPortrait(){
+    const N=56, G=new Array(N*N).fill('0'), set=(x,y,ch)=>{ if(x>=0&&y>=0&&x<N&&y<N) G[y*N+x]=ch; };
+    const shape=(test,ch,line)=>{ const m=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(test(x+.5,y+.5)) m.push([x,y]); if(line!==0) m.forEach(([x,y])=>{ set(x-1,y,'1'); set(x+1,y,'1'); set(x,y-1,'1'); set(x,y+1,'1'); }); m.forEach(([x,y])=>set(x,y,ch)); };
+    const P=(pts,ch,line)=>shape((x,y)=>{ let k=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [a,b]=pts[i],[c,d]=pts[j]; if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a) k=!k; } return k; },ch,line);
+    const E=(cx,cy,rx,ry,ch,line)=>shape((x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1,ch,line);
+    const B=(x,y,w,h,ch)=>{ for(let j=0;j<h;j++) for(let i=0;i<w;i++) set(x+i,y+j,ch); };
+    // jambes et bottes
+    P([[20,43],[28,43],[27,52],[19,52]],'8'); P([[28,43],[36,43],[37,52],[29,52]],'8'); B(25,46,2,6,'9'); B(34,46,2,6,'9');
+    P([[18,51],[27,51],[27,55],[17,55]],'a'); P([[29,51],[38,51],[39,55],[29,55]],'a'); B(18,50,9,2,'F'); B(29,50,9,2,'F'); [19,22,25,30,33,36].forEach(x=>set(x,51,'f'));
+    // buste
+    P([[17,23],[39,23],[38,33],[35,43],[21,43],[18,33]],'2');
+    E(15,27,4.6,4.8,'2'); E(41,27,4.6,4.8,'2'); P([[10.5,28],[17,29],[18,38],[12,39]],'2'); P([[45.5,28],[39,29],[38,38],[44,39]],'2'); E(15,27,4.6,4.8,'2',0); P([[10.5,28],[17,29],[18,38],[12,39]],'2',0); B(16,24,3,11,'2'); B(37,26,3,8,'2'); B(19,27,1,7,'3');
+    P([[24,17],[32,17],[33,24],[23,24]],'3',0); B(23,24,10,1,'2');
+    B(21,29,6,1,'3'); B(29,29,6,1,'3'); B(27,25,1,6,'3'); set(20,28,'3'); set(35,28,'3'); B(16,30,1,3,'3'); set(13,27,'r'); set(14,26,'r'); set(31,27,'r'); set(32,26,'r');
+    // sangles
+    for(let i=0;i<9;i++){ B(19+(i*.6|0),22+i,3,1,'L'); set(22+(i*.6|0),22+i,'l'); } for(let i=0;i<14;i++){ const y=30-(i*.45|0); B(24+i,y-1,1,2,'L'); set(24+i,y+1,'l'); } B(23,29,3,3,'M'); set(24,30,'l');
+    // ceinture et fourrure
+    P([[20,43],[36,43],[37,47],[19,47]],'F'); for(let x=19;x<37;x+=3){ B(x,46,1,2,'f'); set(x+1,47,'F'); } B(20,41,16,3,'L'); B(20,43,16,1,'l'); B(26,40,5,4,'M'); B(27,41,3,2,'l'); set(26,40,'W');
+    // bras croisés, brassards
+    P([[12,35],[17,34],[34,37],[34,41],[15,41]],'2'); B(13,33,4,4,'2'); B(12,36,3,1,'3'); P([[19,35],[32,37],[32,41],[19,40.5]],'M'); B(20,39,11,1,'m'); B(18,35,2,6,'F'); set(18,37,'f'); set(19,39,'f'); B(32,37,2,4,'F'); set(33,39,'f');
+    P([[44,34],[44,39],[39,40],[19,35],[19,31],[26,31]],'2'); P([[25,31],[38,33.5],[38,39],[25,36]],'M'); for(let i=0;i<12;i++) set(26+i,35+(i*.2|0),'m'); B(28,32,4,1,'W'); B(34,34,2,3,'W'); set(34,35,'m'); B(24,30,2,6,'F'); set(24,32,'f'); set(25,34,'f'); B(38,33,2,7,'F'); set(39,35,'f'); set(38,37,'f');
+    E(20.5,33,2.6,2.4,'2'); B(19,33,1,2,'3'); B(21,33,1,2,'3');
+    // épaulière
+    P([[34,22],[37,20],[43,20],[47,23],[48.5,28],[48.5,34],[41,34],[39,29],[35,26]],'F'); for(let x=41;x<48;x+=2) B(x,33,1,1,'f'); [[34,23],[36,25],[38,27],[39,28]].forEach(q=>set(q[0],q[1],'f'));
+    P([[37,21],[43,20.5],[46.5,23],[47.5,26],[39,26]],'L',0); B(39,26,9,1,'l'); B(40,27,8,2,'L'); B(41,29,8,1,'l'); B(41,30,7,2,'L'); B(41,32,7,1,'l'); B(41,21,3,1,'h'); B(43,27,4,1,'h'); B(44,30,3,1,'h');
+    E(39.5,23.5,1.7,1.7,'M',0); set(39,22,'W'); set(40,24,'m'); [[45,24],[46,28],[46,31]].forEach(q=>set(q[0],q[1],'M'));
+    // tête
+    E(19.6,12.5,1.6,2.4,'2'); E(36.4,12.5,1.6,2.4,'2'); set(37,15,'W');
+    P([[21,4],[35,4],[36,13],[34,18.5],[30,21.5],[26,21.5],[22,18.5],[20,13]],'2');
+    P([[20,12],[21.5,14.5],[25,16],[31,16],[34.5,14.5],[36,12],[35.6,16],[34,19],[30,22],[26,22],[22,19],[20.4,16]],'4',0); B(25,15,6,1,'4'); B(26,17,4,1,'r'); set(25,16,'4'); set(30,16,'4'); set(23,18,'h'); set(32,18,'h'); set(26,20,'h'); set(29,20,'h');
+    P([[19.5,10],[18.6,5],[21,2.4],[25,1.2],[27,.6],[32,1],[36,3],[37.4,6],[36.5,10],[35,9],[34,6.4],[29,6],[24,6.6],[21.6,9]],'4'); [[22,4],[23,3],[24,2],[27,3],[28,2],[29,2],[32,3],[33,4],[26,4],[31,2]].forEach(q=>set(q[0],q[1],'h'));
+    B(22,9,4,1,'4'); B(30,9,4,1,'4'); [[22,1],[30,-1]].forEach(([x,q])=>{ B(x,11,4,1,'1'); B(x,12,4,2,'b'); B(x+1,12,2,2,'e'); B(x+(q>0?2:1),12,1,1,'1'); }); B(28,11,1,3,'3'); B(27,14,2,1,'3');
+    return G.join(''); }
+  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=LOOKS[look].custom&&dir==='down'?render(MAT_DOWN,16,16,0,16,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
+  function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
   function lookFor(tr){ if(!tr) return 'trainer'; if(tr.look&&LOOKS[tr.look]) return tr.look; if(tr.isIceMaster) return 'mat'; if(tr.isSwimmer) return /^Nageuse/.test(tr.name)?'swimmerF':'swimmer'; if(tr.isBoss) return 'boss'; if(tr.isMafia) return 'mafia'; if(tr.isRival) return 'rival'; if(tr.isOldFisherman) return 'fisher'; if(tr.isGymGuard) return 'gymguard';
     if(tr.isWinter) return 'winter'; if(tr.isGym&&LOOKS['gym'+tr.badgeIndex]) return 'gym'+tr.badgeIndex; if(tr.isLeague) return 'ef'+(tr.leagueIndex||0)%4;
     const s=String(tr.name||tr.id||''); let h=0; for(const ch of s) h=(h*31+ch.charCodeAt(0))%9973; const girl=/ (Emma|Chloé|Manon|Camille|Sarah|Lisa|Anna|Julie|Zoé)$/.test(s); return girl?['trainerC','F2'][h%2]:['trainer','trainerB','trainerD'][h%3]; }
@@ -4544,7 +4567,7 @@ function enterIceRoom(x,y){
 function talkToIceMaster(){
   if(!state.defeatedTrainers.includes("iceMaster")){
     const lines = [
-      "Un aventurier à la longue chevelure blonde, torse nu malgré le froid, te sourit. \"Ah, un visiteur ! Ça faisait longtemps que j'attendais quelqu'un digne d'affronter mes monstres.\"",
+      "Un aventurier aux cheveux bruns coupés court, torse nu malgré le froid, te sourit. \"Ah, un visiteur ! Ça faisait longtemps que j'attendais quelqu'un digne d'affronter mes monstres.\"",
       "\"Ce que tu vois ici, c'est le fruit d'années d'entraînement. Pas de raccourci, pas de talent inné — juste de l'endurance, de la discipline, et de la régularité, jour après jour, par tous les temps.\"",
       "\"À force, j'ai fini par comprendre ce qu'était vraiment la résilience : la capacité à s'adapter, à rebondir, à retrouver son équilibre après un choc ou une épreuve qui aurait pu tout briser.\"",
       "\"J'ai transmis ça à mes monstres, entraînement après entraînement. Aujourd'hui, ce n'est plus juste un état d'esprit chez eux... c'en est devenu une attaque redoutable.\"",
@@ -4689,7 +4712,7 @@ function drawPortrait(canvasEl, opts){
   c.clearRect(0,0,48,48);
   if(opts.look || opts.mon){
     const g=c.createLinearGradient(0,0,0,48); g.addColorStop(0,'#5a6ab0'); g.addColorStop(1,'#1e2550'); c.fillStyle=g; c.fillRect(0,0,48,48);
-    if(opts.look){ const b=TrainerArt.LOOKS[opts.look].b; c.drawImage(TrainerArt.portrait(opts.look), [38,38,42,50,64,42][b],0,48,48,0,2,48,48); }
+    if(opts.look){ const b=TrainerArt.LOOKS[opts.look].b; c.drawImage(TrainerArt.portrait(opts.look), TrainerArt.LOOKS[opts.look].custom?32:[38,38,42,50,64,42][b],0,48,48,0,2,48,48); }
     else { const m=MonsterArt.get(opts.mon,96); if(m) c.drawImage(m,0,0,48,48); }
     return;
   }
