@@ -3081,6 +3081,23 @@ const TrainerArt = (()=>{
     gym6:{b:3,skin:'#b87a4c',hair:'#1c1418',top:'#f0ece0',pants:'#a83a3a',cap:'#d83a3a',shoe:'#2a1c1c'},
     gym7:{b:4,skin:'#f0d4d8',hair:'#5a2a8a',top:'#c85ac8',pants:'#2f2450',cap:'#fff',shoe:'#e0c83a'}
   };
+  // tenues spéciales des boss : couleurs propres à chacun (voir BOSS)
+  [['gym0',{X:[84,176,84],x:[52,128,70],Y:[246,130,170],e:[70,160,80]},{skin:'#f8d0a8',hair:'#3f9a4a',pants:'#e8dcae'}],
+   ['gym1',{X:[110,226,240],h:[70,120,190],e:[40,150,190],F:[255,196,178],f:[222,136,128]},{hair:'#234a86',top:'#1f78c0',pants:'#17355c'}],
+   ['gym2',{e:[120,80,40],M:[168,150,130],m:[112,96,84],W:[214,198,176]},{top:'#c89a5a',cap:'#f0b428'}],
+   ['gym3',{X:[120,180,240],Y:[240,84,84],y:[178,48,60],F:[196,216,244],e:[70,130,210]},{top:'#f2f5ff',pants:'#5a78c0'}],
+   ['gym4',{X:[250,110,40],Y:[255,206,74],e:[214,90,30]},{hair:'#e8402a',top:'#7a1a26'}],
+   ['gym5',{X:[70,226,240],Y:[255,224,74],h:[255,248,190],e:[40,170,200]},{top:'#3a3a6e'}],
+   ['gym6',{Y:[255,214,90],e:[110,70,40]},{}],
+   ['gym7',{X:[120,236,236],Y:[255,170,240],h:[140,86,200],e:[170,70,210]},{pants:'#3a2a68'}],
+   ['ef0',{X:[34,84,48],e:[60,120,50]},{hair:'#26321f',pants:'#3f9a4a'}],
+   ['ef1',{X:[90,220,200],h:[255,130,80],e:[60,150,110],r:[214,40,60]},{top:'#30304e'}],
+   ['ef2',{X:[166,84,196],Y:[244,186,226],e:[70,60,150]},{}],
+   ['ef3',{X:[44,70,150],x:[28,44,104],Y:[255,240,170],h:[70,102,156],e:[60,110,180]},{}],
+   ['boss',{t:[130,48,70],e:[150,40,40]},{hair:'#a0a0ae',cap:'#241f2c'}],
+   ['rivalF',{X:[48,38,104],x:[30,24,72],Y:[180,150,255],h:[236,250,255],e:[40,190,230]},{}],
+   ['fisher',{e:[70,130,170]},{cap:'#e2483a',shoe:'#3f5a48'}]
+  ].forEach(([k,extra,col])=>{ LOOKS[k]={...(LOOKS[k]||{...LOOKS.rival,top:'#30d8e8',pants:'#262a4c',shoe:'#1c1e38'}),...col,extra,custom:k}; });
   const hx=h=>{ if(h.length===4) h='#'+[...h.slice(1)].map(x=>x+x).join(''); const n=parseInt(h.slice(1),16); return [n>>16,n>>8&255,n&255]; };
   const mul=(c,k,t)=>c.map((v,i)=>Math.round(v*k+(t?t[i]:0)));
   function palette(L){ const s=hx(L.skin),h=hx(L.hair),t=hx(L.top),p=hx(L.pants),c=hx(L.cap),sh=hx(L.shoe); const cool=[4,6,22];
@@ -3159,9 +3176,101 @@ const TrainerArt = (()=>{
     P([[19.5,10],[18.6,5],[21,2.4],[25,1.2],[27,.6],[32,1],[36,3],[37.4,6],[36.5,10],[35,9],[34,6.4],[29,6],[24,6.6],[21.6,9]],'4'); [[22,4],[23,3],[24,2],[27,3],[28,2],[29,2],[32,3],[33,4],[26,4],[31,2]].forEach(q=>set(q[0],q[1],'h'));
     B(22,9,4,1,'4'); B(30,9,4,1,'4'); [[22,1],[30,-1]].forEach(([x,q])=>{ B(x,11,4,1,'1'); B(x,12,4,2,'b'); B(x+1,12,2,2,'e'); B(x+(q>0?2:1),12,1,1,'1'); }); B(28,11,1,3,'3'); B(27,14,2,1,'3');
     return G.join(''); }
-  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=LOOKS[look].custom&&dir==='down'?render(matSprite(),MAT_W,MAT_H,0,MAT_W,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
-  function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
-  function lookFor(tr){ if(!tr) return 'trainer'; if(tr.look&&LOOKS[tr.look]) return tr.look; if(tr.isIceMaster) return 'mat'; if(tr.isSwimmer) return /^Nageuse/.test(tr.name)?'swimmerF':'swimmer'; if(tr.isBoss) return 'boss'; if(tr.isMafia) return 'mafia'; if(tr.isRival) return 'rival'; if(tr.isOldFisherman) return 'fisher'; if(tr.isGymGuard) return 'gymguard';
+  // ---- Les boss : chacun est décrit une seule fois (repère 56x56) puis dessiné en deux tailles :
+  // le grand portrait des combats, et le personnage de la carte (tête plus grosse, corps ramassé).
+  const BOSS_X={G:[242,196,78],g:[178,122,42],M:[158,170,184],m:[98,108,126],W:[222,232,240],L:[112,68,44],l:[70,42,30],F:[214,204,190],f:[160,148,138],K:[52,46,64],k:[32,28,42],r:[204,112,100],q:[240,160,146],e:[70,110,160]};
+  function bossTools(small){
+    const N=small?40:56,H=small?42:56,q=painter(N,H);
+    const mk=(fx,fy,sx,sy)=>{ const t={};
+      t.P=(p,ch,l)=>q.P(p.map(([x,y])=>[fx(x),fy(y)]),ch,l); t.E=(x,y,a,b,ch,l)=>q.E(fx(x),fy(y),a*sx,b*sy,ch,l);
+      t.B=(x,y,w,h,ch)=>{ const X=Math.round(fx(x)),Y=Math.round(fy(y)); q.B(X,Y,Math.max(1,Math.round(fx(x+w))-X),Math.max(1,Math.round(fy(y+h))-Y),ch); };
+      t.PP=(p,ch,l)=>{ t.P(p,ch,l); t.P(p.map(([x,y])=>[56-x,y]),ch,l); }; t.EE=(x,y,a,b,ch,l)=>{ t.E(x,y,a,b,ch,l); t.E(56-x,y,a,b,ch,l); }; t.BB=(x,y,w,h,ch)=>{ t.B(x,y,w,h,ch); t.B(56-x-w,y,w,h,ch); };
+      return t; };
+    const id=v=>v, h=small?mk(x=>20+(x-28),y=>y*.9,1,.9):mk(id,id,1,1), b=small?mk(x=>20+(x-28)*.74,y=>20.7+(y-23)*.62,.74,.62):mk(id,id,1,1);
+    const K={h,b,N,H,G:q.G,
+      legs(ch,sh,boot){ b.PP([[20,42],[28,42],[27.5,52],[19,52]],ch); b.BB(25,45,2,6,sh); b.PP([[18,50.5],[27,50.5],[27,55],[17,55]],boot); },
+      robe(ch,sh,hem){ b.P([[21,40],[35,40],[40,55],[16,55]],ch); b.BB(23,44,1,10,sh); b.B(28,45,1,10,sh); if(hem) b.B(17,53,22,2,hem); },
+      man(ch){ b.P([[17,24],[39,24],[37.5,33],[35,43],[21,43],[18.5,33]],ch); },
+      lady(ch){ b.P([[20,24],[36,24],[35,30],[33,35],[35.5,43],[20.5,43],[23,35],[21,30]],ch); },
+      cape(ch,sh){ b.P([[17,24],[39,24],[43,34],[46,54],[10,54],[13,34]],ch); [13,17,39,43].forEach(x=>b.B(x,40,1,14,sh)); },
+      neck(ch){ h.P([[25,20],[31,20],[32,25.5],[24,25.5]],ch||'3',0); },
+      // bras : baissés, sur les hanches, croisés, tenant un objet ; up = manche, lo = avant-bras, hand = main
+      down(side,up,lo,hand){ const m=p=>side<0?p:p.map(([x,y])=>[56-x,y]), X=x=>side<0?x:56-x; b.P(m([[18.5,24],[14.5,25],[11.5,30],[10.5,40],[15,41],[17,33],[19,30]]),lo); b.P(m([[18.5,24],[14.5,25],[11.5,30],[11.2,34],[16.6,34],[19,30]]),up,0); b.E(X(12.8),42,2.3,2.3,hand||'2'); },
+      hip(side,up,lo,hand){ const m=p=>side<0?p:p.map(([x,y])=>[56-x,y]); b.P(m([[7,33],[12,33],[19,38],[17,42],[8,37.5]]),lo); b.E(side<0?18.5:37.5,40,2.3,2.2,hand||'2'); b.P(m([[19,24],[14,24.8],[7,33],[8.5,36.5],[12.5,36],[19,31]]),up); },
+      hold(side,up,lo,hand){ const m=p=>side<0?p:p.map(([x,y])=>[56-x,y]); b.P(m([[5,33],[13,30],[14,35],[6,38]]),lo); b.P(m([[19,24],[14.5,24.8],[9,31],[11,36],[15,35],[19,31]]),up); b.E(side<0?6:50,35.4,2.5,2.6,hand||'2'); },
+      cross(up,lo,hand){ b.PP([[18,24],[14,25],[10.5,30],[11.5,38],[17,39],[19,31]],up); b.P([[12,35],[17,34],[34,37],[34,41],[15,41]],lo); b.P([[44,34],[44,39],[39,40],[19,35.5],[19,31],[26,31]],lo); b.E(20,33.2,2.5,2.4,hand||'2'); b.B(19,33,1,2,'3'); },
+      face(){ h.EE(20.2,15,1.5,2.3,'2'); h.P([[21,7],[35,7],[36,15],[34,20],[30.5,23],[25.5,23],[22,20],[20,15]],'2'); },
+      eyesM(brow){ h.BB(22,11,4,1,brow||'4'); h.BB(22,13,4,1,'1'); h.BB(22,14,4,2,'b'); h.BB(23,14,2,2,'e'); h.BB(24,14,1,1,'1'); h.B(28,14,1,3,'3'); h.B(26,19,4,1,'r'); },
+      eyesF(){ h.BB(22,11,3,1,'5'); h.BB(21,13,5,1,'1'); h.BB(22,14,4,3,'b'); h.BB(23,14,2,3,'e'); h.BB(24,14,1,2,'1'); h.BB(22,18,2,1,'q'); h.B(28,17,1,1,'3'); h.B(27,20,3,1,'r'); }
+    }; return K; }
+  const BOSS={
+    // Arène Plante : druidesse, couronne de fleurs, robe de feuilles, bâton de liane
+    gym0(K){ const {h,b}=K; h.P([[19,8],[37,8],[41,24],[42,38],[36,40],[20,40],[14,38],[15,24]],'4'); h.BB(17,20,1,16,'5'); K.robe('8','9'); 
+      for(let i=0;i<4;i++) b.P([[17+i*6,46],[22+i*6,46],[19.5+i*6,54]],i%2?'X':'x'); K.lady('6'); b.P([[21,40],[35,40],[38,47],[18,47]],'X'); b.P([[21,24],[28,32],[35,24],[35,29],[28,37],[21,29]],'X',0); b.B(21,39,14,2,'L'); b.B(27,39,2,2,'G');
+      b.B(5,8,2,46,'L'); b.B(7,12,1,40,'l'); b.E(6,7,4.2,4.2,'Y'); b.E(6,7,1.7,1.7,'G',0); b.P([[7,17],[12,14],[11,19]],'X'); K.hold(-1,'2','2'); K.down(1,'2','2'); b.BB(12,37,4,2,'X'); K.neck(); K.face(); K.eyesF();
+      h.P([[19.5,14],[19,7],[23,3],[33,3],[37,7],[36.5,14],[34,10],[29,9],[24,11],[21.5,11]],'4'); [[19.5,8,'Y'],[24,5,'b'],[28.5,4,'Y'],[33,5,'b'],[36.8,8,'Y']].forEach(([x,y,c])=>{ h.E(x,y,2.2,2.2,c); h.B(x-.5,y-.5,1,1,'G'); }); },
+    // Arène Eau : maître des mers, combinaison, coquillage à l'épaule et trident
+    gym1(K){ const {h,b}=K; K.legs('6','7','8'); K.man('6'); b.B(27,24,2,18,'X'); b.PP([[18,25],[21,24],[24,34],[23,42],[21,42],[21,34]],'X',0); b.B(21,40,14,2,'8'); b.B(26,40,4,2,'G');
+      b.P([[5,12],[7.4,12],[7.4,55],[5,55]],'G'); b.B(7,18,1,36,'g'); b.P([[1,3],[3,3],[3,10],[5,10],[5,1],[7,1],[7,10],[9,10],[9,3],[11,3],[11,13],[1,13]],'G'); b.B(5,12,2,3,'G'); K.hold(-1,'2','2'); K.down(1,'2','2'); b.BB(11,36,4,2,'X'); b.P([[36,22],[44,21],[48,27],[46,33],[40,32],[36,28]],'F'); b.B(39,24,1,6,'f'); b.B(42,23,1,8,'f'); b.B(45,25,1,6,'f');
+      K.neck('6'); K.face(); K.eyesM(); h.P([[19.5,12],[18.5,6],[22,2],[27,3],[32,.8],[37,4],[38,10],[36.4,13],[35,9],[30,8.6],[25,10],[21.4,9.6]],'4'); h.B(24,4,5,1,'h'); h.B(32,3,3,1,'h'); h.B(19,7,18,1,'K'); h.PP([[21,5],[27,5],[27,9.5],[22,9.5]],'X'); h.BB(22,6,2,1,'W'); },
+    // Arène Terre : colosse mineur, casque à lampe, épaulières de roche, bras croisés
+    gym2(K){ const {h,b}=K; K.legs('8','9','a'); b.BB(20,46,5,3,'L'); K.man('6'); b.PP([[18,24],[25,24],[24,43],[21,43],[19,33]],'L',0); b.B(20,41,16,3,'l'); b.B(25,41,6,3,'G'); K.cross('2','2'); b.P([[21,32],[27,33],[27,37],[21,35.6]],'L',0); b.P([[31,34],[38,35.5],[38,39.5],[31,38]],'L',0);
+      b.PP([[9,29],[10,23],[14,20],[19,22],[20,27],[16,31]],'M'); b.BB(12,23,3,1,'W'); b.BB(14,27,4,1,'m'); b.BB(11,28,1,2,'m'); K.neck(); K.face(); K.eyesM();
+      h.P([[20,14],[22,17],[25,17.5],[31,17.5],[34,17],[36,14],[36,20],[33,25],[28,28],[23,25],[20,20]],'4'); h.B(26,19.5,4,1,'r'); h.BB(23,21,1,3,'5'); h.B(28,23,1,4,'5');
+      h.P([[19,9.5],[19.5,5],[23,1.6],[33,1.6],[36.5,5],[37,9.5]],'c'); h.B(17,8.6,22,1.6,'d'); h.E(28,5.4,2.8,2.8,'W'); h.B(27,4.6,2,2,'G'); h.B(22,3,2,3,'W'); },
+    // Arène Vol : aviateur, lunettes, écharpe au vent et grandes ailes de plumes
+    gym3(K){ const {h,b}=K; [[2,20],[1,27],[3,34],[7,41]].forEach(([x,y],i)=>b.PP([[20,25+i*2],[x+2,y-3],[x,y+2],[x+5,y+5],[21,33+i*2]],i%2?'F':'b')); K.legs('8','9','L'); K.man('6'); b.B(28,28,1,14,'9'); b.PP([[18,24],[24,24],[22,30],[19,31]],'X',0); b.B(21,40,14,2,'L'); b.B(26,40,4,2,'G'); b.B(31,31,3,2,'G'); K.hip(-1,'6','X','L'); K.hip(1,'6','X','L');
+      K.neck(); K.face(); K.eyesM(); h.P([[20,13],[18.6,8],[20,3],[25,1],[32,1],[36,3],[37.4,8],[36,13],[34.6,8.6],[21.4,8.6]],'L'); h.PP([[18.8,12],[21,12],[22,20],[20,21],[18.6,17]],'L'); h.P([[25,8.4],[29,8.4],[34,8.4],[33,10.5],[29,9.8],[26,11]],'4',0); h.B(19,5.6,18,1.4,'l'); h.PP([[21,3.6],[27,3.6],[27,8],[22,8]],'G'); h.BB(22,5,4,2,'X'); h.BB(22,5,1,1,'W');
+      b.P([[21,22.6],[35,22.6],[37,26],[29,29],[20,26.5]],'Y'); b.P([[34,24],[44,20],[52,22],[47,25],[52,28],[43,27.5],[35,28]],'Y'); b.B(23,25,9,1,'y'); },
+    // Arène Feu : crinière de flammes, long manteau brûlant, torse nu
+    gym4(K){ const {h,b}=K; K.cape('6','7'); [11,17,35,41].forEach(x=>b.P([[x,55],[x+2,47],[x+4,55]],'Y',0)); b.BB(12,52,5,2,'X'); K.legs('8','9','a'); K.man('2'); b.BB(21,31,6,1,'3'); b.B(28,27,1,13,'3'); b.BB(24,35,2,1,'3'); b.BB(24,38,2,1,'3'); b.PP([[17,24],[23,24],[21.5,43],[19.6,43],[18,33]],'6',0); b.BB(22,25,1,17,'Y'); b.B(21,41,14,2,'K'); b.B(26,40,4,3,'G');
+      K.hip(-1,'6','6','K'); K.down(1,'6','6','2'); b.BB(8,35,4,1,'Y'); b.P([[42,42],[40,37],[43,38],[44,31],[47,36],[49,35],[48,41],[45,44]],'X'); b.P([[43.4,42],[44.6,36],[46.6,41],[45,43]],'Y',0); b.PP([[13,28],[14,22],[21,22],[22,25],[17,26]],'K'); K.neck(); K.face(); K.eyesM('5'); h.B(33,16,1,3,'r');
+      h.P([[19.4,14],[17,8],[19,8.4],[18,2],[22,4.6],[24,-1],[27,3],[31,-1.4],[32.6,3.4],[37,1],[36.6,6],[39.4,6.6],[36.8,14],[35,10],[32,9],[29,11],[26,8.6],[22,11]],'4'); h.P([[21,8],[21,5],[24,6],[25,2],[28,5.6],[31,2],[32,6],[35,5],[34,8.4],[28,8]],'Y',0); },
+    // Arène Électrique : cheveux en éclairs, casque audio, veste néon et gants-bobines
+    gym5(K){ const {h,b}=K; K.legs('8','9','a'); b.BB(20,46,4,1,'X'); b.BB(18,53,9,1,'Y'); K.man('6'); b.PP([[18,24],[22,24],[27,42],[21,42],[19,33]],'7',0); b.P([[30,26],[24,34],[27.6,34],[25,41],[33,32],[29.4,32],[32,26]],'Y'); b.B(21,41,14,2,'K'); K.hip(-1,'6','K','X'); K.hip(1,'6','K','X'); b.BB(9,34,2,3,'Y'); b.BB(13,37,2,3,'Y'); b.PP([[19,22.4],[24,22.4],[23,26],[17,26]],'X');
+      K.neck('6'); K.face(); K.eyesM('5'); h.P([[19.6,13],[14.6,11],[18,8.6],[13.6,4],[19.4,4.6],[19.6,-1],[25,2.6],[29,-1.6],[31,2.4],[37.6,-1],[36,4.4],[42,4.6],[37.6,8.6],[41,12],[36.6,13],[35,9.6],[31,11.6],[28.6,8.6],[25,11.6],[22,9]],'4'); h.B(23,4,4,1,'h'); h.B(31,4,4,1,'h'); h.EE(19.6,15.4,2.4,3.4,'K'); h.BB(18.6,14,1.6,3,'X'); h.B(21,19,3,1,'K'); },
+    // Arène Combat : maître d'arts martiaux, bandeau rouge, kimono, ceinture noire, poings bandés
+    gym6(K){ const {h,b}=K; h.P([[36,8],[45,5],[51,8],[46,9.6],[50,14],[43,12],[36,11.4]],'c'); K.legs('6','7','2'); b.BB(18,51,9,1.6,'F'); K.man('6'); b.P([[23,24],[33,24],[29.5,36],[26.5,36]],'2',0); b.B(28,27,1,7,'3'); b.B(25,30,6,1,'3'); b.P([[22,24],[25,24],[31,40],[28,40]],'c',0); b.P([[34,24],[31,24],[25,40],[28,40]],'c',0); K.cross('2','2'); b.PP([[18.6,24],[14,24.6],[10.6,30],[13,31],[16,29.6],[19,31]],'6'); b.P([[20,31.6],[26,31.6],[28,33.4],[28,37],[20,35]],'F',0); b.B(22,32,1,3,'f'); b.B(25,33,1,3,'f'); b.P([[28,37],[34,38],[34,40.6],[28,40.4]],'F',0);
+      b.B(20,42,16,3,'K'); b.B(26,42,4,4,'k'); b.P([[27,45.6],[25,49.6],[26.6,50.4],[28.4,46]],'K'); b.P([[29,45.6],[31.4,49.6],[30,50.4],[28,46]],'K'); K.neck(); K.face(); K.eyesM(); h.P([[25,20.6],[31,20.6],[30,24],[28,25],[26,24]],'4',0); h.B(22,16,1,3,'r');
+      h.P([[19.6,11],[19.4,7.4],[22.6,5],[33.4,5],[36.6,7.4],[36.4,11],[34,8],[22,8]],'4'); h.E(28,2.4,2.3,2,'4'); h.B(26.4,4,3.2,1,'c'); h.B(19.6,7.6,17,2.6,'c'); h.B(19.6,9.6,17,1,'d'); h.B(26,8,4,1,'Y'); },
+    // Arène Psy : oracle, longs cheveux violets, troisième œil, col haut et orbe flottant
+    gym7(K){ const {h,b}=K; h.P([[19,6],[37,6],[41,22],[45,44],[37,42],[19,42],[11,44],[15,22]],'4'); h.BB(15,26,1,14,'5'); h.BB(18,24,1,14,'h'); K.robe('8','9','G'); K.lady('6'); b.P([[25,28],[31,28],[33,54],[23,54]],'7',0); b.B(22,38,12,2,'G'); b.P([[28,36],[31,39],[28,43],[25,39]],'X'); b.BB(20,48,2,2,'G');
+      K.hip(-1,'6','6'); K.hold(1,'6','6'); b.E(49,27,5,5.4,'X'); b.E(48,25.4,2.4,2.4,'W',0); b.E(50.4,29,1.4,1.4,'Y',0); b.BB(7.6,33,3,1,'G'); b.PP([[17,27],[16,19],[21,22],[25,27]],'8'); b.BB(17,21,1,5,'G'); K.neck(); K.face(); K.eyesF();
+      h.P([[19.6,17],[19,7],[23,2.6],[33,2.6],[37,7],[36.4,17],[34.6,12],[31,9],[28,5.4],[25,9],[21.4,12]],'4'); h.B(23,4,4,1,'h'); h.B(31,4,3,1,'h'); h.B(21,7.6,14,1,'G'); h.P([[28,6],[30,8.6],[28,11.2],[26,8.6]],'X'); h.B(27.6,8,1,1,'W'); h.BB(19.6,18,1,3,'G'); },
+    // Cercle 1 : Maître Pastequeman, casque-pastèque, armure d'écorce rayée et cape couleur chair de pastèque
+    ef0(K){ const {h,b}=K; K.cape('6','7'); [[13,38],[16,45],[12,49],[42,38],[39,45],[43,49]].forEach(([x,y])=>b.B(x,y,1.4,2,'k')); b.B(10,53,36,1,'b'); K.legs('8','9','a'); b.BB(21,43,1.4,7,'X'); K.man('8'); [20,24.4,30.6,34.6].forEach(x=>b.B(x,25,1.6,17,'X')); b.P([[23,27],[33,27],[32,33],[28,36],[24,33]],'6'); b.B(24,27,8,1,'b'); [[26,30],[29.4,30],[27.7,32.6]].forEach(([x,y])=>b.B(x,y,1,1.6,'k')); b.B(20,41,16,2,'L'); b.B(26,40,4,3,'G');
+      K.hip(-1,'2','2','8'); K.hip(1,'2','2','8'); b.EE(14.6,26,4.8,4.4,'8'); b.BB(12,23,1.4,6,'X'); b.BB(15.6,22.6,1.4,7,'X'); K.neck(); K.face(); K.eyesM(); h.P([[23,18],[33,18],[31,19.4],[28,18.8],[25,19.4]],'4',0);
+      h.P([[18,11.4],[18.4,6],[22,1.4],[28,0],[34,1.4],[37.6,6],[38,11.4]],'8'); [20.4,24.4,30.2,34.2].forEach((x,i)=>h.B(x,i%3?1.6:4,1.6,7,'X')); h.B(18,9,20,1.4,'b'); h.B(18,10.4,20,1.6,'6'); [21,26,30,34].forEach(x=>h.B(x,10.6,1,1,'k')); h.P([[28,1],[29,-1],[32,-1]],'L',0); },
+    // Cercle 2 : Maîtresse Geovanna, reine en noir et or, chevelure flamboyante et éventail
+    ef1(K){ const {h,b}=K; h.P([[18,8],[38,8],[44,20],[41,28],[46,38],[37,42],[19,42],[10,38],[15,28],[12,20]],'4'); h.BB(14,20,1,9,'h'); h.BB(15,30,1,8,'5'); K.robe('6','7','G'); b.P([[28,42],[34,55],[22,55]],'4',0); K.lady('6'); b.P([[22,24],[34,24],[28,31]],'2',0); b.PP([[21,24],[23,24],[28.6,32],[27,34]],'G',0); b.B(22,36,12,2,'G'); b.B(27,35,2,4,'4');
+      K.hip(1,'2','6','6'); b.P([[7,38],[-1,24],[4,20],[10,19],[15,22]],'4'); b.P([[7,37],[1.6,26],[6,23.6],[11,24.4]],'G',0); K.hold(-1,'2','6','6'); K.neck(); b.B(24,24,8,1,'G'); b.B(27,25,2,2,'4'); K.face(); K.eyesF(); h.B(32,18.6,1,1,'1');
+      h.P([[19.4,17],[18,8],[22,3],[34,3],[38,8],[36.8,17],[35.6,11],[31,8],[26,12],[21,12.4]],'4'); h.B(24,5.4,4,1,'h'); h.P([[21.6,5.4],[21,-.6],[24.6,2.4],[28,-1.6],[31.4,2.4],[35,-.6],[34.4,5.4]],'G'); h.B(27.4,2.6,1.4,2,'4'); h.BB(23.4,3.4,1,1,'X'); h.BB(19.6,18,1,2,'G'); },
+    // Cercle 3 : Maître Krakotte, capitaine au tricorne, cape de tentacules et bandeau
+    ef2(K){ const {h,b}=K; [[4,34],[2,43],[7,51]].forEach(([x,y],i)=>{ b.PP([[20,26+i*4],[x+5,y-6],[x,y-2],[x-1,y+3],[x+3,y+4],[x+4,y],[x+8,y-1],[21,36+i*4]],i%2?'7':'X'); b.BB(x+5,y-3,1.4,1.4,'Y'); b.BB(x+9,y-5,1.4,1.4,'Y'); }); K.legs('8','9','a'); b.BB(18,49.6,9,1.4,'G'); K.man('6'); b.P([[24,24],[32,24],[31,42],[25,42]],'b',0); b.BB(24,24,1,18,'G'); b.BB(21,29,1.4,1.4,'G'); b.BB(21,34,1.4,1.4,'G'); b.B(20,40,16,3,'L'); b.B(25.6,39.6,5,4,'G'); K.cross('6','6'); b.P([[36,35],[40,36],[40,40],[36,39]],'G',0); b.B(21.6,31.4,1.6,4,'G'); b.PP([[11,27],[13,23],[20,22.6],[21,26],[15,28]],'G'); b.BB(12,28,1,2,'g'); b.BB(15,28,1,2,'g');
+      K.neck('b'); K.face(); K.eyesM(); h.P([[20.4,16],[24,18.4],[28,17.4],[32,18.4],[35.6,16],[35.6,21],[31,27],[28,29],[25,27],[20.4,21]],'4'); h.B(26,19.6,4,1,'r'); h.BB(24,22,1,3,'5'); h.B(28,23,1,4,'5'); h.P([[21,12.6],[26.4,12.6],[26,16.4],[22,16.4]],'k'); h.B(26,11.4,10,1,'k');
+      h.P([[13,9],[17,4.4],[22,5],[24,.4],[32,.4],[34,5],[39,4.4],[43,9],[36,11.4],[28,9.6],[20,11.4]],'6'); h.P([[14,9],[20,9.8],[28,8],[36,9.8],[42,9],[36,11.2],[28,9.6],[20,11.2]],'G',0); h.E(28,4.8,2,2,'b'); h.B(27,4.4,.9,.9,'1'); h.B(28.4,4.4,.9,.9,'1'); },
+    // Cercle 4 : Maître Casanis, dernier rempart, armure d'or, grande cape étoilée et épée
+    ef3(K){ const {h,b}=K; K.cape('X','x'); [[13,35],[16,43],[12,48],[41,36],[44,46],[39,50]].forEach(([x,y])=>b.B(x,y,1.4,1.4,'Y')); K.legs('8','9','6'); b.BB(21,45,4,3,'6'); K.man('6'); b.B(28,25,1,15,'7'); b.BB(20,32,7,1,'7'); b.BB(21,37,6,1,'7'); b.P([[28,26],[31,29.6],[28,33],[25,29.6]],'X'); b.B(27.4,28.6,1,1,'W'); b.B(20,40,16,2,'L'); b.PP([[20,42],[27,42],[25,47],[20,46]],'6');
+      b.B(4.6,38,3,15,'M'); b.B(6.4,38,1.2,15,'m'); b.B(1,36.6,10,2,'6'); b.B(5,29,2,8,'L'); b.E(6,28,2,2,'X'); K.hold(-1,'8','6','8'); K.hip(1,'8','6','8'); b.PP([[9,30],[9.6,24],[14,20.6],[20,22],[21,27],[15,29]],'6'); b.BB(12,24,5,1,'W'); b.BB(11,27.4,7,1,'7'); K.neck('8'); K.face(); K.eyesM();
+      h.P([[21,18.6],[24,17],[28,18],[32,17],[35,18.6],[32,20],[28,19.2],[24,20]],'4',0); h.P([[26,21],[30,21],[28,25]],'4',0); h.P([[19.6,14],[18.6,7],[22,3],[34,3],[37.4,7],[36.4,14],[35,9.6],[29,8],[22,9.6]],'4'); h.B(23,5,5,1,'h'); h.P([[19.4,9],[21,6.6],[35,6.6],[36.6,9],[30,9],[28,12],[26,9]],'6'); h.B(27.4,7.6,1,2,'X'); h.PP([[20,8],[15,5],[13.6,-.4],[18,3],[21,6]],'6'); },
+    // Don Malvoro : borsalino, costume rayé, manteau de fourrure sur les épaules, chaîne et canne
+    boss(K){ const {h,b}=K; K.cape('K','k'); K.legs('8','9','a'); b.BB(22,43,1,8,'6'); K.man('6'); [20,23.6,32,35].forEach(x=>b.B(x,27,1,15,'t')); b.P([[23.6,24],[32.4,24],[28,36]],'b',0); b.P([[26.8,25],[29.2,25],[30,33],[28,36],[26,33]],'k',0); b.PP([[21,24],[24,24],[28,36],[27,38]],'7',0); b.B(27.4,38,1.2,1.2,'G'); b.B(31,30,3,1.4,'4'); b.B(22,32,3,1,'G'); b.B(24,34,3,1,'G');
+      b.B(5,36,2,19,'k'); b.E(6,33.6,2.6,2.6,'G'); K.hold(-1,'K','6','2'); b.B(4.6,33,3,1.4,'G'); K.hip(1,'K','6','2'); b.B(36.6,39.4,1.4,1.4,'G'); b.PP([[8.6,30],[10,24],[15,20.6],[22,21.6],[24,28],[21,33],[17,28],[13,31]],'F'); b.BB(12,25,2,1,'f'); b.BB(16,23,2,1,'f'); b.BB(19,26,2,1,'f'); b.BB(11,28,1.4,1,'f'); K.neck(); K.face(); K.eyesM('5');
+      h.B(33,11,1,8,'r'); h.P([[21,19.4],[24,17.4],[28,18.2],[32,17.4],[35,19.4],[31,19.4],[28,19],[25,19.4]],'5',0); h.B(26,20.4,4,1,'1'); h.BB(20.4,10,1.6,6,'4'); h.P([[13,10.6],[17,8],[39,8],[43,10.6],[36,11.6],[20,11.6]],'c'); h.P([[20,8.6],[21,2],[25,.4],[28,1.6],[31,.4],[35,2],[36,8.6]],'c'); h.B(20.4,6.6,15.4,2,'6'); h.B(23,2.6,3,1,'d'); },
+    // Erosphère, combat final : armure cosmique, cape d'étoiles et mèches de lumière
+    rivalF(K){ const {h,b}=K; K.cape('X','x'); [[12,37],[15,45],[12,51],[17,50],[42,37],[40,44],[44,49],[38,51]].forEach(([x,y],i)=>b.B(x,y,1.3,1.3,i%2?'W':'Y')); K.legs('8','9','a'); b.BB(21,45,3,2,'6'); K.man('8'); b.PP([[18,24],[25,24],[27,31],[22,34],[19,33]],'K',0); b.PP([[19,25],[21,24],[27.6,33],[27.6,36]],'6',0); b.P([[28,29],[31.4,33],[28,37.4],[24.6,33]],'6'); b.B(27.4,31.6,1.2,2,'W'); b.B(21,41,14,2,'6'); b.BB(22,38,4,1,'6');
+      K.hip(-1,'8','8','6'); K.down(1,'8','8','6'); b.BB(12,35,1.6,4,'6'); b.E(43.2,47,4.4,4.4,'6'); b.E(43.2,47,2.2,2.2,'W',0); b.PP([[7,28],[11,20],[15,22.4],[20,22],[21,27],[14,30]],'K'); b.BB(11,24,6,1,'6'); b.BB(10,27,3,1,'6'); K.neck('8'); K.face(); K.eyesM('5');
+      h.P([[19.4,15],[14,13.6],[17,10],[12.6,6],[18,5],[18,-1],[24,2],[29,-1.6],[32,2],[38.6,0],[37.6,5],[43,7],[38.6,10],[41,14.6],[36.6,15],[35,10],[32,13],[29,8.6],[25,13],[22,9.6]],'4'); [[22,4],[27,2.6],[33,4],[17,7.6],[37,8]].forEach(([x,y])=>h.B(x,y,3,1,'h')); h.B(33,17,1,2,'6'); },
+    // Le vieux pêcheur : ciré jaune, suroît, barbe blanche et grande canne
+    fisher(K){ const {h,b}=K; K.legs('8','9','a'); K.man('6'); b.P([[18,40],[38,40],[40,48],[16,48]],'6'); b.B(28,26,1,22,'7'); b.BB(25,30,1.4,1.4,'L'); b.B(25,36,1.4,1.4,'L'); b.B(25,42,1.4,1.4,'L'); b.BB(18.6,43,5,1,'7'); b.P([[5,54],[2,3],[3.4,3],[7.6,54]],'L'); b.B(2,2,9,1,'W'); b.B(10.4,3,.9,18,'W'); b.E(10.8,23,1.8,2.2,'c'); b.B(4,39,4,3,'M'); K.hold(-1,'6','6'); K.hip(1,'6','6'); K.neck(); K.face(); K.eyesM();
+      h.P([[20,15],[23,17.4],[28,16.6],[33,17.4],[36,15],[36.4,21],[33,28],[28,31],[23,28],[19.6,21]],'4'); h.B(26,19.4,4,1,'r'); h.BB(23,21,1,5,'5'); h.B(28,23,1,6,'5'); h.P([[20.6,9],[21,3.6],[25,1],[31,1],[35,3.6],[35.4,9]],'6'); h.P([[14.6,11.6],[19,7.6],[37,7.6],[41.4,11.6],[36,10.8],[20,10.8]],'6'); h.B(21,6.4,14,1.2,'7'); h.B(24,3,3,1,'b'); }
+  };
+  function drawBoss(look,small){ const K=bossTools(small); BOSS[LOOKS[look].custom](K);
+    if(!small&&['gym0','gym1','ef1','ef3','boss','fisher'].includes(look)) for(let y=0;y<K.H;y++) K.G.splice(y*K.N,K.N,...K.G.slice(y*K.N,(y+1)*K.N).reverse()); // l'objet tenu ne passe pas sous le « VS »
+    return render(K.G.join(''),K.N,K.H,0,K.N,{...LOOKS[look],extra:{...BOSS_X,...LOOKS[look].extra}}); }
+  function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]&&dir==='down'?drawBoss(look,true):LOOKS[look].custom&&dir==='down'?render(matSprite(),MAT_W,MAT_H,0,MAT_W,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
+  function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]?drawBoss(look):render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
+  function lookFor(tr){ if(!tr) return 'trainer'; if(tr.look&&LOOKS[tr.look]) return tr.look; if(tr.isIceMaster) return 'mat'; if(tr.isSwimmer) return /^Nageuse/.test(tr.name)?'swimmerF':'swimmer'; if(tr.isBoss) return 'boss'; if(tr.isMafia) return 'mafia'; if(tr.isRival) return tr.rivalIndex===3?'rivalF':'rival'; if(tr.isOldFisherman) return 'fisher'; if(tr.isGymGuard) return 'gymguard';
     if(tr.isWinter) return 'winter'; if(tr.isGym&&LOOKS['gym'+tr.badgeIndex]) return 'gym'+tr.badgeIndex; if(tr.isLeague) return 'ef'+(tr.leagueIndex||0)%4;
     const s=String(tr.name||tr.id||''); let h=0; for(const ch of s) h=(h*31+ch.charCodeAt(0))%9973; const girl=/ (Emma|Chloé|Manon|Camille|Sarah|Lisa|Anna|Julie|Zoé)$/.test(s); return girl?['trainerC','F2'][h%2]:['trainer','trainerB','trainerD'][h%3]; }
   return {frame,portrait,lookFor,LOOKS};
@@ -3170,6 +3279,7 @@ function monHtml(ref,emoji,px,cls){ return MonsterArt.img(ref,px||64,cls)||`<spa
 // Remplit les images de monstres petit à petit, pour ne jamais bloquer l'écran (Monstrodex)
 function fillMonsters(root){ const list=[...root.querySelectorAll('[data-mon]')]; (function step(){ const t=performance.now(); while(list.length&&performance.now()-t<24){ const e=list.shift(); e.innerHTML=monHtml(e.dataset.mon,e.dataset.emoji,58); } if(list.length&&root.isConnected) setTimeout(step,0); })(); }
 const NPC_SCALE=0.5; // tous les personnages sont en double résolution
+const BOSS_SCALE=0.3; // les boss sont dessinés plus en détail et un peu plus grands
 function lookTexture(look,dir){ const k='npc_look_'+look+'_'+(dir||'down'); if(!scene.textures.exists(k)){ const f=TrainerArt.frame(look,dir||'down',0), cv=document.createElement('canvas'); cv.width=f.width; cv.height=f.height; cv.getContext('2d').drawImage(f,0,0); scene.textures.addCanvas(k,cv); } return k; }
 function heroLook(){ return TrainerArt.LOOKS[state.characterDesign]?state.characterDesign:'M1'; }
 /* ============================================================
@@ -3443,6 +3553,7 @@ let dayNightOverlay=null; let dayNightEvent=null;
 
 function shiftGrid(grid){ return grid.map(row=>row.map(v=>v+1)); } // Phaser: 0 = case vide, donc décalage +1
 function buildMapLayer(grid, cols, rows){
+  if(state.currentMap!=='world') document.getElementById('zoneToast').classList.remove('show'); // ne pas cacher le boss derrière le nom de la zone
   if(tileLayer){ tileLayer.destroy(); tileLayer=null; }
   if(tilemapObj){ tilemapObj.destroy(); tilemapObj=null; }
   tilemapObj = scene.make.tilemap({data:shiftGrid(displayGridFor(grid)), tileWidth:ART_RES, tileHeight:ART_RES});
@@ -3979,14 +4090,14 @@ function clearMalvoroSprites(){
 function spawnMalvoroSprite(){
   try{
     const px = MALVORO_SPOT.x*TILE+TILE/2, py = MALVORO_SPOT.y*TILE+TILE;
-    malvoroSprites.push(scene.add.image(px, py, lookTexture('boss')).setOrigin(0.5,1).setScale(0.5).setDepth(2));
+    malvoroSprites.push(scene.add.image(px, py, lookTexture('boss')).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2));
   }catch(e){ /* décoratif uniquement */ }
 }
 let iceMasterSprite=null;
 function spawnIceMasterSprite(){
   try{
     const px = ICE_MASTER_SPOT.x*TILE+TILE/2, py = ICE_MASTER_SPOT.y*TILE+TILE;
-    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(0.3).setDepth(2);
+    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 function clearIceMasterSprite(){
@@ -3996,7 +4107,7 @@ let fishermanSprite=null;
 function spawnFishermanSprite(){
   try{
     const px = FISHERMAN_SPOT.x*TILE+TILE/2, py = FISHERMAN_SPOT.y*TILE+TILE;
-    fishermanSprite = scene.add.image(px, py, lookTexture('fisher')).setOrigin(0.5,1).setScale(0.5).setDepth(2);
+    fishermanSprite = scene.add.image(px, py, lookTexture('fisher')).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 function clearFishermanSprite(){
@@ -4020,7 +4131,7 @@ function spawnGymLeaderSprite(zoneIndex){
   try{
     const spot = GYM_LEADER_SPOTS[zoneIndex];
     const px = spot.x*TILE+TILE/2, py = spot.y*TILE+TILE;
-    gymLeaderSprite = scene.add.image(px, py, lookTexture('gym'+zoneIndex)).setOrigin(0.5,1).setScale(0.5).setDepth(2);
+    gymLeaderSprite = scene.add.image(px, py, lookTexture('gym'+zoneIndex)).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 let leagueMemberSprite=null;
@@ -4031,7 +4142,7 @@ function spawnLeagueMemberSprite(memberIndex){
   try{
     const spot = LEAGUE_MEMBER_SPOTS[memberIndex];
     const px = spot.x*TILE+TILE/2, py = spot.y*TILE+TILE;
-    leagueMemberSprite = scene.add.image(px, py, lookTexture('ef'+memberIndex)).setOrigin(0.5,1).setScale(0.5).setDepth(2);
+    leagueMemberSprite = scene.add.image(px, py, lookTexture('ef'+memberIndex)).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 let rivalSprite=null;
@@ -4041,7 +4152,7 @@ function clearRivalSprite(){
 function spawnRivalSprite(){
   try{
     const px = RIVAL_FINAL_SPOT.x*TILE+TILE/2, py = RIVAL_FINAL_SPOT.y*TILE+TILE;
-    rivalSprite = scene.add.image(px, py, lookTexture('rival')).setOrigin(0.5,1).setScale(0.5).setDepth(2);
+    rivalSprite = scene.add.image(px, py, lookTexture('rivalF')).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 function spawnLegendaryAura(key){
@@ -4526,7 +4637,7 @@ function enterSpaceRoom(){
 }
 function talkToFinalRival(){
   openMsg("L'air se met soudain à scintiller... un passage vers un lieu hors du temps s'ouvre sous tes pieds. Une silhouette familière t'y attend déjà. \"Alors comme ça, {name}, tu as vraiment battu les 4 ? Impressionnant. Mais avant que tu ne t'assoies sur ce trône, il va falloir passer par MOI.\"",
-    [{label:"Affronter Erosphère", onClick:()=>startTrainerBattle(RIVAL_FINAL)}], {look:"rival", name:"Erosphère"});
+    [{label:"Affronter Erosphère", onClick:()=>startTrainerBattle(RIVAL_FINAL)}], {look:"rivalF", name:"Erosphère"});
 }
 function enterMafiaHideout(x,y){
   fadeTransition(()=>{
