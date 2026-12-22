@@ -1705,15 +1705,13 @@ function drawThornFormation(c,px,py){
   c.beginPath(); c.arc(px+8,py+10,2.2,0,Math.PI*2); c.fill();
 }
 function drawFlowerCluster(c,px,py,variant){
-  // petit bouquet de fleurs, pour le chemin final de Niavlys (Fée) — 2 teintes en alternance
-  c.fillStyle="#3a2438"; c.fillRect(px,py,TILE,TILE);
-  c.fillStyle="rgba(0,0,0,0.25)"; c.beginPath(); c.ellipse(px+8,py+14.5,5,1.5,0,0,Math.PI*2); c.fill();
-  c.fillStyle="#4a7a3a"; c.fillRect(px+7,py+9,2,6); // tige
-  const petal = variant===0 ? "#f0b8dc" : "#fff0c8";
-  [[8,7],[5,9],[11,9],[6,12],[10,12]].forEach(([fx,fy])=>{
-    c.fillStyle=petal; c.beginPath(); c.arc(px+fx,py+fy,2.2,0,Math.PI*2); c.fill();
-  });
-  c.fillStyle="#e8c83a"; c.beginPath(); c.arc(px+8,py+9.5,1.4,0,Math.PI*2); c.fill(); // cœur doré
+  // fleurs de lune du chemin final de Niavlys (Fée) — 2 teintes en alternance, sans fond pour laisser voir le halo
+  if(variant===0) drawMoonFlower(c,px,py,"#b48cf0","#ead8ff"); else drawMoonFlower(c,px,py,"#7ab0ff","#e0f0ff");
+}
+function drawMoonFlower(c,px,py,col,light){
+  c.fillStyle="rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(px+8,py+14.4,5,1.5,0,0,7); c.fill(); c.fillStyle="#3f7a86"; c.fillRect(px+7.4,py+9,1.2,5.4);
+  for(let k=0;k<5;k++){ const q=-Math.PI/2+k*Math.PI*2/5; [[col,3.1,1.9,3.2],[light,1.9,.9,3]].forEach(([f,a,b,d])=>{ c.fillStyle=f; c.beginPath(); c.ellipse(px+8+Math.cos(q)*d,py+7.6+Math.sin(q)*d,a,b,q,0,7); c.fill(); }); }
+  c.fillStyle="#fff4c0"; c.beginPath(); c.arc(px+8,py+7.6,1.5,0,7); c.fill();
 }
 function drawIceLake(c,px,py,variant){
   // lac gelé (Pics Glacés) : glace marchable, brillante, avec quelques craquelures
@@ -2386,10 +2384,14 @@ function drawTileDesign(c,t,px,py){
   if(t>=CAVE_FLOOR_BASE && t<CAVE_FLOOR_BASE+9){
     // sol thématisé des 3 grottes légendaires — une palette et un décor par type
     const rel=t-CAVE_FLOOR_BASE, caveIdx=Math.floor(rel/3), variant=rel%3;
-    const FLOORS = ["#241a3a","#191420","#3a2438"]; // Psy (violet mystique), Ténèbres (sombre), Fée (rose doux)
+    const FLOORS = ["#241a3a","#191420","#262350"]; // Psy (violet mystique), Ténèbres (sombre), Fée (rose doux)
     const ACCENTS = ["#6a4ac0","#4a3a5a","#e8a8d0"];
     const ICONS = ["🔮","🌑","🌸"];
     c.fillStyle=FLOORS[caveIdx]; c.fillRect(px,py,TILE,TILE);
+    if(caveIdx===2){ // grotte de Niavlys : un sol de nuit, semé d'étoiles et de fleurs de lune
+      const st=(x,y,r,col)=>{ c.fillStyle=col; c.beginPath(); for(let k=0;k<8;k++){ const R=k%2?r*.28:r, q=k*Math.PI/4; c.lineTo(px+x+Math.cos(q)*R,py+y+Math.sin(q)*R); } c.fill(); };
+      if(variant===1){ st(4.5,10,2.2,"#cfc4ff"); st(11,5,1.5,"#8ac8ff"); } else if(variant===2){ drawMoonFlower(c,px,py,"#8f86f0","#c8c0ff"); }
+      return; }
     if(variant===1){ c.fillStyle=ACCENTS[caveIdx]; c.fillRect(px+3,py+9,3,2); c.fillRect(px+9,py+4,3,2); }
     else if(variant===2){ c.font="9px monospace"; c.fillText(ICONS[caveIdx],px+2,py+12); }
     return;
@@ -2539,7 +2541,7 @@ function drawTileDesign(c,t,px,py){
   if(t===10 || t===11 || t===17){
     // case du dragon légendaire lui-même : le sol garde la couleur thématique de SA
     // grotte en dessous (avant : vert générique, comme pour l'igloo précédemment)
-    const FLOORS = ["#241a3a","#191420","#3a2438"];
+    const FLOORS = ["#241a3a","#191420","#262350"];
     const caveIdx = t===10?0 : t===11?1 : 2;
     c.fillStyle=FLOORS[caveIdx]; c.fillRect(px,py,TILE,TILE);
     return;
@@ -2687,6 +2689,7 @@ function themeForX(x){
 const ART_OVER_GROUND = new Set([0,3,6,7,13,14,21,GRASS_BASE,WATER_TILE,LAB_TILE,DUEL_BUILDING_TILE,FISHERMAN_HOUSE_TILE,FISHERMAN_ROOF_TILE,FISHERMAN_WALL_TILE,
   SHOP_ROOF_TILE,SHOP_WALL_TILE,CENTER_ROOF_TILE,CENTER_WALL_TILE,LAB_ROOF_TILE,LAB_WALL_TILE,GYM_ROOF_TILE,GYM_WALL_TILE,IGLOO_TILE,SPECIAL_IGLOO_TILE,...DECOR_BUILDING_TILES]);
 function displayGridFor(grid){
+  if(grid===CAVE_C) return grid.map(row=>row.map(v=>v===CAVE_CRYSTAL_TILE?CAVE_FLOOR_BASE+6:v)); // le sol de la grotte passe sous les fleurs de lune
   if(grid!==WORLD) return grid;
   return grid.map(row=>row.map((v,x)=>{
     if(v!==1 && !ART_OVER_GROUND.has(v)) return v;
@@ -2858,7 +2861,45 @@ const MonsterArt = (()=>{
   const Q=(...p)=>c=>{ c.moveTo(p[0],p[1]); for(let i=2;i<p.length;i+=4) c.quadraticCurveTo(p[i],p[i+1],p[i+2],p[i+3]); c.closePath(); };
   const at=(x,y,a,s,f)=>c=>{ c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s); f(c); c.restore(); };
 
+  // Niavlys, le dragon des rêves éveillés, d'après la fiche de l'auteur : écailles blanches, plumes bleu nuit et
+  // violettes, ornements d'or, gemme bleue au poitrail, ailes et queue remplies d'un ciel étoilé.
+  function drawNiavlys(p,back){
+    const W='#e9e6f6',W2='#c9c4e6',N='#3440b0',N2='#5a4fd0',V='#8f6fe6',LI='#cdb8f4',GO='#c99a4a',GD='#8a6430',GEM='#4ab8ff';
+    const fl=f=>back?(c=>{ c.translate(100,0); c.scale(-1,1); f(c); }):f, P=(col,f,o)=>p.part(col,fl(f),o);
+    const line=(col,w,...q)=>{ const a=[]; for(let i=0;i<q.length;i+=2) a.push(q[i],q[i+1],w); P(col,L(...a),{flat:1}); };
+    const star=(x,y,r,col)=>P(col||'#ffffff',G(x,y-r,x+r*.3,y-r*.3,x+r,y,x+r*.3,y+r*.3,x,y+r,x-r*.3,y+r*.3,x-r,y,x-r*.3,y-r*.3),{flat:1});
+    const feather=(x,y,a,s,col,o)=>P(col,at(x,y,a,s,Q(-2.6,2,-5,-8,0,-20,5,-9,2.6,2)),o);
+    const claws=(x,y)=>[-3.6,-.6,2.4].forEach(d=>P('#d8b070',E(x+d,y,1.1,1.5),{flat:1}));
+    const wing=(far)=>{ const m=far?-1:0, sh=far?{dim:1}:{};
+      if(far) P(N2,G(52,50,50,26,62,5,63,15,72,7,70,20,78,18,72,32,64,50),sh);
+      else { P(N,G(55,53,62,24,80,8,97,1,91,12,99,17,90,24,97,33,86,36,91,46,79,46,80,55,68,54),{}); P(N2,G(70,49,76,24,93,6,88,18,92,24,84,32,86,42,77,43),{soft:1}); P(V,G(82,30,96,33,87,36,91,45,80,45),{soft:1});
+        P(LI,G(57,51,63,26,79,11,75,24,71,34,68,48),{soft:1}); }
+      if(far){ line(GD,.9,53,48,51,26,62,6); star(63,22,1.7); star(68,13,1.2,'#e8c8ff'); star(58,34,1.2); return; }
+      line(GO,1.5,56,51,62,25,79,9); line(GO,1,79,9,96,1.6); line(GO,.7,62,25,72,36,78,46); line(GO,.7,64,22,84,29,95,33); line(GO,.6,70,17,90,19); line(GD,.6,60,40,66,37,70,46);
+      P('#fff4d0',Q(86,9,90,14,85,18,88.6,14,86,9),{flat:1}); [[82,22,2.2],[89,27,1.5],[76,31,1.7],[85,38,1.9],[74,41,1.3],[93,11,1.4],[79,16,1.4],[81,49,1.3]].forEach(([x,y,r],i)=>star(x,y,r,i%3===1?'#ffc8ff':i%3===2?'#b8e0ff':'#ffffff')); };
+    const tail=()=>{ if(back){ P(N,L(70,74,7,82,84,5.4,93,80,4,96,68,3)); P(V,L(76,80,2,86,85,1.8,94,78,1.4),{flat:1}); feather(96,70,-.5,1,N2); feather(96,69,.12,1.25,V); feather(95,71,-1.1,.8,LI); star(84,82,1.5); star(93,74,1.4); star(95,56,1.6); }
+      else { P(N,L(76,68,7,88,77,5.4,95,84,3.8,88,90,3,76,92,2.4)); P(V,L(80,71,1.6,91,80,1.5,91,87,1.2,80,91,1),{flat:1}); [[84,70,.9],[90,75,1.2],[95,81,1.5]].forEach(([x,y,a])=>feather(x,y,a,.55,N2)); feather(78,91.6,-1.8,.9,V); feather(77,91,-1.25,.75,LI); star(89,82,1.6); star(94,86,1.2,'#ffc8ff'); star(83,90,1.3); star(68,88,1.4); } };
+    const leg=(pts,fx,fy,far)=>{ P(far?W2:W,L(...pts),far?{dim:1}:{}); P(far?N:N2,E(fx,fy-.8,5.6,2.7),far?{dim:1}:{}); const n=pts.length; P(far?N:N2,L(pts[n-6]*.4+pts[n-3]*.6,pts[n-5]*.4+pts[n-2]*.6,pts[n-1]*.9,pts[n-3],pts[n-2],pts[n-1]),far?{dim:1}:{soft:1}); if(!far) claws(fx-1.6,fy+1); };
+    const mane=k=>[[45,49,1.5,.7],[46,42,1.3,.85],[46,35,1.15,.95],[45,28,1.1,1],[42,21,1.25,1],[40,17,.95,.85]].forEach(([x,y,a,s],i)=>{ feather(x,y,a+.32,s*k*.95,i%2?V:N2); feather(x,y,a,s*k,N); });
+    const horns=()=>{ P(GD,L(38,14,1.7,46,7,1.3,52,5.6,.6)); P(GO,L(35.6,13,1.9,40,5,1.4,46,-1,.6)); P(GO,L(32,13.6,1.5,33.4,7,1.1,37,1.6,.5)); };
+    wing(true); 
+    if(!back){ tail(); leg([42,62,5,37,74,3.6,36,87,2.9],33.6,90.4,1); leg([64,68,6,60,79,4,64,88,3],61,90.4,1);
+      P(W,E(60,63,18,10.6,.12)); P(W,E(71,67,10,11)); P(W,E(46,58,11,13.4)); P(N,Q(50,51,64,48,78,60,80,66,74,62,64,54,50,55),{soft:1}); line(GO,.7,50,55.6,63,55.6,72,61,78,67);
+      [[58,51,.75],[66,53,.95],[73,57,1.15]].forEach(([x,y,a])=>feather(x,y,a,.62,N2)); [[60,64],[65,66],[55,66],[60,69],[52,61]].forEach(([x,y])=>P(W2,Q(x-2,y,x,y+2.6,x+2,y,x,y+1.2,x-2,y),{flat:1}));
+      wing(false); P(W,E(71,70,8.4,10)); line(GO,.7,66,64,70,69,75,68,77,74); leg([72,74,6,77,82,3.8,73,88.4,3],70,90.6); leg([47,62,6,45.4,76,4,44.4,87,3.2],41.6,90.6); line(GO,.6,44,66,47,71,45,76); 
+      [[52,52,1.0,.62],[56,50,.75,.72],[51,47,.55,.62]].forEach(([x,y,a,s])=>feather(x,y,a,s,W)); [[58,54,1.25,.6]].forEach(([x,y,a,s])=>feather(x,y,a,s,W2));
+      mane(.82); P(W,L(45,53,9.6,41,43,7.2,40.4,33,5.8,37,23,5.2)); P(N,L(48.6,46,1.9,46,36,1.7,43,25,1.6),{soft:1}); line(GO,.5,46.6,46,44,36,41.4,26); [[36.6,46],[36.6,40],[36.4,34],[35,28]].forEach(([x,y])=>P(W2,Q(x-2,y,x+1.4,y+2.4,x+4.6,y,x+1.4,y+1,x-2,y),{flat:1}));
+      P(GO,Q(34.6,53,38,59,46,64,43,57,40,51,37,50,34.6,53),{soft:1}); P(GEM,G(37.4,52,40.2,56,38,61,35.2,56.4)); P('#e0f8ff',G(37.4,53.4,38.2,56,37,57.6,36.2,56),{flat:1});
+      horns(); feather(40,20,1.35,.55,V); P(W,E(34,19,7.6,6.6)); P(W,Q(33,13.4,24,15,15.6,22.4,14.6,26.4,20,27.4,28,27.6,35,25)); P(W2,Q(34,25.4,26,26,18,26.6,22,29.6,31,29,34,25.4),{soft:1}); line('#4a4478',.45,16.4,26,22,25.8,27,24.4); P('#4a4478',E(16.8,23.4,.9,.6),{flat:1});
+      P(GO,Q(36,12.4,29,13,24,17.6,29,16.4,36,15.6),{soft:1}); P('#ffffff',G(25.4,19.8,32.6,17.2,32.4,20.6,28.6,22.4),{flat:1}); P('#3a6af0',E(29.2,19.9,1.9,2.1),{flat:1}); P('#141030',E(28.8,20,.9,1.5),{flat:1}); P('#ffffff',E(28.4,19,.6,.6),{flat:1}); line('#2a2460',.65,25,19.4,29,17.4,33.2,16.6); star(37.4,21.4,1.2,GEM); }
+    else { leg([41,64,4.8,38,76,3.4,38,85,2.8],36,88,1); P(W,E(48,58,11.4,13)); P(N,Q(50,48,58,50,62,62,56,66,50,58,50,48),{soft:1}); P(W,E(61,68,15,13.4,.25));
+      leg([54,74,6.4,49,82,4.2,51,88,3.2],48.6,90.4); leg([72,76,7,76,84,4.4,72,89,3.4],69.6,91.4); P(W,E(70,74,9.4,10)); line(GO,.7,64,70,69,75,74,73,77,78);
+      P(N,Q(50,52,60,53,72,62,78,74,70,72,60,63,50,58),{soft:1}); line(GO,.7,51,59,60,64,69,72.6,76,75); [[56,55,.6],[63,58,.8],[70,63,1]].forEach(([x,y,a])=>feather(x,y,a,.62,N2)); tail();
+      P(W,L(47,53,9,42,43,7,41,33,5.8,37,24,5.2)); horns(); P(W,E(34.4,19,7.8,6.8)); P(W,Q(34,13.2,25,14.6,18,21.6,17,25.4,21,26.8,28,27.4,36,25)); P(W2,Q(35,25,27,25.6,20,26.2,23,28.8,31,28.4,35,25),{soft:1}); line('#4a4478',.45,18.4,25.4,23,25.4,27.4,24.2); P('#3a6af0',Q(25,18.4,28.6,16.8,29.6,17.6,28,20.4,25,18.4),{flat:1}); line('#2a2460',.65,24.4,18.6,29.8,16.4); P(GO,Q(33,13,28,14.6,24.6,18,29,17,34,16),{soft:1});
+      mane(.92); [[45,40,.95,.7],[45,32,.9,.75],[42,24,.95,.7]].forEach(([x,y,a,s],i)=>feather(x,y,a,s,i%2?V:N)); wing(false); [[52,54,.95,.66],[56,51,.7,.76],[50,48,.45,.6]].forEach(([x,y,a,s])=>feather(x,y,a,s,W)); }
+  }
   function build(cfg,S,view){
+    if(cfg.art==='niavlys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawNiavlys(p,view==='back'); return p.finish('#3a3a90'); }
     const {st,el,shape,P,seed}=cfg; const r=k=>{ let x=Math.imul(seed*131+k*977+17,2654435761)>>>0; x^=x>>>15; x=Math.imul(x,2246822519)>>>0; return ((x^(x>>>13))>>>0)/4294967296; };
     const p=Painter(S,cfg.scale,cfg.float||0), [a,b,l,c]=P, dk=shift(a,0,1,.72), hs=[1.18,1.02,.96,.98][st], big=st>=1, top=st>=2, mega=st>=3;
     const D=DECO[el];
@@ -3022,7 +3063,7 @@ const MonsterArt = (()=>{
       f.stages.forEach((s,si)=>reg(s.dexKey,s.name,{st:si,el:t,shape:SHAPES[t][n%4],P,seed:fi+1,scale:[.68,.81,.91][si],eye:['#c8322e','#2f8a5a','#3a62c8','#b07a1e','#8a3ab0'][fi%5],petal:['#f07aa8','#f4f0ff','#f0a03a','#b48af0'][fi%4],float:0})); });
     const ST=[{shape:'biped',el:'Feu',P:['#a8325a','#3a2040','#f4c8a0','#ff9a2e'],seed:7,eye:'#e8a02a'},{shape:'serpent',el:'Eau',P:['#2aa0b8','#3a3a90','#e0f8ee','#7af0d0'],seed:12,eye:'#d84a6a'},{shape:'golem',el:'Plante',P:['#8a6a48','#3f7a44','#e0cf98','#8ccf4a'],seed:19,eye:'#2f8a5a'}];
     starters.forEach((f,fi)=>f.stages.forEach((s,si)=>{ const c=ST[fi]; const P=c.P.slice(); if(si===3){ P[3]='#fff0a0'; P[1]=shift(P[1],20,1.3,1.25); } reg(s.dexKey,s.name,{...c,P,st:si,scale:[.7,.81,.9,.97][si],float:0,petal:'#fff'}); }));
-    const LG={rellek:{shape:'dragon',el:'Glace',P:['#4a6ac8','#7a4ac0','#d4e8ff','#8af0ff'],wing:'#8a6ae0',seed:31,eye:'#e85ac0'},norac:{shape:'dragon',el:'Ténèbres',P:['#3a3448','#7a1f3a','#8a7a98','#e04a5a'],wing:'#5a1a34',seed:44,eye:'#ff5a3a'},nainvlys:{shape:'dragon',el:'Fée',P:['#f0dce8','#e08ab8','#fffaf0','#ffd86a'],wing:'#f4a8cc',seed:52,eye:'#5a8ae8'}};
+    const LG={rellek:{shape:'dragon',el:'Glace',P:['#4a6ac8','#7a4ac0','#d4e8ff','#8af0ff'],wing:'#8a6ae0',seed:31,eye:'#e85ac0'},norac:{shape:'dragon',el:'Ténèbres',P:['#3a3448','#7a1f3a','#8a7a98','#e04a5a'],wing:'#5a1a34',seed:44,eye:'#ff5a3a'},nainvlys:{art:'niavlys',big:1.12,shape:'dragon',el:'Fée',P:['#f0dce8','#e08ab8','#fffaf0','#ffd86a'],wing:'#f4a8cc',seed:52,eye:'#5a8ae8'}};
     Object.values(legs).forEach(l=>reg(l.dexKey,l.name,{...LG[l.key],st:3,scale:.96,float:0,petal:'#fff'}));
   }
   const cache=new Map();
@@ -3302,7 +3343,7 @@ const BattleFX = (()=>{
 
   // --- décors ---
   const SKY={grass:['#6fc3e8','#d8f2e4'],sand:['#f0b46a','#fdebc0'],sand2:['#e8a060','#fce0b0'],ice:['#7aa8d8','#eaf6ff'],dirt:['#5a2430','#e8804a'],stone:['#6a5aa8','#e8c8e8'],cobble:['#7a8aa8','#dfe4e8']};
-  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],caveA:['#140e28','#4a3a88'],caveB:['#0e0a14','#3a2440'],caveC:['#2a1428','#a8588a']};
+  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],caveA:['#140e28','#4a3a88'],caveB:['#0e0a14','#3a2440'],caveC:['#0a0e34','#7a62c8']};
   function piece(g,name,tint,x,y,s){ try{ const p=artPiece(name,tint); g.drawImage(p,Math.round(x-p.width*s/2),Math.round(y-p.height*s),Math.round(p.width*s),Math.round(p.height*s)); }catch(e){} }
   function makeBg(info){
     const b=document.createElement('canvas'); b.width=W+40; b.height=H; const g=b.getContext('2d'); g.imageSmoothingEnabled=false; const w=b.width;
@@ -3317,12 +3358,17 @@ const BattleFX = (()=>{
       const ridge=(base,amp,step,col)=>{ g.fillStyle=col; let y=base; for(let x=0;x<w;x+=step){ y=base-Math.abs(Math.sin(x*.013+sd%9)*amp+Math.sin(x*.041+2)*amp*.45); g.fillRect(x,y|0,step,hz+6-y); } };
       const far=mix(cols[1],cols[0],.55); const sharp=['ice','dirt','cobble','sand'].includes(th.g); ridge(hz-4,sharp?40:26,sharp?4:3,far); ridge(hz+2,sharp?22:15,3,mix(cols[0],'#203040',.42));
       if(th.g==='ice'||info.theme===3){ g.fillStyle='rgba(255,255,255,.5)'; for(let i=0;i<40;i++) g.fillRect(r()*w|0,54+r()*32|0,5,2); }
+    } else if(info.map==='caveC'){ // le monde des rêves de Niavlys : ciel étoilé, lune, voiles de lumière et montagnes
+      [['#5a48d8',.30,30,16],['#c070e8',.22,48,12],['#4a90f0',.18,20,10]].forEach(([col,al,y0,h],k)=>{ g.fillStyle=col; for(let x=0;x<w;x+=3){ const y=y0+Math.sin(x*.018+k*2)*13+Math.sin(x*.05+k)*4, q=h*(.7+.5*Math.sin(x*.03+k*1.7)); g.globalAlpha=al; g.fillRect(x,y|0,3,q|0); g.globalAlpha=al*.5; g.fillRect(x,(y-5)|0,3,(q+10)|0); } });
+      for(let i=0;i<120;i++){ g.fillStyle=['#fff','#c8c0ff','#a8d8ff','#ffc8f4'][i%4]; g.globalAlpha=.35+r()*.65; const S1=i%9===0?2:1, x=r()*w|0, y=r()*84|0; g.fillRect(x,y,S1,S1); if(i%20===0){ g.fillRect(x-2,y,6,1); g.fillRect(x,y-2,1,6); } }
+      g.globalAlpha=.22; g.fillStyle='#fff0d0'; g.beginPath(); g.arc(246,32,24,0,7); g.fill(); g.globalAlpha=1; const mo=document.createElement('canvas'); mo.width=mo.height=40; const mg=mo.getContext('2d'); mg.fillStyle='#fff4d8'; mg.beginPath(); mg.arc(20,20,15,0,7); mg.fill(); mg.globalCompositeOperation='destination-out'; mg.beginPath(); mg.arc(27,15,13,0,7); mg.fill(); g.drawImage(mo,226,12);
+      [['#3a3488',20,.021,0],['#251f66',12,.034,3]].forEach(([col,amp,f1,o],k)=>{ g.fillStyle=col; for(let x=0;x<w;x+=3){ const y=hz-4+k*4-Math.abs(Math.sin(x*f1+o)*amp+Math.sin(x*.07+o)*5); g.fillRect(x,y|0,3,hz+4-y); } });
     } else { // intérieur : piliers et bandeaux lumineux
       const acc=info.color||'#7af0d8'; for(let i=0;i<8;i++){ const x=i*58-8; g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(x,18,20,hz-18); g.fillStyle='rgba(255,255,255,.10)'; g.fillRect(x+2,18,5,hz-18); g.fillStyle=acc; g.globalAlpha=.5; g.fillRect(x+8,34,4,34); g.globalAlpha=.16; g.fillRect(x+2,28,16,46); g.globalAlpha=1; }
       g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,w,14); g.fillStyle=acc; g.globalAlpha=.7; g.fillRect(0,14,w,2); g.globalAlpha=1;
       if(info.map==='spaceRoom'||/^cave/.test(info.map)) for(let i=0;i<70;i++){ g.fillStyle=['#fff','#c8c8ff',acc][i%3]; g.globalAlpha=.3+r()*.7; const s=1+(i%6===0); g.fillRect(r()*w|0,r()*hz|0,s,s); } g.globalAlpha=1; }
     // sol : la vraie texture de la zone, resserrée vers l'horizon
-    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',caveA:'#4a3a78',caveB:'#3a2a42',caveC:'#8a4a78'};
+    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',caveA:'#4a3a78',caveB:'#3a2a42',caveC:'#403c8a'};
     let tex; if(room){ tex=document.createElement('canvas'); tex.width=tex.height=32; const t=tex.getContext('2d'); t.fillStyle=FL[info.map]||'#555'; t.fillRect(0,0,32,32); t.fillStyle='rgba(255,255,255,.08)'; t.fillRect(0,0,16,16); t.fillRect(16,16,16,16); } else tex=artPiece(th.g,th.t);
     if(info.water){ tex=artPiece('water'); }
     for(let y=hz;y<H;y++){ const d=(y-hz)/(H-hz), z=.42+d*1.25, ty=Math.floor((d*d*70+d*40))%32; const tw2=32*z; for(let x=(w/2)%tw2-tw2;x<w;x+=tw2) g.drawImage(tex,0,ty,32,1,Math.floor(x),y,Math.ceil(tw2)+1,1); }
@@ -3336,6 +3382,7 @@ const BattleFX = (()=>{
   function ambient(info){ const t=info.theme; if(info.map==='iceRoom'||(!ROOM[info.map]&&(t===3||t===11))) return {col:['#fff','#e8f6ff'],vy:[14,30],vx:[-10,4],s:2,n:.35};
     if(!ROOM[info.map]&&(t===4||t===12)) return {col:['#ffb04a','#ff6a3a'],vy:[-34,-14],vx:[-6,8],s:2,n:.28,up:1}; if(info.map==='mafiaRoom') return {col:['#e04a5a'],vy:[-20,-8],vx:[-4,4],s:1,n:.2,up:1};
     if(!ROOM[info.map]&&[0,2,5,9,14].includes(t)) return {col:['#c8f08a','#8fd86a','#f8e8a0'],vy:[8,18],vx:[-26,-10],s:2,n:.12}; if(!ROOM[info.map]&&[1,8,6,13].includes(t)) return {col:['#fff0c8'],vy:[-2,4],vx:[-60,-30],s:1,n:.4};
+    if(info.map==='caveC') return {col:['#ffffff','#c8b0ff','#8ac8ff','#ffc0f0'],vy:[-26,-10],vx:[-12,12],s:2,n:.4,up:1};
     return {col:['#c8b8ff','#8af0e0'],vy:[-10,-4],vx:[-4,4],s:1,n:.15,up:1}; }
 
   // --- décor animé, par-dessus le fond fixe ---
@@ -3379,6 +3426,9 @@ const BattleFX = (()=>{
     if(pow<=0&&!move.isResilience){ // attaque de statut : ondes qui enveloppent la cible
       tween(a,{sy:1.1,sx:.94},140,'out'); tween(a,{sy:1,sx:1},200,'out',150); for(let i=0;i<4;i++) after(130+i*110,()=>rings.push({x:tx,y:ty,r:46-i*4,vr:-70,col:col[i%col.length],life:.5,max:.5})); stream(0,0,420,22,()=>{ const q=rnd(0,6.28); P(tx+Math.cos(q)*42,ty+Math.sin(q)*34,-Math.cos(q)*60,-Math.sin(q)*48,.55,pick(col),3,{shape:'dia'}); }); return; }
     tween(a,{x:-d*12,sx:1.06,sy:.94},150,'out');
+    if(/^Rêve d.Étoile/.test(move.name||'')){ // attaque signature : un tourbillon de ciel étoilé se referme sur la cible
+      const C=['#ffffff','#c8b0ff','#8a7aff','#ffb8f0','#8ad0ff']; flash={col:'#3a2aa8',a:.55}; tween(a,{x:0,y:-12,sx:1,sy:1.04},260,'out',150); tween(a,{y:0,sy:1},320,'io',560);
+      for(let i=0;i<54;i++) after(60+i*8,()=>{ const q=i*.62, R=92-i*1.3; P(tx+Math.cos(q)*R,ty+30+Math.sin(q)*R*.34-i*.5,-Math.cos(q)*R*1.7,-Math.sin(q)*R*.6-26,.6,C[i%5],rnd(5,10)|0,{shape:'star',vr:7}); }); [120,250,380].forEach((q,i)=>after(q,()=>rings.push({x:tx,y:ty+26,r:84-i*10,vr:-120,col:C[i+1],life:.55,max:.55}))); after(480,()=>{ flash={col:'#e8d8ff',a:.5}; burst(tx,ty,34,C,220,{shape:'star',vr:8}); }); return; }
     if(melee){ tween(a,{x:mx,y:my,sx:1,sy:1},170,'in',160); tween(a,{x:0,y:0},280,'out',420);
       after(330,()=>{ for(let i=0;i<3;i++) parts.push({slash:1,x:tx-14+i*14,y:ty-6,life:.24,max:.24,d,col:col[i%2],len:30*k,delay:i*.03}); burst(tx,ty,12*k|0,col,150*k); }); }
     else { tween(a,{x:d*16,sx:1,sy:1},130,'out',160); tween(a,{x:0},260,'out',420); }
@@ -3424,7 +3474,7 @@ const BattleFX = (()=>{
 
   // --- boucle ---
   const wcv=document.createElement('canvas'); const wc=wcv.getContext('2d');
-  function drawActor(s){ const a=A[s], d=dirOf(s), Y=GY[s], S=MS[s], z=S/128, tk=d>0?168:142;
+  function drawActor(s){ const a=A[s], d=dirOf(s), Y=GY[s], S=Math.round(MS[s]*(((a.ref&&MonsterArt.cfg(a.ref))||{}).big||1)), z=S/128, tk=d>0?168:142;
     if(a.tr.img){ c.globalAlpha=Math.max(0,a.tr.a); c.save(); c.translate(Math.round(X0[s]+a.tr.x),Y+6); if(d>0) c.scale(-1,1); c.drawImage(a.tr.img,-tk/2,-tk*.976,tk,tk); c.restore(); c.globalAlpha=1; }
     if(a.gone||!a.ref) return; const im=MonsterArt.get(a.ref,S,d>0?'back':'front'); if(!im) return;
     const cr=a.cr||{}, slow=cr.status==='freeze'?0:cr.status==='paralysis'?.4:1, br=Math.sin(time*2.6*slow+a.phase)*.018, flt=/spirit|fish|bug/.test((MonsterArt.cfg(a.ref)||{}).shape||'')?Math.sin(time*2.1*slow+a.phase)*4-4:0;
@@ -3698,8 +3748,8 @@ function placeSpecialBuildingSpritesInner(){
     // les 3 légendaires : un sprite dédié, plus grand qu'un personnage normal, pour
     // une vraie présence dans leur grotte agrandie
     Object.values(LEGENDARIES).forEach(leg=>{
-      const cnv=document.createElement('canvas'); cnv.width=80; cnv.height=80;
-      const m=MonsterArt.get(leg.dexKey,80); if(m) cnv.getContext('2d').drawImage(m,0,0);
+      const px=leg.key==='nainvlys'?176:80, cnv=document.createElement('canvas'); cnv.width=px; cnv.height=px;
+      const m=MonsterArt.get(leg.dexKey,px,px>80?'front':''); if(m) cnv.getContext('2d').drawImage(m,0,0);
       scene.textures.addCanvas('npc_legendary_'+leg.key, cnv);
     });
     npcSprites=[];
@@ -3941,7 +3991,7 @@ function addFlame(x,y,scale,tint){ // flamme animée + halo ; tint : flamme colo
 // Grottes : relief au pied des parois, veines lumineuses, stalagmites et lueur du jour à la sortie.
 function dressCave(grid,cols,rows){
   const i=['caveA','caveB','caveC'].indexOf(state.currentMap); if(i<0) return;
-  const V=[['#8a7aff','#4a3aa0'],['#c050ff','#5a1f86'],['#ff9ad8','#8a3a6e']][i], solid=(x,y)=>!grid[y]||grid[y][x]===undefined||grid[y][x]===1;
+  const V=[['#8a7aff','#4a3aa0'],['#c050ff','#5a1f86'],['#c0a8ff','#4a3cb4']][i], solid=(x,y)=>!grid[y]||grid[y][x]===undefined||grid[y][x]===1;
   canvasTexture('cave_art'+i,cols*64,rows*64,c=>{ c.scale(4,4); let sd=11+i*7; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const X=x*16,Y=y*16;
       if(grid[y][x]===1){
@@ -3976,7 +4026,7 @@ function spawnRoomFx(grid,cols,rows){
       mote({x:{min:px-3,max:px+3},y:{min:py-1,max:py+1},lifespan:900,frequency:120,speedY:{min:-22,max:-10},tint:[0xffe08a,0xff8a3a,0xff5a2a]}); }
     const m=state.currentMap;
     if(m==='spaceRoom') mote({frequency:60,lifespan:1700,speedX:0,speedY:0,tint:[0xffffff,0xb8c8ff,0xffe0a0]});
-    else if(m==='caveA') mote({tint:0xa8c8ff}); else if(m==='caveB') mote({tint:0xb05ae8}); else if(m==='caveC') mote({tint:0xffb8e0});
+    else if(m==='caveA') mote({tint:0xa8c8ff}); else if(m==='caveB') mote({tint:0xb05ae8}); else if(m==='caveC') mote({frequency:80,tint:[0xffffff,0xb8a0ff,0x8ac0ff,0xffb8f0]});
     else if(m==='mafiaRoom') mote({tint:0xe04a5a,frequency:240}); else if(m==='leagueRoom') mote({tint:0xffd86a});
     else if(m==='gymInterior'){ const col=TYPE_COLORS[ZONE_GYM_TYPE[state.currentGymIndex||0]]||'#ffffff'; mote({tint:parseInt(col.slice(1),16)}); }
     else if(m==='iceRoom') mote({tint:0xffffff,frequency:260,speedY:{min:3,max:8}});
@@ -4073,7 +4123,7 @@ function spawnCaveCrystals(caveIdx){
         scene.textures.addCanvas(k, cnv);
       }
       caveCrystalSprites.push(scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, k).setScale(ART_SCALE).setDepth(2));
-      const glow = scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, glowTexture()).setTint([0xa888e8,0x9a4ae0,0xffb8e0][caveIdx]).setScale(0.36).setAlpha(0.2).setBlendMode('ADD').setDepth(2.1);
+      const glow = scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, glowTexture()).setTint([0xa888e8,0x9a4ae0,0xa8a0ff][caveIdx]).setScale(0.36).setAlpha(0.2).setBlendMode('ADD').setDepth(2.1);
       scene.tweens.add({targets:glow, alpha:0.55, duration:1100+i*170, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
       caveCrystalSprites.push(glow);
     });
@@ -4160,10 +4210,14 @@ function spawnLegendaryAura(key){
     const spot = LEGENDARY_SPOTS[state.currentMap] || LEGENDARY_SPOTS.caveA;
     const px=spot.x*TILE+TILE/2, py=spot.y*TILE+TILE;
     if(key && scene.textures.exists('npc_legendary_'+key)){
-      const spr = scene.add.image(px, py, 'npc_legendary_'+key).setOrigin(0.5,0.94).setScale(0.5).setDepth(2);
+      const dream=key==='nainvlys', spr = scene.add.image(px, py, 'npc_legendary_'+key).setOrigin(0.5,0.94).setScale(dream?0.245:0.5).setDepth(2);
       legendaryAuraObjs.push(spr);
+      if(dream){ // Niavlys : il respire doucement, dans un halo de rêve et une pluie d'étoiles
+        scene.tweens.add({targets:spr, scaleY:0.253, duration:1700, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
+        [[0,-22,1.9,0x6a5cff,.28,.5,1900],[10,-34,1.1,0xd890ff,.12,.38,1300]].forEach(([dx,dy,s,tint,a,b,ms])=>{ const h=scene.add.image(px+dx,py+dy,glowTexture()).setTint(tint).setScale(s).setAlpha(a).setBlendMode('ADD').setDepth(1.2); legendaryAuraObjs.push(h); scene.tweens.add({targets:h,alpha:b,duration:ms,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); });
+        if(scene.textures.exists('particle_dot')) legendaryAuraObjs.push(scene.add.particles(px,py-24,'particle_dot',{x:{min:-34,max:34},y:{min:-22,max:22},speedY:{min:-7,max:3},speedX:{min:-5,max:5},lifespan:1900,frequency:70,scale:{start:.7,end:0},alpha:{start:1,end:0},tint:[0xffffff,0xb8a0ff,0x7ab8ff,0xffb8f0]}).setDepth(3)); }
     }
-    const glow = scene.add.ellipse(px, py-2, 18, 9, 0xe0c83a, 0.35).setDepth(1);
+    const glow = scene.add.ellipse(px, py-2, 18, 9, key==='nainvlys'?0x9a8aff:0xe0c83a, 0.35).setDepth(1);
     scene.tweens.add({targets:glow, alpha:0.15, scaleX:1.3, scaleY:1.3, duration:900, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
     legendaryAuraObjs.push(glow);
     if(scene.textures.exists('particle_dot')){
@@ -5306,6 +5360,8 @@ const AudioEngine = (function(){
     legend:S(37,'har',130,['gallop','thrash'],['metal','drive'],[1,6,4,5],"8---c-a-8-7-8-a- a---d-c-a-8-6-8- b---8-6-4-6-8-b- 9-b-9-7-5---7---",[1,5,6,4],"c-a-8-a-c-a-8-5- b-9-7-9-b-9-7-5- d-c-a-c-d-a-8-6- b---a---8---6---"),
     // --- Mat, le Maître des Glaces : métal industriel, joué par playIce ---
     ice:{key:43,bpm:142,heavy:1},
+    // --- Niavlys : valse onirique en 6/8, jouée par playDream ---
+    dream:{key:50,bpm:140,dream:1},
     // --- lieux particuliers ---
     mafia:S(40,'min',100,['funk','stomp'],['stomp','rock'],[1,1,4,1],"1-3-4-3-1---x--- 1-3-5-4-3-1-x-1- 4-6-8-6-4---3--- 5-4-3-1-x---1---",[6,5,1,1],"8---6---3---6--- 7---5---2---5--- 1-3-5-8-7-5-4-3- 1-------5-4-3---"),
     space:S(42,'min',106,['pulse','half'],['disco','rock'],[6,4,1,7],"8-a-d-a-8---a--- b-8-6-8-b---d--- c-a-8-5-8---a--- 9-b-e-b-9---7---",[1,7,6,7],"c---8---a---9-8- b---7---9---b--- a---6---8---a-c- b---9---7-------",{bell:1}),
@@ -5377,7 +5433,38 @@ const AudioEngine = (function(){
     if(sec===4&&i%8===0) tone(b,b.lead,hz(key+24+ICE.choir[q][i&&ICE.choir[q].length>1?1:0][2]),t,sx*7,'sawtooth',.26,{vib:1,sus:.8,dec:.4});
   }
 
+  // --- le thème de Niavlys : piano en arpèges, voix irréelle, cordes, clochettes, sur une batterie qui avance ---
+  // 32 mesures de 12 croches ; mélodie : [croche, durée, note midi]
+  const DR={
+    A:[[50,57,62,65,69,76],[46,53,58,62,65,69],[41,53,57,60,65,72],[48,55,60,64,67,74],[43,55,58,62,65,70],[50,57,62,65,69,74],[51,55,58,63,67,74],[45,57,61,64,67,73]],
+    B:[[46,53,58,62,65,74],[48,55,60,64,67,76],[45,52,57,60,64,72],[50,57,62,65,69,77],[46,58,62,65,69,74],[48,55,60,64,70,76],[50,57,62,66,69,78],[45,57,61,64,69,73]],
+    mA:[[[0,6,69],[6,3,74],[9,3,76]],[[0,9,77],[9,3,76]],[[0,6,72],[6,3,69],[9,3,72]],[[0,9,67],[9,3,69]],[[0,6,70],[6,3,74],[9,3,70]],[[0,6,69],[6,6,65]],[[0,6,67],[6,3,70],[9,3,75]],[[0,6,73],[6,3,76],[9,3,73]]],
+    mB:[[[0,6,77],[6,3,74],[9,3,77]],[[0,6,79],[6,3,76],[9,3,79]],[[0,6,81],[6,6,76]],[[0,9,77],[9,3,76]],[[0,3,74],[3,3,77],[6,6,82]],[[0,6,79],[6,3,84],[9,3,82]],[[0,12,81]],[[0,6,76],[6,3,73],[9,3,76]]],
+    arp:[0,2,3,4,5,4,3,4,5,4,3,2], bell:[0,-1,2,-1,1,-1,2,0,-1,1,-1,2] };
+  function dreamBus(b){ if(b.dr) return b.dr; const ac=b.ac, f=(t,q,Q,db)=>{ const n=ac.createBiquadFilter(); n.type=t; n.frequency.value=q; if(Q) n.Q.value=Q; if(db) n.gain.value=db; return n; }, g=v=>{ const n=ac.createGain(); n.gain.value=v; return n; };
+    const len=ac.sampleRate*2.4|0, ir=ac.createBuffer(2,len,ac.sampleRate); for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); } const rev=ac.createConvolver(); rev.buffer=ir; const wet=g(.5); rev.connect(wet); wet.connect(b.out);
+    const strip=(vol,send,pan,...fx)=>{ const o=g(vol), s=g(send); let last=o; if(pan&&ac.createStereoPanner){ last=ac.createStereoPanner(); last.pan.value=pan; o.connect(last); } last.connect(b.out); last.connect(s); s.connect(rev); const ch=[...fx,o]; for(let i=1;i<ch.length;i++) ch[i-1].connect(ch[i]); return ch[0]; };
+    return b.dr={piano:strip(.62,.35,-.2,f('lowpass',4200)),voice:strip(.25,1.1,0,f('peaking',850,1.4,8),f('peaking',1250,2,5),f('lowpass',3400)),str:strip(.36,.6,.25,f('lowpass',2300,.6),f('highpass',180)),bell:strip(.34,.9,.4,f('highpass',600))}; }
+  function playDream(b,song,n,t){
+    const D=dreamBus(b), sx=15/song.bpm, bar=Math.floor(n/12)%32, i=n%12, sec=Math.floor(bar/8), q=bar%8, ref=sec===2, C=(ref?DR.B:DR.A)[q], calm=sec===3&&q<4, build=sec===3&&q>=6;
+    // piano : arpège continu, avec un accent tous les trois temps
+    const note=C[DR.arp[i]], v=i%3===0?.5:.32; [[0,'triangle',1],[12,'sine',.35]].forEach(([o,w,k])=>tone(b,D.piano,hz(note+o),t,sx*2.6,w,v*k,{sus:.18,dec:.14}));
+    if(i===0||i===6) tone(b,D.piano,hz(C[0]),t,sx*5,'triangle',.5,{sus:.3,dec:.4});
+    // cordes : nappe large, en aller-retour rythmé dans le refrain
+    if(i===0) [C[1],C[2],C[3],C[4]].forEach((m,j)=>[-7,7].forEach(det=>tone(b,D.str,hz(m),t,sx*11.6,'sawtooth',.16,{det:det+j,sus:.95,dec:.5}))); if((ref||build)&&(i%3!==1)) [C[2]+12,C[3]+12].forEach(m=>tone(b,D.str,hz(m),t,sx*.8,'sawtooth',.3,{sus:.35,dec:.05}));
+    // voix irréelle
+    if(!calm) (ref?DR.mB:DR.mA)[q].forEach(([at,l,m])=>{ if(at!==i) return; const L=l*sx; [[0,'triangle',.62,0],[0,'sawtooth',.10,6],[0,'sawtooth',.10,-6]].forEach(([o,w,k,det])=>tone(b,D.voice,hz(m+o),t,L,w,k,{det,vib:1,sus:.9,dec:.4})); if(ref) tone(b,D.voice,hz(m-12),t,L,'triangle',.3,{vib:1,sus:.9,dec:.4}); });
+    // clochettes féeriques
+    const k=DR.bell[i]; if(k>=0&&(sec!==0||q%2===1)) [[24,'sine',.5],[36,'sine',.16]].forEach(([o,w,vv])=>tone(b,D.bell,hz(C[3+k]+o),t,sx*2,w,vv,{sus:.1,dec:.16}));
+    // basse et batterie : présentes dès la première mesure
+    if([0,3,6,8,9].includes(i)&&!(calm&&i%6)) tone(b,b.bass,hz(C[0]-12+(i===8?12:0)),t,sx*(i===8?.9:2.4),'sawtooth',.5,{sus:.5,dec:.12});
+    if(i===0&&(q===0||ref&&q===4)) crash(b,t);
+    if(calm){ if(i===0) kick(b,t); if(i%3===2) hat(b,t); return; }
+    if(q===7&&i>=6){ [tom,tom,tom,tom,snare,snare][i-6](b,t,i<10?[190,160,130,105][i-6]:.7); if(i===6||i===9) kick(b,t); return; }
+    if([0,4,9].includes(i)||(ref&&i===3)) kick(b,t); if(i===6) snare(b,t,.85); if(i===11||i===2) snare(b,t,.14); if(build&&i%3===0) tom(b,t,130+i*6); hat(b,t,i===9&&ref); }
+
   function playStep(b,name,n,t,transpose){ // une double croche
+    if(SONGS[name].dream) return playDream(b,SONGS[name],n,t);
     if(SONGS[name].heavy) return playIce(b,SONGS[name],n,t);
     const song=SONGS[name], sx=15/song.bpm, bar=Math.floor(n/16)%24, i=n%16, sec=FORM[Math.floor(bar/4)], q=bar%4, isB=sec==='B', key=song.key+(transpose||0);
     const root=key+semi(song,(isB?song.cb:song.ca)[q]-1), low=root-key>7?root-12:root;
@@ -5411,7 +5498,7 @@ const AudioEngine = (function(){
     timer=setTimeout(tick,90);
   }
   const AMB={caveA:'caveA',caveB:'caveB',caveC:'caveC',gymInterior:'gym',leagueRoom:'league',spaceRoom:'space',mafiaRoom:'mafia',iceRoom:'calm',fisherRoom:'calm',centerRoom:'calm'};
-  function songFor(name,situation){ if(name==='battle') return {ice:'ice',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
+  function songFor(name,situation){ if(name==='battle') return {ice:'ice',dream:'dream',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
   const ZONE_SEMITONES=[0,2,-2,3,-3,1,-1,4];
   let lastArgs=[];
   function playTrack(name,situation,zoneIndex){
@@ -5788,7 +5875,8 @@ function renderTestScreen(){
   add('2. Où veux-tu aller ?',ZONE_NAMES.slice(0,8).map((n,i)=>[(i+1)+'. '+n+' (niv. '+ZONE_LEVELS[i][0]+'-'+ZONE_LEVELS[i][1]+')',()=>testJump(i)]));
   add('Combats importants',[...GYM_LEADERS.map((g,i)=>['Arène '+(i+1)+' · '+g.gymType,()=>testJump(i,()=>startTrainerBattle(g))]),
     ['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],
-    ...['caveA','caveB','caveC'].map((c,i)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(i===1?4:3,()=>startLegendaryBattle(LEGENDARIES[CAVE_LEGENDARY_KEY[c]]))]),
+    ...['caveA','caveB','caveC'].map((c,i)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(3,()=>{ enterCave(c,...[[CAVE_A_X,CAVE_A_Y],[CAVE_B_X,CAVE_B_Y],[CAVE_C_X,CAVE_C_Y]][i]);
+      const go=n=>setTimeout(()=>{ if(state.currentMap!==c||fading){ if(n<40) go(n+1); return; } const L=LEGENDARY_SPOTS[c], y=[1,2,3].map(k=>L.y+k).find(y=>!isSolid(L.x,y)); if(y&&!state.moving){ state.player={x:L.x,y}; positionInstant(L.x,y); setTimeout(()=>{ if(state.currentMap===c&&state.player.x===L.x&&state.player.y===y&&!state.battle&&!fading&&!state.moving) approachLegendary(CAVE_LEGENDARY_KEY[c]); },1800); } },100); go(0); })]), // directement devant le dragon
     ['Malvoro (Team Mafia)',()=>testJump(8,()=>{ state.malvoroDefeated=false; syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8); })],['Cercle des Quatre',()=>testJump(8,()=>enterLeagueRoom(0,ELITE_ENTRANCE_X,8))],['Rival final',()=>testJump(8,()=>{ state.caveReturn={x:ELITE_ENTRANCE_X,y:8}; enterSpaceRoom(); })]]);
   if(inGame) add('Outils',[['☀️ Mettre le jour',()=>{ state.dayNightStartTime=Date.now(); box.classList.add('hidden'); }],['🌙 Mettre la nuit',()=>{ state.dayNightStartTime=Date.now()-DAYNIGHT_CYCLE_MS*.42; box.classList.add('hidden'); }],['❤️ Soigner l’équipe',()=>{ healParty(); box.classList.add('hidden'); }],['🐾 Combat sauvage',()=>{ box.classList.add('hidden'); startWildBattle(state.player.x); }]]);
 }
@@ -5868,7 +5956,7 @@ function openBattleUI(){
   const bs = document.getElementById('battleScreen');
   bs.classList.remove('hidden');
   const tr = state.battle && state.battle.trainer;
-  const situation = tr ? (tr.isIceMaster?"ice":tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss)?"intense":"trainer") : (state.battle.kind==="legendary"?"legend":"wild");
+  const situation = tr ? (tr.isIceMaster?"ice":tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss)?"intense":"trainer") : (state.battle.kind==="legendary"?(state.battle.key==="nainvlys"?"dream":"legend"):"wild");
   const zoneIndex = state.currentMap==="world" ? zoneIndexForX(state.player.x) : undefined;
   AudioEngine.playTrack('battle', situation, zoneIndex);
   const b = state.battle, p = activeCreature();
