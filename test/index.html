@@ -246,6 +246,7 @@
   .plate{transition:border-color .3s, transform .38s cubic-bezier(.2,.9,.3,1.2), opacity .25s;} #battleStage.intro .plate{opacity:0;} #battleStage.intro #playerCard{transform:translateX(60%);} #battleStage.intro #foeCard{transform:translateX(-60%);}
   .hint{font-size:9px; font-weight:800; padding:1px 4px; border-radius:2px; background:rgba(6,10,28,.55);} .hint.up{color:#8dffa8;} .hint.down{color:#ffb08a;} .hint.no{color:#c0c6dc;} .pp.few{color:#ff9a8a;}
   #battleActions .mv{transition:filter .12s, transform .08s;} @media(hover:hover){ #battleActions .mv:hover:not(:disabled){filter:brightness(1.22);} #battleActions .act:hover{filter:brightness(1.08);} }
+  #msgScreen.fiche{display:block;} #msgScreen.fiche.hidden{display:none;} #msgScreen.fiche #msgPortrait{float:left; margin:0 10px 6px 0;} #msgScreen.fiche #msgText{font-size:12.5px !important; line-height:1.3;} #msgScreen.fiche #msgButtons{clear:both; padding-top:6px;}
   @media(min-width:560px) and (min-height:720px){ .plate{padding-top:8px; padding-bottom:9px;} .plate .pl-top{font-size:16px;} .plate .pl-lv{font-size:13px;} .plate .pl-bot{font-size:12px;} .hpb{height:11px;} .xpb{height:4px;} .chip{font-size:10px; line-height:14px;} #battleScreen #log{font-size:15px; min-height:68px;} #battleActions .mv{font-size:16px; min-height:54px;} #battleActions .mv small{font-size:12px;} .hint{font-size:11px;} #battleActions .act{font-size:14px;} #msgScreen #msgText{font-size:16px !important;} }
   #evoScreen{background:radial-gradient(circle at 50% 42%,#3a4690,#12162f 70%); color:#f4f6ff;} #evoHeadline{color:#ffd86a !important;} #evoStage{height:150px !important;}
 </style>
@@ -885,10 +886,10 @@ function promptMoveReplace(pending){
    niveau 20, on ne peut en capturer qu'un seul des trois)
    ============================================================ */
 const LEGENDARIES = {
-  rellek: {key:"rellek", name:"Rellek", sprite:"🐉", types:["Dragon","Psy"], baseHp:196, atk:63, level:50,
+  rellek: {key:"rellek", name:"Rellec", sprite:"🐉", types:["Dragon","Psy"], baseHp:196, atk:63, level:50,
     moves:[{name:"Griffe Draconique",pow:30,type:"Dragon"},{name:"Impact Mental",pow:28,type:"Psy"},
       {name:"Dernier Acte",pow:58,type:"Psy",maxPp:8,pp:8,scalesWithFoeVariety:true}],
-    lore:"Rellek, l'esprit du trio. Un dragon aux écailles cristallines dont le regard perce l'esprit des autres aussi facilement que leurs intentions. On raconte qu'il devine toujours ce que chacun s'apprête à faire, plusieurs coups à l'avance — et qu'il n'hésite jamais à orchestrer les événements en coulisses lorsqu'il juge que c'est nécessaire."},
+    lore:"Rellec, l'esprit du trio. Un dragon aux écailles bleu nuit, enveloppé de pellicules de film, dont le regard perce l'esprit des autres aussi facilement que leurs intentions. On raconte qu'il devine toujours ce que chacun s'apprête à faire, plusieurs coups à l'avance — et qu'il n'hésite jamais à orchestrer les événements en coulisses lorsqu'il juge que c'est nécessaire."},
   norac: {key:"norac", name:"Norac", sprite:"🐲", types:["Dragon","Ténèbres"], baseHp:198, atk:61, level:50,
     moves:[{name:"Griffe Ombreuse",pow:30,type:"Ténèbres"},{name:"Queue Draconique",pow:28,type:"Dragon"},
       {name:"Lame du Serment",pow:62,type:"Ténèbres",maxPp:8,pp:8}],
@@ -898,6 +899,34 @@ const LEGENDARIES = {
       {name:"Rêve d'Étoile",pow:58,type:"Fée",maxPp:10,pp:10,selfHeal:0.15}],
     lore:"Niavlys, le cœur du trio. Un dragon protecteur, dont la présence seule suffit à apaiser les esprits les plus inquiets. On raconte qu'il rassemblait jadis ses compagnons rien qu'en leur rappelant pourquoi ils se battaient — et que sa confiance envers les autres, aussi grande soit-elle, ne s'est jamais brisée."}
 };
+// Fiches de l'auteur, affichées dans le Monstrodex.
+LEGENDARIES.rellek.quote="L'ambition est une histoire. À toi d'écrire un chef-d'œuvre.";
+LEGENDARIES.norac.quote="La force véritable ne vient pas du pouvoir, mais de la maîtrise de soi et de la loyauté.";
+const LEGEND_SHEETS = {
+  rellek:{title:"Monstre Maître du Scénario", size:"4,8 m", weight:"160,0 kg",
+    text:"Rellec est un stratège hors pair qui voit le monde comme une scène et chaque être comme un acteur de son propre rôle. Il admire la beauté des arts et façonne parfois discrètement les événements pour que naisse l'œuvre qu'il imagine.\n\nSon ambition est de laisser une trace éternelle, une œuvre inoubliable qui traversera le temps et les cœurs.",
+    talent:"Mise en Scène", talentText:"Rellec crée un Champ Scénique : tant qu'il est au combat, chaque attaque a une chance de déclencher un effet spécial selon son type (brûlure, paralysie, poison, soin ou second coup). Ses propres attaques Psy sont aussi un peu plus fortes.",
+    move:"Dernier Acte", moveText:"Type Psy, 8 PP. Rellec plonge l'adversaire dans une illusion qui lui montre la conclusion prévisible du combat. Plus l'adversaire a utilisé d'attaques différentes, plus elle est puissante.",
+    legend:"On raconte que Rellec apparaît lorsqu'un artiste ou un créateur doute de son œuvre. Il lui montre une vision de son potentiel et disparaît avant même d'avoir été vu clairement.\n\nCertains disent qu'il manipule les événements, d'autres qu'il se contente d'ouvrir des portes que l'on choisit de franchir.",
+    home:"Les lieux chargés d'inspiration artistique : villes culturelles, théâtres anciens, studios abandonnés, grandes salles de concert. Il serait capable de ressentir la passion et l'ambition des humains à grande distance."},
+  norac:{title:"Monstre Serment Draconique", size:"5,2 m", weight:"210,0 kg",
+    text:"Norac incarne la loyauté et la discipline. Il suit un code d'honneur strict qu'il n'enfreint jamais, même face à un adversaire plus puissant.\n\nIl se bat pour protéger ceux en qui il croit et ne recule jamais devant l'entraînement et l'effort. Son esprit inébranlable inspire ses alliés à se dépasser.",
+    talent:"Serment Inébranlable", talentText:"Tant que ses PV sont sous la moitié, sa détermination se renforce : son Attaque augmente et plus aucun statut ne peut l'affaiblir.",
+    move:"Lame du Serment", moveText:"Type Ténèbres, 8 PP. Norac tranche l'adversaire d'un coup imprégné de ténèbres draconiques. S'il est touché par l'ennemi le même tour, son Attaque augmente jusqu'à la fin du combat (3 fois au maximum).",
+    legend:"On raconte que Norac est apparu devant des dresseurs en quête de dépassement de soi. Il les a entraînés sans relâche, ne retenant que ceux qui prouvaient leur discipline et leur cœur loyal.\n\nCeux qu'il reconnaît comme ses alliés deviendront pour lui des compagnons à vie.",
+    home:"Des lieux austères et reculés : sommets battus par les vents, forteresses en ruines, terrains d'entraînement oubliés. Il recherche des dresseurs déterminés, prêts à se dépasser pour protéger les autres."},
+  nainvlys:{title:"Monstre des Rêves Éveillés", size:"4,6 m", weight:"168,5 kg",
+    text:"Niavlys erre à travers le monde à la recherche de rêves sincères. Il ne se montre qu'à ceux dont le cœur est rempli d'espoir et de courage.\n\nIl n'impose jamais ses rêves, mais souffle une étincelle dans ceux des autres pour les aider à avancer.",
+    talent:"Rêve Éveillé", talentText:"Lorsque l'un de ses alliés est K.O., Niavlys crée un champ onirique : l'Attaque de toute l'équipe augmente pendant 3 tours.",
+    move:"Rêve d'Étoile", moveText:"Type Fée, 10 PP. Plonge le champ de bataille dans un ciel étoilé, inflige des dégâts et rend des PV au lanceur. Plus ses PV sont bas, plus l'attaque est puissante.",
+    legend:"On dit que Niavlys touche le cœur des rêveurs la nuit de pleine lune. Il observe leurs songes et grave leurs espoirs dans la lumière de ses ailes.\n\nCertains prétendent qu'il apparaît une seule fois dans une vie, pour rappeler à chacun que ses rêves méritent d'être vécus.",
+    home:"Les lieux calmes et chargés de souvenirs : forêts anciennes, lacs miroitants, sommets baignés de lune et ruines oubliées où les rêves résonnent encore."}
+};
+function showLegendSheet(key, page){
+  const g=LEGENDARIES[key], s=LEGEND_SHEETS[key], por={mon:g.dexKey, name:g.name+" · "+g.types.join("/"), emoji:g.sprite, bg:"#1a1030", sheet:true};
+  const T=[["Portrait",s.title+"\nTaille : "+s.size+" · Poids : "+s.weight+"\n\n"+s.text],["Pouvoirs","Talent : "+s.talent+"\n"+s.talentText+"\n\nAttaque signature : "+s.move+"\n"+s.moveText],["Légende","Légende\n"+s.legend],["Habitat","Habitat\n"+s.home+(g.quote?"\n\n« "+g.quote+" »":"")]], i=page||0;
+  openMsg(T[i][1], [...(i<3?[{label:"Suite : "+T[i+1][0],onClick:()=>showLegendSheet(key,i+1)}]:[]),{label:"Fermer"}], por);
+}
 
 /* ============================================================
    MONSTRODEX — une entrée par forme (chaque évolution compte à part),
@@ -1543,15 +1572,40 @@ const STATUS_BY_TYPE = { Feu:"burn", Electrique:"paralysis", Eau:"freeze", Plant
 
 const STATUS_LABEL = { poison:"Empoisonné", paralysis:"Paralysé", burn:"Brûlé", freeze:"Gelé" };
 const STATUS_ICON = { poison:"☠️", paralysis:"⚡", burn:"🔥", freeze:"❄️" };
+// Serment Inébranlable (Norac) : actif tant que ses PV sont sous la moitié — Attaque +20%, aucun statut
+function noracSteady(c){ return !!c && c.key==="norac" && c.hp>0 && c.hp<=c.maxHp*0.5; }
 function checkNoracAbility(creature, log){
-  // Serment Inébranlable (Norac) : sous 50% de PV, il se renforce durablement et devient
-  // insensible à tout nouvel effet affaiblissant (statut) — se déclenche une seule fois
-  if(creature && creature.key==="norac" && !creature.noracEmpowered && creature.hp>0 && creature.hp<=creature.maxHp*0.5){
-    creature.noracEmpowered = true;
-    creature.atk = Math.round(creature.atk*1.2);
-    if(creature.status) creature.status = null;
-    if(log) log.push(creature.name+" est mis à l'épreuve — son Serment Inébranlable se déclenche ! Son Attaque augmente durablement.");
+  const b=state.battle; if(!b || !noracSteady(creature)) return;
+  creature.status = null;
+  if(!b.oathSaid) b.oathSaid=new Set(); if(b.oathSaid.has(creature)) return;
+  b.oathSaid.add(creature);
+  if(log) log.push(creature.name+" est mis à l'épreuve — son Serment Inébranlable se déclenche ! Son Attaque augmente.");
+}
+// Lame du Serment : +10% d'Attaque (3 fois au maximum, le temps du combat) si Norac est touché le même tour
+function oathUp(b, c){
+  if(!b.oath) b.oath=new Map(); const n=b.oath.get(c)||0; if(n>=3 || c.hp<=0) return;
+  b.oath.set(c,n+1); b.log.push("L'adversité renforce "+c.name+" ! Son Attaque augmente.");
+}
+function atkMul(b, c){ return (noracSteady(c)?1.2:1)*(1+0.1*((b.oath&&b.oath.get(c))||0)); }
+const isOathBlade = m=>m.name==="Lame du Serment";
+// Rêve d'Étoile : jusqu'à +32 de puissance quand le lanceur est au plus bas
+function lowHpBonus(move, c){ return move.name==="Rêve d'Étoile" ? Math.round(32*(1-c.hp/c.maxHp)) : 0; }
+// Mise en Scène (Rellec) : tant qu'il est sur le terrain, une attaque sur quatre a un effet spécial selon son type.
+// Renvoie les dégâts supplémentaires et les PV rendus au lanceur.
+function stageEffect(b, user, target, move, dmg){
+  const none={dmg:0,heal:0}, act=activeCreature();
+  if(dmg<=0 || user.hp<=0 || target.hp<=0 || !(b.foe.key==="rellek" || (act&&act.key==="rellek")) || Math.random()>=0.25) return none;
+  const tag="Champ Scénique : ", st=STATUS_BY_TYPE[move.type];
+  if(["Feu","Electrique","Plante"].includes(move.type)){
+    if(target.status || noracSteady(target)) return none;
+    target.status=st; b.log.push(tag+target.name+" est "+STATUS_LABEL[st].toLowerCase()+" !"); return none;
   }
+  if(["Eau","Glace","Fée"].includes(move.type)){
+    const heal=Math.min(user.maxHp-user.hp, Math.round(user.maxHp*0.08)); if(heal<=0) return none;
+    user.hp+=heal; b.log.push(tag+user.name+" récupère "+heal+" PV !"); return {dmg:0,heal};
+  }
+  const extra=Math.max(1,Math.round(dmg*0.15)); target.hp=Math.max(0,target.hp-extra);
+  b.log.push(tag+"l'attaque se rejoue ! (-"+extra+" PV)"); checkNoracAbility(target,b.log); return {dmg:extra,heal:0};
 }
 function triggerNiavlysReviveBoost(){
   // Rêve Éveillé (Niavlys) : quand un monstre de l'équipe tombe K.O., toute l'équipe
@@ -1563,7 +1617,7 @@ function triggerNiavlysReviveBoost(){
   }
 }
 function applyStatusChance(move, target, log){
-  if(target.status || target.hp<=0 || target.noracEmpowered) return; // un seul statut à la fois
+  if(target.status || target.hp<=0 || noracSteady(target)) return; // un seul statut à la fois
   const statusType = STATUS_BY_TYPE[move.type];
   const chance = move.statusChance>0 ? move.statusChance : 0;
   if(statusType && chance>0 && Math.random()<chance){
@@ -1703,6 +1757,17 @@ function drawThornFormation(c,px,py){
   });
   c.fillStyle="#5a3a7a"; // lueur violette sombre au centre, façon énergie ténébreuse
   c.beginPath(); c.arc(px+8,py+10,2.2,0,Math.PI*2); c.fill();
+}
+function drawFilmReel(c,px,py,variant){ // théâtre de Rellec : bobine de film dorée, ou chandelier de scène
+  c.fillStyle="rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(px+8,py+14.6,6,1.6,0,0,7); c.fill();
+  if(variant){ c.fillStyle="#916a2c"; c.fillRect(px+7.3,py+5,1.4,9.4); c.fillRect(px+4.6,py+13.4,6.8,1.3); c.fillStyle="#d8a850"; c.fillRect(px+2.6,py+6.4,10.8,1.1); [3.2,8,12.8].forEach((x,k)=>{ const y=k===1?3.6:5; c.fillStyle="#f4ecd8"; c.fillRect(px+x-.8,py+y,1.6,2.2); c.fillStyle="#a060ff"; c.beginPath(); c.ellipse(px+x,py+y-1.5,1,1.7,0,0,7); c.fill(); c.fillStyle="#fff0ff"; c.beginPath(); c.ellipse(px+x,py+y-1,.5,.9,0,0,7); c.fill(); }); return; }
+  c.fillStyle="#17123a"; c.beginPath(); c.moveTo(px+8,py+12.4); c.quadraticCurveTo(px+13,py+15.6,px+15.6,py+12.6); c.lineTo(px+15.6,py+14.6); c.quadraticCurveTo(px+12,py+16,px+7,py+14.6); c.fill(); [[6.6,"#7a5622"],[6,"#d8a850"],[5,"#2a2466"]].forEach(([r,k])=>{ c.fillStyle=k; c.beginPath(); c.arc(px+7.4,py+7.6,r,0,7); c.fill(); });
+  for(let k=0;k<5;k++){ c.fillStyle="#d8a850"; c.save(); c.translate(px+7.4,py+7.6); c.rotate(k*Math.PI*2/5-.4); c.fillRect(0,-.6,5.4,1.2); c.restore(); } c.fillStyle="#ffe4b0"; c.beginPath(); c.arc(px+7.4,py+7.6,1.7,0,7); c.fill(); c.fillStyle="#8a4cf0"; c.beginPath(); c.arc(px+7.4,py+7.6,.8,0,7); c.fill();
+}
+function drawOathRelic(c,px,py,variant){ // forteresse de Norac : épée plantée, ou bannière déchirée
+  c.fillStyle="rgba(0,0,0,.4)"; c.beginPath(); c.ellipse(px+8,py+14.6,6,1.6,0,0,7); c.fill();
+  if(variant){ c.fillStyle="#17121f"; c.fillRect(px+3,py+.6,1.3,14); c.fillRect(px+2.4,py+1.6,11,1); c.fillStyle="#6a1c3a"; c.beginPath(); c.moveTo(px+4.6,py+2.6); c.lineTo(px+13,py+2.6); c.lineTo(px+12.4,py+11); c.lineTo(px+10.6,py+9.4); c.lineTo(px+9,py+13); c.lineTo(px+7.2,py+10); c.lineTo(px+5,py+11.6); c.fill(); c.fillStyle="#b98f55"; c.fillRect(px+4.6,py+2.6,8.4,.8); c.beginPath(); c.moveTo(px+8.8,py+4.4); c.lineTo(px+10.6,py+6.6); c.lineTo(px+8.8,py+9); c.lineTo(px+7,py+6.6); c.fill(); return; }
+  c.fillStyle="#3a3148"; c.beginPath(); c.moveTo(px+2.6,py+14.6); c.lineTo(px+5,py+11); c.lineTo(px+11,py+11.4); c.lineTo(px+13.6,py+14.6); c.fill(); c.fillStyle="#b8a8d8"; c.fillRect(px+7,py+4.4,2,8); c.fillStyle="#6a5a90"; c.fillRect(px+8,py+4.4,1,8); c.fillStyle="#b98f55"; c.fillRect(px+4.2,py+3.6,7.6,1.4); c.fillRect(px+7.3,py+.8,1.4,3); c.fillStyle="#8a4cf0"; c.beginPath(); c.arc(px+8,py+4.2,1,0,7); c.fill();
 }
 function drawFlowerCluster(c,px,py,variant){
   // fleurs de lune du chemin final de Niavlys (Fée) — 2 teintes en alternance, sans fond pour laisser voir le halo
@@ -2384,16 +2449,21 @@ function drawTileDesign(c,t,px,py){
   if(t>=CAVE_FLOOR_BASE && t<CAVE_FLOOR_BASE+9){
     // sol thématisé des 3 grottes légendaires — une palette et un décor par type
     const rel=t-CAVE_FLOOR_BASE, caveIdx=Math.floor(rel/3), variant=rel%3;
-    const FLOORS = ["#241a3a","#191420","#262350"]; // Psy (violet mystique), Ténèbres (sombre), Fée (rose doux)
-    const ACCENTS = ["#6a4ac0","#4a3a5a","#e8a8d0"];
-    const ICONS = ["🔮","🌑","🌸"];
+    const FLOORS = ["#222452","#2a2234","#262350"]; // Rellec, Norac, Niavlys
     c.fillStyle=FLOORS[caveIdx]; c.fillRect(px,py,TILE,TILE);
     if(caveIdx===2){ // grotte de Niavlys : un sol de nuit, semé d'étoiles et de fleurs de lune
       const st=(x,y,r,col)=>{ c.fillStyle=col; c.beginPath(); for(let k=0;k<8;k++){ const R=k%2?r*.28:r, q=k*Math.PI/4; c.lineTo(px+x+Math.cos(q)*R,py+y+Math.sin(q)*R); } c.fill(); };
       if(variant===1){ st(4.5,10,2.2,"#cfc4ff"); st(11,5,1.5,"#8ac8ff"); } else if(variant===2){ drawMoonFlower(c,px,py,"#8f86f0","#c8c0ff"); }
       return; }
-    if(variant===1){ c.fillStyle=ACCENTS[caveIdx]; c.fillRect(px+3,py+9,3,2); c.fillRect(px+9,py+4,3,2); }
-    else if(variant===2){ c.font="9px monospace"; c.fillText(ICONS[caveIdx],px+2,py+12); }
+    if(caveIdx===0){ // le théâtre oublié de Rellec : dalles de scène, notes de musique et bouts de pellicule
+      c.fillStyle="rgba(150,150,240,.10)"; c.fillRect(px,py,16,.6); c.fillRect(px,py,.6,16);
+      if(variant===1){ c.fillStyle="#d8a850"; c.beginPath(); c.ellipse(px+5.4,py+11.6,1.7,1.2,-.3,0,7); c.ellipse(px+10.6,py+10.4,1.7,1.2,-.3,0,7); c.fill(); c.fillRect(px+6.4,py+4.6,.8,7); c.fillRect(px+11.6,py+3.4,.8,7); c.beginPath(); c.moveTo(px+6.4,py+4.4); c.lineTo(px+12.4,py+3); c.lineTo(px+12.4,py+4.8); c.lineTo(px+6.4,py+6.2); c.fill(); }
+      else if(variant===2){ c.save(); c.translate(px+8,py+8); c.rotate(-.35); c.fillStyle="#12102c"; c.fillRect(-7,-3.4,14,6.8); for(let k=0;k<3;k++){ c.fillStyle=k%2?"#b67af2":"#e2a8f0"; c.fillRect(-6+k*4.2,-1.8,3.4,3.6); } c.fillStyle="#ffe4b0"; for(let k=0;k<6;k++){ c.fillRect(-6.2+k*2.2,-3,.9,.7); c.fillRect(-6.2+k*2.2,2.3,.9,.7); } c.restore(); }
+      return; }
+    // la forteresse en ruine de Norac : pierre fendue et braises violettes
+    c.fillStyle="rgba(190,160,210,.08)"; c.fillRect(px,py+15.4,16,.6); c.fillRect(px+7,py+8,.6,8); c.fillRect(px,py+7.6,16,.6); c.fillRect(px+13,py,.6,8);
+    if(variant===1){ c.strokeStyle="#0f0b16"; c.lineWidth=1.1; c.beginPath(); c.moveTo(px+2,py+4); c.lineTo(px+6,py+7); c.lineTo(px+7,py+11); c.lineTo(px+12,py+13); c.stroke(); c.strokeStyle="#7a3ad0"; c.lineWidth=.45; c.stroke(); }
+    else if(variant===2){ [[8,13,3.4,8,"#5a22d0"],[8,13,2,5,"#a060ff"],[8,13,.9,2.6,"#ecd4ff"]].forEach(([x,y,w,h,k])=>{ c.fillStyle=k; c.beginPath(); c.moveTo(px+x-w,py+y); c.quadraticCurveTo(px+x-w,py+y-h*.5,px+x+.4,py+y-h); c.quadraticCurveTo(px+x+w*1.2,py+y-h*.4,px+x+w,py+y); c.fill(); }); }
     return;
   }
   if(t===GRASS_BASE){
@@ -2689,7 +2759,7 @@ function themeForX(x){
 const ART_OVER_GROUND = new Set([0,3,6,7,13,14,21,GRASS_BASE,WATER_TILE,LAB_TILE,DUEL_BUILDING_TILE,FISHERMAN_HOUSE_TILE,FISHERMAN_ROOF_TILE,FISHERMAN_WALL_TILE,
   SHOP_ROOF_TILE,SHOP_WALL_TILE,CENTER_ROOF_TILE,CENTER_WALL_TILE,LAB_ROOF_TILE,LAB_WALL_TILE,GYM_ROOF_TILE,GYM_WALL_TILE,IGLOO_TILE,SPECIAL_IGLOO_TILE,...DECOR_BUILDING_TILES]);
 function displayGridFor(grid){
-  if(grid===CAVE_C) return grid.map(row=>row.map(v=>v===CAVE_CRYSTAL_TILE?CAVE_FLOOR_BASE+6:v)); // le sol de la grotte passe sous les fleurs de lune
+  const cav=[CAVE_A,CAVE_B,CAVE_C].indexOf(grid); if(cav>=0) return grid.map(row=>row.map(v=>v===CAVE_CRYSTAL_TILE?CAVE_FLOOR_BASE+cav*3:v)); // le sol de la grotte passe sous son décor
   if(grid!==WORLD) return grid;
   return grid.map(row=>row.map((v,x)=>{
     if(v!==1 && !ART_OVER_GROUND.has(v)) return v;
@@ -2898,8 +2968,59 @@ const MonsterArt = (()=>{
       P(W,L(47,53,9,42,43,7,41,33,5.8,37,24,5.2)); horns(); P(W,E(34.4,19,7.8,6.8)); P(W,Q(34,13.2,25,14.6,18,21.6,17,25.4,21,26.8,28,27.4,36,25)); P(W2,Q(35,25,27,25.6,20,26.2,23,28.8,31,28.4,35,25),{soft:1}); line('#4a4478',.45,18.4,25.4,23,25.4,27.4,24.2); P('#3a6af0',Q(25,18.4,28.6,16.8,29.6,17.6,28,20.4,25,18.4),{flat:1}); line('#2a2460',.65,24.4,18.6,29.8,16.4); P(GO,Q(33,13,28,14.6,24.6,18,29,17,34,16),{soft:1});
       mane(.92); [[45,40,.95,.7],[45,32,.9,.75],[42,24,.95,.7]].forEach(([x,y,a,s],i)=>feather(x,y,a,s,i%2?V:N)); wing(false); [[52,54,.95,.66],[56,51,.7,.76],[50,48,.45,.6]].forEach(([x,y,a,s])=>feather(x,y,a,s,W)); }
   }
+  // Rellec (maître du scénario) et Norac (serment draconique), d'après les fiches de l'auteur.
+  // Rellec : écailles bleu nuit, ventre d'argent, or, gemme violette, pellicules de film dans l'aile et autour de la queue.
+  // Norac : carrure lourde, écailles noires, armure de bronze, ailes déchirées et flammes violettes.
+  function drawTwin(p,back,kind){
+    const nor=kind==='norac', q=nor?1.13:1, B=nor?'#4b4660':'#2b3682', BF=nor?'#332e44':'#1e2660', BE=nor?'#77708e':'#d5d0e6', BD=nor?'#565070':'#a9a3c8', GO=nor?'#b98f55':'#d8a850', GD=nor?'#7c5a34':'#916a2c', V='#8a4cf0', VL='#c79aff', N=nor?'#2f2470':'#28308c', EY=nor?'#e24cff':'#b05cff';
+    let ws=1; // l'aile est un peu resserrée, pour que ses flammes tiennent dans l'image
+    const fl=f=>back||ws!==1?(c=>{ if(back){ c.translate(100,0); c.scale(-1,1); } if(ws!==1){ c.translate(56,51); c.scale(ws,ws); c.translate(-56,-51); } f(c); }):f, P=(col,f,o)=>p.part(col,fl(f),o);
+    const line=(col,w,...a0)=>{ const a=[]; for(let i=0;i<a0.length;i+=2) a.push(a0[i],a0[i+1],w); P(col,L(...a),{flat:1}); };
+    const star=(x,y,r,col)=>P(col||'#ffffff',G(x,y-r,x+r*.3,y-r*.3,x+r,y,x+r*.3,y+r*.3,x,y+r,x-r*.3,y+r*.3,x-r,y,x-r*.3,y-r*.3),{flat:1});
+    const spike=(x,y,a,s,col,o)=>P(col,at(x,y,a,s,Q(-3,2,-4.4,-8,0,-19,4.6,-8,3,2)),o);
+    const flame=(x,y,a,s)=>{ P('#5b25c4',at(x,y,a,s,Q(-4.6,3,-9,-5,-5,-12,-2,-17,-6,-23,2,-18,1,-11,4,-16,2,-31,11,-21,8,-11,10,-14,12,-18,13,-8,4.6,3)),{flat:1}); P('#9a55f5',at(x,y,a,s,Q(-2.6,2,-5,-4,-2,-10,0,-13,-.6,-16,4,-11,3,-9,5,-14,5.4,-21,8.4,-11,3,2)),{flat:1}); P('#e2c0ff',at(x,y,a,s,Q(-1,1,-2,-4,1,-9,4,-4,1.6,1)),{flat:1}); };
+    const plate=(x,y,a,s)=>{ P(GO,at(x,y,a,s,G(-6,4,-7,-3,-1,-12,3,-5,8,-7,6,3,0,6)),{}); P(GD,at(x,y,a,s,G(-1,4,-1.6,-8,.4,-8,1,4)),{flat:1}); };
+    // pellicule : une bande sombre, ses images violettes et ses perforations, le long d'une courbe
+    const film=(pts,w)=>{ const n=pts.length; for(let i=0;i<n-1;i++){ const [x1,y1]=pts[i],[x2,y2]=pts[i+1], t=Math.atan2(y2-y1,x2-x1), nx=-Math.sin(t), ny=Math.cos(t), X=k=>x1+(x2-x1)*k, Y=k=>y1+(y2-y1)*k, qd=(a,b,r,r2)=>G(X(a)+nx*r,Y(a)+ny*r,X(b)+nx*r,Y(b)+ny*r,X(b)+nx*r2,Y(b)+ny*r2,X(a)+nx*r2,Y(a)+ny*r2);
+        P('#1a1440',qd(-.1,1.1,-w,w),{flat:1}); P(i%2?'#b67af2':'#e2a8f0',qd(.12,.88,-w*.6,w*.6),{flat:1}); P('#3a1a70',E(X(.5),Y(.5),w*.28,w*.42),{flat:1}); [.2,.5,.8].forEach(k=>[-1,1].forEach(d=>P('#ffe4b0',E(X(k)+nx*w*.82*d,Y(k)+ny*w*.82*d,.45,.45),{flat:1}))); } };
+    const arc=(cx,cy,R,a0,a1,n,ry)=>Array.from({length:n+1},(_,i)=>{ const a=a0+(a1-a0)*i/n; return [cx+Math.cos(a)*R,cy+Math.sin(a)*(ry||R)]; });
+    const wing=far=>{
+      if(far){ P(nor?'#3c2650':'#3c3aa0',nor?G(52,50,48,24,62,2,62,13,72,6,69,19,77,18,70,32,64,50):G(52,50,49,25,62,4,63,15,73,7,70,20,79,18,72,32,64,50),{dim:1}); line(GD,1,53,48,50,25,62,4); if(nor) flame(70,16,.5,.42); else { star(63,22,1.5,VL); star(58,33,1.2); } return; }
+      if(nor){ [[93,15,1.2,.62],[92,29,1.5,.6],[86,43,1.9,.62],[96,5,.7,.5]].forEach(([x,y,a,s])=>flame(x,y,a,s));
+        P('#3a3150',G(55,53,60,20,82,4,99,1,93,11,97,19,89,21,94,31,86,32,88,43,81,41,80,53,74,48,67,56),{}); P('#5e3180',G(64,46,69,20,91,6,85,18,90,20,82,24,86,31,78,32,79,42,72,44),{soft:1});
+        line(GD,.8,61,22,73,38,78,48); line(GD,.8,63,20,82,28,90,31); line(GD,.8,70,14,86,18,94,18); P(GO,L(56,52,2.4,60,21,2,81,5,1.6,98,1.4,.7)); plate(60,23,-.4,.62); plate(74,9.6,.9,.45); plate(57,40,-1.2,.45); return; }
+      P('#222b74',G(55,53,61,22,80,6,98,1,92,13,97,22,88,28,93,38,84,39,86,50,77,47,78,55,68,55),{}); P('#5a3cc8',G(63,47,69,21,91,7,85,19,91,23,82,28,87,36,78,37,80,45,72,46),{soft:1}); P('#9a62ec',G(69,43,74,26,86,14,82,24,79,32,76,38),{soft:1});
+      flame(94,10,1,.42); flame(88,46,2.1,.46);
+      film([[68,15],[76.4,12.6],[84.4,14.8],[90,21],[91.4,29.4],[88.4,37.4],[82,43.4],[73.6,46]],4.2);
+      line(GO,1.6,56,51,61,22,80,6); line(GO,1,80,6,97,1.6); line(GO,.7,61,22,71,36,76,47); line(GO,.7,63,20,80,27,87,30); P(GO,Q(58,24,59,14,66,8,64.6,17,65,22,61,27,58,24)); star(74,31,1.5); star(80,33,1.1,'#ffc8ff'); star(70,27,1.1); };
+    const tail=()=>{ if(back){ P(B,L(70,74,7*q,82,84,5.4,93,80,3.8,95,68,2.4)); [[80,79,.5,.42],[88,79,.2,.42],[93,74,1.2,.4]].forEach(([x,y,a,s])=>spike(x,y,a,s,GO)); if(nor){ flame(94,68,-.15,.85); flame(89,80,.3,.5); } else { spike(95,67,.1,.9,GO); flame(96,62,.3,.6); film(arc(84,80,14,2.6,.1,6,8),2.7); } }
+      else { P(B,L(76,68,7*q,88,77,5.2,95,84,3.6,88,90.6,2.8,76,92.4,1.8)); [[83,69,.9,.42],[90,74.6,1.1,.42],[96,81,1.5,.4]].forEach(([x,y,a,s])=>spike(x,y,a,s,GO)); if(nor){ flame(77,92,-1.3,.7); flame(92,79,.35,.5); flame(84,71,.5,.5); } else { spike(76,92,-1.4,.75,GO); flame(74,92,-1.3,.5); film([[97,62],[99,70],[96,78],[89,83],[81,84]],2.7); } } };
+    const claws=(x,y)=>[-3.8,-.6,2.6].forEach(d=>P(nor?'#d8b878':'#f0cf86',L(x+d,y-1.4,1.3,x+d-.8,y+1,.5),{flat:1}));
+    const leg=(pts,fx,fy,far)=>{ const P2=pts.map((v,i)=>i%3===2?v*q:v); P(far?BF:B,L(...P2),far?{dim:1}:{}); P(far?BF:B,E(fx,fy-.8,6*q,2.9*q),far?{dim:1}:{}); if(!far) claws(fx-1.6,fy+.6); };
+    const mane=k=>[[46,50,1.5,.6],[47,43,1.3,.72],[47,36,1.15,.8],[46,29,1.05,.86],[43,22,1.2,.9],[41,17,.95,.8]].forEach(([x,y,a,s],i)=>{ if(nor&&i%2) flame(x,y,a+.3,s*k*.92); else spike(x,y,a+.32,s*k,i%2?V:'#5a48d8'); spike(x,y,a,s*k*.92,i%3===2?GO:N); });
+    const horns=()=>{ if(nor){ P(GD,L(38,13,2.4,47,7,1.7,55,7.6,.7)); P(GO,L(36,12,2.5,41.5,3,1.8,50,-1.6,.7)); P(GO,L(32,13,2,32.6,6,1.4,37.6,.4,.6)); }
+      else { P(GD,L(39,15,1.8,49,10,1.3,57,10.4,.5)); P(GO,L(37,13,2,43,5,1.4,53,1,.5)); P(GO,L(33.4,12.6,1.7,36,4.6,1.2,42.6,-2,.5)); P(GO,L(30,14,1.2,29.6,8,.9,32,3,.4)); } };
+    const wing0=wing2=>{ ws=nor?.87:.92; wing(wing2); ws=1; };
+    wing0(true);
+    if(!back){ tail(); leg([42,62,5,37,74,3.8,36,87,3],33.6,90.4,1); leg([64,68,6,60,79,4,64,88,3.1],61,90.4,1);
+      P(B,E(60,63,18*q,10.6*q,.12)); P(B,E(71,67,10*q,11*q)); P(B,E(46,58,11*q,13.4)); [[58,51,.6],[65,52,.8],[72,56,1.05]].forEach(([x,y,a],i)=>nor&&i===1?flame(x,y,a,.55):spike(x,y,a,.55,i%2?V:GO));
+      P(BD,Q(48,70,58,76,70,74,66,71,56,71,48,70),{soft:1}); [[58,62],[63,65],[54,65],[59,68],[66,60]].forEach(([x,y])=>P(BF,Q(x-2,y,x,y+2.6,x+2,y,x,y+1.2,x-2,y),{flat:1}));
+      wing0(false); P(B,E(71,70,8.6*q,10*q)); leg([72,74,6.2,77,82,4,73,88.4,3.2],70,90.6); if(nor){ plate(72,68,.35,1.15); plate(76.6,80,.5,.6); } else { P(GO,Q(66,63,70,60,77,64,79,72,74,67,70,66,66,63),{soft:1}); spike(77,81,1,.42,GO); star(72,73,1.1,'#a8b8ff'); }
+      leg([47,62,6.2,45.4,76,4.2,44.4,87,3.4],41.6,90.6); if(nor){ plate(49,60,-.1,1.2); plate(45,76,-.2,.62); } else { P(GO,Q(44,58,50,54,54,60,51,68,48,62,44,58),{soft:1}); spike(48.6,75,.9,.4,GO); line(GO,.6,43.4,82,47.4,82); star(47,70,1,'#a8b8ff'); }
+      mane(.9); P(B,L(45,53,9.6*q,41.6,43,7.4*q,41,33,6*q,37,23,5.4)); P(BE,Q(34.6,28,34,38,33,48,34.6,58,40,66,42,58,39.4,46,38.4,36,37.4,27),{soft:1}); [[35,33],[34.6,38],[34.2,43],[34.4,48],[36.4,60]].forEach(([x,y])=>line(BD,.5,x,y,x+3.6,y+.8));
+      if(nor){ P(GO,G(33,50,40,47,50,52,47,60,41,67,35,60),{}); P(GD,G(35.4,52,41,50,46,53.4,41,61,37,58),{flat:1}); } else P(GO,Q(33.6,50,38,47.6,45,50,42,57,39,66,35,58,33.6,50),{});
+      P(V,G(38.4,50,41.8,55.4,38.8,62.4,35.4,56),{flat:1}); P('#e8c8ff',G(38.4,51.4,39.2,55.6,37.8,58,36.8,55.8),{flat:1});
+      horns(); if(nor) flame(43,19,1.25,.55); else spike(42,21,1.4,.6,V); P(B,E(34,19,7.8*(nor?1.06:1),6.8)); P(B,Q(33,13.2,24,14.6,15.4,21.8,14.2,26,20,27.6,28,28,35,25)); P(BE,Q(34,25.6,26,26.2,17.6,26.6,22,30,31,29.6,34,25.6),{soft:1}); line('#141028',.45,16,26.2,22,26,27.4,24.4); P('#141028',E(16.8,23,.9,.6),{flat:1}); P('#ffffff',G(18.4,26.2,20,26.2,19,28.2),{flat:1});
+      if(nor){ P(GO,G(37,10,30,11.4,20,18.4,19,21,27,17.6,33,16.6,39,17.6),{}); P(GO,G(33,23,39,20.6,41,26,35,29.4),{}); } else { P(GO,Q(37,11.6,29,12.6,22,18.4,29,16,37,15.4),{soft:1}); P(GO,Q(35,22,40,20,41,27,36,26,35,22),{soft:1}); }
+      P('#fff4ff',G(25.2,20.2,32.6,17.4,32,20.8,28.4,22),{flat:1}); P(EY,E(29,20,1.9,1.8),{flat:1}); P('#180a28',E(28.8,20,.7,1.4),{flat:1}); line('#120e24',.75,24.6,19.4,29,17.2,33.4,16.4); }
+    else { leg([41,64,4.8,38,76,3.4,38,85,2.8],36,88,1); P(B,E(48,58,11.4*q,13)); P(B,E(61,68,15*q,13.4,.25)); leg([54,74,6.4,49,82,4.2,51,88,3.2],48.6,90.4); leg([72,76,7,76,84,4.4,72,89,3.4],69.6,91.4); P(B,E(70,74,9.4*q,10));
+      [[56,55,.5],[61,60,.65],[66,65,.8],[71,71,.95]].forEach(([x,y,a],i)=>nor&&i%2?flame(x,y,a,.55):spike(x,y,a,.6,i%2?V:GO)); if(nor){ plate(72,76,.4,1.1); plate(50,80,-.2,.6); } else { P(GO,Q(65,70,70,66,78,71,79,79,74,73,70,72,65,70),{soft:1}); star(68,79,1.1,'#a8b8ff'); star(57,70,1.1,'#a8b8ff'); } tail();
+      P(B,L(47,53,9*q,42,43,7*q,41,33,5.9*q,37,24,5.3)); horns(); P(B,E(34.4,19,7.9,6.9)); P(B,Q(34,13.2,25,14.6,18,21.6,17,25.4,21,26.8,28,27.4,36,25)); P(BD,Q(35,25,27,25.6,20,26.2,23,28.8,31,28.4,35,25),{soft:1}); line('#141028',.45,18.4,25.4,23,25.4,27.4,24.2); P(EY,Q(24.6,19,28.6,16.8,29.8,17.6,28,20.4,24.6,19),{flat:1}); line('#120e24',.75,24,18.6,29.8,16.2); P(GO,nor?G(36,10,29,12,21,18.6,29,17,38,16.6):Q(35,11.6,28,14,24,18,29,16.6,36,15.6),{soft:1});
+      mane(1); [[45,41,.95,.6],[45,33,.9,.66],[42,25,.95,.62]].forEach(([x,y,a,s],i)=>spike(x,y,a,s,i%2?GO:N)); wing0(false); if(nor) plate(53,54,.2,1.05); else P(GO,Q(49,50,54,46,59,52,56,60,53,54,49,50),{soft:1}); }
+  }
   function build(cfg,S,view){
     if(cfg.art==='niavlys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawNiavlys(p,view==='back'); return p.finish('#3a3a90'); }
+    if(cfg.art){ const p=Painter(S,cfg.scale,cfg.float||0); drawTwin(p,view==='back',cfg.art); return p.finish(cfg.art==='norac'?'#4a3470':'#30308a'); }
     const {st,el,shape,P,seed}=cfg; const r=k=>{ let x=Math.imul(seed*131+k*977+17,2654435761)>>>0; x^=x>>>15; x=Math.imul(x,2246822519)>>>0; return ((x^(x>>>13))>>>0)/4294967296; };
     const p=Painter(S,cfg.scale,cfg.float||0), [a,b,l,c]=P, dk=shift(a,0,1,.72), hs=[1.18,1.02,.96,.98][st], big=st>=1, top=st>=2, mega=st>=3;
     const D=DECO[el];
@@ -3063,7 +3184,7 @@ const MonsterArt = (()=>{
       f.stages.forEach((s,si)=>reg(s.dexKey,s.name,{st:si,el:t,shape:SHAPES[t][n%4],P,seed:fi+1,scale:[.68,.81,.91][si],eye:['#c8322e','#2f8a5a','#3a62c8','#b07a1e','#8a3ab0'][fi%5],petal:['#f07aa8','#f4f0ff','#f0a03a','#b48af0'][fi%4],float:0})); });
     const ST=[{shape:'biped',el:'Feu',P:['#a8325a','#3a2040','#f4c8a0','#ff9a2e'],seed:7,eye:'#e8a02a'},{shape:'serpent',el:'Eau',P:['#2aa0b8','#3a3a90','#e0f8ee','#7af0d0'],seed:12,eye:'#d84a6a'},{shape:'golem',el:'Plante',P:['#8a6a48','#3f7a44','#e0cf98','#8ccf4a'],seed:19,eye:'#2f8a5a'}];
     starters.forEach((f,fi)=>f.stages.forEach((s,si)=>{ const c=ST[fi]; const P=c.P.slice(); if(si===3){ P[3]='#fff0a0'; P[1]=shift(P[1],20,1.3,1.25); } reg(s.dexKey,s.name,{...c,P,st:si,scale:[.7,.81,.9,.97][si],float:0,petal:'#fff'}); }));
-    const LG={rellek:{shape:'dragon',el:'Glace',P:['#4a6ac8','#7a4ac0','#d4e8ff','#8af0ff'],wing:'#8a6ae0',seed:31,eye:'#e85ac0'},norac:{shape:'dragon',el:'Ténèbres',P:['#3a3448','#7a1f3a','#8a7a98','#e04a5a'],wing:'#5a1a34',seed:44,eye:'#ff5a3a'},nainvlys:{art:'niavlys',big:1.12,shape:'dragon',el:'Fée',P:['#f0dce8','#e08ab8','#fffaf0','#ffd86a'],wing:'#f4a8cc',seed:52,eye:'#5a8ae8'}};
+    const LG={rellek:{art:'rellec',big:1.12,shape:'dragon',el:'Glace',P:['#4a6ac8','#7a4ac0','#d4e8ff','#8af0ff'],wing:'#8a6ae0',seed:31,eye:'#e85ac0'},norac:{art:'norac',big:1.18,shape:'dragon',el:'Ténèbres',P:['#3a3448','#7a1f3a','#8a7a98','#e04a5a'],wing:'#5a1a34',seed:44,eye:'#ff5a3a'},nainvlys:{art:'niavlys',big:1.12,shape:'dragon',el:'Fée',P:['#f0dce8','#e08ab8','#fffaf0','#ffd86a'],wing:'#f4a8cc',seed:52,eye:'#5a8ae8'}};
     Object.values(legs).forEach(l=>reg(l.dexKey,l.name,{...LG[l.key],st:3,scale:.96,float:0,petal:'#fff'}));
   }
   const cache=new Map();
@@ -3343,7 +3464,7 @@ const BattleFX = (()=>{
 
   // --- décors ---
   const SKY={grass:['#6fc3e8','#d8f2e4'],sand:['#f0b46a','#fdebc0'],sand2:['#e8a060','#fce0b0'],ice:['#7aa8d8','#eaf6ff'],dirt:['#5a2430','#e8804a'],stone:['#6a5aa8','#e8c8e8'],cobble:['#7a8aa8','#dfe4e8']};
-  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],caveA:['#140e28','#4a3a88'],caveB:['#0e0a14','#3a2440'],caveC:['#0a0e34','#7a62c8']};
+  const ROOM={gymInterior:['#241c3a','#4a3a6a'],leagueRoom:['#1a1030','#5a3a78'],spaceRoom:['#05051a','#2a1a5a'],mafiaRoom:['#140a10','#4a1420'],iceRoom:['#8ab8d8','#f0faff'],fisherRoom:['#5a4030','#b08a5a'],centerRoom:['#7ac0c0','#e8f8f0'],caveA:['#0c1038','#c07a98'],caveB:['#120d1e','#8a5a78'],caveC:['#0a0e34','#7a62c8']};
   function piece(g,name,tint,x,y,s){ try{ const p=artPiece(name,tint); g.drawImage(p,Math.round(x-p.width*s/2),Math.round(y-p.height*s),Math.round(p.width*s),Math.round(p.height*s)); }catch(e){} }
   function makeBg(info){
     const b=document.createElement('canvas'); b.width=W+40; b.height=H; const g=b.getContext('2d'); g.imageSmoothingEnabled=false; const w=b.width;
@@ -3363,12 +3484,22 @@ const BattleFX = (()=>{
       for(let i=0;i<120;i++){ g.fillStyle=['#fff','#c8c0ff','#a8d8ff','#ffc8f4'][i%4]; g.globalAlpha=.35+r()*.65; const S1=i%9===0?2:1, x=r()*w|0, y=r()*84|0; g.fillRect(x,y,S1,S1); if(i%20===0){ g.fillRect(x-2,y,6,1); g.fillRect(x,y-2,1,6); } }
       g.globalAlpha=.22; g.fillStyle='#fff0d0'; g.beginPath(); g.arc(246,32,24,0,7); g.fill(); g.globalAlpha=1; const mo=document.createElement('canvas'); mo.width=mo.height=40; const mg=mo.getContext('2d'); mg.fillStyle='#fff4d8'; mg.beginPath(); mg.arc(20,20,15,0,7); mg.fill(); mg.globalCompositeOperation='destination-out'; mg.beginPath(); mg.arc(27,15,13,0,7); mg.fill(); g.drawImage(mo,226,12);
       [['#3a3488',20,.021,0],['#251f66',12,.034,3]].forEach(([col,amp,f1,o],k)=>{ g.fillStyle=col; for(let x=0;x<w;x+=3){ const y=hz-4+k*4-Math.abs(Math.sin(x*f1+o)*amp+Math.sin(x*.07+o)*5); g.fillRect(x,y|0,3,hz+4-y); } });
+    } else if(info.map==='caveA'){ // Rellec : la cité des arts au crépuscule, flèches gothiques et fenêtres allumées
+      for(let i=0;i<90;i++){ g.fillStyle=['#fff','#c8c0ff','#ffe0b0'][i%3]; g.globalAlpha=.25+r()*.6; const S1=i%11===0?2:1; g.fillRect(r()*w|0,r()*58|0,S1,S1); }
+      [['#7a4a98',52,8],['#d88aa0',66,6],['#5a3a88',40,6],['#f0a890',78,4]].forEach(([k,y0,h],n1)=>{ g.fillStyle=k; g.globalAlpha=.42; for(let x=0;x<w;x+=3){ const y=y0+Math.sin(x*.021+n1*2)*5, H1=h*(.5+.6*Math.sin(x*.035+n1*1.4)); if(H1>0) g.fillRect(x,y|0,3,H1|0); } }); g.globalAlpha=1;
+      [['#4a3a80',.8,30],['#221c50',1.15,22]].forEach(([k,q,stepX],n1)=>{ for(let x=-10;x<w+10;x+=stepX*(.6+r()*.5)){ const bw=(8+r()*11)*q|0, bh=(12+r()*(n1?22:34))*q|0, y=hz+4-bh; g.fillStyle=k; g.fillRect(x|0,y,bw,bh); g.beginPath(); g.moveTo((x|0)-1,y); g.lineTo((x|0)+bw/2,y-(10+r()*20)*q); g.lineTo((x|0)+bw+1,y); g.fill(); if(n1) for(let m=0;m<3;m++) if(r()<.75){ g.fillStyle='#ffc870'; g.fillRect((x|0)+2+(r()*(bw-5)|0),y+3+(r()*(bh-8)|0),2,3); } } });
+      g.globalAlpha=.6; for(let x=0;x<w;x+=9){ const y=44+Math.sin(x*.02+1.2)*13; g.save(); g.translate(x,y); g.rotate(Math.atan(Math.cos(x*.02+1.2)*.26)); g.fillStyle='#17123a'; g.fillRect(-5,-6,11,12); g.fillStyle=(x/9)%2?'#9a62d8':'#c88ae0'; g.fillRect(-3,-3,7,6); g.fillStyle='#ffe4b0'; [-3,2].forEach(u=>{ g.fillRect(u,-5,2,1); g.fillRect(u,4,2,1); }); g.restore(); } g.globalAlpha=1;
+    } else if(info.map==='caveB'){ // Norac : éclipse au-dessus d'une forteresse en ruine, nuages lourds et bannières
+      for(let k=0;k<5;k++){ g.fillStyle=['#2a1c3a','#4a3050','#3a2448','#6a4660','#241830'][k]; g.globalAlpha=.55; for(let x=0;x<w;x+=4){ const y=12+k*16+Math.sin(x*.017+k*2.1)*7+Math.sin(x*.06+k)*3, H1=9+7*Math.sin(x*.028+k*1.9); if(H1>0) g.fillRect(x,y|0,4,H1|0); } } g.globalAlpha=1;
+      [[30,.10],[24,.18],[19,.4]].forEach(([R,a])=>{ g.globalAlpha=a; g.fillStyle='#e8c8ff'; g.beginPath(); g.arc(238,30,R,0,7); g.fill(); }); g.globalAlpha=1; g.fillStyle='#fff0ff'; g.beginPath(); g.arc(238,30,16,0,7); g.fill(); g.fillStyle='#120d1e'; g.beginPath(); g.arc(239.4,30.6,14.8,0,7); g.fill();
+      [['#3c2a48',30,.023,1],['#1e1626',15,.041,4]].forEach(([k,am,f1,o],n1)=>{ g.fillStyle=k; for(let x=0;x<w;x+=3){ const y=hz-2+n1*4-Math.abs(Math.sin(x*f1+o)*am+Math.sin(x*.11+o)*6); g.fillRect(x,y|0,3,hz+5-y); } });
+      [[24,1],[118,.8],[196,.7],[330,.9],[412,1]].forEach(([x,q])=>{ const y=hz+6, h=54*q|0; g.fillStyle='#120d18'; g.fillRect(x,y-h,3,h); g.fillRect(x-1,y-h+2,20*q,2); g.fillStyle='#7a2040'; g.beginPath(); g.moveTo(x+4,y-h+4); g.lineTo(x+18*q,y-h+4); g.lineTo(x+17*q,y-h+30*q); g.lineTo(x+13*q,y-h+25*q); g.lineTo(x+10*q,y-h+34*q); g.lineTo(x+4,y-h+27*q); g.fill(); g.fillStyle='#b98f55'; g.fillRect(x+8*q,y-h+10*q,4*q,8*q); });
     } else { // intérieur : piliers et bandeaux lumineux
       const acc=info.color||'#7af0d8'; for(let i=0;i<8;i++){ const x=i*58-8; g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(x,18,20,hz-18); g.fillStyle='rgba(255,255,255,.10)'; g.fillRect(x+2,18,5,hz-18); g.fillStyle=acc; g.globalAlpha=.5; g.fillRect(x+8,34,4,34); g.globalAlpha=.16; g.fillRect(x+2,28,16,46); g.globalAlpha=1; }
       g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(0,0,w,14); g.fillStyle=acc; g.globalAlpha=.7; g.fillRect(0,14,w,2); g.globalAlpha=1;
       if(info.map==='spaceRoom'||/^cave/.test(info.map)) for(let i=0;i<70;i++){ g.fillStyle=['#fff','#c8c8ff',acc][i%3]; g.globalAlpha=.3+r()*.7; const s=1+(i%6===0); g.fillRect(r()*w|0,r()*hz|0,s,s); } g.globalAlpha=1; }
     // sol : la vraie texture de la zone, resserrée vers l'horizon
-    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',caveA:'#4a3a78',caveB:'#3a2a42',caveC:'#403c8a'};
+    const FL={gymInterior:'#6a5a88',leagueRoom:'#4a3468',spaceRoom:'#2a2a68',mafiaRoom:'#4a1c26',iceRoom:'#eaf4fa',fisherRoom:'#c8a878',centerRoom:'#eef4ee',caveA:'#4a4488',caveB:'#4a3a52',caveC:'#403c8a'};
     let tex; if(room){ tex=document.createElement('canvas'); tex.width=tex.height=32; const t=tex.getContext('2d'); t.fillStyle=FL[info.map]||'#555'; t.fillRect(0,0,32,32); t.fillStyle='rgba(255,255,255,.08)'; t.fillRect(0,0,16,16); t.fillRect(16,16,16,16); } else tex=artPiece(th.g,th.t);
     if(info.water){ tex=artPiece('water'); }
     for(let y=hz;y<H;y++){ const d=(y-hz)/(H-hz), z=.42+d*1.25, ty=Math.floor((d*d*70+d*40))%32; const tw2=32*z; for(let x=(w/2)%tw2-tw2;x<w;x+=tw2) g.drawImage(tex,0,ty,32,1,Math.floor(x),y,Math.ceil(tw2)+1,1); }
@@ -3382,6 +3513,7 @@ const BattleFX = (()=>{
   function ambient(info){ const t=info.theme; if(info.map==='iceRoom'||(!ROOM[info.map]&&(t===3||t===11))) return {col:['#fff','#e8f6ff'],vy:[14,30],vx:[-10,4],s:2,n:.35};
     if(!ROOM[info.map]&&(t===4||t===12)) return {col:['#ffb04a','#ff6a3a'],vy:[-34,-14],vx:[-6,8],s:2,n:.28,up:1}; if(info.map==='mafiaRoom') return {col:['#e04a5a'],vy:[-20,-8],vx:[-4,4],s:1,n:.2,up:1};
     if(!ROOM[info.map]&&[0,2,5,9,14].includes(t)) return {col:['#c8f08a','#8fd86a','#f8e8a0'],vy:[8,18],vx:[-26,-10],s:2,n:.12}; if(!ROOM[info.map]&&[1,8,6,13].includes(t)) return {col:['#fff0c8'],vy:[-2,4],vx:[-60,-30],s:1,n:.4};
+    if(info.map==='caveA') return {col:['#ffe4b0','#c890ff','#8a9cff'],vy:[-20,-6],vx:[-16,16],s:2,n:.3,up:1}; if(info.map==='caveB') return {col:['#a050ff','#e0a0ff','#6a2ad0'],vy:[-46,-18],vx:[6,26],s:2,n:.5,up:1};
     if(info.map==='caveC') return {col:['#ffffff','#c8b0ff','#8ac8ff','#ffc0f0'],vy:[-26,-10],vx:[-12,12],s:2,n:.4,up:1};
     return {col:['#c8b8ff','#8af0e0'],vy:[-10,-4],vx:[-4,4],s:1,n:.15,up:1}; }
 
@@ -3429,6 +3561,12 @@ const BattleFX = (()=>{
     if(/^Rêve d.Étoile/.test(move.name||'')){ // attaque signature : un tourbillon de ciel étoilé se referme sur la cible
       const C=['#ffffff','#c8b0ff','#8a7aff','#ffb8f0','#8ad0ff']; flash={col:'#3a2aa8',a:.55}; tween(a,{x:0,y:-12,sx:1,sy:1.04},260,'out',150); tween(a,{y:0,sy:1},320,'io',560);
       for(let i=0;i<54;i++) after(60+i*8,()=>{ const q=i*.62, R=92-i*1.3; P(tx+Math.cos(q)*R,ty+30+Math.sin(q)*R*.34-i*.5,-Math.cos(q)*R*1.7,-Math.sin(q)*R*.6-26,.6,C[i%5],rnd(5,10)|0,{shape:'star',vr:7}); }); [120,250,380].forEach((q,i)=>after(q,()=>rings.push({x:tx,y:ty+26,r:84-i*10,vr:-120,col:C[i+1],life:.55,max:.55}))); after(480,()=>{ flash={col:'#e8d8ff',a:.5}; burst(tx,ty,34,C,220,{shape:'star',vr:8}); }); return; }
+    if(/^Dernier Acte/.test(move.name||'')){ // Rellec : la scène s'éteint, les pellicules encerclent la cible, puis le rideau tombe
+      const C=['#e2a8f0','#b67af2','#ffd890','#8a9cff']; flash={col:'#0c0828',a:.8}; tween(a,{x:0,y:-10,sx:1,sy:1.05},260,'out',150); tween(a,{y:0,sy:1},320,'io',620);
+      for(let i=0;i<48;i++) after(50+i*9,()=>{ const w1=i%2?1:-1, q=i*.4, R=78; P(tx+Math.cos(q)*R*w1,ty+24+Math.sin(q)*R*.32-(i%3)*22,-Math.sin(q)*R*2.6*w1,Math.cos(q)*R*.7,.42,C[i%2],13,{shape:'film',rot:Math.sin(q)*.4,vr:.6}); }); [150,290,430].forEach((q,i)=>after(q,()=>rings.push({x:tx,y:ty+18-i*14,r:88,vr:-130,col:C[i+1],life:.5,max:.5}))); after(470,()=>{ flash={col:'#c890ff',a:.55}; shake=6; burst(tx,ty,18,C,230,{shape:'film',vr:7}); burst(tx,ty,18,['#ffe4b0','#fff'],200,{shape:'star',vr:8}); }); return; }
+    if(/^Lame du Serment/.test(move.name||'')){ // Norac : il fond sur la cible et la tranche d'un immense croissant de ténèbres
+      const C=['#f4e0ff','#b060ff','#6a2ad0']; flash={col:'#180a28',a:.7}; tween(a,{x:mx,y:my-10,sx:1.05,sy:1},170,'in',190); tween(a,{x:0,y:0,sx:1},320,'out',520);
+      stream(0,0,300,26,()=>P(X0[side]+rnd(-34,34),GY[side]-rnd(0,70),0,rnd(-120,-50),.45,pick(C),rnd(4,9)|0,{shape:'dia'})); after(350,()=>{ shake=11; flash={col:'#a050ff',a:.5}; for(let i=0;i<5;i++) parts.push({slash:1,x:tx-22+i*11,y:ty-10+i*2,life:.4,max:.4,d,col:C[i%3],len:74-i*6,delay:i*.035}); [0,1].forEach(i=>P(tx,ty,d*30,0,.34,C[i],58-i*12,{shape:'arc',d})); burst(tx,ty,34,C,260,{shape:'dia',vr:6}); }); return; }
     if(melee){ tween(a,{x:mx,y:my,sx:1,sy:1},170,'in',160); tween(a,{x:0,y:0},280,'out',420);
       after(330,()=>{ for(let i=0;i<3;i++) parts.push({slash:1,x:tx-14+i*14,y:ty-6,life:.24,max:.24,d,col:col[i%2],len:30*k,delay:i*.03}); burst(tx,ty,12*k|0,col,150*k); }); }
     else { tween(a,{x:d*16,sx:1,sy:1},130,'out',160); tween(a,{x:0},260,'out',420); }
@@ -3486,6 +3624,7 @@ const BattleFX = (()=>{
   function shapeOf(p){ const s=p.grow?p.s+p.grow*(1-p.life/p.max):p.s; c.fillStyle=p.col; const k=p.shape;
     if(k==='sq'){ c.fillRect(p.x-s/2|0,p.y-s/2|0,Math.ceil(s),Math.ceil(s)); return; }
     if(k==='cir'){ if(p.halo){ c.fillStyle=p.halo; c.beginPath(); c.arc(p.x,p.y,s*.66,0,7); c.fill(); c.fillStyle=p.col; } c.beginPath(); c.arc(p.x,p.y,s/2,0,7); c.fill(); return; }
+    if(k==='film'){ c.save(); c.translate(p.x,p.y); c.rotate(p.rot); c.fillStyle='#17123a'; c.fillRect(-s*.6,-s*.5,s*1.2,s); c.fillStyle=p.col; c.fillRect(-s*.42,-s*.27,s*.84,s*.54); c.fillStyle='#ffe4b0'; for(let i=0;i<3;i++){ c.fillRect(-s*.45+i*s*.36,-s*.44,s*.14,s*.1); c.fillRect(-s*.45+i*s*.36,s*.34,s*.14,s*.1); } c.restore(); return; }
     if(k==='plus'){ c.fillRect(p.x-1|0,p.y-s|0,3,s*2); c.fillRect(p.x-s|0,p.y-1|0,s*2,3); return; }
     if(k==='arc'){ c.strokeStyle=p.col; c.lineWidth=4; c.beginPath(); c.arc(p.x-p.d*s*.6,p.y,s,p.d>0?-1:Math.PI-1,p.d>0?1:Math.PI+1); c.stroke(); return; }
     c.save(); c.translate(p.x,p.y); c.rotate(k==='shard'?Math.atan2(p.vy,p.vx):p.rot); c.beginPath();
@@ -3748,7 +3887,7 @@ function placeSpecialBuildingSpritesInner(){
     // les 3 légendaires : un sprite dédié, plus grand qu'un personnage normal, pour
     // une vraie présence dans leur grotte agrandie
     Object.values(LEGENDARIES).forEach(leg=>{
-      const px=leg.key==='nainvlys'?176:80, cnv=document.createElement('canvas'); cnv.width=px; cnv.height=px;
+      const px=176, cnv=document.createElement('canvas'); cnv.width=px; cnv.height=px;
       const m=MonsterArt.get(leg.dexKey,px,px>80?'front':''); if(m) cnv.getContext('2d').drawImage(m,0,0);
       scene.textures.addCanvas('npc_legendary_'+leg.key, cnv);
     });
@@ -4117,12 +4256,12 @@ function spawnCaveCrystals(caveIdx){
         const cnv = document.createElement('canvas');
         cnv.width=ART_RES; cnv.height=ART_RES;
         const c = cnv.getContext('2d'); c.scale(4,4);
-        if(caveIdx===0) drawCaveCrystal(c,0,0,0);
-        else if(caveIdx===1) drawThornFormation(c,0,0);
+        if(caveIdx===0) drawFilmReel(c,0,0,i%2);
+        else if(caveIdx===1) drawOathRelic(c,0,0,i%2);
         else drawFlowerCluster(c,0,0,i%2);
         scene.textures.addCanvas(k, cnv);
       }
-      caveCrystalSprites.push(scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, k).setScale(ART_SCALE).setDepth(2));
+      caveCrystalSprites.push(scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, k).setScale(ART_SCALE).setDepth(1.9)); // derrière le dragon
       const glow = scene.add.image(s.x*TILE+TILE/2, s.y*TILE+TILE/2, glowTexture()).setTint([0xa888e8,0x9a4ae0,0xa8a0ff][caveIdx]).setScale(0.36).setAlpha(0.2).setBlendMode('ADD').setDepth(2.1);
       scene.tweens.add({targets:glow, alpha:0.55, duration:1100+i*170, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
       caveCrystalSprites.push(glow);
@@ -4210,14 +4349,14 @@ function spawnLegendaryAura(key){
     const spot = LEGENDARY_SPOTS[state.currentMap] || LEGENDARY_SPOTS.caveA;
     const px=spot.x*TILE+TILE/2, py=spot.y*TILE+TILE;
     if(key && scene.textures.exists('npc_legendary_'+key)){
-      const dream=key==='nainvlys', spr = scene.add.image(px, py, 'npc_legendary_'+key).setOrigin(0.5,0.94).setScale(dream?0.245:0.5).setDepth(2);
+      const AU={nainvlys:[0x6a5cff,0xd890ff,[0xffffff,0xb8a0ff,0x7ab8ff,0xffb8f0]],rellek:[0x4a5cf0,0xc070ff,[0xffe0a0,0xc890ff,0x8a9cff]],norac:[0x7a2ae0,0xb04aff,[0xa050ff,0xe0a0ff,0x6a2ad0]]}[key], spr = scene.add.image(px, py, 'npc_legendary_'+key).setOrigin(0.5,0.94).setScale(key==='norac'?.26:.245).setDepth(2);
       legendaryAuraObjs.push(spr);
-      if(dream){ // Niavlys : il respire doucement, dans un halo de rêve et une pluie d'étoiles
-        scene.tweens.add({targets:spr, scaleY:0.253, duration:1700, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
-        [[0,-22,1.9,0x6a5cff,.28,.5,1900],[10,-34,1.1,0xd890ff,.12,.38,1300]].forEach(([dx,dy,s,tint,a,b,ms])=>{ const h=scene.add.image(px+dx,py+dy,glowTexture()).setTint(tint).setScale(s).setAlpha(a).setBlendMode('ADD').setDepth(1.2); legendaryAuraObjs.push(h); scene.tweens.add({targets:h,alpha:b,duration:ms,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); });
-        if(scene.textures.exists('particle_dot')) legendaryAuraObjs.push(scene.add.particles(px,py-24,'particle_dot',{x:{min:-34,max:34},y:{min:-22,max:22},speedY:{min:-7,max:3},speedX:{min:-5,max:5},lifespan:1900,frequency:70,scale:{start:.7,end:0},alpha:{start:1,end:0},tint:[0xffffff,0xb8a0ff,0x7ab8ff,0xffb8f0]}).setDepth(3)); }
+      if(AU){ // il respire doucement, dans un halo et une pluie d'étincelles à ses couleurs
+        scene.tweens.add({targets:spr, scaleY:spr.scaleY*1.033, duration:1700, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
+        [[0,-22,1.9,AU[0],.32,.56,1900],[10,-34,1.1,AU[1],.14,.42,1300]].forEach(([dx,dy,s,tint,a,b,ms])=>{ const h=scene.add.image(px+dx,py+dy,glowTexture()).setTint(tint).setScale(s).setAlpha(a).setBlendMode('ADD').setDepth(1.2); legendaryAuraObjs.push(h); scene.tweens.add({targets:h,alpha:b,duration:ms,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); });
+        if(scene.textures.exists('particle_dot')) legendaryAuraObjs.push(scene.add.particles(px,py-24,'particle_dot',{x:{min:-34,max:34},y:{min:-22,max:22},speedY:{min:-7,max:3},speedX:{min:-5,max:5},lifespan:1900,frequency:70,scale:{start:.7,end:0},alpha:{start:1,end:0},tint:AU[2]}).setDepth(3)); }
     }
-    const glow = scene.add.ellipse(px, py-2, 18, 9, key==='nainvlys'?0x9a8aff:0xe0c83a, 0.35).setDepth(1);
+    const glow = scene.add.ellipse(px, py-2, 18, 9, 0x9a8aff, 0.35).setDepth(1);
     scene.tweens.add({targets:glow, alpha:0.15, scaleX:1.3, scaleY:1.3, duration:900, yoyo:true, repeat:-1, ease:'Sine.easeInOut'});
     legendaryAuraObjs.push(glow);
     if(scene.textures.exists('particle_dot')){
@@ -4961,6 +5100,7 @@ function openMsg(text, buttons, portrait){
     btn.onclick=()=>{ hideMsg(); if(b.onClick) b.onClick(); flushMsg(); };
     box.appendChild(btn);
   });
+  document.getElementById('msgScreen').classList.toggle('fiche', !!(portrait&&portrait.sheet));
   document.getElementById('msgScreen').classList.remove('hidden');
 }
 function showMsg(text){ openMsg(text,[{label:"OK"}]); }
@@ -4991,7 +5131,7 @@ function approachLegendary(key){
         {label:"Continuer", onClick:()=>{
           openMsg(leg.lore, [
             {label:"Le défier", onClick:()=>{
-              openMsg("\"Grrrr...\"", [
+              openMsg(leg.quote ? "« "+leg.quote+" »" : "\"Grrrr...\"", [
                 {label:"Continuer", onClick:()=>startLegendaryBattle(leg)}
               ], legPortrait);
             }},
@@ -5003,7 +5143,7 @@ function approachLegendary(key){
   ]);
 }
 function startLegendaryBattle(leg){
-  state.battle = {kind:"legendary", key:leg.key, foe:makeCreature(leg,leg.level), log:[leg.name+" te fait face !"], participants:new Set()};
+  state.battle = {kind:"legendary", key:leg.key, foe:makeCreature(leg,leg.level), log:[leg.name+" te fait face !"+(leg.key==="rellek"?" Il crée un Champ Scénique : les attaques peuvent avoir des effets inattendus...":"")], participants:new Set()};
   openBattleUI();
 }
 
@@ -5049,7 +5189,7 @@ function talkToFisherman(){
   ];
   playDialogueChain(lines, 0, OLD_FISHERMAN_PORTRAIT, ()=>{
     openMsg("\"Quel est le monstre le plus mythique, selon toi ?\"", [
-      {label:"Rellek", onClick:()=>fishermanAnswer(false)},
+      {label:"Rellec", onClick:()=>fishermanAnswer(false)},
       {label:"Norac", onClick:()=>fishermanAnswer(false)},
       {label:"Niavlys", onClick:()=>fishermanAnswer(false)},
       {label:"Gardonnet", onClick:()=>fishermanAnswer(true)}
@@ -5362,6 +5502,8 @@ const AudioEngine = (function(){
     ice:{key:43,bpm:142,heavy:1},
     // --- Niavlys : valse onirique en 6/8, jouée par playDream ---
     dream:{key:50,bpm:140,dream:1},
+    // --- Rellec (grand orchestre de cinéma) et Norac (tambours de guerre, guitares et chœurs), joués par playScore ---
+    acte:{key:45,bpm:132,score:'acte'}, oath:{key:38,bpm:146,score:'oath'},
     // --- lieux particuliers ---
     mafia:S(40,'min',100,['funk','stomp'],['stomp','rock'],[1,1,4,1],"1-3-4-3-1---x--- 1-3-5-4-3-1-x-1- 4-6-8-6-4---3--- 5-4-3-1-x---1---",[6,5,1,1],"8---6---3---6--- 7---5---2---5--- 1-3-5-8-7-5-4-3- 1-------5-4-3---"),
     space:S(42,'min',106,['pulse','half'],['disco','rock'],[6,4,1,7],"8-a-d-a-8---a--- b-8-6-8-b---d--- c-a-8-5-8---a--- 9-b-e-b-9---7---",[1,7,6,7],"c---8---a---9-8- b---7---9---b--- a---6---8---a-c- b---9---7-------",{bell:1}),
@@ -5463,7 +5605,36 @@ const AudioEngine = (function(){
     if(q===7&&i>=6){ [tom,tom,tom,tom,snare,snare][i-6](b,t,i<10?[190,160,130,105][i-6]:.7); if(i===6||i===9) kick(b,t); return; }
     if([0,4,9].includes(i)||(ref&&i===3)) kick(b,t); if(i===6) snare(b,t,.85); if(i===11||i===2) snare(b,t,.14); if(build&&i%3===0) tom(b,t,130+i*6); hat(b,t,i===9&&ref); }
 
+  // --- thèmes de Rellec et de Norac : 24 mesures ; mélodies : [double croche, durée, note midi] ---
+  const SC={
+    acte:{form:['A','A','B','A','C','B'],A:[[45,52,57,60,64],[41,53,57,60,65],[38,50,57,62,65],[40,52,56,59,64]],B:[[41,53,57,60,65],[43,55,59,62,67],[48,55,60,64,67],[40,52,56,62,64]],C:[[45,52,57,60,64],[46,53,58,62,65],[38,50,57,62,65],[40,52,56,59,64]],
+      mA:[[[0,6,76],[6,2,77],[8,4,76],[12,4,72]],[[0,6,69],[6,2,72],[8,8,77]],[[0,6,74],[6,2,76],[8,4,77],[12,4,74]],[[0,8,71],[8,4,76],[12,4,80]]],
+      mB:[[[0,8,81],[8,4,79],[12,4,77]],[[0,6,79],[6,2,81],[8,8,83]],[[0,8,84],[8,4,83],[12,4,79]],[[0,6,80],[6,2,83],[8,4,88],[12,4,86]]],ost:[0,2,3,2,4,2,3,2,0,2,3,2,4,3,2,3]},
+    oath:{form:['W','A','B','W','A','B'],W:[38,38,34,36],A:[38,34,36,38],B:[43,34,41,33],
+      mA:[[[0,4,62],[4,2,65],[6,2,67],[8,8,69]],[[0,6,70],[6,2,69],[8,8,65]],[[0,6,67],[6,2,65],[8,4,64],[12,4,60]],[[0,12,62]]],
+      mB:[[[0,8,74],[8,8,70]],[[0,6,74],[6,2,72],[8,8,70]],[[0,8,72],[8,4,77],[12,4,76]],[[0,16,73]]],
+      war:"x..x..x.x..x.xx.",gW:"x.xxx.X-x.xxX-X-",gA:"x.xxx.xxx.xxX---",gB:"X--xX--xX--xX-X-"} };
+  function playScore(b,song,n,t){
+    const D=dreamBus(b), H=heavyBus(b), Z=SC[song.score], sx=15/song.bpm, bar=Math.floor(n/16)%24, i=n%16, sec=Math.floor(bar/4), k=Z.form[sec], q=bar%4, mel=k==='A'?Z.mA[q]:k==='B'?Z.mB[q]:null, sing=(fn)=>mel&&mel.forEach(([at,l,m])=>{ if(at===i) fn(m,l*sx); });
+    if(song.score==='acte'){ const C=Z[k][q], calm=k==='C'&&q<2, build=k==='C'&&q>=2;
+      const m=C[Z.ost[i]]+(k==='B'?12:0); if(!calm) [-6,6].forEach(det=>tone(b,D.str,hz(m),t,sx*.8,'sawtooth',i%4===0?.5:.3,{det,sus:.3,dec:.05})); // cordes piquées
+      if(calm&&i%2===0) tone(b,D.piano,hz(C[Z.ost[i]]+12),t,sx*3,'triangle',.5,{sus:.2,dec:.2}); if(i%4===2) tone(b,D.bell,hz(C[3]+24),t,sx,'sine',.28,{sus:.1,dec:.08});
+      if(i===0) C.slice(1).forEach((v,j)=>tone(b,H.cho,hz(v),t,sx*15.4,'sawtooth',k==='B'?.17:.1,{det:j%2?7:-7,sus:.95,dec:.5}));
+      sing((v,l)=>{ [[0,-7,.3],[0,7,.3],[-12,0,.26]].forEach(([o,det,w])=>tone(b,b.lead,hz(v+o),t,l,'sawtooth',w*.62,{det,vib:1,sus:.85,dec:.4})); if(k==='B') tone(b,D.voice,hz(v),t,l,'triangle',.6,{vib:1,sus:.9,dec:.4}); });
+      if(i%8===0||(!calm&&(i===6||i===11))) tone(b,b.bass,hz(C[0]-(C[0]>43?12:0)),t,sx*1.8,'sawtooth',.55,{sus:.5,dec:.12});
+      if(i===0&&(q===0||k==='B'&&q===2)) crash(b,t); if(calm){ if(i%4===0) noise(b,t,.025,.3,'highpass',4000); return; }
+      if(build){ if(i%(q===2?4:2)===0) snare(b,t,.35+i*.03+(q-2)*.2); if(i%4===0) tom(b,t,90+i*4); return; }
+      if([0,6,8].includes(i)||(k==='B'&&i===14)) kick(b,t); if(i===4||i===12) snare(b,t,1); if(q===3&&i>=12) tom(b,t,[180,150,120,95][i-12]); if(i===0) tom(b,t,74); if(i%2===0) hat(b,t,i===14); return; }
+    const root=Z[k][q], g=(k==='W'?Z.gW:k==='A'?Z.gA:Z.gB), ch=g[i]; // guitares graves, une par oreille
+    if(ch==='x'||ch==='X'){ const open=ch==='X', l=open?hold(g,i,16)*sx*.94:sx*.75, o=open?{sus:.9,dec:.7}:{sus:.2,dec:.05}; [[H.L,-6,0],[H.R,7,.009]].forEach(([dest,det,late])=>[0,7,12].forEach((d,j)=>tone(b,dest,hz(root+d),t+late,l,'sawtooth',(open?.36:.42)*(j===2?.6:1),Object.assign({det},o)))); tone(b,b.bass,hz(root-(root>37?12:0)),t,l,'sawtooth',.32,{sus:open?.6:.3,dec:.08}); }
+    sing((v,l)=>{ [[0,-6,.3],[-12,5,.3],[0,8,.22]].forEach(([o,det,w])=>tone(b,b.lead,hz(v+o),t,l,'sawtooth',w*.7,{det,vib:1,sus:.85,dec:.4})); if(k==='B') [[0,-8],[-12,6],[-5,3]].forEach(([o,det],j)=>tone(b,H.cho,hz(v+o),t,l,'sawtooth',j===2?.12:.28,{det,vib:1,sus:.9,dec:.4})); });
+    if(k==='W'&&(i===6||i===12||i===14)) [0,7,12,15].forEach((d,j)=>tone(b,H.cho,hz(root+12+d),t,sx*1.8,'sawtooth',.3,{det:j%2?8:-8,sus:.7,dec:.1})); // cris du serment
+    if(Z.war[i]==='x'){ kick(b,t); tom(b,t,i===0||i===8?82:112); } if(i===0&&(q===0||k==='B'&&q===2)) crash(b,t);
+    if(q===3&&i>=10){ snare(b,t,.5+.08*(i-10)); tom(b,t,[190,170,150,130,110,90][i-10]); } else if(i===4||i===12) snare(b,t,k==='W'?.7:1); if(i%2===0&&k!=='W'||i%4===2) hat(b,t,i===14);
+  }
+
   function playStep(b,name,n,t,transpose){ // une double croche
+    if(SONGS[name].score) return playScore(b,SONGS[name],n,t);
     if(SONGS[name].dream) return playDream(b,SONGS[name],n,t);
     if(SONGS[name].heavy) return playIce(b,SONGS[name],n,t);
     const song=SONGS[name], sx=15/song.bpm, bar=Math.floor(n/16)%24, i=n%16, sec=FORM[Math.floor(bar/4)], q=bar%4, isB=sec==='B', key=song.key+(transpose||0);
@@ -5498,7 +5669,7 @@ const AudioEngine = (function(){
     timer=setTimeout(tick,90);
   }
   const AMB={caveA:'caveA',caveB:'caveB',caveC:'caveC',gymInterior:'gym',leagueRoom:'league',spaceRoom:'space',mafiaRoom:'mafia',iceRoom:'calm',fisherRoom:'calm',centerRoom:'calm'};
-  function songFor(name,situation){ if(name==='battle') return {ice:'ice',dream:'dream',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
+  function songFor(name,situation){ if(name==='battle') return {ice:'ice',dream:'dream',acte:'acte',oath:'oath',gym:'gymBattle',league:'leagueBattle',legend:'legend',intense:'intense',trainer:'trainer'}[situation]||'wild'; if(AMB[state.currentMap]) return AMB[state.currentMap]; return 'zone'+zoneTintForX(state.player.x); }
   const ZONE_SEMITONES=[0,2,-2,3,-3,1,-1,4];
   let lastArgs=[];
   function playTrack(name,situation,zoneIndex){
@@ -5738,6 +5909,8 @@ function applyLoadedState(data){
   // chaque monstre retrouve sa vraie famille, et les identifiants repartent après le plus grand
   [...state.party,...state.pc].forEach(c=>{
     if(c.uid) creatureUidCounter = Math.max(creatureUidCounter, c.uid);
+    if(c.name==="Rellek") c.name="Rellec"; // nom de la fiche officielle
+    if(c.noracEmpowered){ c.atk=Math.round(c.atk/1.2); delete c.noracEmpowered; } // l'ancien bonus permanent devient un bonus de combat
     if(c.family){ const n=c.family.stages[0].name; c.family = [...REG_FAMILIES,...STARTER_FAMILIES].find(f=>f.stages[0].name===n) || c.family; }
   });
   syncMalvoroGate();
@@ -5956,7 +6129,7 @@ function openBattleUI(){
   const bs = document.getElementById('battleScreen');
   bs.classList.remove('hidden');
   const tr = state.battle && state.battle.trainer;
-  const situation = tr ? (tr.isIceMaster?"ice":tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss)?"intense":"trainer") : (state.battle.kind==="legendary"?(state.battle.key==="nainvlys"?"dream":"legend"):"wild");
+  const situation = tr ? (tr.isIceMaster?"ice":tr.isGym?"gym":tr.isLeague?"league":(tr.isRival||tr.isBoss)?"intense":"trainer") : (state.battle.kind==="legendary"?({nainvlys:"dream",rellek:"acte",norac:"oath"}[state.battle.key]||"legend"):"wild");
   const zoneIndex = state.currentMap==="world" ? zoneIndexForX(state.player.x) : undefined;
   AudioEngine.playTrack('battle', situation, zoneIndex);
   const b = state.battle, p = activeCreature();
@@ -6264,7 +6437,7 @@ function playCatchAnimation(success, onDone, ballKey){
 }
 
 function playerAttack(move){
-  const b=state.battle; if(!b||b.busy) return; b.busy=true;
+  const b=state.battle; if(!b||b.busy) return; b.busy=true; b.oathBy=null; b.foeHit=null;
   const p=activeCreature();
   if(p.status==="freeze"){
     if(Math.random()<0.2){ p.status=null; b.log.push(p.name+" n'est plus gelé !"); }
@@ -6308,9 +6481,10 @@ function playerAttack(move){
     } else {
       let effectivePow = move.pow;
       if(move.scalesWithFoeVariety) effectivePow += Math.min(4, b.movesSeenFromFoe.size) * 8; // plus l'adversaire a varié ses attaques, plus Dernier Acte est puissant
+      const low=lowHpBonus(move,p); effectivePow += low; if(low>=12) b.log.push("Plus ses PV sont bas, plus le rêve de "+p.name+" est puissant !");
       if(p.key==="rellek" && move.type==="Psy") effectivePow = Math.round(effectivePow*1.1); // capacité de Rellek : ses attaques Psy tapent 10% plus fort
       mult = typeMult(move.type, b.foe.types);
-      const atkContribution = p.atk * (b.niavlysBuffTurns>0 ? 1.1 : 1); // capacité de Niavlys : +10% Attaque pour toute l'équipe pendant 3 tours après un K.O.
+      const atkContribution = p.atk * (b.niavlysBuffTurns>0 ? 1.1 : 1) * atkMul(b,p); // capacité de Niavlys : +10% Attaque pour toute l'équipe pendant 3 tours après un K.O.
       dmg = (mult===0 || move.pow<=0) ? 0 : Math.max(1, Math.round((effectivePow+atkContribution*0.5) * mult));
       if(p.status==="burn") dmg = Math.round(dmg*0.5);
       b.foe.hp = Math.max(0, b.foe.hp-dmg);
@@ -6318,9 +6492,10 @@ function playerAttack(move){
       checkNoracAbility(b.foe, b.log);
       if(dmg>0){ if(!b.participants) b.participants=new Set(); b.participants.add(p); }
       b.log.push(p.name+" utilise "+move.name+" ! "+(move.pow>0 ? "("+dmg+" dégâts)" : "(aucun dégât)"));
+      const fx=stageEffect(b,p,b.foe,move,dmg); dmg+=fx.dmg; fxHeal=fx.heal; if(dmg>0) b.foeHit=b.foe; if(isOathBlade(move)) b.oathBy=p;
     }
     if(move.selfHeal){
-      const heal = fxHeal = Math.round(p.maxHp*move.selfHeal);
+      const heal = Math.round(p.maxHp*move.selfHeal); fxHeal += heal;
       p.hp = Math.min(p.maxHp, p.hp+heal);
       b.log.push(p.name+" récupère "+heal+" PV grâce à "+move.name+" !");
     }
@@ -6390,7 +6565,7 @@ function pickFoeMove(usable, style, p){
 }
 function foeAttack(){
   const b=state.battle; if(!b) return; b.busy=true;
-  const p=activeCreature();
+  const p=activeCreature(), wasHit=b.foeHit===b.foe, oathBy=b.oathBy; b.foeHit=b.oathBy=null;
   if(b.foe.status==="freeze"){
     if(Math.random()<0.2){ b.foe.status=null; b.log.push(b.foe.name+" n'est plus gelé !"); }
     else{
@@ -6429,17 +6604,20 @@ function foeAttack(){
     } else {
       let effectivePow = move.pow;
       if(move.scalesWithFoeVariety) effectivePow += Math.min(4, b.movesSeenFromPlayer.size) * 8; // plus le joueur a varié ses attaques, plus Dernier Acte est puissant
+      const low=lowHpBonus(move,b.foe); effectivePow += low; if(low>=12) b.log.push("Plus ses PV sont bas, plus le rêve de "+b.foe.name+" est puissant !");
       if(b.foe.key==="rellek" && move.type==="Psy") effectivePow = Math.round(effectivePow*1.1); // capacité de Rellek : ses attaques Psy tapent 10% plus fort
       mult = typeMult(move.type, p.types);
-      dmg = (mult===0 || move.pow<=0) ? 0 : Math.max(1, Math.round((effectivePow+b.foe.atk*0.5) * mult));
+      dmg = (mult===0 || move.pow<=0) ? 0 : Math.max(1, Math.round((effectivePow+b.foe.atk*0.5*atkMul(b,b.foe)) * mult));
       if(b.foe.status==="burn") dmg = Math.round(dmg*0.5);
       p.hp = Math.max(0, p.hp-dmg);
       p.lastDamageTaken = dmg; // pour une éventuelle Résilience du joueur au prochain tour
       checkNoracAbility(p, b.log);
       b.log.push(b.foe.name+" riposte avec "+move.name+" ! "+(move.pow>0 ? "("+dmg+" dégâts)" : "(aucun dégât)"));
+      const fx=stageEffect(b,b.foe,p,move,dmg); dmg+=fx.dmg; fxHeal=fx.heal;
+      if(isOathBlade(move) && wasHit) oathUp(b,b.foe); if(dmg>0 && oathBy===p) oathUp(b,p);
     }
     if(move.selfHeal){
-      const heal = fxHeal = Math.round(b.foe.maxHp*move.selfHeal);
+      const heal = Math.round(b.foe.maxHp*move.selfHeal); fxHeal += heal;
       b.foe.hp = Math.min(b.foe.maxHp, b.foe.hp+heal);
       b.log.push(b.foe.name+" récupère "+heal+" PV grâce à "+move.name+" !");
     }
@@ -6853,7 +7031,8 @@ function renderPokedexScreen(){
       card.className = 'dex-card' + (entry.caught ? ' dex-caught' : '');
       card.innerHTML = `<div class="dex-sprite" data-mon="${e.key}" data-emoji="${e.sprite}"></div><div><b>${e.name}</b></div><div style="opacity:.75;">${e.types.join('/')}</div><div>${entry.caught?'✅':'👁️'}</div>`;
       card.title = e.desc; // description complète au survol/appui long
-      card.onclick = ()=>showMsg(e.name+" ("+e.types.join('/')+") — "+e.desc);
+      const lk = e.isLegendary && e.key.slice(4);
+      card.onclick = ()=>lk&&LEGEND_SHEETS[lk] ? showLegendSheet(lk,0) : showMsg(e.name+" ("+e.types.join('/')+") — "+e.desc);
     }
     grid.appendChild(card);
   });
