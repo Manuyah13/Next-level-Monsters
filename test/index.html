@@ -50,8 +50,34 @@
     border-color:var(--tb3); color:#dceeff;
     box-shadow:0 0 18px rgba(61,130,224,0.55), inset 0 0 24px rgba(61,130,224,0.15);
   }
-  #titleScreen .lore{color:#bcd8ff;}
-  #charCreateScreen{max-height:94dvh;}
+  #gameTitle,#gameSubtitle,#engineNote{display:none;} /* le titre est déjà dans la grande image */
+  #titleScreen{justify-content:flex-start; padding:0 0 10px; margin-top:0; max-height:97dvh; font-family:'Trebuchet MS','Segoe UI',sans-serif;}
+  #titleLogo{display:block; width:100%; height:auto; border-bottom:3px solid var(--tb3);}
+  #titleScreen .lore{color:#d6e6ff; text-align:center; font-size:13px; line-height:1.4; font-weight:600; margin:9px 14px 10px;}
+  #titleScreen button{font-family:inherit; text-transform:none; border-radius:9px;}
+  .home-main{padding:0 10px;} .home-main button{flex:1 1 150px; font-size:16px; padding:12px 10px;}
+  #titleScreen #btnStartAdventure{background:linear-gradient(#ffd75e,#f0932c); color:#3a1c08; border-color:#fff0b8; box-shadow:0 3px 0 #8a4a12, 0 0 14px rgba(255,190,80,.45);}
+  #titleScreen #btnStartAdventure:active{box-shadow:none;}
+  .home-sep{display:flex; align-items:center; gap:10px; margin:12px 14px 7px; font-size:12px; color:#9cc0f0;} .home-sep::before,.home-sep::after{content:""; flex:1; height:1px; background:#3d64a8;}
+  .home-saves{display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:0 10px;}
+  #titleScreen .home-save{display:flex; align-items:center; gap:8px; padding:5px 8px; text-align:left; background:#143260; border:2px solid #4a7cc4; box-shadow:none; min-height:56px; min-width:0;}
+  #titleScreen .home-save canvas{width:44px; height:44px; flex:0 0 auto; image-rendering:pixelated; background:#2c5a96; border-radius:7px;}
+  .home-save .hs{min-width:0; flex:1;} .home-save b,.home-save i{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-style:normal;} .home-save b{font-size:14px;} .home-save i{font-size:11px; font-weight:600; color:#b4d0f6;}
+  #titleScreen .home-save.vide{background:transparent; border-style:dashed; border-color:#35568c;} .home-save.vide b{color:#8fb0de;} #titleScreen .home-save.vide canvas{opacity:.35;}
+  #charCreateScreen{max-height:97dvh; margin-top:0; font-family:'Trebuchet MS','Segoe UI',sans-serif;}
+  #charCreateScreen.pop{position:fixed; inset:6px; max-width:680px; margin:0 auto; max-height:none; z-index:60;}
+  #charCreateScreen button{font-family:inherit; text-transform:none; border-radius:8px; font-size:14px;}
+  #charTitle{text-align:center; font-size:18px; font-weight:800; margin-bottom:7px;}
+  .cc-top{display:flex; gap:10px; align-items:stretch;} #charPreview{width:58%; height:auto; border:3px solid var(--gb1); border-radius:8px; image-rendering:pixelated; align-self:flex-start;}
+  .cc-side{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:5px;} .cc-side label{font-size:13px;} .cc-side input{font:inherit; font-size:16px; width:100%; padding:7px; border:2px solid var(--gb1); border-radius:6px; background:#fff; color:var(--gb1);}
+  #charNameError{font-size:11px; color:#b23422; min-height:14px;}
+  #designGrid{display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin:9px 0 5px;}
+  #designGrid .design-card{padding:3px 0; border-radius:7px;} #designGrid .design-card canvas{width:40px; height:40px;} #designGrid .design-label{font-size:10px; margin-top:1px;}
+  .cc-row{display:flex; align-items:center; gap:7px; margin-top:5px;} .cc-row>span{flex:0 0 72px; font-size:12px;} .cc-sw{display:flex; flex-wrap:wrap; gap:4px;}
+  #charCreateScreen .cc-sw button,.cc-sw label{width:27px; height:27px; padding:0; border:2px solid var(--gb1); border-radius:50%; box-shadow:none;} #charCreateScreen .cc-sw .on{box-shadow:0 0 0 2px var(--gb4), 0 0 0 5px #e0932a;}
+  .cc-sw label{position:relative; overflow:hidden; cursor:pointer; background:conic-gradient(#f05a5a,#f0d05a,#5ad07a,#5ab0f0,#b06af0,#f05a5a);} .cc-sw input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer;}
+  .cc-foot{margin-top:11px;} .cc-foot button{min-width:120px; padding:10px;}
+  @media(max-width:480px){ .home-main button{font-size:14px;} #titleScreen .home-save canvas{width:36px; height:36px;} .home-save b{font-size:13px;} .home-save i{font-size:10.5px; white-space:normal; line-height:1.25;} .cc-row>span{flex-basis:60px; font-size:11px;} #charCreateScreen .cc-sw button,.cc-sw label{width:23px; height:23px;} #designGrid .design-card canvas{width:34px; height:34px;} #designGrid .design-label{font-size:9px;} }
   #endGameScreen{max-height:94dvh;overflow-y:auto;}
   .design-card{border:3px solid var(--gb1); border-radius:4px; padding:4px; background:var(--gb3); cursor:pointer; text-align:center;}
   .design-card.selected{border-color:#e0c83a; box-shadow:0 0 0 2px #e0c83a inset;}
@@ -258,34 +284,36 @@
 <div id="screenWrap">
   <div id="hitFlash"></div>
   <div id="titleScreen" class="panel">
-    <canvas id="titleLogo" width="300" height="180" style="display:block;width:100%;max-width:400px;height:auto;margin:0 auto 8px;image-rendering:pixelated;border-radius:4px;"></canvas>
-    <div class="lore">La Team Mafia et son boss Don Malvoro sèment le chaos pour capturer les monstres légendaires. Deviens Champion du Cercle des Quatre !</div>
-    <div class="row" style="margin-top:10px;">
-      <button id="btnStartAdventure">▶ Commencer l'aventure</button>
+    <canvas id="titleLogo" width="960" height="640"></canvas>
+    <div class="lore">Don Malvoro et la Team Mafia veulent capturer les dragons légendaires. À toi de devenir Champion et de les arrêter !</div>
+    <div class="row home-main">
+      <button id="btnStartAdventure">▶ Nouvelle aventure</button>
+      <button id="btnMyHero">🎨 Mon personnage</button>
     </div>
-    <div style="text-align:center;font-size:11px;margin-top:10px;">— ou —</div>
-    <div class="row" style="margin-top:4px;">
-      <button data-loadslot="1">📂 Charger 1</button>
-      <button data-loadslot="2">📂 Charger 2</button>
-      <button data-loadslot="3">📂 Charger 3</button>
+    <div class="home-sep"><span>Continuer une partie</span></div>
+    <div class="home-saves">
+      <button class="home-save" data-loadslot="auto"></button>
+      <button class="home-save" data-loadslot="1"></button>
+      <button class="home-save" data-loadslot="2"></button>
+      <button class="home-save" data-loadslot="3"></button>
     </div>
-    <div class="row" style="margin-top:4px;">
-      <button data-loadslot="auto">⏱️ Charger l'autosave</button>
-      <button id="btnTestTitle" class="hidden">🧪 Mode test</button>
-    </div>
+    <div class="row" style="margin-top:8px;"><button id="btnTestTitle" class="hidden">🧪 Mode test</button></div>
   </div>
 
   <div id="charCreateScreen" class="panel hidden">
-    <div style="text-align:center;font-size:13px;">🧑 Crée ton personnage</div>
-    <div style="text-align:center;font-size:9px;color:var(--gb2);margin:4px 0 8px;">Choisis ton apparence et ton nom avant de partir à l'aventure</div>
-    <div id="designGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;justify-items:center;"></div>
-    <div class="row" style="margin-top:10px;flex-direction:column;align-items:center;gap:6px;">
-      <label style="font-size:10px;width:100%;text-align:center;">Nom :
-        <input id="charNameInput" type="text" maxlength="12" placeholder="Ton nom (obligatoire)" style="font-family:inherit;font-size:16px;padding:4px 6px;border:2px solid var(--gb1);border-radius:3px;width:140px;margin-left:4px;">
-      </label>
-      <div id="charNameError" style="font-size:9px;color:#c94a3a;text-align:center;min-height:12px;"></div>
+    <div id="charTitle">Crée ton personnage</div>
+    <div class="cc-top">
+      <canvas id="charPreview" width="560" height="380"></canvas>
+      <div class="cc-side">
+        <label for="charNameInput">Ton nom</label>
+        <input id="charNameInput" type="text" maxlength="12" placeholder="Ton prénom" autocomplete="off">
+        <div id="charNameError"></div>
+        <button id="btnRandomChar" type="button">🎲 Au hasard</button>
+      </div>
     </div>
-    <div class="row" style="margin-top:10px;"><button id="btnConfirmChar">C'est parti !</button></div>
+    <div id="designGrid"></div>
+    <div id="charColors"></div>
+    <div class="row cc-foot"><button id="btnBackChar" type="button">← Retour</button><button id="btnConfirmChar" type="button">C'est parti !</button></div>
   </div>
 
   <div id="phaserContainer" class="hidden"></div>
@@ -344,6 +372,7 @@
       <div style="font-size:11px;text-align:center;margin-bottom:4px;">✏️ Vitesse du texte</div>
       <div class="row" id="textSpeedRow"></div>
     </div>
+    <div class="row" style="margin-top:12px;"><button id="btnEditHero">🎨 Changer mon personnage</button></div>
     <div class="row" style="margin-top:12px;"><button id="closeOptions">Fermer</button></div>
   </div>
 
@@ -463,60 +492,7 @@ function effectivenessMessage(mult){
   return null;
 }
 
-/* Logo de l'écran-titre : entièrement dessiné en canvas (pas d'image externe),
-   dans le même esprit rétro que le reste du jeu. */
-function drawTitleLogo(){
-  const cnv = document.getElementById('titleLogo');
-  if(!cnv) return;
-  const c = cnv.getContext('2d');
-  c.imageSmoothingEnabled = false;
-  const w=300, h=180;
-  // ciel nocturne bleu profond, avec une lueur centrale façon aurore
-  const grad = c.createLinearGradient(0,0,0,h);
-  grad.addColorStop(0, '#050b1e'); grad.addColorStop(0.55, '#0d2a5e'); grad.addColorStop(1, '#1f5fb0');
-  c.fillStyle = grad; c.fillRect(0,0,w,h);
-  const glow = c.createRadialGradient(w/2,60,10, w/2,60,170);
-  glow.addColorStop(0, 'rgba(120,190,255,0.45)'); glow.addColorStop(1, 'rgba(120,190,255,0)');
-  c.fillStyle = glow; c.fillRect(0,0,w,h);
-  // étoiles éparpillées
-  c.fillStyle = '#dff0ff';
-  for(let i=0;i<36;i++){
-    const sx=(i*53+13)%w, sy=(i*37+7)%150;
-    const s = (i%5===0) ? 2 : 1;
-    c.fillRect(sx,sy,s,s);
-  }
-  // collines/silhouettes en bas, dans un bleu plus sombre — remontées franchement,
-  // avec un tracé plus régulier, pour que toute la bande d'emojis (pas juste leur pied)
-  // se retrouve visuellement DANS la zone sombre plutôt qu'à cheval sur le ciel
-  c.fillStyle = '#081432';
-  c.beginPath();
-  c.moveTo(0,h); c.lineTo(0,130); c.lineTo(75,110); c.lineTo(150,128); c.lineTo(225,110); c.lineTo(300,130); c.lineTo(300,h);
-  c.closePath(); c.fill();
-  // titre, halo bleu clair + contour marine — sur deux lignes ("Next Level Monsters" est
-  // bien plus long que l'ancien nom, une seule ligne à 34px déborderait du canevas)
-  c.font = "bold 30px 'Courier New', monospace";
-  c.textAlign = "center";
-  c.shadowColor = "#7ab4f5"; c.shadowBlur = 14;
-  c.fillStyle = "#0a1a3a";
-  c.fillText("NEXT LEVEL", w/2+2, 50);
-  c.fillText("MONSTERS", w/2+2, 84);
-  c.shadowBlur = 18;
-  c.fillStyle = "#eaf6ff";
-  c.fillText("NEXT LEVEL", w/2, 48);
-  c.fillText("MONSTERS", w/2, 82);
-  c.shadowBlur = 0;
-  c.font = "bold 12px 'Courier New', monospace";
-  c.fillStyle = "#ffd93a";
-  c.fillText("★ LA TEAM MAFIA MENACE LA RÉGION ★", w/2, 100);
-  c.font = "30px monospace";
-  c.fillText("🐉", 44, 154); c.fillText("🔥", 100, 158); c.fillText("💧", 200, 160); c.fillText("🌿", 256, 154);
-  const bx=w/2, by=138;
-  c.shadowColor = "#7af5e0"; c.shadowBlur = 12;
-  drawCapsuleGem(c,bx,by,19,'#28b8a8','#a8f4e4','#14786e');
-  c.shadowBlur = 0;
-  c.textAlign="left";
-}
-drawTitleLogo();
+/* (l'image de l'écran-titre est dessinée par HomeArt, plus bas) */
 
 /* Écran de fin / générique — affiché après la victoire finale contre le Rival,
    avec un petit récapitulatif de la partie. Le joueur peut ensuite continuer à
@@ -4111,15 +4087,14 @@ const TrainerArt = (()=>{
   // ---- Les boss : chacun est décrit une seule fois (repère 56x56) puis dessiné en deux tailles :
   // le grand portrait des combats, et le personnage de la carte (tête plus grosse, corps ramassé).
   const BOSS_X={G:[242,196,78],g:[178,122,42],M:[158,170,184],m:[98,108,126],W:[222,232,240],L:[112,68,44],l:[70,42,30],F:[214,204,190],f:[160,148,138],K:[52,46,64],k:[32,28,42],r:[204,112,100],q:[240,160,146],e:[70,110,160]};
-  const FIN=['ef1']; // en salle, ces boss gardent la tête du portrait au pixel près (seul le corps est raccourci)
-  function bossTools(small,fin){
-    const N=small&&!fin?40:56,H=fin?49:small?42:56,q=painter(N,H);
+  function bossTools(small){ // small = en salle : la tête du portrait au pixel près, seul le corps est raccourci
+    const N=56,H=small?49:56,q=painter(N,H);
     const mk=(fx,fy,sx,sy)=>{ const t={};
       t.P=(p,ch,l)=>q.P(p.map(([x,y])=>[fx(x),fy(y)]),ch,l); t.E=(x,y,a,b,ch,l)=>q.E(fx(x),fy(y),a*sx,b*sy,ch,l);
       t.B=(x,y,w,h,ch)=>{ const X=Math.round(fx(x)),Y=Math.round(fy(y)); q.B(X,Y,Math.max(1,Math.round(fx(x+w))-X),Math.max(1,Math.round(fy(y+h))-Y),ch); };
       t.PP=(p,ch,l)=>{ t.P(p,ch,l); t.P(p.map(([x,y])=>[56-x,y]),ch,l); }; t.EE=(x,y,a,b,ch,l)=>{ t.E(x,y,a,b,ch,l); t.E(56-x,y,a,b,ch,l); }; t.BB=(x,y,w,h,ch)=>{ t.B(x,y,w,h,ch); t.B(56-x-w,y,w,h,ch); };
       return t; };
-    const id=v=>v, h=small&&!fin?mk(x=>20+(x-28),y=>y*.9,1,.9):mk(id,id,1,1), b=fin?mk(x=>28+(x-28)*.94,y=>23+(y-23)*.77,.94,.77):small?mk(x=>20+(x-28)*.74,y=>20.7+(y-23)*.62,.74,.62):mk(id,id,1,1);
+    const id=v=>v, h=mk(id,id,1,1), b=small?mk(x=>28+(x-28)*.94,y=>23+(y-23)*.77,.94,.77):h;
     const K={h,b,N,H,G:q.G,
       legs(ch,sh,boot){ b.PP([[20,42],[28,42],[27.5,52],[19,52]],ch); b.BB(25,45,2,6,sh); b.PP([[18,50.5],[27,50.5],[27,55],[17,55]],boot); },
       robe(ch,sh,hem){ b.P([[21,40],[35,40],[40,55],[16,55]],ch); b.BB(23,44,1,10,sh); b.B(28,45,1,10,sh); if(hem) b.B(17,53,22,2,hem); },
@@ -4219,15 +4194,21 @@ h.E(28,6.4,1.5,1.5,'X',0); h.BB(19.2,18.6,1.4,2.6,'G'); },
     fisher(K){ const {h,b}=K; K.legs('8','9','a'); K.man('6'); b.P([[18,40],[38,40],[40,48],[16,48]],'6'); b.B(28,26,1,22,'7'); b.BB(25,30,1.4,1.4,'L'); b.B(25,36,1.4,1.4,'L'); b.B(25,42,1.4,1.4,'L'); b.BB(18.6,43,5,1,'7'); b.P([[5,54],[2,3],[3.4,3],[7.6,54]],'L'); b.B(2,2,9,1,'W'); b.B(10.4,3,.9,18,'W'); b.E(10.8,23,1.8,2.2,'c'); b.B(4,39,4,3,'M'); K.hold(-1,'6','6'); K.hip(1,'6','6'); K.neck(); K.face(); K.eyesM();
       h.P([[20,15],[23,17.4],[28,16.6],[33,17.4],[36,15],[36.4,21],[33,28],[28,31],[23,28],[19.6,21]],'4'); h.B(26,19.4,4,1,'r'); h.BB(23,21,1,5,'5'); h.B(28,23,1,6,'5'); h.P([[20.6,9],[21,3.6],[25,1],[31,1],[35,3.6],[35.4,9]],'6'); h.P([[14.6,11.6],[19,7.6],[37,7.6],[41.4,11.6],[36,10.8],[20,10.8]],'6'); h.B(21,6.4,14,1.2,'7'); h.B(24,3,3,1,'b'); }
   };
-  function drawBoss(look,small){ const K=bossTools(small,small&&FIN.includes(look)); BOSS[LOOKS[look].custom](K);
-    if((!small||FIN.includes(look))&&['gym0','gym1','ef1','ef3','boss','fisher'].includes(look)) for(let y=0;y<K.H;y++) K.G.splice(y*K.N,K.N,...K.G.slice(y*K.N,(y+1)*K.N).reverse()); // l'objet tenu ne passe pas sous le « VS »
+  function drawBoss(look,small){ const K=bossTools(small); BOSS[LOOKS[look].custom](K);
+    if(['gym0','gym1','ef1','ef3','boss','fisher'].includes(look)) for(let y=0;y<K.H;y++) K.G.splice(y*K.N,K.N,...K.G.slice(y*K.N,(y+1)*K.N).reverse()); // l'objet tenu ne passe pas sous le « VS »
     return render(K.G.join(''),K.N,K.H,0,K.N,{...LOOKS[look],extra:{...BOSS_X,...LOOKS[look].extra}}); }
   function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]&&dir==='down'?drawBoss(look,true):LOOKS[look].custom&&dir==='down'?render(matSprite(),MAT_W,MAT_H,0,MAT_W,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
   function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]?drawBoss(look):render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
   function lookFor(tr){ if(!tr) return 'trainer'; if(tr.look&&LOOKS[tr.look]) return tr.look; if(tr.isIceMaster) return 'mat'; if(tr.isSwimmer) return /^Nageuse/.test(tr.name)?'swimmerF':'swimmer'; if(tr.isBoss) return 'boss'; if(tr.isMafia) return 'mafia'; if(tr.isRival) return tr.rivalIndex===3?'rivalF':'rival'; if(tr.isOldFisherman) return 'fisher'; if(tr.isGymGuard) return 'gymguard';
     if(tr.isWinter) return 'winter'; if(tr.isGym&&LOOKS['gym'+tr.badgeIndex]) return 'gym'+tr.badgeIndex; if(tr.isLeague) return 'ef'+(tr.leagueIndex||0)%4;
     const s=String(tr.name||tr.id||''); let h=0; for(const ch of s) h=(h*31+ch.charCodeAt(0))%9973; const girl=/ (Emma|Chloé|Manon|Camille|Sarah|Lisa|Anna|Julie|Zoé)$/.test(s); return girl?['trainerC','F2'][h%2]:['trainer','trainerB','trainerD'][h%3]; }
-  return {frame,portrait,lookFor,LOOKS};
+  // le personnage dessiné par le joueur : une coupe (b) et des couleurs, vérifiées car elles viennent d'une sauvegarde
+  const PARTS=['skin','hair','top','pants','cap','shoe'];
+  function clean(o){ const r={...LOOKS.M1}; if(o&&typeof o==='object'){ if([0,1,2,3,4,5].includes(o.b)) r.b=o.b; PARTS.forEach(k=>{ if(/^#[0-9a-f]{6}$/i.test(o[k])) r[k]=o[k]; }); } return r; }
+  function setPerso(o){ LOOKS.perso=clean(o); Object.keys(cache).forEach(k=>{ if(/^p?perso/.test(k)) delete cache[k]; }); }
+  const draw=(L,dir,pose)=>dir?render(walk[L.b],160,16,FR[dir][pose||0]*16,16,L):render(port[L.b],56,56,0,56,L);
+  setPerso(null);
+  return {frame,portrait,lookFor,LOOKS,PARTS,clean,setPerso,draw};
 })();
 function monHtml(ref,emoji,px,cls){ return MonsterArt.img(ref,px||64,cls)||`<span style="font-size:${Math.round((px||64)*.55)}px">${emoji||'❔'}</span>`; }
 // Remplit les images de monstres petit à petit, pour ne jamais bloquer l'écran (Monstrodex)
@@ -4236,7 +4217,7 @@ function fillMonsters(root){ const list=[...root.querySelectorAll('[data-mon]')]
 { const top=['#58b060','#3a9ad8','#b07840','#8ab4f0','#e8602a','#e8c83a','#f0f0f0','#a06ad8'], leg=['#5a4a34','#26406a','#4a3a30','#3a4468','#3a2a30','#3a4258','#3a3a4a','#3a2a5a'], cap=['#e8d880','#ffffff','#f0c040','#8a4a2a','#2c1c20','#2a3044','#c8303a','#f0d060'];
   top.forEach((t,i)=>{ TrainerArt.LOOKS['eleveM'+i]={b:[3,2,1,0][i%4],skin:['#f0c090','#c98a58'][i%2],hair:['#5a3a24','#2a2030','#33241c','#a84a2a'][i%4],top:t,pants:leg[i],cap:cap[i],shoe:'#2a2430'}; TrainerArt.LOOKS['eleveF'+i]={b:4,skin:['#ffd9b8','#d89a68'][(i>>1)%2],hair:['#8a4a2a','#2a2a4a','#d8a040','#6a3a24'][i%4],top:t,pants:leg[i],cap:cap[i],shoe:'#4a3a3a'}; }); }
 const NPC_SCALE=0.5; // tous les personnages sont en double résolution
-const BOSS_SCALE=0.3; // les boss sont dessinés plus en détail et un peu plus grands
+const BOSS_SCALE=0.25; // les boss sont dessinés plus en détail : à cette taille, chaque point du dessin tombe pile sur un point de l'écran
 function lookTexture(look,dir){ const k='npc_look_'+look+'_'+(dir||'down'); if(!scene.textures.exists(k)){ const f=TrainerArt.frame(look,dir||'down',0), cv=document.createElement('canvas'); cv.width=f.width; cv.height=f.height; cv.getContext('2d').drawImage(f,0,0); scene.textures.addCanvas(k,cv); } return k; }
 function heroLook(){ return TrainerArt.LOOKS[state.characterDesign]?state.characterDesign:'M1'; }
 /* ============================================================
@@ -5443,7 +5424,7 @@ let iceMasterSprite=null;
 function spawnIceMasterSprite(){
   try{
     const px = ICE_MASTER_SPOT.x*TILE+TILE/2, py = ICE_MASTER_SPOT.y*TILE+TILE;
-    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(BOSS_SCALE).setDepth(2);
+    iceMasterSprite = scene.add.image(px, py, lookTexture('mat')).setOrigin(0.5,1).setScale(.3).setDepth(2);
   }catch(e){ /* décoratif uniquement */ }
 }
 function clearIceMasterSprite(){
@@ -6863,43 +6844,62 @@ document.getElementById('closeCasino').onclick = closeCasino;
 const FATHER_PORTRAIT = {look:'father', name:"Ton père", bg:"#8bac0f", skin:"#e0ac78", hair:"#5a5a5a", outfit:"#5a4a3a", sideHair:false};
 const OLISE_PORTRAIT = {look:'prof', name:"Professeur Olise"};
 
-document.getElementById('btnStartAdventure').onclick = openCharCreate;
-let selectedDesign = "M1";
+/* Le créateur de personnage. charMode : 'new' (nouvelle aventure), 'home' (depuis l'accueil, sans
+   lancer la partie) ou 'edit' (en pleine partie, depuis les Options). */
+let charMode='new', charDraft=null, charTimer=null;
+const CHAR_STYLES=[[0,'Casquette'],[3,'Bandeau'],[5,'Ébouriffé'],[2,'Mèches'],[1,'Chignon'],[4,'Longs']];
+const CHAR_COLORS=[
+  ['skin','Peau',['#ffe0c4','#f6c79a','#e8b088','#d89a68','#c08050','#9a6038','#744428','#54301e']],
+  ['hair','Cheveux',['#1c1620','#4a2e1c','#8a4a2a','#c8783a','#ecc860','#d8402a','#e87ab0','#8a4ad0','#2a62c8','#2a8a88','#b8d8f0','#f4f0ea']],
+  ['top','Haut',['#f08a3a','#d83a3a','#e85a9a','#8a5ac8','#2a62c8','#20b8c8','#3f9a5a','#a8c83a','#f0c040','#f4f4f8','#8a8a96','#2a2a3a']],
+  ['pants','Bas',['#2e3a63','#3a3a6a','#26262e','#5a4a3a','#d8b888','#e8e4dc','#3f6a4a','#a83a3a','#6a3a7a','#4a90b8']],
+  ['cap','Casquette',['#1fa89a','#d83a3a','#f08a3a','#e8d04a','#3f9a5a','#2a62c8','#8a4ad0','#e85a9a','#f4f0ea','#22202c']],
+  ['shoe','Chaussures',['#1fa89a','#d83a3a','#f0f0f8','#2a2430','#6a4a38','#2a62c8','#e8c83a','#e85a9a']]];
+const PERSO_BASE={M1:0,M2:1,F1:4,F2:4};
+const readPerso=()=>{ try{ return JSON.parse(localStorage.getItem(SAVE_PREFIX+'perso')||'null'); }catch(e){ return null; } };
+function currentHero(){ return TrainerArt.clean(state.characterDesign==='perso'?state.characterLook:TrainerArt.LOOKS[state.characterDesign]); }
+function drawCharPreview(t){
+  const cv=document.getElementById('charPreview'), c=cv.getContext('2d'), W=280, H=190; c.setTransform(2,0,0,2,0,0); c.imageSmoothingEnabled=false;
+  const g=c.createLinearGradient(0,0,0,130); g.addColorStop(0,'#5ab4e8'); g.addColorStop(1,'#d4f0f4'); c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.fillStyle='#fff'; [[30,26,1],[190,40,.8],[250,18,.6]].forEach(([x,y,s],i)=>{ const X=(x+t*.006*(i+1))%(W+80)-40; [[0,0,18,7],[-12,4,12,5],[13,4,13,5]].forEach(([a,b,w,h])=>{ c.beginPath(); c.ellipse(X+a*s,y+b*s,w*s,h*s,0,0,7); c.fill(); }); });
+  c.fillStyle='#8cc8a0'; c.beginPath(); c.moveTo(0,130); c.quadraticCurveTo(50,86,110,122); c.quadraticCurveTo(190,80,W,120); c.lineTo(W,H); c.lineTo(0,H); c.fill();
+  c.fillStyle='#5cb85a'; c.fillRect(0,132,W,H); c.fillStyle='#7ad070'; c.fillRect(0,132,W,4); c.fillStyle='#489a4a'; for(let i=0;i<34;i++) c.fillRect((i*47)%W,142+(i*29)%46,2,4);
+  c.fillStyle='#e8d49a'; c.beginPath(); c.ellipse(214,164,48,13,0,0,7); c.fill(); c.fillStyle='rgba(20,50,30,.3)'; c.beginPath(); c.ellipse(82,177,46,7,0,0,7); c.fill(); c.beginPath(); c.ellipse(214,166,24,5,0,0,7); c.fill();
+  c.drawImage(charDraft.big,0,8,168,168); const d=['down','left','up','right'][Math.floor(t/1300)%4], s=[0,1,0,2][Math.floor(t/170)%4]; const k=d+s; charDraft.fr[k]=charDraft.fr[k]||TrainerArt.draw(charDraft.look,d,s); c.drawImage(charDraft.fr[k],166,70,96,96);
+}
+function setDraft(L){ charDraft={look:TrainerArt.clean(L),fr:{}}; charDraft.big=TrainerArt.draw(charDraft.look); renderDesignGrid(); drawCharPreview(performance.now()); }
 function renderDesignGrid(){
-  const grid = document.getElementById('designGrid');
-  grid.innerHTML = '';
-  Object.keys(CHARACTER_DESIGNS).forEach(key=>{
-    const d = CHARACTER_DESIGNS[key];
-    const card = document.createElement('div');
-    card.className = 'design-card' + (key===selectedDesign ? ' selected' : '');
-    const cnv = document.createElement('canvas'); cnv.width=112; cnv.height=112;
-    cnv.getContext('2d').drawImage(TrainerArt.portrait(key),0,0);
-    card.appendChild(cnv);
-    const label = document.createElement('div'); label.className='design-label'; label.textContent=d.label;
-    card.appendChild(label);
-    card.onclick = ()=>{ selectedDesign = key; renderDesignGrid(); };
-    grid.appendChild(card);
-  });
+  const L=charDraft.look, grid=document.getElementById('designGrid'), box=document.getElementById('charColors'); grid.innerHTML=''; box.innerHTML='';
+  CHAR_STYLES.forEach(([b,name])=>{ const card=document.createElement('div'); card.className='design-card'+(L.b===b?' selected':''); const cv=TrainerArt.draw({...L,b},'down',0); card.appendChild(cv); const q=document.createElement('div'); q.className='design-label'; q.textContent=name; card.appendChild(q); card.onclick=()=>setDraft({...L,b}); grid.appendChild(card); });
+  CHAR_COLORS.forEach(([k,name,cols])=>{ if(k==='cap'&&![0,1,3].includes(L.b)) return; // les autres coupes n'ont ni casquette ni attache
+    const row=document.createElement('div'); row.className='cc-row'; const s=document.createElement('span'); s.textContent=k==='cap'?{0:'Casquette',1:'Attache',3:'Bandeau'}[L.b]:name; row.appendChild(s); const sw=document.createElement('div'); sw.className='cc-sw'; row.appendChild(sw);
+    cols.forEach(col=>{ const b=document.createElement('button'); b.type='button'; b.style.background=col; b.setAttribute('aria-label',name+' '+col); if(L[k].toLowerCase()===col) b.className='on'; b.onclick=()=>setDraft({...L,[k]:col}); sw.appendChild(b); });
+    const lab=document.createElement('label'), inp=document.createElement('input'); inp.type='color'; inp.value=L[k]; inp.setAttribute('aria-label',name+', autre couleur'); if(!cols.includes(L[k].toLowerCase())) lab.className='on'; inp.onchange=()=>setDraft({...charDraft.look,[k]:inp.value}); lab.appendChild(inp); sw.appendChild(lab); box.appendChild(row); });
 }
-function openCharCreate(){
-  document.getElementById('titleScreen').classList.add('hidden');
-  selectedDesign = state.characterDesign || "M1";
-  renderDesignGrid();
-  document.getElementById('charNameInput').value = "";
-  document.getElementById('charNameError').textContent = "";
-  document.getElementById('charCreateScreen').classList.remove('hidden');
+function openCharCreate(mode){
+  charMode=mode==='home'||mode==='edit'?mode:'new'; const box=document.getElementById('charCreateScreen'), edit=charMode==='edit', saved=readPerso();
+  document.getElementById('titleScreen').classList.add('hidden'); document.getElementById('optionsScreen').classList.add('hidden');
+  document.getElementById('charTitle').textContent=charMode==='new'?'Crée ton personnage':'Mon personnage';
+  document.getElementById('btnConfirmChar').textContent=charMode==='new'?"C'est parti !":'Enregistrer';
+  document.getElementById('charNameInput').value=edit?state.characterName:(saved&&typeof saved.name==='string'?saved.name.slice(0,12):'');
+  document.getElementById('charNameError').textContent='';
+  box.classList.toggle('pop',edit); box.classList.remove('hidden'); box.scrollTop=0; setDraft(currentHero());
+  clearInterval(charTimer); charTimer=setInterval(()=>{ if(box.classList.contains('hidden')) clearInterval(charTimer); else drawCharPreview(performance.now()); },85);
 }
+function closeCharCreate(){ document.getElementById('charCreateScreen').classList.add('hidden'); clearInterval(charTimer); if(charMode!=='edit') HomeArt.show(); charMode='new'; }
+document.getElementById('btnStartAdventure').onclick=()=>openCharCreate('new');
+document.getElementById('btnMyHero').onclick=()=>openCharCreate('home');
+document.getElementById('btnEditHero').onclick=()=>{ if(!state.battle&&!fading) openCharCreate('edit'); };
+document.getElementById('btnBackChar').onclick=closeCharCreate;
+document.getElementById('btnRandomChar').onclick=()=>{ const p=a=>a[Math.floor(Math.random()*a.length)], L={b:p(CHAR_STYLES)[0]}; CHAR_COLORS.forEach(([k,,cols])=>L[k]=p(cols)); setDraft(L); };
 document.getElementById('btnConfirmChar').onclick = ()=>{
-  const nameVal = document.getElementById('charNameInput').value.trim();
-  if(!nameVal){
-    document.getElementById('charNameError').textContent = "Il te faut un nom pour commencer l'aventure !";
-    return;
-  }
-  state.characterDesign = selectedDesign;
-  state.characterName = nameVal;
-  rebuildCharacterFrames();
-  document.getElementById('charCreateScreen').classList.add('hidden');
-  startIntro();
+  const nameVal = document.getElementById('charNameInput').value.trim(), mode=charMode;
+  if(!nameVal && mode!=='home'){ document.getElementById('charNameError').textContent = "Il te faut un nom !"; return; }
+  const {b,...rest}=charDraft.look, look={b}; TrainerArt.PARTS.forEach(k=>look[k]=rest[k]);
+  state.characterDesign='perso'; state.characterLook=look; if(nameVal) state.characterName=nameVal; TrainerArt.setPerso(look);
+  try{ localStorage.setItem(SAVE_PREFIX+'perso',JSON.stringify({look,name:nameVal})); }catch(e){ /* le dessin reste valable pour cette partie */ }
+  rebuildCharacterFrames(); closeCharCreate();
+  if(mode==='new') startIntro(); else if(mode==='edit') autosave();
 };
 function startIntro(){
   document.getElementById('titleScreen').classList.add('hidden');
@@ -7235,7 +7235,7 @@ document.addEventListener('keydown', ()=>AudioEngine.unlock(), {once:true});
 // musique du menu : écran titre (commencer, charger) et création du personnage. Les navigateurs
 // interdisent tout son avant le premier geste : elle démarre donc au premier toucher.
 ['pointerdown','click','keydown'].forEach(e=>document.addEventListener(e,()=>{
-  if(['titleScreen','charCreateScreen'].every(id=>document.getElementById(id).classList.contains('hidden'))) return;
+  if(charMode==='edit'||['titleScreen','charCreateScreen'].every(id=>document.getElementById(id).classList.contains('hidden'))) return;
   AudioEngine.playTrack('menu'); if(!uiOptions.muted) AudioEngine.unlock();
 }));
 
@@ -7346,7 +7346,7 @@ function snapshotState(){
     lastSafeSpot: state.lastSafeSpot, caveReturn: state.caveReturn, leagueIndex: state.leagueIndex,
     collectedItems: state.collectedItems, canSurf: state.canSurf, crawlHolderUid: state.crawlHolderUid, resilienceHolderUid: state.resilienceHolderUid,
     hasRod: state.hasRod, hasMagicRod: state.hasMagicRod,
-    characterDesign: state.characterDesign, characterName: state.characterName,
+    characterDesign: state.characterDesign, characterLook: state.characterLook||null, characterName: state.characterName,
     hasBike: state.hasBike, bikeActive: state.bikeActive, items: state.items, dayNightStartTime: state.dayNightStartTime,
     houseIndex: state.houseIndex||0, shopIndex: state.shopIndex||0, currentGymIndex: state.currentGymIndex, leagueRoomIndex: state.leagueRoomIndex, pokedex: state.pokedex
   };
@@ -7412,6 +7412,7 @@ function applyLoadedState(data){
   state.hasRod = !!data.hasRod;
   state.hasMagicRod = !!data.hasMagicRod;
   state.characterDesign = data.characterDesign || "M1";
+  state.characterLook = data.characterLook ? TrainerArt.clean(data.characterLook) : null; TrainerArt.setPerso(state.characterLook);
   state.characterName = data.characterName || "Dresseur";
   state.crawlHolderUid = data.crawlHolderUid || null;
   state.resilienceHolderUid = data.resilienceHolderUid || null;
@@ -7563,7 +7564,7 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
   applyLoadedState({party, pc:[], badges:Array.from({length:Math.min(8,z)},(_,i)=>i), money:5000, inventory:{poke:20,super:10,hyper:10,master:3},
     items:{potion:5,superpotion:5,hyperpotion:5,maxpotion:5,candy:20,antidote:3,paralyzeheal:3,burnheal:3,iceheal:3,elixir:5}, legendaryChosen:null, player:spot, currentMap:'world', defeatedTrainers:done,
     malvoroDefeated:z>=8, lastSafeSpot:spot, caveReturn:null, collectedItems:[], canSurf:z>=2, crawlHolderUid:party[1].uid||null, resilienceHolderUid:null, hasRod:true, hasMagicRod:false,
-    characterDesign:state.characterDesign||'M1', characterName:state.characterName||'Testeur', hasBike:true, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
+    characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:true, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
   document.getElementById('testScreen').classList.add('hidden'); lastZoneShown=zi;
   setZoneWeather(zi); if(then) setTimeout(then,60);
 }
@@ -7595,6 +7596,47 @@ function renderTestScreen(){
   add('Voir un personnage en grand',PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)]));
   if(inGame) add('Outils',[['☀️ Mettre le jour',()=>{ state.dayNightStartTime=Date.now(); box.classList.add('hidden'); }],['🌙 Mettre la nuit',()=>{ state.dayNightStartTime=Date.now()-DAYNIGHT_CYCLE_MS*.42; box.classList.add('hidden'); }],['❤️ Soigner l’équipe',()=>{ healParty(); box.classList.add('hidden'); }],['🐾 Combat sauvage',()=>{ box.classList.add('hidden'); startWildBattle(state.player.x); }],...(state.currentMap==='gymInterior'&&!GymPuzzle.solved()?[['🧩 Résoudre l’énigme',()=>{ box.classList.add('hidden'); GymPuzzle.solve(); }]]:[])]);
 }
+/* ============================================================
+   L'ACCUEIL — grande image animée (dragons, héros, premiers monstres)
+   et cartes des parties sauvegardées
+   ============================================================ */
+const HomeArt=(()=>{
+  const cv=document.getElementById('titleLogo'), c=cv.getContext('2d'), W=480, H=320; let bg=null, fg=null, mons=null, hero=null, last=0, on=false; const EL=(g,x,y,a,b,q)=>{ g.fillStyle=q; g.beginPath(); g.ellipse(x,y,a,b,0,0,7); g.fill(); }, poly=(g,q,...p)=>{ g.fillStyle=q; g.beginPath(); for(let i=0;i<p.length;i+=2) g.lineTo(p[i],p[i+1]); g.fill(); };
+  const layer=f=>{ const k=document.createElement('canvas'); k.width=W*2; k.height=H*2; const g=k.getContext('2d'); g.scale(2,2); f(g); return k; }, seed=n=>()=>{ n=(n*16807)%2147483647; return n/2147483647; };
+  const glow=(g,x,y,r,col,a)=>{ const q=g.createRadialGradient(x,y,1,x,y,r); q.addColorStop(0,'rgba('+col+','+a+')'); q.addColorStop(1,'rgba('+col+',0)'); g.fillStyle=q; g.fillRect(x-r,y-r,r*2,r*2); };
+  function ridge(g,rnd,y0,amp,step,col,lit,snow){ const pts=[]; for(let x=-20;x<=W+20;x+=step) pts.push([x+(rnd()-.5)*step*.5,y0-(pts.length%2?amp*(.55+rnd()*.45):amp*rnd()*.25)]); g.fillStyle=col; g.beginPath(); g.moveTo(-20,H); pts.forEach(p=>g.lineTo(...p)); g.lineTo(W+20,H); g.fill(); pts.forEach(([x,y],i)=>{ if(!(i%2)||!pts[i+1]) return; const [a,b]=pts[i+1],k=(b-y); poly(g,lit,x,y,a,b,x+(a-x)*.35,b+6,x+2,y+k*.6); if(snow) poly(g,snow,x,y,x+(a-x)*.34,y+k*.34,x+(a-x)*.16,y+k*.27,x+1,y+k*.42,x-(a-x)*.12,y+k*.25,x-(a-x)*.28,y+k*.33); }); }
+  function build(){ const rnd=seed(77);
+    bg=layer(g=>{ const s=g.createLinearGradient(0,0,0,235); [[0,'#0c1040'],[.35,'#2c2474'],[.62,'#7a3c98'],[.82,'#e0688c'],[1,'#ffb878']].forEach(([a,k])=>s.addColorStop(a,k)); g.fillStyle=s; g.fillRect(0,0,W,H);
+      for(let i=0;i<120;i++){ const y=rnd()*150; g.fillStyle='rgba(255,250,235,'+(.35+rnd()*.5)*(1-y/190)+')'; const q=rnd()<.15?1.5:.8; g.fillRect(rnd()*W,y,q,q); }
+      glow(g,240,142,150,'255,226,190',.55); EL(g,240,142,57,57,'#ffe9c4'); EL(g,240,142,55,55,'#fff6e0'); [[222,122,9],[262,132,6],[250,164,10],[216,158,6],[272,154,5],[236,108,5]].forEach(([x,y,r])=>EL(g,x,y,r,r*.9,'#f8e4c0'));
+      ridge(g,rnd,232,74,34,'#5c3f8e','#7c58ac','#f0d8f0'); g.save(); // le château de la Ligue, sur son pic
+      ridge(g,rnd,248,48,27,'#40306e','#584488'); g.restore(); const m=g.createLinearGradient(0,196,0,262); m.addColorStop(0,'rgba(255,190,170,0)'); m.addColorStop(1,'rgba(255,190,170,.5)'); g.fillStyle=m; g.fillRect(0,196,W,66); });
+    fg=layer(g=>{ const pine=(x,y,s,k,l)=>{ g.fillStyle='#1c1630'; g.fillRect(x-1.5*s,y-4*s,3*s,6*s); for(let i=0;i<4;i++){ const w=(14-i*3)*s,Y=y-4*s-i*8*s; poly(g,k,x-w,Y,x,Y-14*s,x+w,Y); poly(g,l,x-w*.9,Y-.6*s,x-w*.1,Y-13*s,x-w*.1,Y-.6*s); } };
+      for(let i=0;i<30;i++){ const x=rnd()*W; pine(x,262+rnd()*6,.55+rnd()*.35,'#241e4e','#352a68'); }
+      const h=g.createLinearGradient(0,248,0,H); h.addColorStop(0,'#3f8a5c'); h.addColorStop(1,'#1c4a48'); g.fillStyle=h; g.beginPath(); g.moveTo(0,266); g.quadraticCurveTo(110,240,240,254); g.quadraticCurveTo(370,240,W,266); g.lineTo(W,H); g.lineTo(0,H); g.fill(); g.strokeStyle='#8ad888'; g.lineWidth=2; g.beginPath(); g.moveTo(0,266); g.quadraticCurveTo(110,240,240,254); g.quadraticCurveTo(370,240,W,266); g.stroke();
+      for(let i=0;i<260;i++){ const x=rnd()*W,y=262+rnd()*56; g.fillStyle=['#5cae6c','#2c6a50','#74c47a'][i%3]; g.fillRect(x,y,1.2,3+rnd()*3); }
+      for(let i=0;i<34;i++){ const x=rnd()*W,y=268+rnd()*46; if(Math.abs(x-240)<30) continue; const k=['#ffd8f0','#fff0a0','#c8d8ff'][i%3]; [[0,-1.6],[1.6,0],[0,1.6],[-1.6,0]].forEach(([a,b])=>EL(g,x+a,y+b,1.3,1.3,k)); EL(g,x,y,1,1,'#f0a030'); }
+      [[14,296,1.9],[44,304,1.5],[466,296,1.9],[437,305,1.45],[-4,314,2.2],[484,314,2.2]].forEach(([x,y,s])=>pine(x,y,s,'#173a44','#24565a')); });
+    const M=(n,s)=>MonsterArt.get(n,s,'front'); mons={rellec:M('Rellec',224),norac:M('Norac',224),niavlys:M('Niavlys',224),s:STARTER_FAMILIES.map(f=>M(f.stages[0].name,128))}; }
+  const put=(im,x,y,s,flip,a)=>{ if(!im) return; c.save(); c.translate(x,y); if(flip) c.scale(-1,1); if(a) c.globalAlpha=a; c.drawImage(im,-s/2,-s,s,s); c.restore(); };
+  function logo(t){ c.textAlign='center'; c.lineJoin='round'; const txt=(s,y,f,sz,cols,sp)=>{ c.font='900 '+sz+"px 'Trebuchet MS','Arial Black',sans-serif"; const ws=[...s].map(k=>c.measureText(k).width+sp), tot=ws.reduce((a,b)=>a+b,0); [0,1,2].forEach(pass=>{ let x=240-tot/2; [...s].forEach((k,i)=>{ const X=x+ws[i]/2, Y=y+Math.sin(t*.002+i*.55)*1.3; x+=ws[i]; if(pass===0){ c.strokeStyle='#150f3a'; c.lineWidth=sz*.30; c.strokeText(k,X,Y+sz*.07); } else if(pass===1){ c.strokeStyle='#fff8e4'; c.lineWidth=sz*.13; c.strokeText(k,X,Y); } else { const g=c.createLinearGradient(0,Y-sz*.75,0,Y+2); cols.forEach((q,n)=>g.addColorStop(n/(cols.length-1),q)); c.fillStyle=g; c.fillText(k,X,Y); } }); }); };
+    txt('NEXT LEVEL',31,0,25,['#d8fbff','#5ad0f0','#2a78d8'],2.5); txt('MONSTERS',79,1,50,['#fff6a0','#ffc83a','#f0702a','#d83a4a'],2); }
+  function paint(t){ c.setTransform(2,0,0,2,0,0); c.imageSmoothingEnabled=true; c.drawImage(bg,0,0,W,H); const S=Math.sin;
+    for(let i=0;i<16;i++){ const a=Math.max(0,S(t*.0016+i*2.1)); c.fillStyle='rgba(255,255,255,'+a*.95+')'; const x=(i*97+31)%W,y=(i*41+9)%120; c.fillRect(x-1.6,y,4,.8); c.fillRect(x,y-1.6,.8,4); }
+    const f=(t%7000)/900; if(f<1){ const x=430-f*210,y=18+f*74,g=c.createLinearGradient(x,y,x+46,y-16); g.addColorStop(0,'rgba(255,255,255,'+(1-f)+')'); g.addColorStop(1,'rgba(255,255,255,0)'); c.strokeStyle=g; c.lineWidth=1.8; c.beginPath(); c.moveTo(x,y); c.lineTo(x+46,y-16); c.stroke(); }
+    put(mons.niavlys,240,213+S(t*.0013)*4,126); c.fillStyle='rgba(255,220,215,.42)'; for(let i=0;i<7;i++){ const x=((i*88+t*.007*(1+i%3*.4))%(W+140))-70,y=212+(i%3)*11; [[0,0,34,6],[-20,3,22,5],[22,3,24,5]].forEach(([a,b,w,h])=>{ c.beginPath(); c.ellipse(x+a,y+b,w,h,0,0,7); c.fill(); }); }
+    glow(c,86,190,84,'120,130,255',.30+S(t*.002)*.06); glow(c,394,190,84,'190,70,255',.30+S(t*.002+2)*.06); put(mons.rellec,86,262+S(t*.0015+1)*2.5,170,true); put(mons.norac,394,262+S(t*.0015+3)*2.5,174);
+    c.drawImage(fg,0,0,W,H); const sh=(x,y,w)=>EL(c,x,y,w,w*.2,'rgba(8,30,36,.42)'); [[mons.s[0],146,303,60,1],[mons.s[1],193,311,54,1],[mons.s[2],328,304,60,0]].forEach(([im,x,y,s,fl],i)=>{ const j=Math.max(0,S(t*.004+i*2.3))*3; sh(x,y-2,s*.32); put(im,x,y-j,s,!!fl); });
+    sh(256,310,17); c.imageSmoothingEnabled=false; if(hero) c.drawImage(hero,224,248+(S(t*.003)>0?0:.5),64,64); c.imageSmoothingEnabled=true;
+    for(let i=0;i<18;i++){ const x=(i*73+S(t*.0007+i)*22+W)%W,y=236+(i*31)%70+S(t*.0011+i*1.7)*9,a=.35+.6*Math.max(0,S(t*.0025+i*1.3)); glow(c,x,y,6,'255,240,150',a*.8); EL(c,x,y,1,1,'rgba(255,255,220,'+a+')'); } logo(t); }
+  function loop(t){ if(document.getElementById('titleScreen').classList.contains('hidden')){ on=false; return; } if(t-last>32){ last=t; try{ paint(t); }catch(e){ console.error('Accueil',e); on=false; return; } } requestAnimationFrame(loop); }
+  // les parties sauvegardées : qui, combien de badges, quel niveau
+  async function saves(){ if(storageMode==='detecting') await detectStorage(); for(const b of document.querySelectorAll('.home-save')){ const slot=b.dataset.loadslot, title=slot==='auto'?'Dernière partie':'Partie '+slot; let d=null; try{ d=JSON.parse(await rawGet(slot==='auto'?'autosave':'save'+slot)||'null'); }catch(e){} if(!d||!Array.isArray(d.party)) d=null;
+      b.innerHTML=''; b.classList.toggle('vide',!d); const k=TrainerArt.draw(TrainerArt.clean(d?(d.characterDesign==='perso'?d.characterLook:TrainerArt.LOOKS[d.characterDesign]):null),'down',0); if(!d){ const g=k.getContext('2d'); g.globalCompositeOperation='source-in'; g.fillStyle='#6a94d0'; g.fillRect(0,0,32,32); } b.appendChild(k); const q=document.createElement('span'), h=document.createElement('b'), i=document.createElement('i'); q.className='hs'; h.textContent=d?String(d.characterName||'Dresseur'):title; const n=d?(d.badges||[]).length:0, lv=d?Math.max(0,...d.party.map(m=>+m.level||0)):0; i.textContent=d?title+' · '+n+' badge'+(n>1?'s':'')+(lv?' · niv. '+lv:''):'Vide'; q.append(h,i); b.appendChild(q); } }
+  function show(){ document.getElementById('titleScreen').classList.remove('hidden'); hero=TrainerArt.draw(currentHero(),'up',0); saves(); if(!bg) build(); if(!on){ on=true; requestAnimationFrame(loop); } }
+  return {show,saves};
+})();
+{ const p=readPerso(); if(p&&p.look){ state.characterDesign='perso'; state.characterLook=TrainerArt.clean(p.look); TrainerArt.setPerso(p.look); if(p.name) state.characterName=String(p.name).slice(0,12); rebuildCharacterFrames(); } HomeArt.show(); }
 if(TEST_MODE) ['btnTest','btnTestTitle'].forEach(id=>{ const b=document.getElementById(id); b.classList.remove('hidden'); b.onclick=()=>{ if(state.battle||fading) return; renderTestScreen(); document.getElementById('testScreen').classList.remove('hidden'); }; });
 document.getElementById('closeSave').onclick=()=>{
   document.getElementById('saveScreen').classList.add('hidden');
