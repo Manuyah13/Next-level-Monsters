@@ -2115,6 +2115,10 @@ fr:["Feu",
 "Près du dojo, après le repaire",
 "Sanctuaire Stellaire, dernier chapitre",
 "Centre de soins",
+"Énigme résolue ! Mais le passage ne s'ouvrira que lorsque tu auras battu tous les élèves de l'Arène.",
+"Le passage reste fermé. Il faut d'abord battre tous les élèves de l'Arène.",
+"Élèves battus : {0}/{1}",
+"Tous les élèves de l'Arène sont battus : le passage s'ouvre !",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -3743,6 +3747,10 @@ en:["Fire",
 "Near the dojo, after the hideout",
 "Star Sanctuary, final chapter",
 "Care Center",
+"Puzzle solved! But the way will only open once you've beaten all the Gym's students.",
+"The way is still closed. You must first beat all the Gym's students.",
+"Students beaten: {0}/{1}",
+"All the Gym's students are beaten: the way opens!",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -5371,6 +5379,10 @@ es:["Fuego",
 "Cerca del dojo, tras la guarida",
 "Santuario Estelar, último capítulo",
 "Centro de curación",
+"¡Enigma resuelto! Pero el paso solo se abrirá cuando hayas vencido a todos los alumnos del Gimnasio.",
+"El paso sigue cerrado. Primero hay que vencer a todos los alumnos del Gimnasio.",
+"Alumnos vencidos: {0}/{1}",
+"¡Todos los alumnos del Gimnasio están vencidos: el paso se abre!",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -6999,6 +7011,10 @@ pt:["Fogo",
 "Perto do dojo, depois do esconderijo",
 "Santuário Estelar, último capítulo",
 "Centro de cura",
+"Enigma resolvido! Mas a passagem só vai se abrir quando você vencer todos os alunos do Ginásio.",
+"A passagem continua fechada. Primeiro é preciso vencer todos os alunos do Ginásio.",
+"Alunos vencidos: {0}/{1}",
+"Todos os alunos do Ginásio foram vencidos: a passagem se abre!",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -8627,6 +8643,10 @@ zh:["火",
 "道场附近，老巢之后",
 "星辰圣殿，最终章",
 "治疗中心",
+"谜题解开了！不过，只有打败道馆里的所有学员，通道才会打开。",
+"通道仍然关闭着。必须先打败道馆里的所有学员。",
+"已打败的学员：{0}/{1}",
+"道馆里的学员全部被打败了：通道打开了！",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -10140,12 +10160,12 @@ const STORY_TR = (()=>{ const F=REG_FAMILIES.filter(f=>f.types.some(t=>["Combat"
     kairo1:{...L,id:'kairo1',name:"Kaïro",look:'lieut',role:"Lieutenant de la Mafia",accent:'#8a1c30',story:'kairo1',reward:600,team:buildTeam(F,3,18,2),onWin:()=>{ state.story.k1=true; tellAfter('kairo1',KAIRO_POR,()=>storyLeave('k1')); }},
     kairo2:{...L,id:'kairo2',name:"Kaïro",look:'lieut',role:"Lieutenant de la Mafia",accent:'#8a1c30',story:'kairo2',reward:1400,team:buildTeam(F,4,39,5),onWin:()=>{ state.story.k2=true; tellAfter('kairo2',KAIRO_POR,()=>storyLeave('k2')); }},
     kairo3:{...L,id:'kairo3',name:"Kaïro",look:'lieut',role:"Lieutenant de la Mafia",accent:'#8a1c30',story:'kairo3',reward:2500,team:buildTeam(F,4,56,9),onWin:()=>{ const S=state.story; S.k3=true; if(S.letter) S.letter=2; tellAfter('kairo3',KAIRO_POR,()=>{ healParty(); updateHud(); Repaire.leave('kairo'); }); }},
-    rep0:{...L,isMafia:true,id:'rep0',name:"Sbire Tullio",look:'mafia',facing:'right',reward:700,line:"« Un intrus ! Par la grande porte, en plus ! Tu aurais pu sonner, au moins. »",hint:"« L'alarme ? Elle est en panne. On a tout branché sur les cages. »",team:buildTeam(A,2,53,41)},
-    rep1:{...L,isMafia:true,id:'rep1',name:"Sbire Renzo",look:'mafia',facing:'left',reward:700,line:"« Personne n'entre dans le repaire ! Sauf le livreur de pizzas. Tu as des pizzas ? Non ? Alors en garde ! »",hint:"« La batterie est dans la salle d'à côté. Et les pizzas, c'est sérieux : je les attends depuis midi. »",team:buildTeam(A,2,53,58)},
-    rep2:{...L,isMafia:true,id:'rep2',name:"Sbire Carlo",look:'mafia',facing:'right',reward:800,line:"« Éloigne-toi de cette batterie ! Si elle s'arrête, soixante cages s'ouvrent, et c'est moi qui passe le balai. »",hint:"« Vas-y, débranche. De toute façon, je n'aimais pas le bruit qu'ils faisaient en dormant. On aurait dit qu'ils pleuraient. »",team:buildTeam(A,2,55,77)},
-    rep3:{...L,isMafia:true,id:'rep3',name:"Sbire Beppe",look:'mafia',facing:'left',reward:800,line:"« Les cages sont électrifiées, la porte est électrifiée et moi, je suis très énervé. Choisis ! »",hint:"« J'ai compté soixante cages. J'ai aussi compté les nuits où je n'ai pas dormi. C'est le même nombre. »",team:buildTeam(A,2,55,93)},
-    con0:{...L,id:'con0',name:"Garde du Conclave",look:'conclave',facing:'right',role:"Le Conclave",reward:1500,line:"« Le Conclave ne reçoit personne. Surtout pas un dresseur du dimanche et un chef à la retraite. »",hint:"« Vous ne comprenez pas. Là-haut, le Baron a déjà allumé la machine. »",team:buildTeam(D,2,68,4)},
-    con1:{...L,id:'con1',name:"Garde du Conclave",look:'conclave',facing:'left',role:"Le Conclave",reward:1500,line:"« Les étoiles appartiennent à ceux qui peuvent se les offrir. C'est écrit dans notre règlement. »",hint:"« En fait, il n'y a pas de règlement. J'ai dit ça pour avoir l'air important. »",team:buildTeam(D,2,69,11)},
+    rep0:{...L,isMafia:true,id:'rep0',name:"Sbire Tullio",look:'mafia',facing:'down',aside:[5,24],reward:700,line:"« Un intrus ! Par la grande porte, en plus ! Tu aurais pu sonner, au moins. »",hint:"« L'alarme ? Elle est en panne. On a tout branché sur les cages. »",team:buildTeam(A,2,53,41)},
+    rep1:{...L,isMafia:true,id:'rep1',name:"Sbire Renzo",look:'mafia',facing:'down',aside:[2,21],reward:700,line:"« Personne n'entre dans le repaire ! Sauf le livreur de pizzas. Tu as des pizzas ? Non ? Alors en garde ! »",hint:"« La batterie est dans la salle d'à côté. Et les pizzas, c'est sérieux : je les attends depuis midi. »",team:buildTeam(A,2,53,58)},
+    rep2:{...L,isMafia:true,id:'rep2',name:"Sbire Carlo",look:'mafia',facing:'down',aside:[12,18],reward:800,line:"« Éloigne-toi de cette batterie ! Si elle s'arrête, soixante cages s'ouvrent, et c'est moi qui passe le balai. »",hint:"« Vas-y, débranche. De toute façon, je n'aimais pas le bruit qu'ils faisaient en dormant. On aurait dit qu'ils pleuraient. »",team:buildTeam(A,2,55,77)},
+    rep3:{...L,isMafia:true,id:'rep3',name:"Sbire Beppe",look:'mafia',facing:'down',aside:[5,15],reward:800,line:"« Les cages sont électrifiées, la porte est électrifiée et moi, je suis très énervé. Choisis ! »",hint:"« J'ai compté soixante cages. J'ai aussi compté les nuits où je n'ai pas dormi. C'est le même nombre. »",team:buildTeam(A,2,55,93)},
+    con0:{...L,id:'con0',name:"Garde du Conclave",look:'conclave',facing:'down',aside:[4,19],role:"Le Conclave",reward:1500,line:"« Le Conclave ne reçoit personne. Surtout pas un dresseur du dimanche et un chef à la retraite. »",hint:"« Vous ne comprenez pas. Là-haut, le Baron a déjà allumé la machine. »",team:buildTeam(D,2,68,4)},
+    con1:{...L,id:'con1',name:"Garde du Conclave",look:'conclave',facing:'down',aside:[5,17],role:"Le Conclave",reward:1500,line:"« Les étoiles appartiennent à ceux qui peuvent se les offrir. C'est écrit dans notre règlement. »",hint:"« En fait, il n'y a pas de règlement. J'ai dit ça pour avoir l'air important. »",team:buildTeam(D,2,69,11)},
     onyx:{...L,id:'onyx',name:"Madame Onyx",look:'onyx',facing:'right',role:"Le Conclave",accent:'#2a8a82',story:'onyx',help:true,reward:4000,team:buildTeam(D,4,73,17),onWin:()=>tellAfter('onyx',{look:'onyx',name:"Madame Onyx"},()=>{ healParty(); updateHud(); openMsg("Erosphère ouvre sa trousse et soigne toute ton équipe. « On n'a pas fini. Il en reste un, et c'est le pire. »",[{label:"Continuer"}],EROS_POR); })},
     zero:{...L,id:'zero',name:"Baron Zéro",look:'zero',facing:'left',role:"Le Conclave",accent:'#b0402a',story:'zero',help:true,reward:5000,team:buildTeam(D,5,75,26),onWin:()=>tellAfter('zero',{look:'zero',name:"Baron Zéro"},()=>Repaire.machine())}
   }; })();
@@ -11092,7 +11112,7 @@ const GYM_ROOM_DIMS = GYM_MAPS.map(m=>({c:m[0].length,r:m.length}));
 const GYM_PROPS = GYM_MAPS.map((m,i)=>m.flatMap((row,y)=>[...row].map((q,x)=>isGymPiece(GYM_PLANS[i][y][x],i)?null:q==='~'?[x,y,'~']:q==='S'?[x,y,'statue']:GYM_KEY[i][q]?[x,y,GYM_KEY[i][q]]:null).filter(Boolean)));
 const GYM_INTERIORS = GYM_PLANS.map((m,i)=>m.map(row=>[...row].map(q=>q==='E'?9:'.M='.includes(q)||isGymPiece(q,i)?GROUND_BASE+i*3:1)));
 /* Les dresseurs qui s'entraînent dans chaque Arène : [nom, apparence, regard, ce qu'il dit, son conseil une fois battu].
-   Ils sont facultatifs, mais ils défient tout ce qui passe devant leurs yeux. */
+   Tous sont obligatoires : le passage vers le Maître ne s'ouvre qu'une fois l'énigme résolue ET tous les élèves battus. */
 const GYM_PUPILS = [
   [["Jardinière Manon",'F','right',"Attention où tu mets les pieds, je viens de semer !","Le poème raconte une journée entière, du matin jusqu'à la nuit."],["Botaniste Théo",'M','left',"J'étudie la réaction des plantes au combat. Tu veux bien m'aider ?","Une fleur touchée au mauvais moment, et elles se referment toutes."],["Fleuriste Julie",'F','right',"Un bouquet pour le vainqueur ! Donc pour moi.","Le bleu du ciel vient avant le jaune du soleil. Enfin, c'est ce que dit le panneau."],["Herboriste Nathan",'M','right',"Personne ne dérange Flora pendant l'arrosage !","Quand les quatre fleurs s'ouvrent, les ronces s'écartent toutes seules. C'est magique à voir."]],
   [["Plongeur Hugo",'M','right',"Je retiens mon souffle depuis deux minutes. Fais vite !","Chaque levier fait bouger un ou deux morceaux du pont. Regarde bien lesquels."],["Surfeuse Lisa",'F','up',"La vague est parfaite, et tu es pile dessus !","Un morceau levé peut redescendre si tu tires le mauvais levier."],["Maître-nageur Enzo",'M','up',"On ne court pas au bord du bassin !","Entre nous : si tu pars de zéro, chaque levier une seule fois suffit."]],
@@ -11155,11 +11175,11 @@ const RIVAL_FINAL_SPOT = {x:Math.floor(SPACE_ROOM_DIMS.c/2), y:2};
 /* Repaire de la Team Mafia : où se joue la confrontation avec Malvoro, juste avant
    la Ligue. On y accède en badge 8 + zone finale franchie ; la victoire libère le passage. */
 /* Plans des deux grands décors de l'histoire. # mur ou vide, E sortie, x caisse, C cage, Y colonne ;
-   1-4 gardes, q cage électrique, B batterie, + barrière, K Kaïro, M Malvoro ;
-   5 6 gardes du Conclave, o Onyx, z Zéro, m la machine, d le Don, e Erosphère, O Ornalys. */
+   1-4 gardes (chacun bouche une porte : il faut le battre pour passer), q cage électrique, B batterie, + barrière, K Kaïro, M Malvoro ;
+   5 6 gardes du Conclave et ( ) les rideaux de lumière à leurs côtés, o Onyx, z Zéro, m la machine, d le Don, e Erosphère, O Ornalys. */
 const SCENE_PLANS = {
-  mafiaRoom:["###############","#xC.x.....x.Cx#","#C.....M.....C#","#.............#","#x...........x#","#.............#","#######.#######","#x.....K.....x#","#.............#","#######+#######","#.q.q..B..q.q.#","#.............#","#.............#","#C..3.....4..C#","#.............#","#######.#######","#x...........x#","#.........2...#","#...1.........#","#x...........x#","#C...........C#","#.............#","#xx....E....xx#","###############"],
-  starRoom:["###############","####.......####","###.........###","###...OOO...###","###...OOO...###","###Y.......Y###","####.......####","######...######","######+++######","###Y.......Y###","##.....m.....##","##...........##","##..o.....z..##","##Y.........Y##","###.........###","######...######","######...######","###Y.......Y###","##..5........##","##........6..##","###Y.......Y###","######...######","#####d...e#####","######.E.######","###############"]};
+  mafiaRoom:["###############","#xC.x.....x.Cx#","#C.....M.....C#","#.............#","#x...........x#","#.............#","#######.#######","#x.....K.....x#","#.............#","#######+#######","#.q.q.xBx.q.q.#","#.............#","#.............#","#C...........C#","#######4#######","#x...........x#","#.............#","##########3####","#C...........C#","#.............#","####2##########","#x...........x#","#.............#","#######1#######","#x...........x#","#.............#","#xx....E....xx#","###############"],
+  starRoom:["###############","####.......####","###.........###","###...OOO...###","###...OOO...###","###Y.......Y###","####.......####","######...######","######+++######","###Y.......Y###","##.....m.....##","##...........##","##..o.....z..##","##Y.........Y##","###.........###","######...######","######)6)######","###Y.......Y###","##...........##","##...........##","###Y.......Y###","######(5(######","#####d...e#####","######.E.######","###############"]};
 const SCENE_KEY={x:'crate',C:'cage',Y:'colonne'};
 const sceneCells=(m,q)=>SCENE_PLANS[m].flatMap((row,y)=>[...row].map((k,x)=>q.includes(k)?[x,y,k]:null).filter(Boolean));
 const sceneProps=m=>sceneCells(m,Object.keys(SCENE_KEY).join('')).map(([x,y,k])=>[x,y,SCENE_KEY[k]]);
@@ -14258,7 +14278,7 @@ function paintRoom(c,grid,cols,rows,S,props){
     if(S.rug&&!S.norug){ const top=2*16+8, w=S.field?20:16, x=mid+8-w/2; c.fillStyle=mixHex(S.rug,'#000000',.35); c.fillRect(x-1,top,w+2,H-32-top+16); c.fillStyle=S.rug; c.fillRect(x,top,w,H-16-top); c.fillStyle=mixHex(S.trim,S.rug,.15); c.fillRect(x+1.4,top,.9,H-16-top); c.fillRect(x+w-2.3,top,.9,H-16-top); c.fillStyle='rgba(255,255,255,.10)'; for(let y=top+3;y<H-20;y+=6) c.fillRect(x+5,y,w-10,1); }
     if(S.home&&!S.field){ const cy=H/2+4, q=mixHex(S.wall,'#803848',.45); [[25,17,mixHex(q,'#000000',.35)],[24,16,q],[20,12.6,mixHex(q,'#ffffff',.35)],[18.8,11.6,q]].forEach(([a,b,k])=>{ c.fillStyle=k; c.beginPath(); c.ellipse(mid+8,cy,a,b,0,0,7); c.fill(); }); } // tapis rond
     if(S.field){ const cy=S.cy||H/2+7; c.fillStyle=mixHex(S.rug,'#ffffff',.18); c.beginPath(); c.ellipse(mid+8,cy,21,14,0,0,7); c.fill(); c.strokeStyle=S.trim; c.lineWidth=1.3; c.beginPath(); c.ellipse(mid+8,cy,21,14,0,0,7); c.stroke(); c.lineWidth=.7; c.beginPath(); c.ellipse(mid+8,cy,17.5,11,0,0,7); c.stroke(); drawCapsuleGem(c,mid+8,cy,6,S.col,mixHex(S.col,'#ffffff',.6),mixHex(S.col,'#101020',.5)); }
-    if(S.plates&&!S.field){ c.save(); c.beginPath(); c.rect(mid-14,H-26,44,4); c.clip(); for(let i=0;i<14;i++){ c.fillStyle=i%2?'#e8b830':'#1a1a20'; c.beginPath(); c.moveTo(mid-20+i*5,H-21); c.lineTo(mid-15+i*5,H-21); c.lineTo(mid-11+i*5,H-27); c.lineTo(mid-16+i*5,H-27); c.fill(); } c.restore(); c.strokeStyle='rgba(220,50,70,.5)'; c.lineWidth=1.2; c.beginPath(); c.arc(mid+8,H/2+4,20,0,7); c.stroke(); c.font="900 24px 'Trebuchet MS',sans-serif"; c.textAlign='center'; c.fillStyle='rgba(220,50,70,.5)'; c.fillText('M',mid+8,H/2+12.5); c.textAlign='left'; }
+    if(S.plates&&!S.field){ c.save(); c.beginPath(); c.rect(mid-14,H-26,44,4); c.clip(); for(let i=0;i<14;i++){ c.fillStyle=i%2?'#e8b830':'#1a1a20'; c.beginPath(); c.moveTo(mid-20+i*5,H-21); c.lineTo(mid-15+i*5,H-21); c.lineTo(mid-11+i*5,H-27); c.lineTo(mid-16+i*5,H-27); c.fill(); } c.restore(); c.strokeStyle='rgba(220,50,70,.5)'; c.lineWidth=1.2; c.beginPath(); c.arc(mid+8,S.murs?204:H/2+4,20,0,7); c.stroke(); c.font="900 24px 'Trebuchet MS',sans-serif"; c.textAlign='center'; c.fillStyle='rgba(220,50,70,.5)'; c.fillText('M',mid+8,S.murs?212.5:H/2+12.5); c.textAlign='left'; }
     if(S.labo){ // grand cercle au sol, marqué du « O » du laboratoire
       [[34,20,'#b4d4e0'],[32.4,18.8,'#f6fafc'],[27,15.2,'#4ab4c8'],[25,13.8,'#f6fafc']].forEach(([a,b,k])=>{ c.fillStyle=k; c.beginPath(); c.ellipse(mid+8,H/2+4,a,b,0,0,7); c.fill(); }); }
     if(S.map) paintLiquids(c,S);
@@ -14783,6 +14803,8 @@ const GymPuzzle=(()=>{
   const COL={R:['ROUGE','#ff5a6a'],B:['BLEU','#6ab4ff'],J:['JAUNE','#ffe060'],V:['VIOLET','#d090ff'],G:['VERT','#70f090'],O:['DORÉ','#ffd060'],P:['ROSE','#ffa0cc']};
   const key=(x,y)=>x+','+y, tex=k=>canvasTexture('piece_'+k,64,72,c=>c.drawImage(thing(k),0,0));
   const solved=()=>{ const g=state.currentGymIndex||0; return state.gymsSolved.includes(g)||state.badges.includes(g); };
+  // les élèves encore à battre ; un badge déjà gagné laisse tout ouvert
+  const GATE={1:[7,6],3:[7,5]}, reste=()=>state.badges.includes(i)?0:GYM_TRAINERS[i].filter(t=>!state.defeatedTrainers.includes(t.id)).length, pret=()=>G.done&&!reste(), compte=()=>"\n"+"Élèves battus : {0}/{1}".replace('{0}',GYM_TRAINERS[i].length-reste()).replace('{1}',GYM_TRAINERS[i].length);
   const say=(t,b,p)=>{ bumpHold=heldDir; openMsg(t,b||[{label:"OK"}],p); return true; };
   const put=(q,x,y,kind,solid=true,flat=false)=>{ const o={q,x,y,kind,solid,flat}; if(D){ o.img=scene.add.image(x*16+8,y*16+16,tex(kind)).setOrigin(.5,1).setScale(.5).setDepth(flat?.7:2); roomFx.push(o.img); } if(!flat||solid) G.at[key(x,y)]=o; G.all.push(o); return o; };
   const skin=(o,k)=>{ o.kind=k; if(o.img) o.img.setTexture(tex(k)); };
@@ -14851,7 +14873,7 @@ const GymPuzzle=(()=>{
       start(){ Object.keys(PADS).forEach(k=>{ const [x,y]=k.split(',').map(Number), o=put('d',x,y,'dalle'+PADS[k],false,true); if(o.img) scene.tweens.add({targets:o.img,alpha:.7,duration:900+x*60,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); }); cells('k').forEach(([x,y])=>put('k',x,y,'orbeC')); },
       bump(o){ if(o.q!=='k') return; hop(o); sound('Psy'); if(G.done) return say("L'orbe est tiède. Tu y vois ton reflet, qui te fait un clin d'œil."); solve(); return true; },
       step(x,y){ const k=PADS[key(x,y)]; if(!k) return false; const hall=y===15, A=y===10&&x<6, B=y===10&&x>8;
-        if(k==='V') return warp(7,17); if(hall) return G.done?warp(7,8):k==='P'?warp(3,12):lost(); if(A) return k==='O'?warp(11,12):lost(); if(B) return k==='B'?warp(7,8):lost(); return false; },
+        if(k==='V') return warp(7,17); if(hall) return pret()?warp(7,8):k==='P'?warp(3,12):lost(); if(A) return k==='O'?warp(11,12):lost(); if(B) return k==='B'?warp(7,8):lost(); return false; },
       done(){} }
   ];
   const cells=q=>GYM_CELLS[i].filter(c=>q.includes(c[2]));
@@ -14859,7 +14881,9 @@ const GymPuzzle=(()=>{
   function power(){ let n=0; const b=find('j'); while(n<b.length&&b[n].r===b[n].need) n++; G.wires.forEach((l,k)=>l.forEach(im=>im.setTint(k<=n?0x6af0ff:0x3a4256))); b.forEach((o,k)=>{ if(o.img){ if(k<n) o.img.clearTint(); else o.img.setTint(0xb8c0d0); } }); return n; }
   function warp(x,y,then){ lock(true); sound('Psy'); const g=G, go=()=>{ if(G!==g||state.currentMap!=='gymInterior') return; state.player={x,y}; positionInstant(x,y); playerContainer.setScale(1); playerContainer.setAlpha(1); lock(false); scene.cameras.main.flash(220,200,150,255); if(then) then(); else if(!look(x,y)) sort(); }; scene.tweens.add({targets:playerContainer,alpha:0,scaleX:.2,scaleY:1.5,duration:200,onComplete:go}); return true; }
   function lost(){ return warp(7,17,()=>say("Tout tourne... et te revoilà au point de départ. Ce n'était pas la bonne couleur. Relis le panneau : le soleil a un ordre bien à lui.")); }
-  function solve(){ if(G.done) return; G.done=true; G.live=true; const g=state.currentGymIndex; if(!state.gymsSolved.includes(g)) state.gymsSolved.push(g); lock(true); R[i].done(); const me=G; setTimeout(()=>{ if(G!==me) return; lock(false); openGate(true); sound('badge'); try{ scene.cameras.main.shake(260,.004); }catch(e){} openMsg(R[i].win+" La voie est libre jusqu'à "+HISTOIRES['gym'+i].nom+".",[{label:"OK"}]); autosave(); },520); }
+  function solve(){ if(G.done) return; G.done=true; G.live=true; const g=state.currentGymIndex; if(!state.gymsSolved.includes(g)) state.gymsSolved.push(g); lock(true); R[i].done(); const me=G; setTimeout(()=>{ if(G!==me) return; lock(false); sound('badge'); if(reste()) openMsg("Énigme résolue ! Mais le passage ne s'ouvrira que lorsque tu auras battu tous les élèves de l'Arène."+compte(),[{label:"OK"}]); else ouvre(R[i].win); autosave(); },520); }
+  function ouvre(t){ openGate(true); try{ scene.cameras.main.shake(260,.004); }catch(e){} openMsg(t+" La voie est libre jusqu'à "+HISTOIRES['gym'+i].nom+".",[{label:"OK"}]); }
+  function eleve(){ if(state.currentMap==='gymInterior'&&pret()&&find('+').length&&find('+')[0].solid){ sound('badge'); ouvre("Tous les élèves de l'Arène sont battus : le passage s'ouvre !"); autosave(); } } // le dernier élève vient d'être battu
   function openGate(live){ find('+').forEach(o=>{ o.solid=false; delete G.at[key(o.x,o.y)]; (o.fires||[]).forEach(f=>{ scene.tweens.killTweensOf(f); f.destroy(); }); o.fires=[]; if(o.img){ if(live) scene.tweens.add({targets:o.img,alpha:0,scaleX:.7,duration:480,onComplete:()=>o.img.setVisible(false)}); else o.img.setVisible(false); } }); }
   function sort(){ const y=state.player.y; G.all.forEach(o=>{ if(o.img&&!o.flat) o.img.setDepth(y<o.y?11:2); }); }
   // les dresseurs : ils provoquent ce qui passe devant leurs yeux, à quatre cases au plus
@@ -14870,18 +14894,19 @@ const GymPuzzle=(()=>{
   function load(draw){
     i=state.currentGymIndex||0; D=draw; G={at:{},all:[],wind:{},n:0,done:solved()};
     if(R[i].g) cells('+').forEach(([x,y])=>{ const o=put('+',x,y,R[i].g); if(i===4&&D) o.fires=[-5,0,5].map(d=>{ addFlame(x*16+8+d,y*16+15,.62); return roomFx[roomFx.length-1]; }); });
+    if(GATE[i]) put('+',...GATE[i],'barriere');
     cells('i').forEach(([x,y])=>put('i',x,y,'panneauA'));
     GYM_TRAINERS[i].forEach(t=>{ const o={q:'@',tr:t,x:t.x,y:t.y,solid:true}; if(D){ o.img=scene.add.image(t.x*16+8,t.y*16+16,lookTexture(t.look,t.facing)).setOrigin(.5,1).setScale(NPC_SCALE).setDepth(2); roomFx.push(o.img); } G.at[key(t.x,t.y)]=o; G.all.push(o); });
-    R[i].start(); if(G.done){ R[i].done(); openGate(false); }
+    R[i].start(); if(G.done){ R[i].done(); if(pret()) openGate(false); }
   }
   function solid(x,y){ const o=G.at[key(x,y)]; return !!(o&&o.solid); }
   function bump(x,y,dir){ const o=G.at[key(x,y)]; if(!o) return false;
     if(o.tr){ bumpHold=heldDir; if(o.img) o.img.setTexture(lookTexture(o.tr.look,{up:'down',down:'up',left:'right',right:'left'}[dir])); if(beaten(o.tr)) return say("\""+o.tr.hint+"\"",null,{look:o.tr.look,name:o.tr.name}); duel(o); return true; }
-    if(o.q==='i') return say(R[i].sign,[...(R[i].more?R[i].more():[]),{label:"OK"}]); if(o.q==='+') return say(R[i].gate); return !!R[i].bump(o,dir); }
+    if(o.q==='i') return say(R[i].sign+compte(),[...(R[i].more?R[i].more():[]),{label:"OK"}]); if(o.q==='+') return say(G.done?"Le passage reste fermé. Il faut d'abord battre tous les élèves de l'Arène."+compte():R[i].gate||"Le passage reste fermé. Il faut d'abord battre tous les élèves de l'Arène."); return !!R[i].bump(o,dir); }
   function step(x,y){ sort(); const w=G.wind[key(x,y)];
     if(w){ const g=G, nx=x+w[0], ny=y+w[1]; if(isSolid(nx,ny)) return false; state.moving=true; state.player={x:nx,y:ny}; scene.tweens.add({targets:playerContainer,x:nx*16+8,y:ny*16+16,duration:120,onComplete:()=>{ state.moving=false; if(G===g&&state.currentMap==='gymInterior') handleTile(currentGrid()[ny][nx],nx,ny); }}); return true; }
     if(R[i].step&&R[i].step(x,y)) return true; return look(x,y); }
-  return {load,solid,bump,step,solve,solved,get _(){ return G; }};
+  return {load,solid,bump,step,solve,solved,eleve,get _(){ return G; }};
 })();
 /* ============================================================
    LE REPAIRE ET LE SANCTUAIRE — les deux grands décors de l'histoire : gardes,
@@ -14901,7 +14926,7 @@ const Repaire=(()=>{
   function duel(o){ const t=o.tr, who={look:t.look,name:t.name}, go=()=>{ if(o.img) o.img.setPosition(o.x*16+8,o.y*16+16); startTrainerBattle(t); };
     if(t.id==='zero'&&!beaten(STORY_TR.onyx)) return duel(G.all.find(q=>q.tr===STORY_TR.onyx)); // les deux chefs, dans l'ordre
     if(t.story) tellStory(t.story,who,"Accepter le combat",go); else openMsg(t.line,[{label:"Accepter le combat",onClick:go}],who); }
-  const fighter=(x,y,t)=>person(x,y,t.look,t.facing,{tr:t,talk(){ if(t.id==='zero'&&beaten(t)&&!state.story.conclave) return machine(); if(beaten(t)) openMsg(t.story?HISTOIRES[t.story].battu:t.hint,[{label:"OK"}],{look:t.look,name:t.name}); else duel(this); }});
+  const fighter=(x,y,t)=>person(...(t.aside&&beaten(t)?t.aside:[x,y]),t.look,t.facing,{tr:t,talk(){ if(t.id==='zero'&&beaten(t)&&!state.story.conclave) return machine(); if(beaten(t)) openMsg(t.story?HISTOIRES[t.story].battu:t.hint,[{label:"OK"}],{look:t.look,name:t.name}); else duel(this); }});
   const wall=(x,y,k,t)=>{ const o=put({x,y,q:k,talk:()=>{ sfx('hurt'); showMsg(t); }}); o.img=img(x,y,tex(k)); if(o.img) scene.tweens.add({targets:o.img,alpha:.75,duration:420,yoyo:true,repeat:-1}); return o; };
   function load(draw){ D=draw; G={at:{},all:[]}; const m=state.currentMap, S=state.story, cells=q=>sceneCells(m,q);
     if(m==='mafiaRoom'){
@@ -14911,7 +14936,7 @@ const Repaire=(()=>{
       if(!S.bat){ cells('+').forEach(([x,y])=>wall(x,y,'barriere',"La porte grésille. Elle est alimentée par la grosse batterie, juste à côté.")); cells('B').forEach(([x,y])=>{ const o=put({x,y,q:'bat',talk:battery}); o.img=img(x,y,tex('batterie'),.72); o.glow=glow(x*16+8,y*16+6,.9,0x6af0ff,.2,.55,300); }); }
       if(!S.k3) cells('K').forEach(([x,y])=>person(x,y,'lieut','down',{id:'kairo',talk:kairoTalk(3)}));
     } else {
-      cells('5').forEach(([x,y])=>fighter(x,y,STORY_TR.con0)); cells('6').forEach(([x,y])=>fighter(x,y,STORY_TR.con1)); cells('o').forEach(([x,y])=>fighter(x,y,STORY_TR.onyx)); cells('z').forEach(([x,y])=>fighter(x,y,STORY_TR.zero));
+      cells('5').forEach(([x,y])=>fighter(x,y,STORY_TR.con0)); cells('6').forEach(([x,y])=>fighter(x,y,STORY_TR.con1)); [['(','con0'],[')','con1']].forEach(([q,id])=>{ if(!beaten(STORY_TR[id])) cells(q).forEach(([x,y])=>{ wall(x,y,'lumiere','').talk=()=>duel(G.all.find(o=>o.tr===STORY_TR[id])); G.at[key(x,y)].q=id; }); }); cells('o').forEach(([x,y])=>fighter(x,y,STORY_TR.onyx)); cells('z').forEach(([x,y])=>fighter(x,y,STORY_TR.zero));
       cells('m').forEach(([x,y])=>{ const o=G.mach=put({x,y,q:'machine',talk:()=>showMsg(state.story.conclave?"La machine est fendue en deux. Elle ne fera plus jamais de mal à personne.":"La machine bourdonne. Ses barreaux de lumière montent vers le sommet du sanctuaire.")}); o.img=img(x,y,tex(S.conclave?'machineX':'machineC'),.62); if(!S.conclave) o.glow=glow(x*16+8,y*16-4,1.1,0xffd050,.25,.65,520); });
       if(!S.conclave) cells('+').forEach(([x,y])=>wall(x,y,'lumiere',"Un rideau de lumière ferme le passage. Il vient de la machine du Conclave."));
       const up=!!S.conclave; [['d','boss',up?[5,10]:0,()=>openMsg(state.story.conclave?"« Monte. Il n'y a que toi qu'il écoutera. »":"« Avance, {name}. Je te suis. Mes jambes sont vieilles, mais ma canne est solide. »",[{label:"OK"}],DON_POR),'don'],['e','rivalF',up?[9,10]:0,()=>openMsg(state.story.conclave?"« Onyx et Zéro ne bougeront plus d'ici. Allez, file voir ton dragon ! »":"« Je te couvre ! Avant chaque grand combat, je fatigue leur premier monstre. Ne me remercie pas. »",[{label:"OK"}],EROS_POR),'eros']].forEach(([q,look,p,talk,id])=>{ const c=p||cells(q)[0]; person(c[0],c[1],look,'down',{id,talk}); });
@@ -14933,10 +14958,12 @@ const Repaire=(()=>{
   function ornalys(){ const S=state.story, who={mon:SUPREMES.ornalys.dexKey,name:"Ornalys"}, ask=()=>{ S.vu=true; openMsg("« Petit être, tu es venu jusqu'ici sans rien réclamer. Je me suis partagé en trois pour n'appartenir à personne. Montre-moi pourquoi je ferais un bout de chemin avec toi. »",[{label:"Le défier",onClick:startSupremeBattle},{label:"Le laisser dormir"}],who); }; if(S.vu) ask(); else sayAll([["Un dragon long comme un fleuve dort au sommet du monde, ses écailles couvertes d'or. À chaque respiration, les étoiles brillent un peu plus fort."],["Ton Éclat d'Étoile s'élève dans les airs. Ornalys ouvre les yeux. Dans ta tête, trois voix parlent en même temps : celle de l'esprit, celle de la volonté et celle du cœur."]],ask); }
   function gone(){ if(!on()) return; G.all.filter(o=>o.q==='orn').forEach(out); (G.orn||[]).forEach(o=>fade(o,{duration:1200})); }
   function leave(id){ const o=G.all.find(q=>q.id===id); if(!o) return; out(o); autosave(); if(o.img) scene.tweens.add({targets:o.img,x:o.img.x+18,duration:380,onComplete:()=>scene.tweens.add({targets:o.img,y:o.img.y+60,alpha:0,duration:1100})}); }
+  // une fois battu, le garde s'écarte et libère la porte qu'il bouchait
+  function aside(id){ const o=G.all.find(q=>q.tr&&q.tr.id===id), a=o&&o.tr.aside; if(!a||o.x===a[0]&&o.y===a[1]) return; const p=state.player, x=a[0]===p.x&&a[1]===p.y?a[0]+(a[0]<7?-1:1):a[0]; out(o); o.x=x; o.y=a[1]; put(o); G.all.filter(q=>q.q===id).forEach(q=>{ out(q); fade(q.img); }); if(o.img) scene.tweens.add({targets:o.img,x:x*16+8,y:a[1]*16+16,duration:620,ease:'Sine.easeInOut',onComplete:sort}); autosave(); }
   function sort(){ const y=state.player.y; G.all.forEach(o=>{ const d=y<o.y?11:2; [o.img,o.mon,o.bars].forEach((s,k)=>{ if(s&&s.scene) s.setDepth(d+k*.02); }); }); }
   function look(x,y){ for(const o of G.all){ const t=o.tr; if(!t||beaten(t)) continue; const [a,b]=DIR[t.facing]; for(let n=1;n<=4;n++){ const X=o.x+a*n,Y=o.y+b*n; if(isSolid(X,Y)) break; if(X===x&&Y===y){ rush(o,n,a,b); return true; } } } return false; }
   function rush(o,n,a,b){ lock(true); const me=G; popWord(o.x*16+8,o.y*16-26,'!','#ffe040'); sfx('encounter'); const end=()=>{ lock(false); if(G===me&&on()&&!state.battle) duel(o); }; setTimeout(()=>{ if(G!==me) return lock(false); if(n<2||!o.img) end(); else scene.tweens.add({targets:o.img,x:o.img.x+a*16*(n-1),y:o.img.y+b*16*(n-1),duration:150*(n-1),onComplete:end}); },420); }
-  return {on,load,leave,machine,gone,solid:(x,y)=>!!(G.at[key(x,y)]&&G.at[key(x,y)].solid),
+  return {on,load,leave,aside,machine,gone,solid:(x,y)=>!!(G.at[key(x,y)]&&G.at[key(x,y)].solid),
     bump(x,y,dir){ const o=G.at[key(x,y)]; if(!o) return false; bumpHold=heldDir; if(o.look&&o.img) o.img.setTexture(lookTexture(o.look,BACKWARD[dir])); o.talk(); return true; },
     step(x,y){ sort(); return look(x,y); }, get _(){ return G; }};
 })();
@@ -17680,7 +17707,7 @@ function onFoeDefeated(){
           if(!state.defeatedTrainers.includes(tr.id)) state.defeatedTrainers.push(tr.id);
           state.money += tr.reward||0; updateHud(); closeBattleUI();
           showMsg("Victoire contre {0} ! Tu gagnes {1}💰 !".replace('{0}',tr.name).replace('{1}',tr.reward));
-          if(tr.onWin) setTimeout(tr.onWin,400); else autosave();
+          if(tr.onWin) setTimeout(tr.onWin,400); else setTimeout(()=>{ Repaire.aside(tr.id); autosave(); },300);
         } else if(tr.isLeague){
           if(!state.defeatedTrainers.includes(tr.id)) state.defeatedTrainers.push(tr.id);
           healParty();
@@ -17751,6 +17778,7 @@ function onFoeDefeated(){
           showMsg((tr.isMafia?"Sbire de la Team Mafia vaincu !":"Dresseur vaincu !")+" Tu gagnes "+(tr.reward||0)+"💰 !");
           updateHud();
           closeBattleUI();
+          if(tr.isGymTrainer) setTimeout(GymPuzzle.eleve,350);
         }
       },1700);
     }
