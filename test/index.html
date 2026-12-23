@@ -2260,6 +2260,9 @@ fr:["Feu",
 "{0} rentre dans sa capsule. Tant qu'il ne te suit plus, votre amitié baissera petit à petit.",
 "Rencontrer Lila, après l'Arène 1",
 "Papi Braise et son œuf (Terres Ardentes)",
+"« Attends, attends ! Enfin, je te trouve ! J'ai couru dans toute la région. Moi, c'est Lila. Et la petite boule qui me suit partout, c'est Pompon. »",
+"Un banc bien au soleil. Tu t'assois deux minutes, et tes monstres aussi.",
+"Une poubelle bien propre. Il y a une vieille chaussette dedans. Tu la laisses là.",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -4032,6 +4035,9 @@ en:["Fire",
 "{0} goes back into its capsule. While it isn't following you, your friendship will slowly go down.",
 "Meet Lila, after Arena 1",
 "Grandpa Ember and his egg (Burning Lands)",
+"“Wait, wait! I've finally found you! I ran all over the region. I'm Lila. And the little ball that follows me everywhere is Pompom.”",
+"A bench right in the sun. You sit for two minutes, and so do your monsters.",
+"A nice clean bin. There's an old sock inside. You leave it there.",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -5804,6 +5810,9 @@ es:["Fuego",
 "{0} vuelve a su cápsula. Mientras no te siga, vuestra amistad bajará poco a poco.",
 "Conocer a Lila, tras la Arena 1",
 "El Abuelo Brasa y su huevo (Tierras Ardientes)",
+"«¡Espera, espera! ¡Por fin te encuentro! He corrido por toda la región. Yo soy Lila. Y la bolita que me sigue a todas partes es Pompón.»",
+"Un banco a pleno sol. Te sientas dos minutos, y tus monstruos también.",
+"Una papelera muy limpia. Dentro hay un calcetín viejo. Lo dejas ahí.",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -7576,6 +7585,9 @@ pt:["Fogo",
 "{0} volta para a cápsula. Enquanto ele não seguir você, a amizade de vocês vai diminuir aos poucos.",
 "Conhecer a Lila, depois da Arena 1",
 "Vovô Brasa e seu ovo (Terras Ardentes)",
+"“Espere, espere! Até que enfim encontrei você! Corri pela região inteira. Eu sou a Lila. E a bolinha que me segue por toda parte é o Pompom.”",
+"Um banco bem ao sol. Você se senta por dois minutos, e os seus monstros também.",
+"Uma lixeira bem limpa. Tem uma meia velha lá dentro. Você a deixa ali.",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -9348,6 +9360,9 @@ zh:["火",
 "{0}回到了胶囊里。它不跟着你的时候，你们的友谊会慢慢下降。",
 "第1道馆后遇见Lila",
 "炭火爷爷和他的蛋（灼热之地）",
+"“等等，等等！终于找到你了！我跑遍了整个地区。我叫Lila。这个到处跟着我的小毛球叫绒绒。”",
+"一张晒着太阳的长椅。你坐了两分钟，你的怪兽也坐了下来。",
+"一个干干净净的垃圾桶。里面有一只旧袜子。你把它留在了那里。",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -11563,7 +11578,7 @@ function villageDuel(){ return Object.values(DUEL_HOUSE_AT).find(d=>d.trainer.id
   for(let i=VILLAGER_SPOTS.length-1;i>=0;i--) if(VILLAGER_SPOTS[i].x<W0) VILLAGER_SPOTS.splice(i,1);
   Object.keys(VILLAGER_AT).filter(inZ).forEach(k=>delete VILLAGER_AT[k]);
   [[20,9,'down','villager',"Tonin","Au bout de la rue du bas commence la route fleurie. Garde toujours une Potion sur toi !"],
-   [10,13,'right','trainerC',"Lila","J'adore cette fontaine. On dit qu'elle n'a jamais gelé, même les hivers les plus durs."],
+   [10,13,'right','trainerC',"Margot","J'adore cette fontaine. On dit qu'elle n'a jamais gelé, même les hivers les plus durs."],
    [16,17,'down','villagerB',"Firmin","Mon potager pousse tout seul ! Enfin... je crois que les monstres Plante m'aident la nuit."],
    [23,9,'left','villagerF',"Garde du bois","Le bois va plus vite que la route. Et si tu vois une fleur bleue... regarde bien l'arbre juste au-dessus."]
   ].forEach(([x,y,facing,look,name,line])=>{ if(x===23) carve(23,9,23,9); VILLAGER_SPOTS.push({x,y,facing,look,name,line}); });
@@ -11757,6 +11772,12 @@ const HOUSES_EXTRA=[]; // rangées après toutes les autres : les sauvegardes re
     const x=REGION_START(1)+21, y=7; for(let b=y-2;b<=y;b++) for(let a=x;a<x+3;a++){ WORLD[b][a]=TOWN_SOLID_TILE; V.kind[a+","+b]='build'; } WORLD[y][x+1]=HOUSE_DOOR_TILE; V.builds.push({tex:'pension',x,y,w:3});
     WORLD[y][x+3]=TOWN_SOLID_TILE; V.kind[(x+3)+","+y]='sign'; V.signs[(x+3)+","+y]="PENSION DE CAPUCINE. Laissez-lui vos monstres : ils jouent, mangent et grandissent.";
     HOUSES.push({x,y,door:{x:x+1,y},tex:'pension',pension:1,look:'villagerF',name:"Capucine, la nounou",spot:{x:4,y:2},talk:()=>Care.pension(),style:{col:'#ffb0c8',f1:'#d8b078',f2:'#cca46c',wall:'#8ab87a',trim:'#fff4d8',rug:'#e88a9a',wood:1,home:1},props:[[1,1,'shelf'],[2,1,'plant'],[6,1,'stove'],[7,1,'shelf'],[1,6,'plant'],[7,6,'plant']]}); }
+  { // mobilier des villes : au bord des chemins, jamais en travers
+    const M={lampadaire:[[12,16],[16,10],[7,9],[17,22],[22,16],[34,12],[40,12],[70,10],[60,10],[68,18],[81,11],[60,18],[177,21],[194,15],[299,10],[455,18],[476,8]], lanterne:[[109,11],[146,20]], lampeE:[[354,11],[360,7]], lampeP:[[393,10],[415,14]],
+      bancV:[[10,20],[20,13],[4,13],[36,12],[79,7],[67,13],[84,18],[116,17],[125,17],[121,10],[177,15],[183,21],[171,21],[292,10],[285,18],[304,10],[350,14],[344,21],[357,8],[399,17],[409,17],[408,10],[462,8],[456,15],[471,21]],
+      poubelle:[[14,16],[9,22],[42,12],[70,12],[60,12],[117,13],[123,17],[177,18],[192,15],[294,10],[284,20],[354,9],[407,17],[462,11],[457,18]]};
+    for(const k in M) M[k].forEach(([x,y])=>{ const t=WORLD[y][x]; if(t<GROUND_BASE||t>=GROUND_BASE+24) return; WORLD[y][x]=TOWN_SOLID_TILE; V.kind[x+","+y]=k; V.deco=V.deco.filter(d=>d[0]!==x||d[1]!==y); if(k==='bancV') V.signs[x+","+y]="Un banc bien au soleil. Tu t'assois deux minutes, et tes monstres aussi."; if(k==='poubelle') V.signs[x+","+y]="Une poubelle bien propre. Il y a une vieille chaussette dedans. Tu la laisses là."; });
+  }
   V.gates.forEach(g=>{ V.path.add(g.x+","+g.y0); for(let y=g.y0;y<=g.y1;y++) V.path.add(g.x+","+y); });
   VILLAGER_BLOCK_SET.clear(); VILLAGER_SPOTS.forEach(s=>VILLAGER_BLOCK_SET.add(s.x+","+s.y));
 }
@@ -12071,8 +12092,8 @@ var STORY_FOLK=[
   ...[[101,14],[128,13],[143,22]].map(([x,y],i)=>({id:'champ'+i,x,y,thing:'champi',show:()=>state.story.odile===1&&!(state.story.champ||[]).includes(i),talk:()=>pickShroom(i)})),
   {id:'coquille',x:64,y:7,look:'mamie',facing:'down',show:()=>true,talk:()=>Care.granny()},
   {id:'braise',x:289,y:13,look:'papi',facing:'left',show:()=>true,talk:()=>Care.papi()},
-  {id:'lila',x:39,y:8,look:'lila',facing:'down',get zone(){ return state.story.ami?null:[33,7,44,12]; },show:()=>state.badges.includes(0),talk:()=>Care.lila()},
-  {id:'pompon',x:40,y:8,mon:REG_FAMILIES[1].stages[0].name,show:()=>state.badges.includes(0),talk:()=>{ popWord(40*TILE+8,8*TILE-8,'♥','#ff9ad0'); openMsg("Pompon se frotte contre ta jambe et repart vite se cacher derrière Lila.",[{label:"OK"}]); }},
+  {id:'lila',x:39,y:8,look:'lila',facing:'down',show:()=>!!state.story.lila&&state.badges.includes(0)&&!Care.walking(),talk:()=>Care.lila()},
+  {id:'pompon',x:40,y:8,mon:REG_FAMILIES[1].stages[0].name,show:()=>!!state.story.lila&&state.badges.includes(0)&&!Care.walking(),talk:()=>{ popWord(40*TILE+8,8*TILE-8,'♥','#ff9ad0'); openMsg("Pompon se frotte contre ta jambe et repart vite se cacher derrière Lila.",[{label:"OK"}]); }},
   {id:'nino',x:115,y:13,look:'trainerD',facing:'up',show:()=>true,talk:()=>Care.trader("Nino, le troqueur",'trainerD',"« Moi, je n'aime que les contraires ! Donne-moi un monstre, je t'en donne un du type opposé. Même niveau, même évolution. Lequel, ça, c'est la surprise ! »")},
   {id:'olga',x:346,y:17,look:'eleveF5',facing:'up',show:()=>true,talk:()=>Care.trader("Olga, la troqueuse",'eleveF5',"« J'ai trop de monstres qui se ressemblent. Échangeons ! Le tien contre un des miens, du type opposé, aussi fort et aussi grand. Je choisis les yeux fermés. »")},
   {id:'don',x:522,y:10,look:'boss',facing:'down',show:()=>beatFinal()&&!state.story.conclave,talk:talkLeagueMalvoro},
@@ -12083,8 +12104,8 @@ var STORY_FOLK=[
 function storyAt(x,y){ return STORY_FOLK&&STORY_FOLK.find(f=>f.x===x&&f.y===y&&f.show())||null; }
 let storySprites=[];
 function buildStorySprites(){
-  storySprites=STORY_FOLK.map(f=>{ const k=f.mon?canvasTexture('refuge_'+f.mon,96,96,c=>{ const m=MonsterArt.get(f.mon,96,'front'); if(m) c.drawImage(m,0,0); }):f.thing?canvasTexture('piece_'+f.thing,64,72,c=>c.drawImage(thing(f.thing),0,0)):lookTexture(f.look,f.facing);
-    return scene.add.image(0,0,k).setOrigin(.5,1).setScale(f.mon?.25:f.thing?.5:TrainerArt.LOOKS[f.look].custom?BOSS_SCALE:NPC_SCALE).setDepth(2); }); syncStory();
+  storySprites=STORY_FOLK.map(f=>{ const k=f.mon?canvasTexture('refuge_'+f.mon,96,96,c=>{ const m=MonsterArt.get(f.mon,96,'bas'); if(m) c.drawImage(m,0,0); }):f.thing?canvasTexture('piece_'+f.thing,64,72,c=>c.drawImage(thing(f.thing),0,0)):lookTexture(f.look,f.facing);
+    return scene.add.image(0,0,k).setOrigin(.5,1).setScale(f.mon?.31:f.thing?.5:TrainerArt.LOOKS[f.look].custom?BOSS_SCALE:NPC_SCALE).setDepth(2); }); syncStory();
 }
 function syncStory(){ storySprites.forEach((s,i)=>{ if(!s.scene) return; const f=STORY_FOLK[i]; scene.tweens.killTweensOf(s); if(f.look) s.setTexture(lookTexture(f.look,f.facing)); s.setPosition(f.x*TILE+TILE/2,f.y*TILE+TILE).setAlpha(1).setVisible(state.currentMap==="world"&&f.show()); }); }
 const storySprite=id=>storySprites[STORY_FOLK.findIndex(f=>f.id===id)];
@@ -12678,6 +12699,8 @@ const THINGS={
   bonhomme:({r,e,p})=>{ e(32,69,12,3,'S'); e(32,60,11,10,'#8ab0cc'); e(32,60,10,9,'#f8fdff'); e(32,46,8,8,'#8ab0cc'); e(32,46,7,7,'#ffffff'); r(29,44,2,2,'#202838'); r(34,44,2,2,'#202838'); p([[32,47],[41,49],[32,50]],'#ff8a3a'); r(24,51,16,3,'#e04a5a'); r(37,52,3,9,'#e04a5a'); r(25,37,14,3,'#26304a'); r(27,29,10,9,'#26304a'); r(27,35,10,2,'#e04a5a'); },
   luge:({r,e})=>{ e(32,69,15,3,'S'); r(18,64,28,2,'#5a3a22'); r(16,60,3,5,'#5a3a22'); r(20,56,26,4,'#c8443a'); r(20,56,26,1,'#f08070'); r(23,60,3,4,'#8a5a34'); r(39,60,3,4,'#8a5a34'); r(28,48,12,8,'#8a6a40'); r(28,48,12,2,'#c09a60'); r(33,48,2,8,'#e8c860'); },
   lampadaire:t=>THINGS._lampe(t,'#3a4458','#ffd88a','#fff6d8'), lampeE:t=>THINGS._lampe(t,'#4a5468','#8af0ff','#ffffff'), lampeP:t=>THINGS._lampe(t,'#5a3a8a','#ff9af0','#ffffff'),
+  poubelle:({r,e})=>{ e(32,69,10,3,'S'); r(22,45,20,25,'#14261c'); r(23,46,18,23,'#3f8a5a'); r(23,46,4,23,'#6cbc86'); r(37,46,4,23,'#2a6242'); [28,32,36].forEach(x=>r(x,50,1,16,'#1f4c33')); r(20,40,24,6,'#14261c'); r(21,41,22,4,'#8ad4a4'); r(21,43,22,2,'#58a676'); r(29,37,6,4,'#14261c'); r(30,38,4,2,'#8ad4a4'); r(29,54,6,6,'#e8f6ec'); r(31,56,2,2,'#3f8a5a'); },
+  bancV:({r,e})=>{ e(32,70,21,3,'S'); [14,46].forEach(x=>{ r(x,46,4,24,'#1c1a22'); r(x+1,47,1,22,'#6a6a7a'); }); [44,50].forEach(y=>{ r(11,y,42,6,'#2c1a10'); r(12,y+1,40,4,'#a86c3a'); r(12,y+1,40,1,'#d8a066'); }); r(10,57,44,7,'#2c1a10'); r(11,58,42,5,'#b8783f'); r(11,58,42,2,'#e4b078'); r(11,62,42,1,'#7a4a26'); [22,41].forEach(x=>r(x,46,1,9,'#7a4a26')); },
   _lampe:({r,e},k,a,l)=>{ e(32,69,7,3,'S'); r(30,30,4,39,k); r(31,30,1,38,'#c8d0e0'); r(27,66,10,3,k); e(32,24,11,11,a+'44'); r(26,17,12,14,k); r(28,19,8,10,a); r(30,20,3,7,l); r(28,14,8,3,k); },
   cristalG:t=>THINGS._cristal(t,'#1c4a80','#7accf4','#e8fbff'), crista:t=>THINGS._cristal(t,'#4a1c7a','#c07af0','#ffe4ff'), obsidienne:t=>THINGS._cristal(t,'#0c0a12','#3a3048','#a88ac0'),
   _cristal:({p,e},k,a,l)=>{ e(32,69,14,4,'S'); [[24,48,7,68],[41,52,6,68],[32,30,9,70]].forEach(([x,y,w,b])=>{ p([[x,y-2],[x+w+1,y+9],[x+w-1,b+1],[x-w+1,b+1],[x-w-1,y+9]],k); p([[x,y],[x+w-1,y+9],[x+w-3,b],[x-w+3,b],[x-w+1,y+9]],a); p([[x,y],[x-1,b],[x-w+3,b],[x-w+1,y+9]],l); }); },
@@ -13266,10 +13289,13 @@ const MonsterArt = (()=>{
     P('#ffd76a',c=>{ c.lineWidth=1.5; c.moveTo(15,25); c.bezierCurveTo(4,24,3,36,10,42); c.stroke(); c.beginPath(); c.moveTo(19,28); c.bezierCurveTo(14,36,16,44,22,45); c.stroke(); c.beginPath(); },{flat:1,stroke:1});
     // (pas d'étoiles isolées : le liseré doré les entourerait)
   }
+  // Vues de promenade : le monstre tourne sur lui-même (cap au sol) ; ':1' et ':2' sont les deux pas de la marche
+  const CAPS={bas:[0,1],bg:[-.707,.707],gauche:[-.97,.24],hg:[-.707,-.707],haut:[0,-1],hd:[.707,-.707],droite:[.97,.24],bd:[.707,.707]};
   function build(cfg,S,view){
-    if(cfg.art==='ornalys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawOrnalys(p,view==='back'); return p.finish('#7a4a14'); }
-    if(cfg.art==='niavlys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawNiavlys(p,view==='back'); return p.finish('#3a3a90'); }
-    if(cfg.art){ const p=Painter(S,cfg.scale,cfg.float||0); drawTwin(p,view==='back',cfg.art); return p.finish(cfg.art==='norac'?'#4a3470':'#30308a'); }
+    const [vue,pas]=view.split(':'), CAP=CAPS[vue]; if(CAP) cfg={...cfg,scale:cfg.scale*.8,float:0,shape:cfg.art?(cfg.art==='ornalys'?'grandserpent':'granddragon'):cfg.shape};
+    else if(cfg.art==='ornalys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawOrnalys(p,view==='back'); return p.finish('#7a4a14'); }
+    if(!CAP&&cfg.art==='niavlys'){ const p=Painter(S,cfg.scale,cfg.float||0); drawNiavlys(p,view==='back'); return p.finish('#3a3a90'); }
+    if(!CAP&&cfg.art){ const p=Painter(S,cfg.scale,cfg.float||0); drawTwin(p,view==='back',cfg.art); return p.finish(cfg.art==='norac'?'#4a3470':'#30308a'); }
     const {st,el,shape,P,seed}=cfg; const r=k=>{ let x=Math.imul(seed*131+k*977+17,2654435761)>>>0; x^=x>>>15; x=Math.imul(x,2246822519)>>>0; return ((x^(x>>>13))>>>0)/4294967296; };
     const p=Painter(S,cfg.scale,cfg.float||0), [a,b,l,c]=P, dk=shift(a,0,1,.72), hs=[1.18,1.02,.96,.98][st], big=st>=1, top=st>=2, mega=st>=3;
     const D=DECO[el];
@@ -13359,8 +13385,8 @@ const MonsterArt = (()=>{
     };
     // --- la même créature en volume : x = devant, y = côté, z = haut ; vue de face 3/4 ou de dos 3/4 ---
     function volume(){
-      const q=[], fr=view==='back'?.70:-.70, ft=view==='back'?-.71:.71, cp=.93, sp=.36; // orientation au sol, puis caméra plongeante
-      const dir=(x,y,z)=>{ const R=x*fr+y*ft, T=x*ft-y*fr; return [R,-z*cp+T*sp,T*cp+z*sp]; }, pt=(x,y,z)=>{ const d=dir(x,y,z); return [50+d[0],87+d[1],d[2]]; };
+      const q=[], fr=CAP?CAP[0]:view==='back'?.70:-.70, ft=CAP?CAP[1]:view==='back'?-.71:.71, cp=.93, sp=.36, foule=pas==='1'?1:pas==='2'?-1:0; // orientation au sol, puis caméra plongeante
+      const dir=(x,y,z)=>{ const R=x*fr+y*ft, T=x*ft-y*fr; return [R,-z*cp+T*sp,T*cp+z*sp]; }, pt=(x,y,z)=>{ if(foule&&z<26&&Math.abs(y)>2){ const k=(1-Math.max(0,z)/26)*foule*(y>0?1:-1)*(Math.abs(x)>9.5&&x<0?-1:1); x+=k*7; if(k>0) z+=k*4; } const d=dir(x,y,z); return [50+d[0],87+d[1],d[2]]; };
       const put=(z,f)=>q.push([z,q.length,f]);
       // ellipsoïde projeté exactement ; tilt relève l'avant, bias force l'ordre
       const B=(col,x,y,z,rx,ry,rz,o)=>{ o=o||{}; const t=o.tilt||0, ax=[dir(rx*Math.cos(t),0,rx*Math.sin(t)),dir(0,ry,0),dir(-rz*Math.sin(t),0,rz*Math.cos(t))]; let xx=0,yy=0,xy=0; ax.forEach(v=>{ xx+=v[0]*v[0]; yy+=v[1]*v[1]; xy+=v[0]*v[1]; });
@@ -13371,7 +13397,7 @@ const MonsterArt = (()=>{
       const two=f=>[-1,1].forEach(f);
       // point posé sur une surface ronde : disparaît quand il est tourné de l'autre côté
       const on=(H,az,elv,f)=>{ const n=[Math.cos(elv)*Math.cos(az),Math.cos(elv)*Math.sin(az),Math.sin(elv)], d=dir(...n); if(d[2]<.16) return; const c0=pt(H[0]+H[3]*n[0]*.97,H[1]+H[4]*n[1]*.97,H[2]+H[5]*n[2]*.97); put(pt(H[0],H[1],H[2])[2]+13+d[2],()=>f(c0[0],c0[1],Math.max(.45,Math.sqrt(1-d[0]*d[0])))); };
-      const eyes=(H,s,az,elv,soft)=>two(k=>on(H,k*(az||.6),elv===undefined?.16:elv,(x,y,w)=>{ s*=1; const e=s*[1.3,1.1,1.05,1.05][st], g=(col,X0,Y0,rx,ry)=>p.part(col,E(x+X0*e*w,y+Y0*e,rx*e*w,ry*e),{flat:1}), lk=-.5;
+      const eyes=(H,s,az,elv,soft)=>two(k=>on(H,k*(az||.6),elv===undefined?.16:elv,(x,y,w)=>{ s*=1; const e=s*[1.3,1.1,1.05,1.05][st], g=(col,X0,Y0,rx,ry)=>p.part(col,E(x+X0*e*w,y+Y0*e,rx*e*w,ry*e),{flat:1}), lk=CAP?fr*.7:-.5;
         g('#fbfbf4',0,0,3.5,4.1); g(cfg.eye,lk,.4,2.5,3.2); g('#15121f',lk*1.3,.5,1.5,2.3); g('#ffffff',lk*1.3-.6,-1.1,1,1);
         if(big&&!soft){ const inn=(dir(0,k,0)[0]>0?-1:1); p.part(dk,G(x-4.8*e*w,y+(inn<0?-1.6:-5.4)*e,x+4.8*e*w,y+(inn<0?-5.4:-1.6)*e,x+4.6*e*w,y+(inn<0?-3.4:-.2)*e*1,x-4.6*e*w,y+(inn<0?.0:-3.6)*e),{flat:1}); } }));
       const grin=(H,elv,s)=>on(H,0,elv,(x,y,w)=>{ p.part('#3a1626',Q(x-5*s*w,y-1*s,x,y+3.6*s,x+5*s*w,y-1*s,x,y+1.2*s,x-5*s*w,y-1*s),{flat:1}); if(big) two(k=>p.part('#ffffff',G(x+(k*2.6-1)*s*w,y+.3*s,x+(k*2.6+1)*s*w,y+.3*s,x+k*2.6*s*w,y+3*s),{flat:1})); });
@@ -13390,6 +13416,30 @@ const MonsterArt = (()=>{
         else if(t==='long') two(e=>{ B(a,x-2,e*R*.55,z+R*1.35,3.4,5,R*.72); B(l,x+.6,e*R*.55,z+R*1.35,2,2.8,R*.5,{flat:1}); }); else if(t==='rond') two(e=>{ B(a,x-1,e*R*.72,z+R*.86,4,R*.36,R*.36); B(l,x+2,e*R*.72,z+R*.86,2.4,R*.2,R*.2,{flat:1,bias:1}); });
         else if(t==='antenne') two(e=>{ M(b,[x+2,e*5,z+R*.8,1.7,x+4,e*9,z+R*1.4,1.4,x+9,e*13,z+R*1.6,1.2]); B(c,x+9,e*13,z+R*1.6,3.8,3.8,3.8); }); else if(t==='nageoire') two(e=>{ X(x-1,e*R*.9,z+R*.2,-.3,e,.6,.7); }); };
       const V={
+        // Rellec, Norac et Niavlys en volume, pour la promenade : mêmes couleurs que leur grand dessin
+        granddragon(){ const nor=cfg.art==='norac', nia=cfg.art==='niavlys', C=nia?'#e9e6f6':nor?'#4b4660':'#2b3682', C2=nia?'#c9c4e6':nor?'#332e44':'#1e2660', BE=nia?'#ffffff':nor?'#77708e':'#d5d0e6', GO=nor?'#b98f55':'#d8a850', N=nia?'#3440b0':nor?'#3a3150':'#28308c', V1=nia?'#8f6fe6':'#8a4cf0', V2=nia?'#cdb8f4':'#c79aff', EY=nia?'#3a6af0':nor?'#e24cff':'#b05cff', q=nor?1.14:1;
+          const feu=(x,y,z,dx,dy,s)=>{ [['#5b25c4',1],['#9a55f5',.66],['#e2c0ff',.32]].forEach(([k,u],i)=>M(k,[x,y,z,4.6*s*u,x+dx*5*s,y+dy*5*s,z+7*s*u,3.6*s*u,x+dx*8*s,y+dy*8*s,z+16*s*u,.7],{flat:1,bias:i*.6})); };
+          const plume=(x,y,z,dx,dy,dz,s,k)=>M(k,[x,y,z,1.6*s,x+dx*8*s,y+dy*8*s,z+dz*8*s,3.1*s,x+dx*17*s,y+dy*17*s,z+dz*17*s,.6]);
+          const pique=(x,y,z,dx,dy,dz,s,k)=>nor&&k===V1?feu(x,y,z,dx,dy,s*.8):plume(x,y,z,dx,dy,dz,s,k);
+          two(e=>{ [17,-17].forEach(x=>{ M(C,[x,e*7,34,7.4*q,x-3,e*10,19,4.8*q,x,e*10,6,3.9*q]); B(nia?N:C2,x+3,e*10,3.6,6.6*q,4.8*q,3.4); [-1,0,1].forEach(i=>B('#f0cf86',x+9,e*10+i*2.8,2,2,1.2,1.5,{flat:1,bias:3})); if(nor) B(GO,x,e*13,30,7,3.4,8,{bias:2}); else M(GO,[x-5,e*13.4,31,1,x,e*14.4,28,1.6,x+5,e*13.4,31,1],{flat:1,bias:3}); }); });
+          B(C,-1,0,37,23*q,11.4*q,12*q); B(C,-17,0,36,11*q,12*q,12*q); const T0=[15,0,41,12.4*q,12.4*q,14*q]; B(C,...T0); B(BE,18,0,37,10.4*q,8.6*q,12*q,{soft:1}); for(let i=0;i<4;i++) pique(8-i*9,0,49-i*1.4,-.62,0,.78,.62,i%2?V1:nia?N:GO);
+          M(C,[-23,0,36,8.6*q,-38,0,27,6,-51,0,27,4.2,-60,0,37,2.6]); [-30,-39,-48].forEach((x,i)=>pique(x,0,36-i*3.4,-.6,0,.8,.42,i%2?V1:nia?N:GO)); if(nor) feu(-60,0,37,-.4,0,1.2); else [[-.7,.5],[-.3,-.5],[-.9,-.2],[-.1,.2]].forEach(([u,v],i)=>plume(-60,0,37,u,v,.8,.9,[N,V1,V2,GO][i]));
+          if(!nor&&!nia) for(let i=0;i<9;i++){ const g=i*.7; B(i%2?'#e2a8f0':'#1a1440',-32-i*2.6,Math.cos(g)*9,29+Math.sin(g)*8,2.6,2,2.6,{flat:1}); }
+          two(e=>{ const w=[[8,e*8,47],[5,e*17,70],[-3,e*33,92],[-13,e*52,90],[-14,e*47,77],[-20,e*51,67],[-18,e*40,60],[-22,e*38,50],[-17,e*22,46],[-14,e*9,42]]; F(N,w,{hard:1,bias:-2}); F(V1,[[2,e*17,58],[-5,e*32,82],[-13,e*46,84],[-16,e*42,66],[-17,e*28,53]],{soft:1,bias:-1}); if(nia) F(V2,[[4,e*13,54],[0,e*22,72],[-6,e*28,74],[-12,e*22,53]],{soft:1,bias:-.6});
+            M(GO,[8,e*8,47,2.6,5,e*17,70,2.2,-3,e*33,92,1.7,-13,e*52,90,.8],{bias:1}); M(GO,[5,e*17,70,1.2,-18,e*40,60,.7],{flat:1,bias:.8}); M(GO,[1,e*25,82,1.1,-19,e*50,68,.6],{flat:1,bias:.8});
+            if(nor) [[-13,52,90],[-20,51,67],[-22,38,50]].forEach(([x,y,z])=>feu(x,e*y,z,-.3,e*.3,.62)); else [[-6,33,80],[-13,44,78],[-10,27,64],[-15,38,64]].forEach(([x,y,z])=>B('#ffffff',x,e*y,z,1.5,1.5,1.5,{flat:1,bias:3})); });
+          M(C,[19,0,45,9.6*q,25,0,58,7.8*q,26,0,72,6.4*q]); M(BE,[25,0,46,5.6,30.4,0,58,4.2,31,0,68,3.4],{soft:1,bias:2}); [[12,52],[15,60],[17,68],[17,76]].forEach(([x,z],i)=>{ pique(x+3,0,z,-.85,0,.5,.8,i%2?V1:N); two(e=>pique(x+4,e*4,z-2,-.75,e*.4,.5,.62,i%2?N:nia?V2:V1)); });
+          on(T0,0,.28,(x,y,w)=>{ p.part(GO,E(x,y,5.4*w,6.4)); p.part(nia?'#4ab8ff':V1,G(x,y-4.6,x+3.4*w,y,x,y+4.8,x-3.4*w,y),{flat:1}); p.part('#ffffff',E(x-.8,y-1.4,.9,1.3),{flat:1}); });
+          const H=[30,0,79,10.4*q,9.4*q,8.4*q], Z=[40,0,75.4,9.4*q,6*q,4.8*q]; two(e=>{ M(GO,[27,e*4.6,85,3*q,19,e*7,94,2.2*q,11,e*8,102,.8]); if(!nia) M(GO,[28,e*7.6,83,2.2,21,e*13,88,1.6,15,e*16,95,.6]); if(nia) plume(25,e*8,80,-.7,e*.7,.3,.7,V1); });
+          B(C,...H); B(BE,39,0,72.6,8.6*q,5.4*q,3.4*q,{soft:1}); B(C,...Z); M(GO,[24,0,88,2,34,0,86,2,42,0,80,1.2],{soft:1,bias:8}); two(e=>B('#141028',48*1,e*2.4,77,1,1,.9,{flat:1,bias:12}));
+          two(k=>on(H,k*.78,.16,(x,y,w)=>{ const m=dir(0,k,0)[0]>0?1:-1; p.part('#120e24',G(x-4.8*w,y+(m>0?2.4:-4.6),x+4.8*w,y+(m>0?-4.6:2.4),x+3.4*w,y+3.4,x-3.4*w,y+3.4),{flat:1}); p.part('#ffffff',E(x,y+.4,3.3*w,2.7),{flat:1}); p.part(EY,E(x+fr*.8,y+.4,2.1*w,2.5),{flat:1}); p.part('#120e24',E(x+fr*.9,y+.4,.9*w,2),{flat:1}); })); },
+        // Ornalys : il ondule derrière son dresseur, sans toucher le sol
+        grandserpent(){ const O1='#e6c04e', N='#3440b0', V1='#8f6fe6', IV='#fff3d2', v=[]; for(let i=0;i<=34;i++){ const t=i/34; v.push([26-t*82,Math.sin(t*9.4+(foule||0)*.7)*13*Math.min(1,t*3),46-Math.sin(t*3.1)*22+t*30+(t<.16?(0.16-t)*120:0),t<.1?7.4:9.4*(1-t*.78)]); }
+          const pl=(x,y,z,dx,dy,dz,s,k)=>M(k,[x,y,z,1.6*s,x+dx*8*s,y+dy*8*s,z+dz*8*s,3.2*s,x+dx*17*s,y+dy*17*s,z+dz*17*s,.6]); v.forEach(([x,y,z,R],i)=>{ B(i%6===5?'#a8703c':O1,x,y,z,R,R,R,{soft:1}); if(i%6!==5) B(IV,x+1,y,z-R*.42,R*.7,R*.72,R*.66,{soft:1}); if(i>2&&i%2) pl(x,y,z+R*.6,-.6,0,.8,.3+R*.055,i%4===1?N:V1); });
+          const W=v[34]; [[-.8,.6],[-.9,-.5],[-1,0],[-.5,.2]].forEach(([a0,b0],i)=>pl(W[0],W[1],W[2],a0,b0,.55,1.1,[N,V1,O1,IV][i])); two(e=>{ [[-.5,1,.5,N],[-.7,.8,.75,V1],[-.3,1,.2,IV]].forEach(([a0,b0,c0,k],i)=>pl(12,e*7,44,a0,e*b0,c0,1.15-i*.15,k)); M(O1,[14,e*7,36,3.4,22,e*13,30,2.8,29,e*12,34,2.2]); });
+          const H=[31,0,72,11,10,9]; two(e=>{ M(e>0?'#7a5af0':'#f4f1ff',[27,e*5,79,2.6,19,e*7,90,1.9,14,e*8,99,.7]); [[-.8,.5],[-.7,.9]].forEach(([a0,c0],i)=>pl(25,e*7,74-i*4,a0,e*.6,c0,.9,i?V1:N)); M('#ffd76a',[46,e*5,67,1,52,e*15,60,.8,46,e*22,50,.6],{flat:1}); }); M('#a8703c',[26,0,81,2.4,18,0,92,1.8,12,0,103,.7]);
+          B(O1,...H); B(IV,42,0,65.6,9,6,3.6,{soft:1}); B(O1,43,0,69,10.4,6.6,5.2); on(H,0,.7,(x,y,w)=>p.part('#4ab8ff',G(x,y-3,x+2.4,y,x,y+3,x-2.4,y),{flat:1}));
+          two(k=>on(H,k*.78,.16,(x,y,w)=>{ p.part('#5a3410',E(x,y-.4,4.6*w,4),{flat:1}); p.part('#ffffff',E(x,y+.4,3.5*w,2.9),{flat:1}); p.part('#e8487a',E(x+fr*.8,y+.4,2.2*w,2.6),{flat:1}); p.part('#1a0a20',E(x+fr*.9,y+.4,.9*w,2),{flat:1}); })); },
         // ===== FORMES DE LA GRANDE REFONTE =====
         // ===== LES DEUX MYTHIQUES =====
         songelune(){ const or='#ffd86a', R=28, lune=[]; for(let i=0;i<=14;i++){ const u=i/14, g=3.0+u*3.42; lune.push(-10,Math.cos(g)*R,60+Math.sin(g)*R,.8+Math.sin(u*Math.PI)*6.2); }
@@ -13560,7 +13610,7 @@ const MonsterArt = (()=>{
         fish(){ const S1=[2,0,44,26,13,17]; F(b,[[-20,0,47],[-34,0,66],[-47,0,66],[-39,0,45],[-47,0,24],[-34,0,24],[-20,0,41]]); F(c,[[-24,0,46],[-37,0,56],[-34,0,44],[-37,0,32],[-24,0,42]],{soft:1,bias:1}); F(b,[[14,0,58],[2,0,80+3*st],[-16,0,78],[-13,0,66],[-18,0,54]],{bias:2}); if(big) for(let i=0;i<3;i++) X(8-i*9,0,61-i,-.4,0,1,.55+.12*st,{bias:3});
           B(a,...S1); B(a,-14,0,44,13,8.5,11); B(l,6,0,37,20.5,11.5,11.5); for(let i=0;i<5;i++) two(e=>spot(S1,e*(1.1+i*.3),i%2?.55:.1,2.3,2,b)); two(e=>{ F(c,[[6,e*11,42],[2,e*25,34],[-10,e*31,26],[-12,e*24,34],[-4,e*12,34]]); if(top) M(b,[22,e*7,36,1.8,28,e*11,27,1.4,26,e*13,18,1]); }); if(top) X(20,0,57,.2,0,1,.9); grin([2,0,44,26.5,13.5,17],-.22,1.25); eyes([2,0,44,25,13.5,17],1.25,.5,.22); },
         serpent(){ const v=[]; for(let i=0;i<=20;i++){ const t=i/20,g=3.9+t*6.4,R=21-t*5; v.push([Math.cos(g)*R-3,Math.sin(g)*R,6.5+t*7,3+Math.min(1,t*2.2)*(6.4+st*.6)]); } const e0=v[20]; for(let i=1;i<=13;i++){ const u=i/13; v.push([e0[0]+(9-e0[0])*u-Math.sin(u*Math.PI)*8,e0[1]*(1-u),13+u*46,9.6+st*.5-u*1.6]); }
-          X(v[0][0],v[0][1],v[0][2]+2,-.3,.4,1,.95); v.forEach(([x,y,z,R],i)=>{ B(i%4<2?a:shift(a,0,1,.9),x,y,z,R,R,R,{soft:1}); if(i>21&&view!=='back') B(l,x+R*.55,y,z-1,R*.6,R*.7,R*.8,{soft:1,bias:4}); if(big&&i%4===2&&i>3) X(x-(i>20?R*.8:0),y,z+(i>20?R*.3:R*.8),i>20?-1:0,0,i>20?.6:1,.42+.12*st,{bias:1}); });
+          X(v[0][0],v[0][1],v[0][2]+2,-.3,.4,1,.95); v.forEach(([x,y,z,R],i)=>{ B(i%4<2?a:shift(a,0,1,.9),x,y,z,R,R,R,{soft:1}); if(i>21&&view!=='back'&&(!CAP||ft>-.1)) B(l,x+R*.55,y,z-1,R*.6,R*.7,R*.8,{soft:1,bias:4}); if(big&&i%4===2&&i>3) X(x-(i>20?R*.8:0),y,z+(i>20?R*.3:R*.8),i>20?-1:0,0,i>20?.6:1,.42+.12*st,{bias:1}); });
           const H=[12,0,65,12.4*hs,12.8*hs,11*hs]; two(e=>[.35,1,1.65].slice(0,1+Math.min(2,st+1)).forEach(g=>X(8,e*9*hs,65,-.35,e*Math.sin(g+.3),Math.cos(g+.3),.85*hs))); if(top) horns3(9,65+8*hs,6,.9); else crest(8,65+9*hs,.7); const Z=[12+9*hs,0,60.5,9*hs,8.8*hs,6*hs]; B(a,...H); B(a,...Z); B(l,12+8*hs,0,57,8*hs,8*hs,4*hs,{soft:1,bias:1}); grin(Z,-.2,1); eyes(H,1.05,.62,.2); },
         spirit(){ for(let i=0;i<7;i++){ const g=i*.9+.4,cx=Math.cos(g),cy=Math.sin(g); M(i%2?b:a,[cx*9,cy*12,34,10,cx*15,cy*18,16,5,cx*18,cy*22,6,1.6]); } two(e=>{ M(a,[4,e*17,46,5.4,12,e*27,40,4.4,19,e*25,48,5]); if(big){ X(19,e*26,50,.2,e*.4,1,.6); X(-6,e*30,54,-.2,e*.6,1,.8+.12*st); } });
           const H=[0,0,53,18,21.5,22]; B(a,...H); B(l,5.5,0,51,14.5,17.5,17,{soft:1,bias:2}); B(c,16,0,31,3.6,3.8,3.8,{bias:12}); if(r(5)<.5){ M(b,[-3,0,70,14,-8,0,84,8,-18,0,92,2.6]); X(-18,0,91,-.6,0,1,.75*hs); } else { ears3(-1,68,12,.95); crest(-2,73,.8*hs); } if(top) horns3(-1,71,10,.95); eyes([4,0,52,17,18.5,18],1.35,.42,.1,!top); grin([4,0,52,17,18.5,18],-.32,1.15); },
@@ -13582,7 +13632,7 @@ const MonsterArt = (()=>{
       };
       V[shape](); q.sort((m,n)=>m[0]-n[0]||m[1]-n[1]).forEach(k=>k[2]());
     }
-    if(view||!W[shape]) volume(); else W[shape](); return p.finish(a);
+    if(view||!W[shape]) volume(); else W[shape](); return p.finish(cfg.art?{norac:'#4a3470',ornalys:'#7a4a14',niavlys:'#3a3a90'}[cfg.art]||'#30308a':a);
   }
 
   // --- espèces ---
@@ -16430,15 +16480,15 @@ function flyTo(z){
   noteFar(); RegionMap.close(); document.getElementById('partyScreen').classList.add('hidden'); document.getElementById('phaserContainer').classList.remove('hidden');
   state.rivalAmbushing=true; AudioEngine.sfx('encounter'); flying=true; syncBike(); // on range le vélo pour monter sur son dos
   const nom=mon.pokedexKey||mon.name;
-  const key=canvasTexture('vol_'+nom,192,192,c=>{ const m=MonsterArt.get(nom,192,'front'); if(m) c.drawImage(m,0,0); });
-  const bird=scene.add.image(0,-26,key).setScale(.34), hero=scene.add.image(3,-27,playerSprite.texture.key).setOrigin(.5,1).setScale(playerSprite.scaleX,playerSprite.scaleY).setVisible(false);
-  const box=scene.add.container(playerContainer.x-150,playerContainer.y-120,[bird,hero]).setDepth(30), flap=scene.tweens.add({targets:bird,scaleY:.31,y:-24,duration:150,yoyo:true,repeat:-1});
+  const key=canvasTexture('vol_'+nom,192,192,c=>{ const m=MonsterArt.get(nom,192,'droite'); if(m) c.drawImage(m,0,0); });
+  const bird=scene.add.image(0,-26,key).setScale(.42), dos=(()=>{ const m=MonsterArt.get(nom,192,'droite'); if(!m) return 92; const D=m.getContext('2d').getImageData(84,0,10,192).data; let y=0; while(y<192&&!D[(y*10+5)*4+3]) y++; return Math.max(84,Math.min(118,y)); })(), hero=scene.add.image(-2,-26+(dos-96)*.42+5,'char_right_idle').setOrigin(.5,1).setScale(playerSprite.scaleX,playerSprite.scaleY).setVisible(false);
+  const box=scene.add.container(playerContainer.x-150,playerContainer.y-120,[bird,hero]).setDepth(30), flap=scene.tweens.add({targets:bird,scaleY:.385,y:-24,duration:150,yoyo:true,repeat:-1});
   const go=(x,y,ms,ease,then)=>scene.tweens.add({targets:box,x,y,duration:ms,ease,onComplete:then});
   const fin=()=>{ flap.stop(); box.destroy(); playerContainer.setAlpha(1); state.rivalAmbushing=false; flying=false; syncBike(); autosave(); };
   go(playerContainer.x,playerContainer.y,620,'Sine.easeOut',()=>{ hero.setVisible(true); playerContainer.setAlpha(0);
     go(playerContainer.x+90,playerContainer.y-190,760,'Sine.easeIn',()=>{ fadeTransition(()=>{
       const p=z>=8?{x:ELITE_ENTRANCE_X,y:9}:doorstep(CENTER_AT[z]); state.player={x:p.x,y:p.y}; clearFootprints(); positionInstant(p.x,p.y); playerContainer.setAlpha(0); lastZoneShown=z; setZoneWeather(Math.min(7,z)); AudioEngine.refresh();
-      playerAnim.dir='down'; playerSprite.setTexture('char_down_idle'); hero.setTexture('char_down_idle'); box.setPosition(playerContainer.x-90,playerContainer.y-190);
+      playerAnim.dir='down'; playerSprite.setTexture('char_down_idle'); box.setPosition(playerContainer.x-90,playerContainer.y-190);
       go(playerContainer.x,playerContainer.y,800,'Sine.easeOut',()=>{ hero.setVisible(false); playerContainer.setAlpha(1); go(playerContainer.x+150,playerContainer.y-170,640,'Sine.easeIn',fin); }); }); }); });
 }
 // La CS Résilience : gagnée contre Mat, elle reste dans le sac et s'apprend à autant de monstres qu'on veut.
@@ -16490,22 +16540,24 @@ const Buddy=(()=>{
   const tween=o=>new Promise(r=>scene.tweens.add({...o,onComplete:r}));
   const hovers=c=>c.types.includes('Vol'), swims=c=>c.types.includes('Eau')||hovers(c);
   const onWater=(X,Y)=>state.currentMap==='world'&&(WORLD[Y]||[])[X]===WATER_TILE;
-  // le dessin de combat, rogné au plus juste ; assis et couché se tassent sur leurs pattes
-  function tex(c,v){
-    const n=c.pokedexKey||c.name, k='bud_'+n+'_'+v; if(scene.textures.exists(k)) return k;
-    const im=MonsterArt.get(n,96,v==='back'?'back':'front'); if(!im) return null;
-    const t=document.createElement('canvas'); t.width=t.height=96; const g=t.getContext('2d'); g.drawImage(im,0,0,96,96); const D=g.getImageData(0,0,96,96).data; let a=96,b=0,e=96,f=0;
-    for(let j=0;j<96;j++) for(let i=0;i<96;i++) if(D[(j*96+i)*4+3]>40){ a=Math.min(a,i); b=Math.max(b,i); e=Math.min(e,j); f=Math.max(f,j); }
-    const w=b-a+1,h=f-e+1,W=Math.ceil(w*1.2), cv=document.createElement('canvas'); cv.width=W; const q=cv.getContext('2d'), put=(sy,sh,dy,dh,z)=>{ q.imageSmoothingEnabled=false; q.drawImage(t,a,e+sy,w,sh,Math.round((W-w*z)/2),dy,Math.round(w*z),dh); };
-    if(v==='sit'){ const u=Math.round(h*.58), l=Math.round((h-u)*.52); cv.height=u+l; put(u,h-u,u,l,1.14); put(0,u,0,u,1); }
-    else if(v==='lie'){ const u=Math.round(h*.5), H1=Math.round(u*.78), l=Math.round((h-u)*.4); cv.height=H1+l; put(u,h-u,H1,l,1.2); put(0,u,0,H1,1.08); }
-    else { cv.height=h; put(0,h,0,h,1); }
-    scene.textures.addCanvas(k,cv); return k;
-  }
-  function look(d){ const c=mon(); if(!c||!spr) return; dir=d||dir; const v=mood==='suit'?(dir==='up'?'back':'front'):mood, k=tex(c,v); if(!k) return; const f=scene.textures.get(tex(c,'front')).getSourceImage();
-    base=(c.isLegendary?28:[13,18,23,26][Math.min(3,c.stage||0)])/Math.max(f.width/1.2,f.height); shownKey=(c.pokedexKey||c.name)+c.stage; spr.setTexture(k).setFlipX(dir==='right'&&v!=='back'); sh.setSize(Math.max(8,f.width/1.2*base*.8),4.5).setDisplayOrigin(Math.max(8,f.width/1.2*base*.8)/2,2.25); }
+  // le monstre tourne vraiment : huit angles, et deux pas de marche dans les quatre directions
+  const VUE={down:0,left:2,up:4,right:6}, ANG=['bas','bg','gauche','hg','haut','hd','droite','bd'], mes=new Map(); let ang=0, goal=0, turnT=0, todo=[];
+  const nomDe=c=>c.pokedexKey||c.name;
+  function mesure(n,v){ const k=n+v; if(mes.has(k)) return mes.get(k); const im=MonsterArt.get(n,96,v); if(!im) return null; const D=im.getContext('2d').getImageData(0,0,96,96).data; let a=96,b=0,e=96,f=0;
+    for(let j=0;j<96;j++) for(let i=0;i<96;i++) if(D[(j*96+i)*4+3]>40){ a=Math.min(a,i); b=Math.max(b,i); e=Math.min(e,j); f=Math.max(f,j); } const r={a,b,e,f,w:b-a+1,h:f-e+1,im}; mes.set(k,r); return r; }
+  function tex(c,v,pose){ const n=nomDe(c), k='bud_'+n+'_'+v+(pose||''); if(scene.textures.exists(k)) return k;
+    if(!pose){ const im=MonsterArt.get(n,96,v); if(!im) return null; scene.textures.addCanvas(k,im); return k; }
+    // assis et couché se tassent sur leurs pattes
+    const q0=mesure(n,v); if(!q0) return null; const {a,e,w,h,im}=q0, W=Math.ceil(w*1.2), cv=document.createElement('canvas'); cv.width=W; const q=cv.getContext('2d'), put=(sy,sh,dy,dh,z)=>{ q.imageSmoothingEnabled=false; q.drawImage(im,a,e+sy,w,sh,Math.round((W-w*z)/2),dy,Math.round(w*z),dh); };
+    if(pose==='sit'){ const u=Math.round(h*.58), l=Math.round((h-u)*.52); cv.height=u+l; put(u,h-u,u,l,1.14); put(0,u,0,u,1); }
+    else { const u=Math.round(h*.5), H1=Math.round(u*.78), l=Math.round((h-u)*.4); cv.height=H1+l; put(u,h-u,H1,l,1.2); put(0,u,0,H1,1.08); }
+    scene.textures.addCanvas(k,cv); return k; }
+  function look(d){ const c=mon(); if(!c||!spr) return; dir=d||dir; goal=VUE[dir]; const n=nomDe(c), A=mesure(n,'gauche'), B=mesure(n,'bas'); if(!A||!B) return;
+    base=(c.isLegendary?30:[13,18,23,26][Math.min(3,c.stage||0)])/Math.max(A.h,B.h,A.w*.8,B.w*.8); const K=n+c.stage; if(shownKey!==K){ shownKey=K; ang=goal; todo=[...['gauche','droite','bas','haut'].flatMap(v=>[v,v+':1',v+':2']),'bg','bd','hg','hd']; } if(mood!=='suit') ang=goal; paint(0); }
+  function paint(pas){ const c=mon(); if(!c) return; const n=nomDe(c), v=ANG[ang], m=mesure(n,v), pose=mood==='suit'?'':mood; const k=tex(c,pose||!pas||ang%2?v:v+':'+pas,pose); if(!k||!m) return; if(spr.texture.key!==k) spr.setTexture(k);
+    if(pose) spr.setOrigin(.5,1); else spr.setOrigin(.5,(m.f+1)/96); const w=Math.max(8,Math.min(26,m.w*base*.7)); if(sh.width!==w) sh.setSize(w,4.5).setDisplayOrigin(w/2,2.25); }
   const free=(X,Y)=>{ const t=(currentGrid()[Y]||[])[X]; return t!==undefined&&!isSolid(X,Y)&&t!==WATER_TILE&&t!==8&&!(state.currentMap==='world'&&NEEDS_STARTER.has(t)); };
-  function place(){ if(!box) return; scene.tweens.killTweensOf(box); walking=false; const P=state.player, B={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[playerAnim.dir]||[0,-1];
+  function place(){ if(!box) return; scene.tweens.killTweensOf(box); walking=false; const P=state.player, B={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[playerAnim.dir]||[0,-1]; shownKey='';
     const s=[B,[-1,0],[1,0],[0,-1],[0,1]].find(([a,b])=>free(P.x+a,P.y+b)); x=P.x+(s?s[0]:0); y=P.y+(s?s[1]:0); box.setPosition(px(x),py(y)); look(s?toward():playerAnim.dir); }
   const toward=()=>{ const a=state.player.x-x,b=state.player.y-y; return Math.abs(a)>=Math.abs(b)?(a<0?'left':a>0?'right':'down'):(b<0?'up':'down'); };
   const hidden=()=>{ const P=state.player,c=mon(); return !c||!playerContainer.visible||playerContainer.alpha<.5||flying||Cine.isOn()||(!state.moving&&!walking&&x===P.x&&y===P.y)||(onWater(P.x,P.y)&&!swims(c))||(onWater(x,y)&&!swims(c)); };
@@ -16515,8 +16567,12 @@ const Buddy=(()=>{
   function tick(t){ if(!box) return; const c=mon(); if(!c){ box.setVisible(false); return; }
     if(!fading){ const r=room(); if(r!==where){ where=r; mood='suit'; place(); }
       if(!state.moving&&!busy){ const d=Math.abs(state.player.x-x)+Math.abs(state.player.y-y); if(mood==='suit'?d>1:d>7){ mood='suit'; place(); } } }
-    if(shownKey!==(c.pokedexKey||c.name)+c.stage) look();
-    const h=hovers(c)&&mood==='suit'?3+Math.sin(t*.004)*1.4:0, run=walking||busy&&air===0&&walking; spr.y=-h-air-(run?Math.abs(Math.sin(t*.016))*2.4:0); spr.setScale(base,base*(mood==='lie'?1+Math.sin(t*.002)*.03:run?1:1+Math.sin(t*.0035)*.022)); sh.setAlpha(.34-Math.min(.2,(h+air)*.012));
+    if(shownKey!==nomDe(c)+c.stage) look();
+    if(todo.length&&!state.battle){ const v=todo.shift(); tex(c,v); if(!v.includes(':')) mesure(nomDe(c),v); } // prépare les autres angles, un par image
+    if(mood==='suit'&&!walking&&!busy&&!state.moving&&VUE[playerAnim.dir]!==goal&&t-turnT>160) look(playerAnim.dir); // à l'arrêt, il regarde du même côté que son dresseur
+    if(ang!==goal&&t-turnT>38){ turnT=t; ang=(ang+(((goal-ang+8)%8)<=4?1:7))%8; } if(walking||state.moving) turnT=Math.max(turnT,t-100);
+    paint(walking?[1,0,2,0][Math.floor(t/75)%4]:0);
+    const h=hovers(c)&&mood==='suit'?3+Math.sin(t*.004)*1.4:0, run=walking||busy&&air===0&&walking; spr.y=-h-air-(run?Math.abs(Math.sin(t*.021))*1.5:0); spr.setScale(base,base*(mood==='lie'?1+Math.sin(t*.002)*.03:run?1:1+Math.sin(t*.0035)*.022)); sh.setAlpha(.34-Math.min(.2,(h+air)*.012));
     box.setVisible(!hidden()).setDepth(box.y<playerContainer.y-1?9.9:10.1); if(carry&&ball) ball.setPosition(box.x+(dir==='left'?-6:dir==='right'?6:0),box.y-6).setDepth(dir==='up'?9.8:10.2); }
   function init(){ sh=scene.add.ellipse(0,0,12,4.5,0x141a30,.34); spr=scene.add.sprite(0,0,'char_down_idle').setOrigin(.5,1); box=scene.add.container(0,0,[sh,spr]).setDepth(9.9).setVisible(false); scene.events.on('update',tick);
     // toucher le monstre à l'écran ouvre le menu du compagnon
@@ -16538,21 +16594,21 @@ const Buddy=(()=>{
       const back=[[0,1],[0,-1],[1,0],[-1,0]].map(([i,j])=>[P.x+i,P.y+j]).filter(q=>free(...q)).map(q=>path([x,y],q)).sort((u,v)=>u.length-v.length)[0]||[]; await run(back); look(toward()); carry=false; if(ball) ball.setPosition(box.x+(state.player.x-x)*7,box.y-2+(state.player.y-y)*4); AudioEngine.sfx('catch'); pop('💛'); await jump(); await wait(120); love(4);
       if(Math.random()<.3){ const m=["{0} rapporte la balle... et une vieille chaussette. Il en est très fier.","{0} rapporte la balle, pleine de bave. Beurk. Merci quand même !","{0} rapporte la balle et une petite fleur. Elle est pour toi."][Math.floor(Math.random()*3)]; setTimeout(()=>showMsg(m.replace('{0}',c.name)),60); } }); }
   const pet=()=>act(async()=>{ look(toward()); playerAnim.dir=BACKWARD[toward()]||playerAnim.dir; playerSprite.setTexture('char_'+playerAnim.dir+'_idle'); love(3); for(const [f,h] of [['E5','💛'],['G5','💛'],['C6','💕']]){ AudioEngine.chime(f,.1,'triangle',.4); pop(h,18+Math.random()*8); await jump(3,95); } await wait(200); });
-  const pose=m=>act(async()=>{ mood=m; look(['up','down'].includes(toward())?'left':toward()); AudioEngine.chime(m==='sit'?'E4':'C4',.12,'triangle',.4); love(1); await wait(200); pop(m==='sit'?'👍':'💤'); await wait(300); });
+  const pose=m=>act(async()=>{ mood=m; look(toward()); AudioEngine.chime(m==='sit'?'E4':'C4',.12,'triangle',.4); love(1); await wait(200); pop(m==='sit'?'👍':'💤'); await wait(300); });
   const up=()=>{ mood='suit'; look(toward()); act(async()=>{ await jump(6,120); const d=Math.abs(state.player.x-x)+Math.abs(state.player.y-y); if(d>1){ const q=[[0,1],[0,-1],[1,0],[-1,0]].map(([i,j])=>[state.player.x+i,state.player.y+j]).filter(q=>free(...q)).map(q=>path([x,y],q)).filter(p=>p.length).sort((u,v)=>u.length-v.length)[0]; if(q) await run(q); } }); };
   const spin=()=>act(async()=>{ mood='suit'; for(let i=0;i<9;i++){ look(['left','up','right','down'][i%4]); AudioEngine.chime(['C5','D5','E5','G5'][i%4],.05,'triangle',.25); await wait(85); } look(toward()); pop('⭐'); love(1); await jump(); });
   const hop=()=>act(async()=>{ mood='suit'; look(toward()); for(const h of [8,12,18]){ AudioEngine.chime(h>15?'C6':h>10?'G5':'E5',.07,'triangle',.35); await jump(h,120+h*5); } pop('🎉'); love(1); await wait(150); });
   const talent=()=>act(async()=>{ const c=mon(), k=parseInt((TYPE_COLORS[c.types[0]]||'#ffe066').slice(1),16), k2=parseInt((TYPE_COLORS[c.types[1]||c.types[0]]||'#ffffff').slice(1),16); mood='suit'; look(toward()); await jump(4,100); AudioEngine.sfx('levelup'); const dot=canvasTexture('bud_eclat',10,10,g=>{ g.fillStyle='#ffffff'; g.beginPath(); g.arc(5,5,5,0,7); g.fill(); });
     const L=[]; for(let i=0;i<34;i++){ const a=i*2.4, r=12+(i%5)*4, o=scene.add.image(box.x,box.y-8,dot).setTint([k,k2,0xffffff][i%3]).setScale(.16+(i%4)*.09).setDepth(12); L.push(o); scene.tweens.add({targets:o,x:box.x+Math.cos(a)*r,y:box.y-10+Math.sin(a)*r*.8-(i%3)*6,alpha:0,duration:520+(i%6)*70,delay:i*12,ease:'Cubic.easeOut'}); } await jump(12,230); await wait(420); L.forEach(o=>o.destroy()); pop('✨'); love(1); await wait(150); });
   function choose(){ openMsg("Quel monstre veux-tu emmener en promenade ? Il marchera derrière toi.",[...state.party.map(c=>({label:(c.uid&&c.uid===state.buddyUid?"{0} (Niv.{1}) · {2} ❤️ ✔":"{0} (Niv.{1}) · {2} ❤️").replace('{0}',c.name).replace('{1}',c.level).replace('{2}',Care.hearts(c.lien)),onClick:()=>set(c)})),...(mon()?[{label:"🚶 Marcher sans compagnon",onClick:()=>set(null)}]:[]),{label:"Plus tard"}]); }
-  function set(c){ if(!c){ const o=mon(); state.buddyUid=null; tick(0); if(o&&state.story.ami) showMsg("{0} rentre dans sa capsule. Tant qu'il ne te suit plus, votre amitié baissera petit à petit.".replace('{0}',o.name)); return; } c.uid=c.uid||(++creatureUidCounter); state.buddyUid=c.uid; mood='suit'; where=room(); place(); AudioEngine.sfx('catch'); showMsg("{0} sort de sa capsule et te suit partout ! Pour jouer avec lui, touche-le ou appuie sur 🐾.".replace('{0}',c.name)); }
-  function menu(){ if(!state.party.length||!ready()) return; if(!state.story.ami&&state.badges.length>1) return Care.lila(); /* parties déjà avancées : l'explication vient ici */ const c=mon(); if(!c) return choose(); const change={label:"🔄 Changer de compagnon",onClick:choose};
+  function set(c){ if(!c){ const o=mon(); state.buddyUid=null; tick(0); if(o&&state.story.lila) showMsg("{0} rentre dans sa capsule. Tant qu'il ne te suit plus, votre amitié baissera petit à petit.".replace('{0}',o.name)); return; } c.uid=c.uid||(++creatureUidCounter); state.buddyUid=c.uid; mood='suit'; where=room(); place(); AudioEngine.sfx('catch'); showMsg("{0} sort de sa capsule et te suit partout ! Pour jouer avec lui, touche-le ou appuie sur 🐾.".replace('{0}',c.name)); }
+  function menu(){ if(!state.party.length||!ready()) return; const c=mon(); if(!c) return choose(); const change={label:"🔄 Changer de compagnon",onClick:choose};
     if(hidden()) place(); if(hidden()) return openMsg("{0} se repose dans sa capsule. Il ressortira dès qu'il aura la place.".replace('{0}',c.name),[change,{label:"OK"}],{mon:c.pokedexKey||c.name,name:c.name});
     if(c.hp<=0) return openMsg("{0} est trop fatigué pour jouer. Il a besoin de soins.".replace('{0}',c.name),[change,{label:"OK"}],{mon:c.pokedexKey||c.name,name:c.name});
     if(mood==='suit') look(toward()); const L=c.lien||0, n=Care.hearts(L), near=Math.abs(state.player.x-x)+Math.abs(state.player.y-y)<=1;
     openMsg((L<20?"{0} te regarde du coin de l'œil. Il apprend à te connaître.":L<45?"{0} s'approche de toi. Il aime bien se promener à tes côtés.":L<80?"{0} te fait un grand sourire. Vous êtes amis !":"{0} ne te quitte plus des yeux. Tu es son meilleur ami.").replace('{0}',c.name)+"\n"+'❤️'.repeat(n)+'🤍'.repeat(5-n)+"\n"+(L>=LIEN_XP?"⭐ Votre amitié lui donne 2 % d'expérience en plus au combat.":"⭐ À trois cœurs, il gagnera un peu plus d'expérience au combat."),[...(mood==='suit'?[]:[{label:"🐾 Debout, on y va !",onClick:up}]),...(near?[{label:"💛 Caresser",onClick:pet}]:[]),{label:"🎾 Lancer la balle",onClick:fetch},...(mood==='sit'?[]:[{label:"🪑 Assis !",onClick:()=>pose('sit')}]),...(mood==='lie'?[]:[{label:"💤 Couché !",onClick:()=>pose('lie')}]),{label:"🌀 Tourne !",onClick:spin},{label:"⬆️ Saute !",onClick:hop},{label:"✨ Montre ton talent !",onClick:talent},change,{label:"OK"}],{mon:c.pokedexKey||c.name,name:c.name}); }
   document.addEventListener('keydown',e=>{ if((e.key==='c'||e.key==='C')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')) menu(); });
-  return {init,step,menu,set,choose,mon,info:()=>({x,y,dir,mood,busy,visible:!!box&&box.visible,scale:base})};
+  return {init,step,menu,set,choose,mon,info:()=>({x,y,dir,mood,vue:ANG[ang],image:spr&&spr.texture.key,busy,visible:!!box&&box.visible,scale:base})};
 })();
 document.getElementById('btnBuddy').onclick=()=>Buddy.menu();
 
@@ -16568,7 +16624,7 @@ const Care=(()=>{
     while(c.level<cap&&c.exp>=expForLevel(c.level+1)){ c.level++; c.maxHp+=4; c.atk+=1; } return c; }
   const cost=c=>100+60*(c.level-(c.lv0||c.level));
   function room(){ pets.forEach(o=>{ try{ scene.tweens.killTweensOf(o); o.destroy(); }catch(e){} }); pets=[]; if(state.currentMap!=='houseRoom'||!HOUSES[state.houseIndex||0].pension) return;
-    (state.pension||[]).forEach((c,i)=>{ const n=c.pokedexKey||c.name, [x,y]=[[2,4],[6,4],[6,6]][i], o=scene.add.image(x*TILE+8,y*TILE+14,canvasTexture('refuge_'+n,96,96,g=>{ const m=MonsterArt.get(n,96,'front'); if(m) g.drawImage(m,0,0); })).setOrigin(.5,1).setScale(.26).setDepth(2); pets.push(o);
+    (state.pension||[]).forEach((c,i)=>{ const n=c.pokedexKey||c.name, [x,y]=[[2,4],[6,4],[6,6]][i], o=scene.add.image(x*TILE+8,y*TILE+14,canvasTexture('refuge_'+n,96,96,g=>{ const m=MonsterArt.get(n,96,'bas'); if(m) g.drawImage(m,0,0); })).setOrigin(.5,1).setScale(.325).setDepth(2); pets.push(o);
       scene.tweens.add({targets:o,y:o.y-4,duration:260+i*40,yoyo:true,repeat:-1,repeatDelay:700+i*330,ease:'Quad.easeOut'}); scene.tweens.add({targets:o,x:o.x+(i?-9:9),duration:1900+i*300,yoyo:true,repeat:-1,hold:600,ease:'Sine.easeInOut',onYoyo:()=>o.setFlipX(!i),onRepeat:()=>o.setFlipX(!!i)}); }); }
   function pension(){ const L=state.pension=state.pension||[], who={look:'villagerF',name:"Capucine, la nounou"}; L.forEach(grow); room();
     const opts=L.map((c,i)=>({label:"Reprendre {0} (Niv.{1}) · {2}💰".replace('{0}',c.name).replace('{1}',c.level).replace('{2}',cost(c)),onClick:()=>back(i,who)})); if(L.length<3) opts.unshift({label:"Laisser un monstre",onClick:()=>leave(who)});
@@ -16591,10 +16647,27 @@ const Care=(()=>{
     openMsg(first,[{label:"Merci !",onClick:()=>giveEgg(id)}],who); }
   const granny=()=>giver('coquille',coq,"« Oh, toi, tu as de bonnes chaussures ! Prends cet œuf, mon petit. Un œuf, ça veut du mouvement. Marche avec lui, et il éclora. Ce qu'il y a dedans ? Même moi, je n'en sais rien ! »","« Alors, ton petit va bien ? Je n'avais qu'un seul œuf à confier, et c'est toi qui l'as eu. Prends-en bien soin ! »"), papi=()=>giver('braise',braise,"« J'ai trouvé cet œuf près du four, il y a trois hivers. Je le garde au chaud, mais mes vieilles jambes ne marchent plus assez pour lui. Prends-le. Il lui faut du chemin, beaucoup de chemin. »","« Il a éclos ? Ha ! J'en étais sûr. C'était mon seul œuf, et il est tombé en de bonnes mains. »");
   // --- Lila explique l'amitié après la première arène ; ensuite seulement, les cœurs des monstres qui ne suivent pas baissent
-  function lila(){ const who={look:'lila',name:"Lila, l'amie des monstres"}, pick=[{label:"🐾 Choisir un compagnon",onClick:()=>Buddy.choose()},{label:"Plus tard"}], S=state.story; if(S.ami) return openMsg("« Alors, ces cœurs, ils montent ? Souviens-toi : un monstre qui te suit t'aime de plus en plus. Un monstre qu'on laisse trop longtemps dans sa capsule, ses cœurs baissent. »",pick,who);
-    sayAll([["« Attends, attends ! Ce badge tout neuf, c'est ton premier ? Bravo ! Moi, c'est Lila. Et la petite boule qui me suit partout, c'est Pompon. »",who],["« Tes monstres aussi peuvent sortir de leur capsule ! Appuie sur 🐾 et choisis-en un : il marchera derrière toi. Tu peux le caresser, lui lancer la balle, lui apprendre à s'asseoir... »",who],["« Plus vous marchez et jouez ensemble, plus il t'aime. Ça se voit à ses cœurs ❤️. Avec trois cœurs, il gagne un peu plus d'expérience au combat ! »",who],["« Mais attention : quand un monstre ne te suit plus, ses cœurs baissent petit à petit. Rien de grave ! Reprends-le avec toi, et ça remonte. »",who]],()=>{ S.ami=true; const s=storySprite('lila'), f=STORY_FOLK.find(q=>q.id==='lila'); if(s&&s.scene&&s.visible) scene.tweens.add({targets:s,x:f.x*TILE+TILE/2,y:f.y*TILE+TILE,duration:600,onComplete:syncStory}); autosave(); openMsg("« Et si tu préfères marcher sans personne, tu as le droit aussi. Alors, tu en choisis un ? »",pick,who); }); }
+  function lila(){ const who={look:'lila',name:"Lila, l'amie des monstres"}, pick=[{label:"🐾 Choisir un compagnon",onClick:()=>Buddy.choose()},{label:"Plus tard"}], S=state.story; if(S.lila) return openMsg("« Alors, ces cœurs, ils montent ? Souviens-toi : un monstre qui te suit t'aime de plus en plus. Un monstre qu'on laisse trop longtemps dans sa capsule, ses cœurs baissent. »",pick,who);
+    sayAll([[state.badges.length>1?"« Attends, attends ! Enfin, je te trouve ! J'ai couru dans toute la région. Moi, c'est Lila. Et la petite boule qui me suit partout, c'est Pompon. »":"« Attends, attends ! Ce badge tout neuf, c'est ton premier ? Bravo ! Moi, c'est Lila. Et la petite boule qui me suit partout, c'est Pompon. »",who],["« Tes monstres aussi peuvent sortir de leur capsule ! Appuie sur 🐾 et choisis-en un : il marchera derrière toi. Tu peux le caresser, lui lancer la balle, lui apprendre à s'asseoir... »",who],["« Plus vous marchez et jouez ensemble, plus il t'aime. Ça se voit à ses cœurs ❤️. Avec trois cœurs, il gagne un peu plus d'expérience au combat ! »",who],["« Mais attention : quand un monstre ne te suit plus, ses cœurs baissent petit à petit. Rien de grave ! Reprends-le avec toi, et ça remonte. »",who]],()=>{ S.lila=true; bye(); autosave(); openMsg("« Et si tu préfères marcher sans personne, tu as le droit aussi. Alors, tu en choisis un ? »",pick,who); }); }
+  // elle arrive à pied, Pompon sur ses talons, où que l'on soit dehors ; puis elle repart par où elle est venue
+  let team=null; const walking=()=>!!team;
+  function lilaComes(){ const P=state.player, seen={[P.x+','+P.y]:null}, todo=[[P.x,P.y,0]], ok=(x,y)=>{ const t=(WORLD[y]||[])[x]; return t!==undefined&&!isSolid(x,y)&&t!==WATER_TILE&&t!==8&&!NEEDS_STARTER.has(t); }; let best=null, bs=-1;
+
+    while(todo.length){ const [x,y,n]=todo.shift(); const loin=Math.abs(x-P.x)>10||Math.abs(y-P.y)>9, sc=(loin?50:0)+n; if(n>1&&sc>bs&&(!loin||bs<50)){ bs=sc; best=[x,y]; } if(n>=22) continue;
+      for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=x+a,Y=y+b,k=X+','+Y; if(seen[k]!==undefined||!ok(X,Y)) continue; seen[k]=[x,y]; todo.push([X,Y,n+1]); } }
+    if(!best) return false; const path=[]; for(let q=best;q&&!(q[0]===P.x&&q[1]===P.y);q=seen[q[0]+','+q[1]]) path.push(q); if(path.length<2) return false; const chez=[]; for(let q=seen['39,9']?[39,9]:null;q&&!(q[0]===P.x&&q[1]===P.y);q=seen[q[0]+','+q[1]]) chez.push(q);
+    const n0=REG_FAMILIES[1].stages[0].name, X=x=>x*TILE+TILE/2, Y=y=>y*TILE+TILE, mk=([x,y],k,s)=>scene.add.image(X(x),Y(y),k).setOrigin(.5,1).setScale(s).setDepth(10.05);
+    const l=mk(path[0],lookTexture('lila','down'),NPC_SCALE), m=mk(path[0],pomTex(n0,'bas'),.31); team={l,m,path,n0,chez,vient:true}; syncStory(); state.rivalAmbushing=true; AudioEngine.sfx('encounter'); exclaim(playerContainer.x,playerContainer.y-24);
+    setTimeout(()=>march(path,()=>{ const e=path[path.length-1], d=dirTo(P,e); playerAnim.dir=d; playerSprite.setTexture('char_'+d+'_idle'); l.setTexture(lookTexture('lila',BACKWARD[d])); team.vient=false; state.rivalAmbushing=false; if(state.currentMap==='world'&&!state.battle) lila(); else clearTeam(); }),420); return true; }
+  const pomTex=(n,v)=>{ const k='pom_'+v; if(!scene.textures.exists(k)) scene.textures.addCanvas(k,MonsterArt.get(n,96,v)); return k; };
+  const dirTo=(a,b)=>{ const x=(b.x===undefined?b[0]:b.x)-(a.x===undefined?a[0]:a.x), y=(b.y===undefined?b[1]:b.y)-(a.y===undefined?a[1]:a.y); return Math.abs(x)>=Math.abs(y)?(x<0?'left':'right'):(y<0?'up':'down'); };
+  const stepTex=(d,p)=>canvasTexture('lila_'+d+p,32,32,(g,cv)=>{ const f=TrainerArt.frame('lila',d,p); cv.width=f.width; cv.height=f.height; g.drawImage(f,0,0); });
+  function clearTeam(){ if(!team) return; if(team.vient) state.rivalAmbushing=false; [team.l,team.m].forEach(o=>o.scene&&o.destroy()); team=null; syncStory(); }
+  function march(path,done){ if(!team) return; const T=team, V4={down:'bas',up:'haut',left:'gauche',right:'droite'}; let i=0; const next=()=>{ if(team!==T||!T.l.scene) return; if(++i>=path.length) return done(); const d=dirTo(path[i-1],path[i]), q=path[i-1], d2=i>1?dirTo(path[i-2],q):d;
+      T.l.setTexture(stepTex(d,1+i%2)); T.m.setTexture(pomTex(T.n0,V4[d2]+':'+(1+i%2))); const go=(o,c)=>scene.tweens.add({targets:o,x:c[0]*TILE+TILE/2,y:c[1]*TILE+TILE,duration:150}); go(T.m,q); scene.tweens.add({targets:T.l,x:path[i][0]*TILE+TILE/2,y:path[i][1]*TILE+TILE,duration:150,onComplete:next}); setTimeout(()=>{ if(team===T&&T.l.scene) T.l.setTexture(stepTex(d,0)); },85); }; next(); }
+  function bye(){ if(!team) return; const T=team, back=[...T.path].reverse(), c=[...T.chez].reverse(); march(c.length?(c[0]+''===back[0]+''?c:[back[0],[state.player.x,state.player.y],...c]):back,clearTeam); } // près de l'arène, elle va reprendre sa place
   const hearts=L=>Math.min(5,Math.floor((L||0)/20)+(L>=90?1:0));
-  function miss(){ const S=state.story; if(!S.ami||(S.loin=(S.loin||0)+1)<50) return; S.loin=0;
+  function miss(){ const S=state.story; if(!S.lila||(S.loin=(S.loin||0)+1)<50) return; S.loin=0;
     [...state.party,...state.pc,...(state.pension||[])].forEach(c=>{ if(!(c.lien>0)||(state.buddyUid&&c.uid===state.buddyUid)) return; const n=hearts(c.lien); c.lien--; if(hearts(c.lien)<n&&state.party.includes(c)){ const m='💔 '+"{0} s'ennuie de toi : il perd un cœur.".replace('{0}',c.name); showZoneToast(m); document.getElementById('zoneToast').textContent=m; } }); }
   const eggText=()=>state.egg.left>EGG*.6?"Il ne bouge pas encore. Il faut marcher longtemps avec lui.":state.egg.left>EGG*.2?"Il bouge de temps en temps. Quelqu'un s'étire, là-dedans.":"Il tremble et fait des petits bruits. Il va bientôt éclore !";
   const eggTex=()=>canvasTexture('oeuf',40,48,g=>{ const {e}=drawKit(g); e(20,27,17,20,'#3a2a3a'); e(20,27,15,18,'#fff4dc'); e(15,21,6,8,'#ffffff'); [[13,33,4],[26,20,3.6],[27,35,3.4],[18,14,2.6]].forEach(([x,y,q],i)=>e(x,y,q,q,['#7ac8e8','#ff9ab0','#a8d870','#ffd060'][i])); });
@@ -16602,10 +16675,11 @@ const Care=(()=>{
     const full=state.party.length>=6; (full?state.pc:state.party).push(c); state.rivalAmbushing=true; const X=playerContainer.x, Y=playerContainer.y-22, o=scene.add.image(X,Y,eggTex()).setScale(.1).setDepth(20), end=()=>{ state.rivalAmbushing=false; };
     const say=()=>{ end(); AudioEngine.sfx('levelup'); autosave(); openMsg((full?"{0} sort de l'œuf ! Ton équipe est pleine : il t'attend bien au chaud dans la Boîte de réserve.":"{0} sort de l'œuf ! Il cligne des yeux et te prend tout de suite pour sa famille.").replace('{0}',c.name),[{label:"OK"}],{mon:c.pokedexKey||c.name,name:c.name}); };
     AudioEngine.sfx('encounter'); popWordEgg(X,Y); scene.tweens.add({targets:o,scale:.5,y:Y-6,duration:420,ease:'Back.easeOut',onComplete:()=>scene.tweens.add({targets:o,angle:{from:-14,to:14},duration:110,yoyo:true,repeat:6,onComplete:()=>{ scene.cameras.main.flash(260,255,250,225); o.destroy();
-      const m=scene.add.image(X,Y+6,canvasTexture('refuge_'+(c.pokedexKey||c.name),96,96,g=>{ const im=MonsterArt.get(c.pokedexKey||c.name,96,'front'); if(im) g.drawImage(im,0,0); })).setScale(.05).setDepth(20); scene.tweens.add({targets:m,scale:.34,duration:420,ease:'Back.easeOut',onComplete:()=>setTimeout(()=>{ m.destroy(); say(); },500)}); }})}); }
+      const m=scene.add.image(X,Y+6,canvasTexture('refuge_'+(c.pokedexKey||c.name),96,96,g=>{ const im=MonsterArt.get(c.pokedexKey||c.name,96,'bas'); if(im) g.drawImage(im,0,0); })).setScale(.05).setDepth(20); scene.tweens.add({targets:m,scale:.42,duration:420,ease:'Back.easeOut',onComplete:()=>setTimeout(()=>{ m.destroy(); say(); },500)}); }})}); }
   const popWordEgg=(x,y)=>{ const e=document.getElementById('zoneToast'); if(e){ e.textContent='🥚 '+"Oh ? L'œuf bouge très fort !"; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),2200); } };
-  setInterval(()=>{ if(!state.egg||state.egg.left>0||!phaserReady||!scene) return; const vu=id=>{ const e=document.getElementById(id); return e&&!e.classList.contains('hidden'); };
-    if(state.battle||state.moving||fading||flying||state.rivalAmbushing||Cine.isOn()||msgBusy()||!vu('phaserContainer')||!vu('bottomBar')||['titleScreen','partyScreen','pcScreen','pokedexScreen','mapScreen','saveScreen','optionsScreen','testScreen','charCreateScreen'].some(vu)) return; hatch(); },300);
+  let calme=0;
+  setInterval(()=>{ const oeuf=state.egg&&state.egg.left<=0, venir=!oeuf&&!state.story.lila&&!team&&state.badges.length>0&&state.party.length>0&&state.currentMap==='world'&&(WORLD[state.player.y]||[])[state.player.x]!==WATER_TILE; if(team&&state.currentMap!=='world') clearTeam(); if(!oeuf&&!venir||!phaserReady||!scene){ calme=0; return; } const vu=id=>{ const e=document.getElementById(id); return e&&!e.classList.contains('hidden'); };
+    if(state.battle||state.moving||fading||flying||state.rivalAmbushing||Cine.isOn()||msgBusy()||!vu('phaserContainer')||!vu('bottomBar')||['titleScreen','partyScreen','pcScreen','pokedexScreen','mapScreen','saveScreen','optionsScreen','testScreen','charCreateScreen'].some(vu)){ if(!state.moving) calme=0; return; } if(oeuf) return hatch(); if(++calme>=3){ calme=0; lilaComes(); } },300);
   function step(){ miss(); if(state.egg&&state.egg.left>0) state.egg.left--; (state.pension||[]).forEach(c=>{ c.pas=(c.pas||0)+1; }); }
   // --- les troqueurs : le type opposé est celui qui bat le tien ; même niveau, même évolution, monstre au hasard
   const opposites=t=>Object.keys(ATTACK_CHART).filter(a=>a!==t&&ATTACK_CHART[a].superEffective.includes(t));
@@ -16617,7 +16691,7 @@ const Care=(()=>{
   function trader(name,look,hello){ const who={look,name}; if(!state.party.length) return openMsg(hello,[{label:"OK"}],who);
     openMsg(hello,[...state.party.map(c=>({label:c.name+" (Niv."+c.level+")",onClick:()=>{ if(!c.family||c.isLegendary||c.key) return openMsg("« Un monstre pareil, ça ne s'échange pas. Personne n'aurait rien d'assez beau à te donner ! »",[{label:"OK"}],who); const T=offer(c); if(!T) return openMsg("« Un monstre pareil, ça ne s'échange pas. Personne n'aurait rien d'assez beau à te donner ! »",[{label:"OK"}],who);
       openMsg("« Contre {0}, je te donne un monstre de type {1}, niveau {2}. Attention, un échange, c'est pour toujours. On y va ? »".replace('{0}',c.name).replace('{1}',typeName(T)).replace('{2}',c.level),[{label:"On échange !",onClick:()=>{ const d=swap(c,T); AudioEngine.sfx('levelup'); openMsg("{0} part avec un petit signe de la patte. {1} rejoint ton équipe !".replace('{0}',c.name).replace('{1}',d.name),[{label:"Génial !"}],{mon:d.pokedexKey||d.name,name:d.name}); }},{label:"Non, je le garde"}],who); }})),{label:"Au revoir"}],who); }
-  return {step,pension,room,granny,papi,lila,hearts,trader,eggText,hatch,offer,swap,pool,opposites,grow,cost};
+  return {step,pension,room,granny,papi,lila,lilaComes,walking,hearts,trader,eggText,hatch,offer,swap,pool,opposites,grow,cost};
 })();
 
 let heldDir = null;
@@ -17806,7 +17880,7 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
     items:{potion:5,superpotion:5,hyperpotion:5,maxpotion:5,candy:20,antidote:3,paralyzeheal:3,burnheal:3,iceheal:3,elixir:5}, legendaryChosen:null, player:spot, currentMap:'world', defeatedTrainers:done,
     malvoroDefeated:z>=8, lastSafeSpot:spot, caveReturn:null, collectedItems:[], canSurf:z>=2, crawlHolderUid:party[1].uid||null, resilienceHolderUid:z>=4?party[1].uid:null, hasRod:true, hasMagicRod:false,
     characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:true, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
-  if(z) state.story.ami=true; // Lila a déjà tout expliqué
+  if(z>1||z===1&&then) state.story.lila=true; // Lila a déjà tout expliqué
   document.getElementById('testScreen').classList.add('hidden'); lastZoneShown=zi;
   setZoneWeather(zi); if(then) setTimeout(then,60);
 }
