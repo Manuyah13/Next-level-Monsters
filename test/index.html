@@ -16576,7 +16576,9 @@ const Buddy=(()=>{
     box.setVisible(!hidden()).setDepth(box.y<playerContainer.y-1?9.9:10.1); if(carry&&ball) ball.setPosition(box.x+(dir==='left'?-6:dir==='right'?6:0),box.y-6).setDepth(dir==='up'?9.8:10.2); }
   function init(){ sh=scene.add.ellipse(0,0,12,4.5,0x141a30,.34); spr=scene.add.sprite(0,0,'char_down_idle').setOrigin(.5,1); box=scene.add.container(0,0,[sh,spr]).setDepth(9.9).setVisible(false); scene.events.on('update',tick);
     // toucher le monstre à l'écran ouvre le menu du compagnon
-    game.canvas.addEventListener('click',e=>{ if(!mon()||!box.visible) return; const r=game.canvas.getBoundingClientRect(), p=scene.cameras.main.getWorldPoint((e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*576); if(Math.abs(p.x-box.x)<13&&p.y<box.y+5&&p.y>box.y-26) menu(); }); }
+    // (pointerup et non click : au doigt, le moteur du jeu avale parfois le click)
+    let appui=null; game.canvas.addEventListener('pointerdown',e=>{ appui=[e.clientX,e.clientY]; });
+    game.canvas.addEventListener('pointerup',e=>{ const a=appui; appui=null; if(!a||Math.hypot(e.clientX-a[0],e.clientY-a[1])>24||!mon()||!box.visible) return; const r=game.canvas.getBoundingClientRect(), p=scene.cameras.main.getWorldPoint((e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*576); if(Math.abs(p.x-box.x)<19&&p.y<box.y+8&&p.y>box.y-32) setTimeout(menu,80); }); }
   function pop(ch,dy){ const im=scene.add.image(box.x,box.y-(dy||22),canvasTexture('budE_'+ch,48,48,g=>{ g.font='36px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.textAlign='center'; g.fillText(ch,24,37); })).setScale(.24).setDepth(14); scene.tweens.add({targets:im,y:im.y-11,alpha:0,duration:950,delay:150,onComplete:()=>im.destroy()}); }
   const love=n=>{ const c=mon(); if(c) c.lien=Math.min(100,(c.lien||0)+n); };
   const jump=async(H=9,ms=170)=>{ const o={v:0}; await tween({targets:o,v:H,duration:ms,yoyo:true,ease:'Quad.easeOut',onUpdate:()=>{ air=o.v; }}); air=0; };
