@@ -4111,14 +4111,15 @@ const TrainerArt = (()=>{
   // ---- Les boss : chacun est décrit une seule fois (repère 56x56) puis dessiné en deux tailles :
   // le grand portrait des combats, et le personnage de la carte (tête plus grosse, corps ramassé).
   const BOSS_X={G:[242,196,78],g:[178,122,42],M:[158,170,184],m:[98,108,126],W:[222,232,240],L:[112,68,44],l:[70,42,30],F:[214,204,190],f:[160,148,138],K:[52,46,64],k:[32,28,42],r:[204,112,100],q:[240,160,146],e:[70,110,160]};
-  function bossTools(small){
-    const N=small?40:56,H=small?42:56,q=painter(N,H);
+  const FIN=['ef1']; // en salle, ces boss gardent la tête du portrait au pixel près (seul le corps est raccourci)
+  function bossTools(small,fin){
+    const N=small&&!fin?40:56,H=fin?49:small?42:56,q=painter(N,H);
     const mk=(fx,fy,sx,sy)=>{ const t={};
       t.P=(p,ch,l)=>q.P(p.map(([x,y])=>[fx(x),fy(y)]),ch,l); t.E=(x,y,a,b,ch,l)=>q.E(fx(x),fy(y),a*sx,b*sy,ch,l);
       t.B=(x,y,w,h,ch)=>{ const X=Math.round(fx(x)),Y=Math.round(fy(y)); q.B(X,Y,Math.max(1,Math.round(fx(x+w))-X),Math.max(1,Math.round(fy(y+h))-Y),ch); };
       t.PP=(p,ch,l)=>{ t.P(p,ch,l); t.P(p.map(([x,y])=>[56-x,y]),ch,l); }; t.EE=(x,y,a,b,ch,l)=>{ t.E(x,y,a,b,ch,l); t.E(56-x,y,a,b,ch,l); }; t.BB=(x,y,w,h,ch)=>{ t.B(x,y,w,h,ch); t.B(56-x-w,y,w,h,ch); };
       return t; };
-    const id=v=>v, h=small?mk(x=>20+(x-28),y=>y*.9,1,.9):mk(id,id,1,1), b=small?mk(x=>20+(x-28)*.74,y=>20.7+(y-23)*.62,.74,.62):mk(id,id,1,1);
+    const id=v=>v, h=small&&!fin?mk(x=>20+(x-28),y=>y*.9,1,.9):mk(id,id,1,1), b=fin?mk(x=>28+(x-28)*.94,y=>23+(y-23)*.77,.94,.77):small?mk(x=>20+(x-28)*.74,y=>20.7+(y-23)*.62,.74,.62):mk(id,id,1,1);
     const K={h,b,N,H,G:q.G,
       legs(ch,sh,boot){ b.PP([[20,42],[28,42],[27.5,52],[19,52]],ch); b.BB(25,45,2,6,sh); b.PP([[18,50.5],[27,50.5],[27,55],[17,55]],boot); },
       robe(ch,sh,hem){ b.P([[21,40],[35,40],[40,55],[16,55]],ch); b.BB(23,44,1,10,sh); b.B(28,45,1,10,sh); if(hem) b.B(17,53,22,2,hem); },
@@ -4218,8 +4219,8 @@ h.E(28,6.4,1.5,1.5,'X',0); h.BB(19.2,18.6,1.4,2.6,'G'); },
     fisher(K){ const {h,b}=K; K.legs('8','9','a'); K.man('6'); b.P([[18,40],[38,40],[40,48],[16,48]],'6'); b.B(28,26,1,22,'7'); b.BB(25,30,1.4,1.4,'L'); b.B(25,36,1.4,1.4,'L'); b.B(25,42,1.4,1.4,'L'); b.BB(18.6,43,5,1,'7'); b.P([[5,54],[2,3],[3.4,3],[7.6,54]],'L'); b.B(2,2,9,1,'W'); b.B(10.4,3,.9,18,'W'); b.E(10.8,23,1.8,2.2,'c'); b.B(4,39,4,3,'M'); K.hold(-1,'6','6'); K.hip(1,'6','6'); K.neck(); K.face(); K.eyesM();
       h.P([[20,15],[23,17.4],[28,16.6],[33,17.4],[36,15],[36.4,21],[33,28],[28,31],[23,28],[19.6,21]],'4'); h.B(26,19.4,4,1,'r'); h.BB(23,21,1,5,'5'); h.B(28,23,1,6,'5'); h.P([[20.6,9],[21,3.6],[25,1],[31,1],[35,3.6],[35.4,9]],'6'); h.P([[14.6,11.6],[19,7.6],[37,7.6],[41.4,11.6],[36,10.8],[20,10.8]],'6'); h.B(21,6.4,14,1.2,'7'); h.B(24,3,3,1,'b'); }
   };
-  function drawBoss(look,small){ const K=bossTools(small); BOSS[LOOKS[look].custom](K);
-    if(!small&&['gym0','gym1','ef1','ef3','boss','fisher'].includes(look)) for(let y=0;y<K.H;y++) K.G.splice(y*K.N,K.N,...K.G.slice(y*K.N,(y+1)*K.N).reverse()); // l'objet tenu ne passe pas sous le « VS »
+  function drawBoss(look,small){ const K=bossTools(small,small&&FIN.includes(look)); BOSS[LOOKS[look].custom](K);
+    if((!small||FIN.includes(look))&&['gym0','gym1','ef1','ef3','boss','fisher'].includes(look)) for(let y=0;y<K.H;y++) K.G.splice(y*K.N,K.N,...K.G.slice(y*K.N,(y+1)*K.N).reverse()); // l'objet tenu ne passe pas sous le « VS »
     return render(K.G.join(''),K.N,K.H,0,K.N,{...LOOKS[look],extra:{...BOSS_X,...LOOKS[look].extra}}); }
   function frame(look,dir,pose){ const k=look+dir+pose; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]&&dir==='down'?drawBoss(look,true):LOOKS[look].custom&&dir==='down'?render(matSprite(),MAT_W,MAT_H,0,MAT_W,LOOKS[look]):render(walk[LOOKS[look].b],160,16,FR[dir][pose]*16,16,LOOKS[look])); }
   function portrait(look){ const k='p'+look; return cache[k]||(cache[k]=BOSS[LOOKS[look].custom]?drawBoss(look):render(LOOKS[look].custom?matPortrait():port[LOOKS[look].b],56,56,0,56,LOOKS[look])); }
