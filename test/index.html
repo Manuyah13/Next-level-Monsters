@@ -265,6 +265,8 @@
   .act-row{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; margin-top:7px;}
   #battleActions .act{border:0; border-radius:3px; min-height:40px; padding:4px 2px; font:800 11px/1.1 'Trebuchet MS',Verdana,sans-serif; text-transform:none; color:#0d1430; background:linear-gradient(180deg,#f8f2dc,#d8cda8); box-shadow:0 2px 0 #080b1c;}
   #battleActions .act.gem{background:linear-gradient(180deg,#9af4e2,#2fbfa8);} #battleActions .act:active{transform:translateY(2px); box-shadow:none;}
+  .chip-myth{background:linear-gradient(90deg,#7a5ae0,#ff5ab0,#ffb84a,#7a5ae0); background-size:300% 100%; animation:mythique 4s linear infinite; box-shadow:0 0 0 1px #fff3a8;}
+  @keyframes mythique{to{background-position:300% 0;}}
   .mon-img{image-rendering:pixelated; display:inline-block; vertical-align:bottom;}
   .creature-card .sprite-stage{width:84px; height:80px; animation:none;} .creature-card .sprite-stage::before{display:none;}
   .creature-card .sprite{filter:drop-shadow(0 2px 0 rgba(0,0,0,.22));}
@@ -1718,15 +1720,11 @@ fr:["Feu",
 "BLANCHE-CIME, village des Pics Glacés. L'IGLOO DE MAT est à l'est, après le lac gelé : cherche le fanion rouge.",
 "IGLOO DE MAT, le Maître des Glaces. Entre si tu l'oses !",
 "Au nord : l'IGLOO DE MAT. Au sud : la GROTTE DES SONGES. À l'est : l'Arène.",
-"Songelune, le premier rêve du monde. Il dort dans un croissant de lune qui flotte tout seul, et ne se réveille que pour jouer. On dit que chaque enfant l'a déjà croisé une fois en songe, sans jamais s'en souvenir au matin.",
 "Ombrastre, la pensée née d'une éclipse. Le jour où le soleil a disparu, quelque chose s'est mis à réfléchir dans le noir. Il ne parle pas, ne marche pas, et ne cligne jamais des trois yeux en même temps.",
 "Monstre Premier Rêve",
 "Monstre Éclipse",
-"Songelune est minuscule, curieux et incapable de rester sérieux. Il voyage dans son croissant de lune, une étoile serrée contre lui comme un doudou.",
-"Quand il est content, ses grandes oreilles s'illuminent et tout le monde autour de lui se met à bâiller.",
 "On raconte que la nuit n'avait pas de rêves avant lui. Songelune s'est ennuyé, il en a inventé un, puis un autre, et il n'a jamais arrêté.",
 "Personne ne sait où il vit. Il traverse parfois les hautes herbes à partir de Braiseval, là où on l'attend le moins.",
-"Ombrastre flotte sans un bruit, ses mains détachées de son corps. L'anneau de lumière derrière sa tête est tout ce qui reste du soleil qu'il a caché.",
 "Il n'est pas méchant : il teste. Ceux qui soutiennent son regard gagnent son respect.",
 "Songelune et lui seraient nés la même nuit : l'un du côté éclairé de la lune, l'autre du côté que personne ne voit.",
 "Personne ne sait où il vit. Il apparaît sans prévenir à partir de Braiseval, et l'air devient froid juste avant.",
@@ -1744,6 +1742,11 @@ fr:["Feu",
 "{0} disparaît sans laisser de trace... Tu le recroiseras peut-être un jour.",
 "{0} s'engourdit : son Attaque baisse !",
 "{0} (mythique)",
+"Songelune, le premier rêve du monde. Il porte un croissant de lune dans le dos et la foudre des nuits d'été autour de lui. On dit que chaque enfant l'a déjà croisé une fois en songe, sans jamais s'en souvenir au matin.",
+"Songelune est curieux, élégant et incapable de rester sérieux. Il marche sans toucher le sol, une étoile posée au-dessus de la main.",
+"Quand un rêve le traverse, des éclairs s'allument autour de lui et tout le monde se met à bâiller.",
+"Ombrastre tient son corps assemblé par la seule force de sa pensée, et des éclats de pierre tournent autour de lui. L'anneau de lumière derrière sa tête est tout ce qui reste du soleil qu'il a caché.",
+"Mythique",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -2983,15 +2986,11 @@ en:["Fire",
 "BLANCHE-CIME, village of the Icy Peaks. MAT'S IGLOO is to the east, past the frozen lake: look for the red pennant.",
 "MAT'S IGLOO, home of the Ice Master. Enter if you dare!",
 "North: MAT'S IGLOO. South: the CAVE OF DREAMS. East: the Arena.",
-"Songelune, the world's first dream. It sleeps in a crescent moon that floats on its own, and only wakes up to play. They say every child has met it once in a dream, without ever remembering it in the morning.",
 "Ombrastre, the thought born of an eclipse. The day the sun vanished, something started thinking in the dark. It does not speak, does not walk, and never blinks all three eyes at once.",
 "First Dream Monster",
 "Eclipse Monster",
-"Songelune is tiny, curious and unable to stay serious. It travels in its crescent moon, hugging a star like a cuddly toy.",
-"When it is happy, its big ears light up and everyone around it starts yawning.",
 "They say the night had no dreams before it. Songelune got bored, invented one, then another, and never stopped.",
 "Nobody knows where it lives. It sometimes crosses the tall grass from Braiseval onward, where you least expect it.",
-"Ombrastre floats without a sound, its hands detached from its body. The ring of light behind its head is all that remains of the sun it hid.",
 "It is not evil: it tests. Those who hold its gaze earn its respect.",
 "It and Songelune are said to have been born on the same night: one on the bright side of the moon, the other on the side nobody sees.",
 "Nobody knows where it lives. It appears without warning from Braiseval onward, and the air turns cold just before.",
@@ -3009,6 +3008,11 @@ en:["Fire",
 "{0} vanishes without a trace... You may meet it again one day.",
 "{0} grows drowsy: its Attack drops!",
 "{0} (mythical)",
+"Songelune, the world's first dream. It carries a crescent moon on its back and the lightning of summer nights around it. They say every child has met it once in a dream, without ever remembering it in the morning.",
+"Songelune is curious, elegant and unable to stay serious. It walks without touching the ground, a star hovering above its hand.",
+"When a dream passes through it, lightning flickers around it and everyone starts yawning.",
+"Ombrastre holds its body together by the sheer force of its mind, and shards of stone circle around it. The ring of light behind its head is all that remains of the sun it hid.",
+"Mythical",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -4248,15 +4252,11 @@ es:["Fuego",
 "BLANCHE-CIME, pueblo de los Picos Helados. El IGLÚ DE MAT está al este, tras el lago helado: busca el banderín rojo.",
 "IGLÚ DE MAT, el Maestro del Hielo. ¡Entra si te atreves!",
 "Al norte: el IGLÚ DE MAT. Al sur: la GRUTA DE LOS SUEÑOS. Al este: la Arena.",
-"Songelune, el primer sueño del mundo. Duerme en una luna creciente que flota sola y solo despierta para jugar. Dicen que todos los niños lo han visto una vez en sueños, sin recordarlo nunca por la mañana.",
 "Ombrastre, el pensamiento nacido de un eclipse. El día en que el sol desapareció, algo empezó a pensar en la oscuridad. No habla, no camina y nunca parpadea con los tres ojos a la vez.",
 "Monstruo Primer Sueño",
 "Monstruo Eclipse",
-"Songelune es diminuto, curioso e incapaz de ponerse serio. Viaja en su luna creciente, abrazando una estrella como si fuera un peluche.",
-"Cuando está contento, sus grandes orejas se iluminan y todos a su alrededor empiezan a bostezar.",
 "Cuentan que antes de él la noche no tenía sueños. Songelune se aburrió, inventó uno, luego otro, y nunca paró.",
 "Nadie sabe dónde vive. A veces cruza la hierba alta a partir de Braiseval, donde menos se lo espera.",
-"Ombrastre flota sin hacer ruido, con las manos separadas del cuerpo. El anillo de luz detrás de su cabeza es lo único que queda del sol que ocultó.",
 "No es malvado: pone a prueba. Quienes le sostienen la mirada se ganan su respeto.",
 "Se dice que él y Songelune nacieron la misma noche: uno en la cara iluminada de la luna, el otro en la que nadie ve.",
 "Nadie sabe dónde vive. Aparece sin avisar a partir de Braiseval, y el aire se enfría justo antes.",
@@ -4274,6 +4274,11 @@ es:["Fuego",
 "{0} desaparece sin dejar rastro... Quizá vuelvas a encontrarlo algún día.",
 "{0} se adormece: ¡su Ataque baja!",
 "{0} (mítico)",
+"Songelune, el primer sueño del mundo. Lleva una luna creciente a la espalda y los rayos de las noches de verano a su alrededor. Dicen que todos los niños lo han visto una vez en sueños, sin recordarlo nunca por la mañana.",
+"Songelune es curioso, elegante e incapaz de ponerse serio. Camina sin tocar el suelo, con una estrella flotando sobre la mano.",
+"Cuando un sueño lo atraviesa, se encienden rayos a su alrededor y todos empiezan a bostezar.",
+"Ombrastre mantiene unido su cuerpo con la sola fuerza de su mente, y esquirlas de piedra giran a su alrededor. El anillo de luz detrás de su cabeza es lo único que queda del sol que ocultó.",
+"Mítico",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -5513,15 +5518,11 @@ pt:["Fogo",
 "BLANCHE-CIME, aldeia dos Picos Gelados. O IGLU DE MAT fica a leste, depois do lago congelado: procure a flâmula vermelha.",
 "IGLU DE MAT, o Mestre do Gelo. Entre se tiver coragem!",
 "Ao norte: o IGLU DE MAT. Ao sul: a GRUTA DOS SONHOS. A leste: a Arena.",
-"Songelune, o primeiro sonho do mundo. Dorme numa lua crescente que flutua sozinha e só acorda para brincar. Dizem que toda criança já o encontrou uma vez em sonho, sem nunca se lembrar de manhã.",
 "Ombrastre, o pensamento nascido de um eclipse. No dia em que o sol desapareceu, algo começou a pensar no escuro. Não fala, não anda e nunca pisca os três olhos ao mesmo tempo.",
 "Monstro Primeiro Sonho",
 "Monstro Eclipse",
-"Songelune é minúsculo, curioso e incapaz de ficar sério. Viaja na sua lua crescente, abraçando uma estrela como um bichinho de pelúcia.",
-"Quando está feliz, as suas grandes orelhas brilham e todos ao redor começam a bocejar.",
 "Contam que antes dele a noite não tinha sonhos. Songelune ficou entediado, inventou um, depois outro, e nunca mais parou.",
 "Ninguém sabe onde vive. Às vezes atravessa a relva alta a partir de Braiseval, onde menos se espera.",
-"Ombrastre flutua sem fazer barulho, com as mãos separadas do corpo. O anel de luz atrás da cabeça é tudo o que resta do sol que escondeu.",
 "Não é mau: ele testa. Quem sustenta o seu olhar ganha o seu respeito.",
 "Diz-se que ele e Songelune nasceram na mesma noite: um no lado iluminado da lua, o outro no lado que ninguém vê.",
 "Ninguém sabe onde vive. Aparece sem avisar a partir de Braiseval, e o ar esfria logo antes.",
@@ -5539,6 +5540,11 @@ pt:["Fogo",
 "{0} desaparece sem deixar rasto... Talvez o reencontre um dia.",
 "{0} fica entorpecido: o seu Ataque diminui!",
 "{0} (mítico)",
+"Songelune, o primeiro sonho do mundo. Carrega uma lua crescente nas costas e os raios das noites de verão à sua volta. Dizem que toda criança já o encontrou uma vez em sonho, sem nunca se lembrar de manhã.",
+"Songelune é curioso, elegante e incapaz de ficar sério. Anda sem tocar no chão, com uma estrela a pairar sobre a mão.",
+"Quando um sonho o atravessa, raios acendem-se à sua volta e todos começam a bocejar.",
+"Ombrastre mantém o corpo unido apenas com a força da mente, e lascas de pedra giram à sua volta. O anel de luz atrás da cabeça é tudo o que resta do sol que escondeu.",
+"Mítico",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -6778,15 +6784,11 @@ zh:["火",
 "白峰村，冰封群峰的村庄。Mat的冰屋在东边，过了冰湖就是：找那面红色三角旗。",
 "冰之大师Mat的冰屋。有胆量就进来吧！",
 "北边：Mat的冰屋。南边：梦境之窟。东边：竞技场。",
-"Songelune，世界上的第一个梦。它睡在一弯自己漂浮的新月里，只为玩耍才会醒来。据说每个孩子都曾在梦中见过它一次，但早上醒来就再也想不起来。",
 "Ombrastre，诞生于日食的思念。太阳消失的那一天，有什么东西开始在黑暗中思考。它不说话，不走路，三只眼睛也从不同时眨。",
 "初梦怪兽",
 "日食怪兽",
-"Songelune小巧、好奇，怎么也严肃不起来。它乘着新月旅行，像抱玩偶一样抱着一颗星星。",
-"它高兴时，大耳朵会发光，周围的人都会开始打哈欠。",
 "传说在它之前，夜晚没有梦。Songelune觉得无聊，便发明了一个梦，又发明了一个，从此再也没有停下。",
 "没有人知道它住在哪里。从Braiseval开始，它偶尔会在最意想不到的地方穿过高草丛。",
-"Ombrastre无声地漂浮着，双手与身体分离。它头后的光环，是被它遮住的太阳仅剩的一切。",
 "它并不邪恶，它只是在考验。敢于直视它的人会赢得它的尊重。",
 "据说它和Songelune诞生于同一个夜晚：一个在月亮的亮面，另一个在无人看见的那一面。",
 "没有人知道它住在哪里。从Braiseval开始，它会毫无预兆地出现，而空气会在那之前变冷。",
@@ -6804,6 +6806,11 @@ zh:["火",
 "{0}消失得无影无踪……也许有一天你会再次遇见它。",
 "{0}昏昏欲睡：攻击降低了！",
 "{0}（幻之怪兽）",
+"Songelune，世界上的第一个梦。它背着一弯新月，身边环绕着夏夜的闪电。据说每个孩子都曾在梦中见过它一次，但早上醒来就再也想不起来。",
+"Songelune好奇、优雅，怎么也严肃不起来。它行走时脚不沾地，手掌上方悬着一颗星星。",
+"当梦境穿过它时，它周围会闪起电光，所有人都开始打哈欠。",
+"Ombrastre仅凭意念维系着自己的身体，碎石环绕在它四周。它头后的光环，是被它遮住的太阳仅剩的一切。",
+"幻之怪兽",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -7510,21 +7517,21 @@ const MYTHIQUES = {
   songelune: {key:"songelune", name:"Songelune", sprite:"🌙", types:["Psy"], baseHp:192, atk:58, level:50,
     moves:[{name:"Onde Pensée",pow:26,type:"Psy"},{name:"Éclat Magique",pow:30,type:"Fée"},
       {name:"Berceuse de Lune",pow:40,type:"Psy",maxPp:10,pp:10,sapsAtk:true},{name:"Pluie de Rêves",pow:46,type:"Psy",maxPp:6,pp:6,selfHeal:0.2}],
-    lore:"Songelune, le premier rêve du monde. Il dort dans un croissant de lune qui flotte tout seul, et ne se réveille que pour jouer. On dit que chaque enfant l'a déjà croisé une fois en songe, sans jamais s'en souvenir au matin."},
+    lore:"Songelune, le premier rêve du monde. Il porte un croissant de lune dans le dos et la foudre des nuits d'été autour de lui. On dit que chaque enfant l'a déjà croisé une fois en songe, sans jamais s'en souvenir au matin."},
   ombrastre: {key:"ombrastre", name:"Ombrastre", sprite:"🌑", types:["Psy"], baseHp:186, atk:66, level:50,
     moves:[{name:"Distorsion",pow:30,type:"Psy"},{name:"Griffe Ombreuse",pow:30,type:"Ténèbres"},
       {name:"Éclipse Mentale",pow:46,type:"Psy",maxPp:8,pp:8,piercing:true},{name:"Trou Noir Psychique",pow:62,type:"Psy",maxPp:5,pp:5}],
     lore:"Ombrastre, la pensée née d'une éclipse. Le jour où le soleil a disparu, quelque chose s'est mis à réfléchir dans le noir. Il ne parle pas, ne marche pas, et ne cligne jamais des trois yeux en même temps."}
 };
 Object.assign(LEGEND_SHEETS,{
-  songelune:{title:"Monstre Premier Rêve", size:"0,6 m", weight:"2,4 kg",
-    text:"Songelune est minuscule, curieux et incapable de rester sérieux. Il voyage dans son croissant de lune, une étoile serrée contre lui comme un doudou.\n\nQuand il est content, ses grandes oreilles s'illuminent et tout le monde autour de lui se met à bâiller.",
+  songelune:{title:"Monstre Premier Rêve", size:"1,7 m", weight:"31,0 kg",
+    text:"Songelune est curieux, élégant et incapable de rester sérieux. Il marche sans toucher le sol, une étoile posée au-dessus de la main.\n\nQuand un rêve le traverse, des éclairs s'allument autour de lui et tout le monde se met à bâiller.",
     move:"Berceuse de Lune", moveText:"Type Psy, 10 PP. Une berceuse qui engourdit l'adversaire : son Attaque baisse jusqu'à la fin du combat (3 fois au maximum).",
     move2:"Pluie de Rêves", move2Text:"Type Psy, 6 PP. Une averse d'étoiles tombe du ciel et rend des PV au lanceur.",
     legend:"On raconte que la nuit n'avait pas de rêves avant lui. Songelune s'est ennuyé, il en a inventé un, puis un autre, et il n'a jamais arrêté.",
     home:"Personne ne sait où il vit. Il traverse parfois les hautes herbes à partir de Braiseval, là où on l'attend le moins."},
   ombrastre:{title:"Monstre Éclipse", size:"2,3 m", weight:"0,0 kg",
-    text:"Ombrastre flotte sans un bruit, ses mains détachées de son corps. L'anneau de lumière derrière sa tête est tout ce qui reste du soleil qu'il a caché.\n\nIl n'est pas méchant : il teste. Ceux qui soutiennent son regard gagnent son respect.",
+    text:"Ombrastre tient son corps assemblé par la seule force de sa pensée, et des éclats de pierre tournent autour de lui. L'anneau de lumière derrière sa tête est tout ce qui reste du soleil qu'il a caché.\n\nIl n'est pas méchant : il teste. Ceux qui soutiennent son regard gagnent son respect.",
     move:"Éclipse Mentale", moveText:"Type Psy, 8 PP. La lumière s'éteint dans l'esprit de l'adversaire. Aucun type ne peut résister à cette attaque.",
     move2:"Trou Noir Psychique", move2Text:"Type Psy, 5 PP. Ombrastre plie l'espace entre ses mains et y aspire l'adversaire. Son attaque la plus puissante.",
     legend:"Songelune et lui seraient nés la même nuit : l'un du côté éclairé de la lune, l'autre du côté que personne ne voit.",
@@ -10543,21 +10550,28 @@ const MonsterArt = (()=>{
       const V={
         // ===== FORMES DE LA GRANDE REFONTE =====
         // ===== LES DEUX MYTHIQUES =====
-        songelune(){ const or='#ffd86a', R=33, lune=[]; for(let i=0;i<=12;i++){ const u=i/12, g=3.44+u*2.54; lune.push(-1,Math.cos(g)*R,42+Math.sin(g)*R,1+Math.sin(u*Math.PI)*8.4); }
-          M(or,lune,{bias:-3}); [[-15,20],[13,13],[2,8]].forEach(([y,z],i)=>B('#f2b93a',6.4,y,z,1.4,2.8-i*.4,2.4-i*.4,{flat:1,bias:3})); M(a,[-10,4,24,5,-22,14,18,4.6,-32,22,20,3.8,-36,28,31,2.2],{bias:-4}); X(-36,28,34,0,.3,1,1,{kind:'star'});
-          B(a,1,0,28,13,14,14); B(l,7,0,27,9.4,10.6,11,{soft:1}); two(e=>{ B(b,14,e*11,18,6,5,4.4,{bias:4}); });
-          two(e=>{ M(a,[0,e*11,68,6,-3,e*21,79,7.6,-6,e*33,76,8,-7,e*41,63,6.6,-6,e*43,50,2.6],{bias:-2}); M(c,[3,e*21,78,3,0,e*32,75,4,-1,e*39,64,3,-1,e*41,56,1.2],{bias:-1,flat:1}); });
-          const H=[4,0,56,18.4,19.4,17.4]; B(a,...H); B(l,11,0,51,12.4,14.6,10.4,{soft:1}); X(4,0,72,-.1,0,1,.55,{kind:'star',bias:4}); [[1.25,.5],[-1.25,.5],[2,.1],[-2,.2],[2.7,.7],[-2.6,.8]].forEach(([g,h])=>on(H,g,h,(x,y,w)=>p.part('#ffffff',E(x,y,1.3*w,1.3),{flat:1}))); doux(H,{s:1.45,az:.5,el:-.06});
-          two(e=>M(a,[7,e*12,35,4.6,17,e*9,30,4]));  X(20,0,19,0,0,1,1.3,{kind:'star',bias:9}); two(e=>B(l,20,e*8.4,27,3.4,3.4,3.4,{bias:12})); },
-        ombrastre(){ const or='#ffe08a', cx=-11, cz=66, tour=(R,w,k,bi)=>{ const v=[]; for(let i=0;i<=24;i++){ const g=i/24*6.283; v.push(cx,Math.cos(g)*R,cz+Math.sin(g)*R,w); } M(k,v,{bias:bi}); };
-          B('#0c0818',cx-2,0,cz,2,21,21,{bias:-16}); for(let i=0;i<16;i++){ const g=i*.3927+.2; X(cx,Math.cos(g)*22,cz+Math.sin(g)*22,0,Math.cos(g),Math.sin(g),i%2?.42:.62,{kind:'flame',bias:-15}); } tour(22,2.3,or,-14);
-          M(a,[0,0,44,13,-1,0,30,11,-5,2,18,7.4,-10,8,8,4,-12,16,3,1.2]); two(e=>{ M(b,[-5,e*10,46,6,-9,e*16,30,5,-12,e*20,16,3.4,-10,e*27,6,1],{bias:-3}); M('#7a5ae0',[2,e*7,34,2,-2,e*8,22,1.7,-6,e*9,13,.8],{bias:4,flat:1}); });
-          B(a,0,0,45,11.4,14.4,12); two(e=>{ F(b,[[2,e*7,56],[-1,e*20,63],[-2,e*28,57],[0,e*17,49],[4,e*8,47]],{hard:1,bias:3}); }); M(l,[9,-9,53,1.6,12,0,47,1.8,9,9,53,1.6],{bias:5,flat:1});
-          B('#2a0a2a',10.4,0,41,3,5.6,5.6,{bias:5}); B(c,12,0,41,2.6,4,4,{bias:6}); B('#ffe0f4',13.6,0,42,1.4,1.7,1.7,{flat:1,bias:8});
-          two(e=>M(b,[-3,e*9,72,4.4,-8,e*21,76,4,-13,e*30,64,3.2,-13,e*31,48,2.2,-10,e*37,38,.8],{bias:-6}));
-          const H=[3,0,67,11.6,12,13.4]; B(b,...H); F(b,[[4,-9,74],[2,-6,86],[4,0,79],[2,6,86],[4,9,74]],{hard:1,bias:1}); const V0=[6,0,64,10.4,10.4,11.6]; B(l,...V0,{bias:2}); two(k=>on(V0,k*.52,.1,(x,y,w)=>{ const q=dir(0,k,0)[0]>0?1:-1; p.part('#160c26',Q(x-q*5*w,y+3,x-q*1,y-2.4,x+q*6.4*w,y-5,x+q*3,y+4.6,x-q*5*w,y+3),{flat:1}); p.part(c,E(x+q*.5,y+.2,2.6*w,2.4),{flat:1}); p.part('#ffffff',E(x+q*.2,y-.5,1.1*w,1.1),{flat:1}); }));
-          on([5,0,69,11.6,11,11],0,.42,(x,y)=>{ p.part('#160c26',E(x,y,3.2,5),{flat:1}); p.part(or,E(x,y,2.1,3.9),{flat:1}); p.part('#160c26',E(x,y,.8,2.7),{flat:1}); }); two(k=>on(V0,k*.5,-.45,(x,y,w)=>p.part(c,E(x,y,.9*w,2.6),{flat:1})));
-          two(e=>{ const hy=e*33,hz=e>0?34:44,hx=15; B(a,hx,hy,hz,5.6,6,5.4,{bias:5}); [-1,0,1].forEach(i=>M(a,[hx+2,hy+i*4,hz+3,2.5,hx+5,hy+i*5.6,hz+9,2.1,hx+7,hy+i*5,hz+14,.8],{bias:6})); M(a,[hx+2,hy-e*4,hz,2.4,hx+6,hy-e*9,hz+3,.9],{bias:6}); B(c,hx+5,hy,hz+.4,1.8,2.6,2.6,{flat:1,bias:10}); }); },
+        songelune(){ const or='#ffd86a', R=28, lune=[]; for(let i=0;i<=14;i++){ const u=i/14, g=3.0+u*3.42; lune.push(-10,Math.cos(g)*R,60+Math.sin(g)*R,.8+Math.sin(u*Math.PI)*6.2); }
+          M(or,lune,{bias:-16}); M(a,[-6,3,37,4.2,-18,12,25,3.8,-29,24,22,3.1,-34,32,33,2],{bias:-8}); X(-34,32,35,0,.3,1,.95,{kind:'star'});
+          two(e=>{ M(a,[0,e*5,37,8,4,e*8.6,26,6.6,-3,e*10,15,3.8,1,e*10.4,6,3]); B(b,6,e*10.8,3.4,7,3.8,3); M(or,[-3.4,e*10,13,4.4,-3,e*10,11.4,4.3],{bias:2}); });
+          two(e=>{ F(b,[[5,e*3,41],[8,e*11,37],[6,e*17,24],[5,e*12,19],[7,e*7,28]],{bias:4}); F(b,[[-3,e*6,41],[-4,e*14,37],[-9,e*18,20],[-10,e*9,24]],{bias:-3}); });
+          M(a,[0,0,57,9.4,0,0,48,6.2,0,0,40,8]); B(a,0,0,60,8.4,11,7.6); B(l,5,0,55,5.4,7.2,8.6,{soft:1}); B(or,0,0,41.4,8.6,9.4,1.9,{bias:5}); B(c,8.4,0,41.4,2.2,3,3,{bias:8});
+          for(let i=0;i<8;i++){ const g=i*.785; B(l,1+Math.cos(g)*6,Math.sin(g)*8.6,66,4.4,4.6,3.6,{bias:2}); }
+          M(a,[0,12,61,4.6,2,20,53,4,8,25,45,3.2]); B(l,11,26,42,3.6,3.4,4,{bias:3}); M(or,[5.4,23,48.6,4.3,6.6,24,47,4.2],{bias:2});
+          M(a,[0,-12,61,4.6,7,-20,55,4,14,-25,63,3.2]); B(l,16,-26,67,3.6,3.6,3.8,{bias:3}); M(or,[12,-24,60,4.2,13,-24.6,61.6,4.1],{bias:2}); X(17,-27,72,0,0,1,1.05,{kind:'star',bias:9});
+          two(e=>{ M(a,[1,e*8,85,4.8,-3,e*17,90,5.8,-8,e*25,79,5.6,-11,e*28,63,4,-9,e*33,51,1],{bias:-4}); M(c,[3,e*17,89,2.2,-3,e*24,78,2.6,-7,e*27,66,1.4],{bias:-3,flat:1}); });
+          const H=[4,0,79,10.8,11.2,11]; B(a,...H); B(l,8.6,0,75,7.2,8.4,6.2,{soft:1}); X(4,0,89,-.15,0,1,.62,{kind:'star',bias:5}); [[1.35,.4],[-1.35,.4],[2,.1],[-2,.2],[2.7,.6],[-2.6,.7]].forEach(([g,k])=>on(H,g,k,(x,y,w)=>p.part('#ffffff',E(x,y,1.1*w,1.1),{flat:1}))); doux(H,{s:.88,az:.52,el:.04,cal:1});
+          two(k=>on(H,k*.52,.4,(x,y,w)=>p.part('#3a3a9a',Q(x-3.4*w,y+.6,x,y-1.8,x+3.4*w,y+.6,x,y-.4,x-3.4*w,y+.6),{flat:1}))); },
+        ombrastre(){ const or='#ffe08a', cx=-9, cz=74, R=17.5; { const v=[]; for(let i=0;i<=24;i++){ const g=i/24*6.283; v.push(cx,Math.cos(g)*R,cz+Math.sin(g)*R,1.9); } B('#0c0818',cx-2,0,cz,2,16.6,16.6,{bias:-20}); for(let i=0;i<14;i++){ const g=i*.4488+.2; X(cx,Math.cos(g)*R,cz+Math.sin(g)*R,0,Math.cos(g),Math.sin(g),i%2?.3:.46,{kind:'flame',bias:-19}); } M(or,v,{bias:-18}); }
+          two(e=>M('#7a5ae0',[-5,e*5,62,3.4,-15,e*11,48,3.2,-19,e*15,30,2.4,-14,e*22,15,.7],{bias:-9}));
+          two(e=>{ M(a,[0,e*5,37,6.8,4,e*9,28,5.4,2,e*10.4,21,3]); F(l,[[8,e*6,30],[7.4,e*12.6,30],[6,e*10,21.4]],{hard:1,bias:6}); M(b,[2,e*11,17.6,3,3.4,e*12,12,4.8,-1,e*13.4,1.4,.7]); M(c,[2.4,e*10.7,19.6,1,2.4,e*10.7,18.8,1],{flat:1,bias:5}); });
+          M(a,[0,0,58,9.6,0,0,48,5.6,0,0,39,7]); B(a,0,0,60,8,12.6,7.4); B(b,0,0,37.4,7,8.6,5); F(l,[[8,-4,42],[8,4,42],[7,0,33]],{hard:1,bias:6});
+          two(e=>{ F(l,[[8.6,e*2.4,66],[4,e*13.6,67.4],[6,e*11,58],[8.6,e*4.4,51]],{hard:1,bias:5}); F(b,[[1,e*10,66],[-3,e*25,75],[0,e*20,62],[2,e*12,57]],{hard:1,bias:3}); M(l,[7,e*4.4,49.6,1,7,e*1.4,46,1],{flat:1,bias:6}); });
+          B('#2a0a2a',8.6,0,58.6,3,5.4,5.4,{bias:8}); B(c,10.4,0,58.6,2.6,4,4,{bias:9}); B('#ffe0f4',12.2,-.6,60,1.4,1.6,1.6,{flat:1,bias:11});
+          const bras=(p0,p1,t)=>{ const [x,y,z]=p0,[u,v,w]=p1, m=[(x+u)/2,(y+v)/2,(z+w)/2]; M(a,[x,y,z,2.8,...m,5.2,u,v,w,3.8],{bias:4}); M(l,[m[0]+3.4,m[1],m[2]-2*t,1.7,u+2.6,v,w-3*t,1.2],{bias:7,flat:1}); [-1,0,1].forEach(i=>M(b,[u,v+i*3,w+t*3,2.1,u+2.4,v+i*5,w+t*8.4,1.7,u+4,v+i*4.6,w+t*13,.6],{bias:5})); M(c,[x-1,y,z-t*2.4,1,x-1,y,z-t*3,1],{flat:1,bias:5}); };
+          M(a,[0,13,61,4.8,-1,22,57,4,0,28,53,2.4]); bras([2,32,48],[8,37,38],-1); M(a,[0,-13,61,4.8,5,-20,57,4,9,-24,55,2.4]); bras([12,-27,57.6],[16,-30,69],1);
+          M(b,[0,0,65,3.8,1,0,71,3.4]); const H=[1,0,78,9.4,9,10.4]; B(b,...H); two(e=>M(b,[0,e*5,85,3.6,-5,e*10,91,2.8,-11,e*12.4,97,.7],{bias:1})); F(b,[[6,-3,84],[3,0,96],[6,3,84]],{hard:1,bias:3});
+          const V0=[3.8,0,76,8,8,9.4]; B(l,...V0,{bias:2}); two(k=>on(V0,k*.54,.1,(x,y,w)=>{ const q=dir(0,k,0)[0]>0?1:-1; p.part('#160c26',Q(x-q*4*w,y+2.4,x-q*.8,y-2,x+q*5*w,y-4.2,x+q*2.4,y+3.6,x-q*4*w,y+2.4),{flat:1}); p.part(c,E(x+q*.4,y+.1,2.1*w,1.9),{flat:1}); p.part('#ffffff',E(x+q*.2,y-.5,.9*w,.9),{flat:1}); }));
+          on([3.4,0,79,8.8,8.6,9],0,.36,(x,y)=>{ p.part('#160c26',E(x,y,2.6,4),{flat:1}); p.part(or,E(x,y,1.7,3.1),{flat:1}); p.part('#160c26',E(x,y,.7,2.2),{flat:1}); }); },
         boxeur(){ const g=O.gant||'#d8303a', h=O.trait||0; if(O.queue!==0){ M(a,[-10,0,20,9,-26,0,10,6.5,-42,0,9,5,-50,0,18,3]); X(-50,0,18,-.4,0,1,1.1+st*.12); }
           two(e=>{ B(a,-2,e*11,20,11,8.5,13); M(a,[0,e*13,10,5,12,e*14,5,4.6]); B(b,12,e*14,4,12,5.8,4.2); M(a,[2,e*16,58,7.4,8,e*27,49,6.4,20,e*22,55,5.6]); M('#f4ecd8',[17,e*22,54,5.8,19,e*21.6,55,5.8]); B(g,26,e*21,58,9.4,9.4,10); B(shift(g,0,1,1.18),29,e*14,60,4,3.6,4.4,{bias:3}); });
           B(a,-1,0,42,15,16,22); B(a,-1,0,57,14,20,9); B(l,6,0,41,11,12.5,17,{soft:1}); if(O.ceinture){ B(O.ceinture,0,0,28,16.4,17.4,4.4,{bias:3}); on([0,0,28,17,18,6],0,.1,(x,y)=>{ p.part('#ffd23a',E(x,y,6,5)); p.part('#fff6c0',E(x,y,2.6,2.2),{flat:1}); }); }
@@ -10740,14 +10754,20 @@ const MonsterArt = (()=>{
     const ST=[{shape:'biped',el:'Feu',P:['#a8325a','#3a2040','#f4c8a0','#ff9a2e'],seed:7,eye:'#e8a02a'},{shape:'serpent',el:'Eau',P:['#2aa0b8','#3a3a90','#e0f8ee','#7af0d0'],seed:12,eye:'#d84a6a'},{shape:'golem',el:'Plante',P:['#8a6a48','#3f7a44','#e0cf98','#8ccf4a'],seed:19,eye:'#2f8a5a'}];
     starters.forEach((f,fi)=>f.stages.forEach((s,si)=>{ const sp=ART_FAMILLES.A[f.stages[0].name]; if(sp){ reg(s.dexKey,s.name,{float:0,petal:'#f07aa8',seed:3,...sp[si]}); return; } const c=ST[fi]; const P=c.P.slice(); if(si===3){ P[3]='#fff0a0'; P[1]=shift(P[1],20,1.3,1.25); } reg(s.dexKey,s.name,{...c,P,st:si,scale:[.7,.81,.9,.97][si],float:0,petal:'#fff'}); }));
     const LG={rellek:{art:'rellec',big:1.12,shape:'dragon',el:'Glace',P:['#4a6ac8','#7a4ac0','#d4e8ff','#8af0ff'],wing:'#8a6ae0',seed:31,eye:'#e85ac0'},norac:{art:'norac',big:1.18,shape:'dragon',el:'Ténèbres',P:['#3a3448','#7a1f3a','#8a7a98','#e04a5a'],wing:'#5a1a34',seed:44,eye:'#ff5a3a'},nainvlys:{art:'niavlys',big:1.12,shape:'dragon',el:'Fée',P:['#f0dce8','#e08ab8','#fffaf0','#ffd86a'],wing:'#f4a8cc',seed:52,eye:'#5a8ae8'},
-      songelune:{shape:'songelune',el:'Psy',P:['#8f9cf0','#5a5cc8','#eef0ff','#ffd86a'],seed:61,eye:'#7a4ad8',scale:.9},ombrastre:{shape:'ombrastre',el:'Psy',P:['#3b2f6e','#1c1638','#efe6ff','#ff5ab0'],seed:62,eye:'#ff4aa0',scale:.92}};
+      songelune:{shape:'songelune',el:'Psy',P:['#8f9cf0','#5a5cc8','#eef0ff','#ffd86a'],seed:61,eye:'#7a4ad8',scale:.92,big:1.08,lisere:['#fff3a8','#7ae8ff','#ffffff'],aura:'foudre'},ombrastre:{shape:'ombrastre',el:'Psy',P:['#3b2f6e','#1c1638','#efe6ff','#ff5ab0'],seed:62,eye:'#ff4aa0',scale:.9,big:1.14,lisere:['#ff7ac8','#ffd27a','#b48aff'],aura:'pierres'}};
     Object.values(legs).forEach(l=>reg(l.dexKey,l.name,{st:3,scale:.96,float:0,petal:'#fff',...LG[l.key]}));
   }
   const cache=new Map();
   function get(ref,S,view){ S=S||96; view=view||''; const k=ref+'|'+S+view; if(cache.has(k)) return cache.get(k); const cfg=byKey[ref]||byName[ref]; if(!cfg) return null; let r=null; try{ r=build(cfg,S,view); }catch(e){ console.error('Dessin de monstre impossible',ref,e); } cache.set(k,r); return r; }
+  // liseré des mythiques : la silhouette élargie de quelques pixels, à placer derrière le dessin (marge de 6 pixels)
+  const bords=new Map();
+  function bord(ref,S,view){ const k=ref+'|'+S+view; if(bords.has(k)) return bords.get(k); const im=get(ref,S,view); if(!im) return null; const o=document.createElement('canvas'); o.width=o.height=S+12; const g=o.getContext('2d'); const w=S>=110?3:2; for(let i=-w;i<=w;i++) for(let j=-w;j<=w;j++) if(i*i+j*j<=w*w+1) g.drawImage(im,6+i,6+j); g.globalCompositeOperation='source-in'; g.fillStyle='#fff'; g.fillRect(0,0,S+12,S+12); bords.set(k,o); return o; }
+  function teinte(g,S,K,f){ g.globalCompositeOperation='source-atop'; const d=g.createLinearGradient(0,0,S,S); for(let i=0;i<=6;i++) d.addColorStop(i/6,K[(i+f)%K.length|0]); g.fillStyle=d; g.fillRect(0,0,S,S); g.globalCompositeOperation='source-over'; }
+  function fixe(ref,S,view){ const im=get(ref,S,view), K=im&&cfgOf(ref).lisere; if(!K) return im; const o=document.createElement('canvas'), b=bord(ref,S,view); o.width=o.height=S; const g=o.getContext('2d'); g.drawImage(b,-6,-6); teinte(g,S,K,0); g.drawImage(im,0,0); return o; }
+  const cfgOf=k=>byKey[k]||byName[k]||{};
   const urls=new Map();
-  function img(ref,px,cls){ const k=ref; let u=urls.get(k); if(!u){ const cv=get(ref,96,'front'); if(!cv) return null; u=cv.toDataURL(); urls.set(k,u); } return `<img class="mon-img ${cls||''}" src="${u}" alt="" draggable="false" style="width:${px}px;height:${px}px">`; }
-  return {init,get,img,has:k=>!!(byKey[k]||byName[k]),cfg:k=>byKey[k]||byName[k]};
+  function img(ref,px,cls){ const k=ref; let u=urls.get(k); if(!u){ const cv=fixe(ref,96,'front'); if(!cv) return null; u=cv.toDataURL(); urls.set(k,u); } return `<img class="mon-img ${cls||''}" src="${u}" alt="" draggable="false" style="width:${px}px;height:${px}px">`; }
+  return {init,get,img,bord,teinte,fixe,has:k=>!!(byKey[k]||byName[k]),cfg:k=>byKey[k]||byName[k]};
 })();
 MonsterArt.init(REG_FAMILIES, STARTER_FAMILIES, {...LEGENDARIES,...MYTHIQUES});
 /* ============================================================
@@ -11476,6 +11496,13 @@ const BattleFX = (()=>{
 
   // --- boucle ---
   const wcv=document.createElement('canvas'); const wc=wcv.getContext('2d');
+  // --- les mythiques : liseré qui ondule, et leur force visible autour d'eux (éclairs ou pierres) ---
+  const lcv=document.createElement('canvas'), lc=lcv.getContext('2d'), hz=n=>{ const v=Math.sin(n*127.1)*43758.5453; return v-Math.floor(v); };
+  function lisere(ref,S,view,K){ const b=MonsterArt.bord(ref,S,view), n=S+12; if(!b) return; if(lcv.width!==n) lcv.width=lcv.height=n; lc.globalCompositeOperation='source-over'; lc.clearRect(0,0,n,n); lc.drawImage(b,0,0); lc.globalCompositeOperation='source-atop'; const o=(time*70)%(n*.9), d=lc.createLinearGradient(o-n*.9,o-n*.9,o+n*.9,o+n*.9); for(let i=0;i<=6;i++) d.addColorStop(i/6,K[i%3]); lc.fillStyle=d; lc.fillRect(0,0,n,n); c.drawImage(lcv,-S/2-6,-S*.90-6); }
+  function aura(kind,a,x,y,z,devant){ if(a.sx<.3) return; c.save(); c.translate(x,y); c.scale(z*a.sx,z*a.sy); c.globalAlpha=a.alpha;
+    if(kind==='foudre'){ const T=Math.floor(time*11); for(let j=0;j<(devant?2:4);j++){ const g=T+j*17+(devant?500:0); if(hz(g+.3)<.3) continue; const q=hz(g)*6.283, r=30+hz(g+1)*18, m=(hz(g+2)>.5?1:-1)*(.5+hz(g+3)*.7), p=[]; for(let i=0;i<=6;i++){ const u=q+m*(i+(hz(g+i*5.3)-.5)*.9)/6, R=r+(hz(g+i*3.7)-.5)*17; p.push(Math.cos(u)*R*1.05,-58+Math.sin(u)*R*1.3); } ln('#3a7af0',5,p); ln('#7ae8ff',3,p); ln('#ffffff',1.3,p); const e=p.length; if(j%2) ln('#fff3a8',1.6,[p[4],p[5],p[4]+(hz(g+9)-.5)*26,p[5]+(hz(g+8)-.5)*26]); el('#ffffff',p[e-2],p[e-1],2,2); } }
+    else for(let i=0;i<11;i++){ const q=i*.5712+time*(.75+i%3*.12), pr=Math.sin(q); if((pr>0)!==devant) continue; const R=46+i%4*6, X=Math.cos(q)*R, Y=-14-(i*37%92)+pr*9+Math.sin(time*2+i)*4, s=(4.2+i%3*1.9)*(1+pr*.22); c.save(); c.translate(X,Y); c.rotate(i+time*(i%2?.9:-.7)); const e=i%2?1.9:1.5, G=[-s*.7,-s*.3,s*.1,-s*e,s*.75,-s*.2,s*.3,s*e*.75,-s*.5,s*.5]; ln(['#ff7ac8','#ffd27a','#b48aff'][i%3],2.6,G.concat(G.slice(0,2))); pg(pr>0?'#5a4a78':'#3a2e58',G); pg(pr>0?'#b0a0d0':'#6a5a90',[-s*.7,-s*.3,s*.1,-s*e,s*.1,s*.1,-s*.5,s*.5]); c.restore(); }
+    c.restore(); c.globalAlpha=1; }
   function drawActor(s){ const a=A[s], d=dirOf(s), Y=GY[s], S=Math.round(MS[s]*(((a.ref&&MonsterArt.cfg(a.ref))||{}).big||1)), z=S/128, tk=d>0?168:142;
     if(a.tr.img){ c.globalAlpha=Math.max(0,a.tr.a); c.save(); c.translate(Math.round(X0[s]+a.tr.x),Y+6); if(d>0) c.scale(-1,1); c.drawImage(a.tr.img,-tk/2,-tk*.976,tk,tk); c.restore(); c.globalAlpha=1; }
     if(a.gone||!a.ref) return; const im=MonsterArt.get(a.ref,S,d>0?'back':'front'); if(!im) return;
@@ -11483,7 +11510,8 @@ const BattleFX = (()=>{
     c.fillStyle='rgba(6,12,30,.34)'; c.beginPath(); c.ellipse(X0[s]+a.x,Y+3+Math.min(0,a.y),Math.max(1,(34*a.sx+flt*.6)*z),9*z*Math.max(.2,a.sx),0,0,7); c.globalAlpha=a.alpha; c.fill();
     let src=im; const tint=cr.status==='burn'?['#ff7a3a',.22+.1*Math.sin(time*7)]:cr.status==='poison'?['#a04ad0',.28+.1*Math.sin(time*4)]:cr.status==='freeze'?['#a8ecff',.5]:cr.status==='paralysis'?['#fff07a',.14+.14*(Math.sin(time*22)>.7)]:null;
     if(a.white>.02||tint){ wc.globalCompositeOperation='source-over'; wc.globalAlpha=1; if(wcv.width!==S) wcv.width=wcv.height=S; wc.clearRect(0,0,S,S); wc.drawImage(im,0,0); wc.globalCompositeOperation='source-atop'; if(tint){ wc.globalAlpha=tint[1]; wc.fillStyle=tint[0]; wc.fillRect(0,0,S,S); } if(a.white>.02){ wc.globalAlpha=Math.min(1,a.white); wc.fillStyle='#fff'; wc.fillRect(0,0,S,S); } src=wcv; }
-    c.save(); c.translate(Math.round(X0[s]+a.x),Math.round(Y+4+a.y+flt)); if(a.roll){ c.translate(0,-S*.4); c.rotate(a.rot); c.translate(0,S*.4); } else c.rotate(a.rot); c.scale(a.sx*(1-br*.6),a.sy*(1+br)); c.drawImage(src,-S/2,-S*.90); c.restore(); c.globalAlpha=1;
+    const myth=(MonsterArt.cfg(a.ref)||{}); if(myth.aura) aura(myth.aura,a,X0[s]+a.x,Y+4+a.y+flt,z,false);
+    c.globalAlpha=a.alpha; c.save(); c.translate(Math.round(X0[s]+a.x),Math.round(Y+4+a.y+flt)); if(a.roll){ c.translate(0,-S*.4); c.rotate(a.rot); c.translate(0,S*.4); } else c.rotate(a.rot); c.scale(a.sx*(1-br*.6),a.sy*(1+br)); if(myth.lisere) lisere(a.ref,S,d>0?'back':'front',myth.lisere); c.drawImage(src,-S/2,-S*.90); c.restore(); c.globalAlpha=1; if(myth.aura) aura(myth.aura,a,X0[s]+a.x,Y+4+a.y+flt,z,true);
     if(cr.status==='burn'&&Math.random()<.1) P(X0[s]+rnd(-22,22)*z,Y-rnd(10,60)*z,0,-40,.5,'#ff9a3a',4); if(cr.status==='poison'&&Math.random()<.06) P(X0[s]+rnd(-22,22)*z,Y-rnd(20,60)*z,0,-26,.7,'#b86ae0',5,{shape:'cir'}); }
   function shapeOf(p){ const s=p.grow?p.s+p.grow*(1-p.life/p.max):p.s; c.fillStyle=p.col; const k=p.shape;
     if(k==='sq'){ c.fillRect(p.x-s/2|0,p.y-s/2|0,Math.ceil(s),Math.ceil(s)); return; }
@@ -14736,7 +14764,7 @@ const battleEls = {
   log: document.getElementById('log'),
   actions: document.getElementById('battleActions')
 };
-function typeChips(c){ return c.types.map(t=>`<span class="chip" style="background:${TYPE_COLORS[t]||'#667'}">${t}</span>`).join('')+(c.status?`<span class="chip" style="background:#fff2c0;color:#4a2a10;text-shadow:none">${STATUS_ICON[c.status]} ${STATUS_LABEL[c.status]}</span>`:''); }
+function typeChips(c){ return (MYTHIQUES[c.key]?'<span class="chip chip-myth">Mythique</span>':'')+c.types.map(t=>`<span class="chip" style="background:${TYPE_COLORS[t]||'#667'}">${t}</span>`).join('')+(c.status?`<span class="chip" style="background:#fff2c0;color:#4a2a10;text-shadow:none">${STATUS_ICON[c.status]} ${STATUS_LABEL[c.status]}</span>`:''); }
 function renderPlate(el,c,isPlayer){
   const b=state.battle, pct=Math.max(0,Math.min(100,c.hp/c.maxHp*100));
   if(el._c!==c || !el.firstChild){ // nouveau monstre : la plaque est reconstruite, sinon seules les valeurs glissent
