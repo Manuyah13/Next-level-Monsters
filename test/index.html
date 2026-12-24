@@ -290,6 +290,22 @@
   /* --- écrans de menu : toujours au premier plan, à la taille de l'image (avant, ils s'ouvraient en dessous) --- */
   #testScreen h4{margin:9px 0 5px; font-size:12px;} #testScreen .tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:5px;} #testScreen button{text-transform:none; font:700 12px/1.2 'Trebuchet MS',Verdana,sans-serif; padding:8px 6px; min-height:38px;} #testScreen button.on{background:#ffd86a;}
   #pokedexScreen,#optionsScreen,#endGameScreen,#testScreen,#decoScreen,#cuisineScreen{position:absolute; inset:0; margin:0; max-height:none; z-index:34;}
+  #testScreen{z-index:55;}
+  /* le bouton de test reste accessible quand la barre du bas disparaît : combats, mini-jeux, carte */
+  #testFlot{display:none; position:fixed; top:6px; right:6px; z-index:190; width:40px; height:40px; padding:0; font-size:19px; border-radius:50%; opacity:.88;}
+  body.essai:has(#bottomBar.hidden) #testFlot,body.essai:has(#mapScreen:not(.hidden)) #testFlot{display:block;} body.essai:has(#titleScreen:not(.hidden)) #testFlot,body.essai:has(#testScreen:not(.hidden)) #testFlot{display:none;}
+  /* le téléphone */
+  #telScreen{position:absolute; inset:0; margin:0; max-height:none; z-index:36; display:flex; align-items:center; justify-content:center; padding:8px; border:0; background:rgba(8,12,34,.72); font-family:'Trebuchet MS','Segoe UI',sans-serif;} #telScreen.hidden{display:none;}
+  .tel{width:min(300px,94%); height:min(480px,98%); display:flex; flex-direction:column; background:#161a30; border:3px solid #0a0c1c; border-radius:30px; padding:9px; box-shadow:inset 0 0 0 2px #4a5480,0 12px 30px rgba(0,0,0,.55); box-sizing:border-box;}
+  .tel-ecran{flex:1; min-height:0; display:flex; flex-direction:column; border-radius:21px; overflow:hidden; background:linear-gradient(180deg,#2f8f9a,#254a86 55%,#24306a); color:#fff;}
+  .tel-haut{display:flex; justify-content:space-between; padding:7px 16px 3px; font-size:11px; opacity:.9;} .tel h4{margin:2px 14px 7px; font-size:16px; text-align:left;}
+  .tel-liste{flex:1; min-height:0; overflow-y:auto; padding:0 8px;} .tel-liste p{margin:10px 8px; font-size:13px; line-height:1.45;}
+  #telScreen button{text-transform:none; font:700 13px/1.2 'Trebuchet MS',Verdana,sans-serif; letter-spacing:0;}
+  #telScreen .tel-qui{display:flex; align-items:center; gap:9px; width:100%; margin:0 0 6px; padding:5px 8px 5px 5px; min-height:52px; text-align:left; color:#fff; background:rgba(10,16,44,.45); border:1px solid rgba(255,255,255,.22); border-radius:13px; box-shadow:none;}
+  .tel-qui canvas{width:42px; height:42px; border-radius:50%; image-rendering:pixelated; flex:none;} .tel-qui b{display:block; font-size:14px;} .tel-qui span{flex:1;} .tel-qui i{font-size:18px; font-style:normal;} .tel-qui small{font-size:11px; opacity:.9;}
+  #telScreen .tel-bas{margin:7px 10px 10px; min-height:38px; border-radius:19px;} #telScreen .tel-bas.rouge{background:#d83a48; color:#fff;}
+  .tel-appel{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;} .tel-appel canvas{width:128px; height:128px; border-radius:50%; image-rendering:pixelated; border:4px solid #fff; animation:telSonne .55s ease-in-out infinite;} .tel-appel b{font-size:20px;} .tel-appel p{margin:0; font-size:14px;}
+  @keyframes telSonne{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55);}50%{box-shadow:0 0 0 16px rgba(255,255,255,0);}}
   #decoScreen,#cuisineScreen{text-align:center; overflow:auto; -webkit-overflow-scrolling:touch;} #decoScreen h4,#cuisineScreen h4{margin:6px 0; font-size:15px;} #decoScreen canvas{width:min(78%,330px,46vh); image-rendering:pixelated; display:block; margin:4px auto; border-radius:4px; cursor:pointer; touch-action:manipulation;}
   #decoScreen .meubles{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:6px 0;} #decoScreen button,#cuisineScreen button{text-transform:none; font:700 13px/1.2 'Trebuchet MS',Verdana,sans-serif; padding:9px 10px; min-height:40px;} #decoScreen button.on{background:#ffd86a;} #decoScreen p,#cuisineScreen p{font-size:12px; margin:5px 8px;}
   #cuisineScreen canvas{width:min(92%,420px); display:block; margin:6px auto; image-rendering:pixelated;} #cuisineScreen button.gros{font-size:18px; min-width:200px; min-height:58px;}
@@ -429,6 +445,7 @@
   <div id="testScreen" class="panel hidden"></div>
 <div id="decoScreen" class="panel hidden"></div>
 <div id="cuisineScreen" class="panel hidden"></div>
+  <div id="telScreen" class="panel hidden"></div>
 
   <div id="mapScreen" class="panel hidden">
     <div class="map-top"><b>Carte de la région</b><button id="closeMap">✕ Fermer</button></div>
@@ -483,6 +500,7 @@
       <button id="btnPokedex">📖</button>
       <button id="btnMap">🗺️</button>
       <button id="btnBuddy">🐾</button>
+        <button id="btnTel" title="Téléphone">📞</button>
       <button id="btnSave">💾</button>
       <button id="btnOptions">⚙️</button>
       <button id="btnTest" class="hidden">🧪</button>
@@ -498,6 +516,7 @@
   </div>
 </div>
 </div>
+<button id="testFlot" type="button">🧪</button>
 <div id="engineNote">Moteur : Phaser.js (chargé depuis cdnjs — connexion internet requise au premier chargement)</div>
 
 <script id="langues">
@@ -2851,6 +2870,80 @@ fr:["Feu",
 "La Tour de combat est ouverte, sur la place de la Ligue.",
 "Haute-Ramure, le village dans les arbres : par l'échelle de corde de la Forêt Dense",
 "🗿 Statue de Capsule · 900💰",
+"TÉLÉSIÈGE DU SAUZE. Avance sur le tapis rouge, assieds-toi, et profite de la vue. Skis ou snowboard obligatoires !",
+"« Tes skis sont prêts ! Va prendre le télésiège, la grande gare rouge à l'est du village. Et n'oublie pas : regarde loin devant, jamais tes pieds. »",
+"Tu reçois des Skis ! À l'est du village, le télésiège t'emmène en haut de la piste.",
+"Tu reçois un Snowboard ! À l'est du village, le télésiège t'emmène en haut de la piste.",
+"Au télésiège, avec skis et snowboard",
+"Le téléphone et l'ami à la rescousse (nouveau)",
+"Le téléphone, avec tous les numéros",
+"Le premier appel d'Erosphère",
+"Un sbire au canyon : appelle un ami",
+"Un sbire en Forêt Dense, tous les amis",
+"Carlo et Beppe, au repaire",
+"La Tour de combat, avec un ami",
+"🤝 Avec un ami",
+"{0} se bat à tes côtés !",
+"{0} continue le combat pour toi !",
+"« Allô ? Attends, je suis en haut d'un arbre. Ne me demande pas pourquoi. Tu voulais savoir où aller, avoue ! »",
+"« Tu m'as appelé, je suis là ! J'ai couru si vite que j'ai perdu une chaussure. Bon. On les bat, et après on la cherche ? »",
+"« On fait une sacrée équipe ! Mais que ce soit clair : la prochaine fois, c'est toi que je bats. »",
+"« Bonjour, {name} ! Je parle à mes fleurs, elles adorent le téléphone. Tiens, je te passe la tulipe. »",
+"« J'ai posé mon arrosoir et je suis venue. Personne ne piétine mes amis, ni mes plates-bandes. »",
+"« Tu as poussé, tu sais ? Comme une petite graine bien têtue. »",
+"« Allô ? Parle plus fort, je suis sous l'eau ! ... Non, je plaisante. Je suis sur l'eau. Presque pareil. »",
+"« Tu as crié, la vague a répondu. Allons rafraîchir ces messieurs. »",
+"« Et voilà, tout est propre. Je rentre avant que ma barque ne parte sans moi. »",
+"« Le vent souffle du bon côté, aujourd'hui. Profites-en : ces jours-là, on peut tout réussir. »",
+"« J'ai pris le premier courant d'air. Alors, qui veut apprendre à voler sans ailes ? »",
+"« Un bon coup de vent, et tout redevient calme. Prends soin de toi, là en bas. »",
+"« Attends, je baisse la musique... Voilà ! Quoi ? ... Attends, je baisse ENCORE la musique. »",
+"« J'ai entendu Team Mafia, j'ai enlevé mon casque. Tu te rends compte ? Mon CASQUE ! »",
+"« Ça, c'était du bon son ! Je rentre, j'ai laissé un morceau en pause. »",
+"« Tu m'appelles à l'heure de l'entraînement. Donc tu ne t'entraînes pas. Dix pompes, {name}. »",
+"« Tu as su demander de l'aide. C'est plus difficile que de frapper. Reste à ma gauche. »",
+"« Bien. Ta garde est meilleure qu'avant. Pas bonne. Meilleure. »",
+"« Hé, {name} ! Je joue de la guitare dans l'igloo. Ça résonne tellement que le plafond a bougé. »",
+"« On m'a dit qu'il y avait du bruit ici. J'adore le bruit. On les refroidit ? »",
+"« Ils tremblent encore. Et cette fois, ce n'est même pas à cause du froid ! »",
+"« Salut ! La neige est parfaite, Léandre est tombé trois fois, et il n'est que dix heures. »",
+"« Je suis venu tout schuss ! J'ai encore mes chaussures de ski. Ne me demande pas de courir. »",
+"« Trop facile ! Je raconterai tout à Léandre. En exagérant un peu, évidemment. »",
+"« Si Céleste t'a dit que je suis tombé trois fois, c'est faux. C'était quatre. »",
+"« J'ai laissé Céleste avec les deux chocolats chauds. Il faut faire vite, il va boire le mien. »",
+"« Gagné ! Bon, je file. Mon chocolat est en danger. »",
+"« Bo dort sur mes pieds, alors je parle doucement. Merci d'appeler. On n'appelait pas beaucoup, là où j'étais avant. »",
+"« Je connais leurs habitudes : ils attaquent toujours trop vite. Laisse-les venir. »",
+"« C'est étrange de se battre à côté de quelqu'un. J'avais oublié comme c'est mieux. »",
+"« Le phare tourne, la mer dort et moi, je compte les bateaux. J'en suis à un. »",
+"« J'ai vu ton appel clignoter au loin, comme une petite lanterne. Me voilà. »",
+"« La nuit est plus claire, maintenant. Rappelle-moi quand tu veux, le phare ne dort jamais. »",
+"« Oi, {name} ! Je suis sur la plage, ballon au pied. Tu entends les tambours ? Danse un peu, personne ne regarde ! »",
+"« Un match à deux contre deux ? Mais il fallait m'appeler plus tôt ! Je prends l'attaque. »",
+"« Goool ! Quelle équipe ! Allez, un petit pas de samba et je rentre. »",
+"Finalement, non",
+"Ranger le téléphone",
+"Qui veux-tu appeler ?",
+"Mes numéros",
+"Aucun numéro pour l'instant. Certaines personnes que tu bats te laisseront le leur.",
+"Face à la Team Mafia, tu peux appeler un ami à la rescousse !",
+"Raccrocher",
+"Ça sonne...",
+"Où dois-je aller ?",
+"📞 Appeler un ami",
+"« Hein ? Tu appelles du renfort ? Très bien ! Moi aussi, j'ai un collègue ! »",
+"« Et si on attaquait tous les deux ensemble, Beppe ? » « Bonne idée, Carlo ! Deux contre un, c'est plus juste. Enfin, pour nous. »",
+"Carlo et Beppe",
+"J'ARRIVE !",
+"{0} et son collègue",
+"{0} soigne toute ton équipe avant de repartir.",
+"DRING !",
+"📞 Nouveau numéro dans ton téléphone : {0}",
+"DRING ! Au fond de ton sac, le téléphone offert par le Professeur Olise sonne pour la toute première fois.",
+"« Allô, {name} ? C'est Erosphère ! Ça marche, ces trucs-là ! Bon, écoute : des types en costume noir embêtent tout le monde, dans la région. »",
+"« S'ils te cherchent des ennuis, appelle-moi. J'arrive en courant, et on se bat côte à côte. Les autres dresseurs que tu bats te donneront leur numéro aussi, tu verras ! »",
+"Le bouton 📞 ouvre ton téléphone. Face à la Team Mafia, choisis « Appeler un ami » pour te battre à deux contre deux.",
+"Sur la mer, à dos de monstre",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -5200,6 +5293,80 @@ en:["Fire",
 "The Battle Tower is open, on the League square.",
 "Haute-Ramure, the village in the trees: up the rope ladder in the Dense Forest",
 "🗿 Capsule statue · 900💰",
+"LE SAUZE CHAIRLIFT. Walk up the red carpet, sit down, and enjoy the view. Skis or snowboard required!",
+"“Your skis are ready! Take the chairlift, the big red station east of the village. And don't forget: look far ahead, never at your feet.”",
+"You receive Skis! East of the village, the chairlift takes you to the top of the slope.",
+"You receive a Snowboard! East of the village, the chairlift takes you to the top of the slope.",
+"At the chairlift, with skis and snowboard",
+"The phone and a friend to the rescue (new)",
+"The phone, with every number",
+"Erosphère's first call",
+"A grunt in the canyon: call a friend",
+"A grunt in the Dense Forest, every friend",
+"Carlo and Beppe, at the hideout",
+"The Battle Tower, with a friend",
+"🤝 With a friend",
+"{0} is fighting by your side!",
+"{0} keeps fighting for you!",
+"“Hello? Hang on, I'm up a tree. Don't ask me why. You wanted to know where to go, admit it!”",
+"“You called, I'm here! I ran so fast I lost a shoe. Right. We beat them, then we go look for it?”",
+"“We make a great team! But let's be clear: next time, you're the one I beat.”",
+"“Hello, {name}! I'm talking to my flowers, they love the phone. Here, I'll put the tulip on.”",
+"“I put down my watering can and came. Nobody tramples my friends, or my flower beds.”",
+"“You've grown, you know? Like a stubborn little seed.”",
+"“Hello? Speak up, I'm underwater! ... No, just kidding. I'm on the water. Almost the same.”",
+"“You called, the wave answered. Let's cool these gentlemen down.”",
+"“There, all clean. I'm heading back before my boat leaves without me.”",
+"“The wind is blowing the right way today. Make the most of it: on days like this, anything is possible.”",
+"“I caught the first breeze. So, who wants to learn to fly without wings?”",
+"“One good gust of wind, and all is calm again. Take care of yourself down there.”",
+"“Wait, I'll turn the music down... There! What? ... Wait, I'll turn it down AGAIN.”",
+"“I heard Team Mafia, and I took off my headphones. Can you believe it? My HEADPHONES!”",
+"“Now that was a good sound! I'm heading home, I left a track on pause.”",
+"“You're calling me during training time. So you're not training. Ten push-ups, {name}.”",
+"“You knew how to ask for help. That's harder than hitting. Stay on my left.”",
+"“Good. Your guard is better than before. Not good. Better.”",
+"“Hey, {name}! I'm playing guitar in the igloo. It echoes so much the ceiling moved.”",
+"“I heard there was some noise here. I love noise. Shall we cool them down?”",
+"“They're still shivering. And this time, it's not even because of the cold!”",
+"“Hi! The snow is perfect, Léandre has fallen three times, and it's only ten o'clock.”",
+"“I came straight down at full speed! I'm still in my ski boots. Don't ask me to run.”",
+"“Too easy! I'll tell Léandre everything. Exaggerating a little, obviously.”",
+"“If Céleste told you I fell three times, that's not true. It was four.”",
+"“I left Céleste with both hot chocolates. We need to be quick, he'll drink mine.”",
+"“We won! Right, I'm off. My chocolate is in danger.”",
+"“Bo is asleep on my feet, so I'm speaking softly. Thanks for calling. People didn't call much where I was before.”",
+"“I know their habits: they always attack too fast. Let them come.”",
+"“It's strange to fight beside someone. I'd forgotten how much better it is.”",
+"“The lighthouse turns, the sea sleeps, and I count the boats. I'm up to one.”",
+"“I saw your call blinking in the distance, like a little lantern. Here I am.”",
+"“The night is brighter now. Call me again whenever you like, the lighthouse never sleeps.”",
+"“Oi, {name}! I'm on the beach with a ball at my feet. Can you hear the drums? Dance a little, nobody's watching!”",
+"“A two-on-two match? You should have called me sooner! I'll play up front.”",
+"“Goooal! What a team! Right, one little samba step and I'm off home.”",
+"Actually, no",
+"Put the phone away",
+"Who do you want to call?",
+"My numbers",
+"No numbers yet. Some of the people you beat will give you theirs.",
+"Against Team Mafia, you can call a friend to the rescue!",
+"Hang up",
+"Ringing...",
+"Where should I go?",
+"📞 Call a friend",
+"“Huh? You're calling for backup? Fine! I've got a colleague too!”",
+"“How about we both attack together, Beppe?” “Good idea, Carlo! Two against one is fairer. Well, for us.”",
+"Carlo and Beppe",
+"COMING!",
+"{0} and a colleague",
+"{0} heals your whole team before leaving.",
+"RING!",
+"📞 New number in your phone: {0}",
+"RING! At the bottom of your bag, the phone Professor Olise gave you rings for the very first time.",
+"“Hello, {name}? It's Erosphère! These things actually work! Right, listen: some guys in black suits are bothering everyone around here.”",
+"“If they give you trouble, call me. I'll come running, and we'll fight side by side. Other trainers you beat will give you their number too, you'll see!”",
+"The 📞 button opens your phone. Against Team Mafia, choose “Call a friend” to fight two on two.",
+"At sea, riding a monster",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -7549,6 +7716,80 @@ es:["Fuego",
 "La Torre de combate está abierta, en la plaza de la Liga.",
 "Haute-Ramure, el pueblo en los árboles: por la escala de cuerda del Bosque Denso",
 "🗿 Estatua de Cápsula · 900💰",
+"TELESILLA DE LE SAUZE. Avanza por la alfombra roja, siéntate y disfruta de las vistas. ¡Esquís o snowboard obligatorios!",
+"«¡Tus esquís están listos! Coge el telesilla, la gran estación roja al este del pueblo. Y no lo olvides: mira lejos, nunca a tus pies.»",
+"¡Recibes unos Esquís! Al este del pueblo, el telesilla te lleva a lo alto de la pista.",
+"¡Recibes un Snowboard! Al este del pueblo, el telesilla te lleva a lo alto de la pista.",
+"En el telesilla, con esquís y snowboard",
+"El teléfono y el amigo al rescate (nuevo)",
+"El teléfono, con todos los números",
+"La primera llamada de Erosphère",
+"Un esbirro en el cañón: llama a un amigo",
+"Un esbirro en el Bosque Denso, todos los amigos",
+"Carlo y Beppe, en la guarida",
+"La Torre de combate, con un amigo",
+"🤝 Con un amigo",
+"¡{0} lucha a tu lado!",
+"¡{0} sigue luchando por ti!",
+"«¿Sí? Espera, estoy en lo alto de un árbol. No me preguntes por qué. Querías saber adónde ir, ¡confiésalo!»",
+"«¡Me has llamado y aquí estoy! He corrido tanto que he perdido un zapato. Bueno. ¿Les ganamos y luego lo buscamos?»",
+"«¡Hacemos un equipazo! Pero que quede claro: la próxima vez, te gano a ti.»",
+"«¡Hola, {name}! Estoy hablando con mis flores, les encanta el teléfono. Toma, te paso con el tulipán.»",
+"«He dejado la regadera y he venido. Nadie pisotea a mis amigos, ni mis parterres.»",
+"«Has crecido, ¿sabes? Como una semillita muy terca.»",
+"«¿Sí? ¡Habla más alto, estoy bajo el agua! ... No, es broma. Estoy sobre el agua. Casi lo mismo.»",
+"«Has gritado y la ola ha respondido. Vamos a refrescar a estos señores.»",
+"«Listo, todo limpio. Me vuelvo antes de que mi barca se vaya sin mí.»",
+"«Hoy el viento sopla a favor. Aprovéchalo: en días así, todo puede salir bien.»",
+"«He cogido la primera corriente de aire. Bueno, ¿quién quiere aprender a volar sin alas?»",
+"«Una buena ráfaga y todo vuelve a la calma. Cuídate, ahí abajo.»",
+"«Espera, bajo la música... ¡Ya! ¿Qué? ... Espera, la bajo OTRA VEZ.»",
+"«Oí Team Mafia y me quité los cascos. ¿Te das cuenta? ¡Mis CASCOS!»",
+"«¡Eso sí que ha sonado bien! Me vuelvo, he dejado una canción en pausa.»",
+"«Me llamas a la hora de entrenar. O sea que no estás entrenando. Diez flexiones, {name}.»",
+"«Has sabido pedir ayuda. Es más difícil que golpear. Quédate a mi izquierda.»",
+"«Bien. Tu guardia es mejor que antes. Buena no. Mejor.»",
+"«¡Eh, {name}! Estoy tocando la guitarra en el iglú. Resuena tanto que se ha movido el techo.»",
+"«Me han dicho que aquí había ruido. Me encanta el ruido. ¿Los enfriamos?»",
+"«Todavía están temblando. ¡Y esta vez ni siquiera es por el frío!»",
+"«¡Hola! La nieve está perfecta, Léandre se ha caído tres veces y solo son las diez.»",
+"«¡He bajado a toda pastilla! Aún llevo las botas de esquí. No me pidas que corra.»",
+"«¡Facilísimo! Se lo contaré todo a Léandre. Exagerando un poco, claro.»",
+"«Si Céleste te ha dicho que me caí tres veces, es mentira. Fueron cuatro.»",
+"«He dejado a Céleste con los dos chocolates calientes. Hay que darse prisa, se va a beber el mío.»",
+"«¡Ganamos! Bueno, me voy. Mi chocolate está en peligro.»",
+"«Bo duerme sobre mis pies, así que hablo bajito. Gracias por llamar. Donde estaba antes, no se llamaba mucho.»",
+"«Conozco sus costumbres: siempre atacan demasiado rápido. Deja que vengan.»",
+"«Es raro luchar al lado de alguien. Había olvidado cuánto mejor es.»",
+"«El faro gira, el mar duerme y yo cuento barcos. Voy por uno.»",
+"«He visto tu llamada parpadear a lo lejos, como un farolillo. Aquí estoy.»",
+"«Ahora la noche es más clara. Llámame cuando quieras, el faro nunca duerme.»",
+"«¡Oi, {name}! Estoy en la playa, con el balón en los pies. ¿Oyes los tambores? ¡Baila un poco, nadie mira!»",
+"«¿Un partido de dos contra dos? ¡Haberme llamado antes! Yo juego de delantera.»",
+"«¡Goool! ¡Qué equipo! Venga, un pasito de samba y me voy.»",
+"Mejor no",
+"Guardar el teléfono",
+"¿A quién quieres llamar?",
+"Mis números",
+"Ningún número por ahora. Algunas personas a las que ganes te dejarán el suyo.",
+"¡Contra el Team Mafia, puedes llamar a un amigo al rescate!",
+"Colgar",
+"Llamando...",
+"¿Adónde tengo que ir?",
+"📞 Llamar a un amigo",
+"«¿Eh? ¿Pides refuerzos? ¡Muy bien! ¡Yo también tengo un colega!»",
+"«¿Y si atacamos los dos juntos, Beppe?» «¡Buena idea, Carlo! Dos contra uno es más justo. Bueno, para nosotros.»",
+"Carlo y Beppe",
+"¡YA VOY!",
+"{0} y su colega",
+"{0} cura a todo tu equipo antes de irse.",
+"¡RING!",
+"📞 Nuevo número en tu teléfono: {0}",
+"¡RING! En el fondo de tu mochila, el teléfono que te regaló el Profesor Olise suena por primera vez.",
+"«¿{name}? ¡Soy Erosphère! ¡Estos cacharros funcionan! Bueno, escucha: unos tipos de traje negro están molestando a todo el mundo en la región.»",
+"«Si te buscan problemas, llámame. Iré corriendo y lucharemos codo con codo. Otros entrenadores a los que ganes también te darán su número, ¡ya verás!»",
+"El botón 📞 abre tu teléfono. Contra el Team Mafia, elige «Llamar a un amigo» para luchar dos contra dos.",
+"En el mar, a lomos de un monstruo",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -8666,7 +8907,7 @@ pt:["Fogo",
 "{0} foi derrotado!",
 "{0} também ganha experiência e sobe para o nível {1}!",
 "{0} sobe para o nível {1}!",
-"{0} manda {1}!",
+"{0} envia {1}!",
 "{0} se inclina mais uma vez: \"Você realmente não fraqueja. Parabéns.\"",
 "Você ganhou a {0}!",
 "Você recebe a Vara do Sr. Caron! Ela atrai monstros de Água bem mais raros que a vara comum.",
@@ -9898,6 +10139,80 @@ pt:["Fogo",
 "A Torre de combate está aberta, na praça da Liga.",
 "Haute-Ramure, a vila nas árvores: pela escada de corda da Floresta Densa",
 "🗿 Estátua de Cápsula · 900💰",
+"TELEFÉRICO DE CADEIRAS DO SAUZE. Avance pelo tapete vermelho, sente-se e aproveite a vista. Esquis ou snowboard obrigatórios!",
+"“Seus esquis estão prontos! Pegue o teleférico de cadeiras, a grande estação vermelha a leste da vila. E não esqueça: olhe bem à frente, nunca para os pés.”",
+"Você recebe Esquis! A leste da vila, o teleférico de cadeiras leva você ao topo da pista.",
+"Você recebe um Snowboard! A leste da vila, o teleférico de cadeiras leva você ao topo da pista.",
+"No teleférico de cadeiras, com esquis e snowboard",
+"O telefone e o amigo ao resgate (novo)",
+"O telefone, com todos os números",
+"A primeira ligação de Erosphère",
+"Um capanga no cânion: ligue para um amigo",
+"Um capanga na Floresta Densa, todos os amigos",
+"Carlo e Beppe, no esconderijo",
+"A Torre de combate, com um amigo",
+"🤝 Com um amigo",
+"{0} luta ao seu lado!",
+"{0} continua lutando por você!",
+"“Alô? Espera, estou no alto de uma árvore. Não me pergunte por quê. Você queria saber aonde ir, confesse!”",
+"“Você ligou, eu cheguei! Corri tanto que perdi um sapato. Bom. A gente vence eles e depois procura?”",
+"“Que bela dupla! Mas que fique claro: da próxima vez, quem eu venço é você.”",
+"“Olá, {name}! Estou falando com minhas flores, elas adoram telefone. Tome, vou passar para a tulipa.”",
+"“Larguei o regador e vim. Ninguém pisoteia meus amigos, nem meus canteiros.”",
+"“Você cresceu, sabia? Como uma sementinha bem teimosa.”",
+"“Alô? Fale mais alto, estou debaixo d'água! ... Não, brincadeira. Estou em cima da água. Quase igual.”",
+"“Você gritou, a onda respondeu. Vamos refrescar esses senhores.”",
+"“Pronto, tudo limpo. Vou voltar antes que meu barco parta sem mim.”",
+"“O vento está a favor hoje. Aproveite: em dias assim, tudo pode dar certo.”",
+"“Peguei a primeira corrente de ar. Então, quem quer aprender a voar sem asas?”",
+"“Uma boa rajada de vento, e tudo volta à calma. Cuide-se aí embaixo.”",
+"“Espera, vou abaixar a música... Pronto! O quê? ... Espera, vou abaixar MAIS UMA VEZ.”",
+"“Ouvi Team Mafia e tirei meu fone. Dá para acreditar? Meu FONE!”",
+"“Isso sim foi um bom som! Vou voltar, deixei uma música pausada.”",
+"“Você está me ligando na hora do treino. Então não está treinando. Dez flexões, {name}.”",
+"“Você soube pedir ajuda. É mais difícil do que bater. Fique à minha esquerda.”",
+"“Muito bem. Sua guarda está melhor que antes. Boa, não. Melhor.”",
+"“Ei, {name}! Estou tocando guitarra no iglu. Ecoa tanto que o teto se mexeu.”",
+"“Me disseram que tinha barulho aqui. Adoro barulho. Vamos esfriar esses caras?”",
+"“Ainda estão tremendo. E desta vez nem é por causa do frio!”",
+"“Oi! A neve está perfeita, Léandre caiu três vezes e ainda são dez horas.”",
+"“Vim a toda velocidade! Ainda estou com as botas de esqui. Não me peça para correr.”",
+"“Fácil demais! Vou contar tudo ao Léandre. Exagerando um pouco, claro.”",
+"“Se o Céleste disse que caí três vezes, é mentira. Foram quatro.”",
+"“Deixei o Céleste com os dois chocolates quentes. Temos que ser rápidos, ele vai beber o meu.”",
+"“Vencemos! Bom, já vou. Meu chocolate está em perigo.”",
+"“Bo está dormindo nos meus pés, então falo baixinho. Obrigado por ligar. Onde eu estava antes, quase ninguém ligava.”",
+"“Conheço os hábitos deles: sempre atacam rápido demais. Deixe que venham.”",
+"“É estranho lutar ao lado de alguém. Eu tinha esquecido como é melhor.”",
+"“O farol gira, o mar dorme e eu conto os barcos. Estou no primeiro.”",
+"“Vi seu chamado piscar ao longe, como uma lanterninha. Aqui estou.”",
+"“A noite está mais clara agora. Ligue quando quiser, o farol nunca dorme.”",
+"“Oi, {name}! Estou na praia, com a bola no pé. Está ouvindo os tambores? Dance um pouco, ninguém está olhando!”",
+"“Uma partida de dois contra dois? Devia ter me ligado antes! Eu fico no ataque.”",
+"“Goool! Que time! Vai, um passinho de samba e eu volto.”",
+"Pensando bem, não",
+"Guardar o telefone",
+"Para quem você quer ligar?",
+"Meus números",
+"Nenhum número por enquanto. Algumas pessoas que você vencer vão deixar o delas.",
+"Contra a Team Mafia, você pode chamar um amigo para ajudar!",
+"Desligar",
+"Chamando...",
+"Aonde devo ir?",
+"📞 Ligar para um amigo",
+"“Hein? Está chamando reforço? Muito bem! Eu também tenho um colega!”",
+"“E se a gente atacasse junto, Beppe?” “Boa ideia, Carlo! Dois contra um é mais justo. Bom, para nós.”",
+"Carlo e Beppe",
+"JÁ VOU!",
+"{0} e seu colega",
+"{0} cura toda a sua equipe antes de ir embora.",
+"TRIM!",
+"📞 Novo número no seu telefone: {0}",
+"TRIM! No fundo da sua mochila, o telefone que o Professor Olise lhe deu toca pela primeira vez.",
+"“Alô, {name}? É Erosphère! Esses troços funcionam! Bom, escute: uns caras de terno preto estão incomodando todo mundo na região.”",
+"“Se eles arrumarem encrenca com você, me ligue. Vou correndo e lutamos lado a lado. Outros treinadores que você vencer também vão dar o número deles, você vai ver!”",
+"O botão 📞 abre seu telefone. Contra a Team Mafia, escolha “Ligar para um amigo” para lutar dois contra dois.",
+"No mar, montado num monstro",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -12247,6 +12562,80 @@ zh:["火",
 "联盟广场上的对战塔开放了。",
 "高枝村，树上的村庄：从茂密森林的绳梯上去",
 "🗿 胶囊雕像 · 900💰",
+"勒索兹缆椅。沿着红毯往前走，坐好，欣赏风景。必须带滑雪板或单板！",
+"“你的滑雪板准备好了！去坐缆椅吧，就是村子东边那座红色大站房。别忘了：眼睛看远处，别盯着脚。”",
+"你得到了滑雪板！村子东边的缆椅会把你送到雪道顶端。",
+"你得到了单板！村子东边的缆椅会把你送到雪道顶端。",
+"在缆椅处，带着滑雪板和单板",
+"电话与好友救援（新）",
+"电话，包含所有号码",
+"Erosphère的第一通电话",
+"峡谷里的手下：叫个朋友",
+"茂密森林里的手下，所有朋友",
+"Carlo和Beppe，在基地",
+"对战塔，和朋友一起",
+"🤝 和朋友一起",
+"{0}与你并肩作战！",
+"{0}替你继续战斗！",
+"“喂？等等，我在树上。别问为什么。你是想知道该去哪儿吧，承认吧！”",
+"“你一叫我就来了！我跑得太快，丢了一只鞋。好吧，先打败他们，再去找鞋？”",
+"“我们真是绝佳搭档！不过说清楚：下次我要打败的就是你。”",
+"“你好，{name}！我正和花儿说话，它们最喜欢电话了。来，让郁金香跟你说。”",
+"“我放下水壶就来了。谁也别想踩我的朋友，还有我的花坛。”",
+"“你长大了，知道吗？像一颗倔强的小种子。”",
+"“喂？大声点，我在水下！……开玩笑的，我在水上。差不多啦。”",
+"“你一喊，海浪就回应了。去给这几位先生降降温吧。”",
+"“好了，冲得干干净净。我得回去了，不然小船要自己漂走了。”",
+"“今天是顺风。好好把握：这样的日子，什么都能成功。”",
+"“我乘着第一阵风就来了。谁想学学没有翅膀怎么飞？”",
+"“一阵大风过后，一切又平静了。你在下面要照顾好自己。”",
+"“等等，我把音乐关小点……好了！什么？……等等，我再关小一点。”",
+"“我一听到黑手党队，就摘下了耳机。你敢信吗？我的耳机！”",
+"“这声音真带劲！我回去了，还有首歌暂停着呢。”",
+"“你在训练时间给我打电话，说明你没在训练。{name}，十个俯卧撑。”",
+"“你懂得求助，这比出拳更难。待在我左边。”",
+"“不错。你的防守比以前好了。不算好，只是好了一点。”",
+"“嘿，{name}！我在冰屋里弹吉他，回声大得天花板都动了。”",
+"“听说这里很吵。我最爱热闹了。让他们冷静一下？”",
+"“他们还在发抖呢。这回可不是因为冷！”",
+"“嗨！雪况完美，Léandre摔了三次，现在才十点。”",
+"“我一路直冲下来的！滑雪靴都没脱，可别叫我跑步。”",
+"“太简单了！我要全讲给Léandre听。当然，会稍微夸张一点。”",
+"“如果Céleste说我摔了三次，那是假的。是四次。”",
+"“我把两杯热巧克力都留给Céleste看着了。得快点，他会喝掉我那杯的。”",
+"“赢了！我先走了，我的巧克力有危险。”",
+"“Bo睡在我脚上，所以我小声点。谢谢你打来。以前我待的地方，很少有人打电话。”",
+"“我了解他们的习惯：总是进攻得太急。让他们来吧。”",
+"“和别人并肩作战，感觉真奇妙。我都忘了这有多好。”",
+"“灯塔在转，大海在睡，我在数船。数到一艘了。”",
+"“我看见你的呼唤在远处闪烁，像一盏小灯笼。我来了。”",
+"“夜晚更明亮了。随时再打给我，灯塔从不睡觉。”",
+"“Oi，{name}！我在沙滩上踢球呢。听见鼓声了吗？跳一跳，没人看！”",
+"“二对二的比赛？怎么不早点叫我！我打前锋。”",
+"“进球啦！好棒的队伍！来，跳一小步桑巴我就回去。”",
+"还是算了",
+"收起电话",
+"你想打给谁？",
+"我的号码",
+"还没有号码。你打败的一些人会把号码留给你。",
+"面对黑手党队时，你可以叫朋友来救援！",
+"挂断",
+"正在呼叫……",
+"我该去哪儿？",
+"📞 叫个朋友",
+"“嗯？你叫援军？好啊！我也有同事！”",
+"“Beppe，咱们俩一起上怎么样？”“好主意，Carlo！二对一更公平。呃，对我们来说。”",
+"Carlo和Beppe",
+"我来了！",
+"{0}和同事",
+"{0}离开前治好了你的整个队伍。",
+"叮铃！",
+"📞 电话里有新号码：{0}",
+"叮铃！背包底下，Olise教授送你的电话第一次响了起来。",
+"“喂，{name}？我是Erosphère！这玩意儿真能用！听着：有些穿黑西装的家伙在这一带骚扰大家。”",
+"“要是他们找你麻烦，就打给我。我会跑着赶来，和你并肩作战。你打败的其他训练师也会给你号码的，等着瞧！”",
+"📞按钮打开你的电话。面对黑手党队时，选择“叫个朋友”来进行二对二战斗。",
+"骑着怪兽出海",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -14704,12 +15093,12 @@ const REGIONS=[null,
   vill:[[11,15,'up','villagerB',"Mineur Gaspard","Mon grand-père a creusé ce tunnel à la pioche. Au premier croisement, tout droit pour la Plaine Électrique, à droite pour la Contrée du Combat. Et garde ta lampe allumée !"]],
   signs:[[36,14,"TOUT DROIT : Plaine Électrique. EN BAS : Contrée du Combat."],[10,15,"TUNNEL DES MINEURS. Lampe frontale obligatoire. Les Vieux Mineurs déclinent toute responsabilité en cas de bosse."]] },
 { // 12. Le Sauze : la station de ski, au-dessus de Blanche-Cime, et sa grande piste en lacets
-  o:SKI_X0, end:CIME_X0, carve:[[2,8,22,21],[28,4,69,7],[65,8,69,13],[28,10,64,13],[28,14,32,19],[33,16,69,19],[66,20,69,22],[20,20,69,22]],
-  way:[[3,12,21,14],[19,12,21,21],[19,20,30,21]], gare:[2,10], decor:[['maison3a',9,10,3,3],['maison3b',15,10,3,3],['buvette',8,18,3,2]],
+  o:SKI_X0, end:CIME_X0, carve:[[2,8,22,21],[28,4,69,7],[65,8,69,13],[28,10,64,13],[28,14,32,19],[33,16,69,19],[66,20,69,22],[20,20,69,22],[22,13,26,19]],
+  way:[[21,17,23,18],[3,12,21,14],[19,12,21,21],[19,20,30,21]], gare:[2,10], decor:[['maison3a',9,10,3,3],['maison3b',15,10,3,3],['buvette',8,18,3,2]],
   tall:[[3,19,6,21],[13,20,17,21]],
   solids:{sapinN:[[2,16],[7,8],[13,8],[20,8],[2,18],[42,4],[57,5],[60,11],[36,11],[44,18],[61,17],[45,20],[58,20]],rocheG:[[36,6],[53,12],[55,18],[51,20]],bonhomme:[[12,17],[49,6],[41,12],[50,16]],lampadaire:[[7,12],[13,12],[18,15],[22,12]],skisP:[[12,11],[18,10]],luge:[[5,15]],bancV:[[12,19],[14,18]],brasero:[[10,20]],poubelle:[[18,17]],panneauS:[[27,20],[70,20]]},
   extra:[[21,9,'ITEM_CANDY'],[3,21,'ITEM_POTION']], items:[], vill:[],
-  signs:[[8,11,"LE SAUZE, station de ski. 1 piste, 1 buvette, 0 arbre qui s'écarte."],[22,17,"TÉLÉSKI. Skis ou snowboard obligatoires. On ne lâche pas la perche avant le sommet !"],[14,11,"CHALET DES MONITEURS. Fermé : tout le monde est sur la piste."]] },
+  signs:[[8,11,"LE SAUZE, station de ski. 1 piste, 1 buvette, 0 arbre qui s'écarte."],[22,16,"TÉLÉSIÈGE DU SAUZE. Avance sur le tapis rouge, assieds-toi, et profite de la vue. Skis ou snowboard obligatoires !"],[14,11,"CHALET DES MONITEURS. Fermé : tout le monde est sur la piste."]] },
 { // 13. Haute-Ramure : un village de planches et de passerelles, dans la cime de la Forêt Dense
   o:CIME_X0, end:WORLD_END, carve:[[13,19,28,22],[2,18,10,22]],
   bridge:[[2,11,8,15],[9,12,13,13],[14,7,27,17],[28,9,31,10],[32,6,42,12],[37,13,38,13],[32,14,42,21],[28,15,31,16],[20,18,21,18],[29,20,31,21],[5,16,6,17],[11,20,12,21]],
@@ -14860,6 +15249,7 @@ const HOUSES_EXTRA=[]; // rangées après toutes les autres : les sauvegardes re
     const t=(x,y)=>{ if(!V.kind[x+","+y]){ WORLD[y][x]=TOWN_SOLID_TILE; V.kind[x+","+y]='lopin'; V.deco=V.deco.filter(d=>d[0]!==x||d[1]!==y); } }; JARDINS.forEach(([x,y])=>t(x,y));
     { const x=TRANSITION_X0[1]+9; WORLD[8][x]=TOWN_SOLID_TILE; V.kind[x+",8"]='sign'; V.signs[x+",8"]="↑ HAUTE-RAMURE, le village dans les arbres. Prends l'échelle de corde. Ne regarde pas en bas."; } }
   [[28,4,69,7],[65,8,69,13],[28,10,64,13],[28,14,32,19],[33,16,69,19]].forEach(([a,b,c,d])=>{ for(let y=b;y<=d;y++) for(let x=a;x<=c;x++) V.glisse.add((SKI_X0+x)+","+y); }); // rangées en dernier : les numéros des maisons déjà sauvegardées ne bougent pas
+  { const pose=(x,y)=>{ WORLD[y][SKI_X0+x]=TOWN_SOLID_TILE; V.kind[(SKI_X0+x)+","+y]='build'; V.deco=V.deco.filter(d=>d[0]!==SKI_X0+x||d[1]!==y); }; for(let y=13;y<=15;y++) for(let x=22;x<=26;x++) pose(x,y); pose(28,4); pose(28,5); } // les deux gares du télésiège (dessinées par Descente.decor)
   [...BOAT_TRAINERS,...TUNNEL_TRAINERS].forEach(t=>{ TRAINER_AT[t.x+","+t.y]=t; });
   { // les trois bouches du tunnel, dans la roche : la porte en bas au milieu, un petit parvis devant
     [[324,18],[341,21],[384,18]].forEach(([x,y],n)=>{ for(let b=y-2;b<=y;b++) for(let a=x-1;a<=x+1;a++){ if(b===y-2){ WORLD[b][a]=1; V.kind[a+","+b]='tree'; continue; } WORLD[b][a]=TOWN_SOLID_TILE; V.kind[a+","+b]='build'; } WORLD[y][x]=TUNNEL_TILE; V.builds.push({tex:'mine',x:x-1,y,w:3});
@@ -15193,7 +15583,7 @@ var STORY_FOLK=[
   {id:'maelys',x:491,y:20,look:'maelys',facing:'up',get zone(){ return state.story.siphon?null:[486,18,489,19]; },show:()=>state.badges.includes(7),talk:()=>talkMaelys()},
   {id:'gareB',x:TRANSITION_X0[2]+31,y:11,look:'perchiste',facing:'down',show:()=>true,talk:()=>Descente.gare(1)},
   {id:'gareS',x:SKI_X0+6,y:11,look:'perchiste',facing:'down',show:()=>true,talk:()=>Descente.gare(0)},
-  {id:'perche',x:SKI_X0+22,y:18,look:'perchisteF',facing:'left',show:()=>true,talk:()=>Descente.teleski()},
+  {id:'perche',x:SKI_X0+25,y:17,look:'perchisteF',facing:'left',show:()=>true,talk:()=>Descente.teleski()},
   {id:'celeste',x:SKI_X0+14,y:16,look:'celeste',facing:'right',show:()=>true,talk:()=>Descente.copain('celeste')},
   {id:'leandre',x:SKI_X0+16,y:16,look:'leandre',facing:'left',show:()=>true,talk:()=>Descente.copain('leandre')},
   {id:'raclette',x:SKI_X0+9,y:19,look:'mamie',facing:'down',show:()=>true,talk:()=>Descente.buvette()},
@@ -16095,7 +16485,8 @@ function gymArt(i){ return newCanvas(160,144,c=>{ const K=drawKit(c), {r,e,p}=K,
   if(i===5){ r(0,88,160,5,'#2a2a34'); for(let x=0;x<160;x+=14) p([[x,93],[x+7,93],[x+12,88],[x+5,88]],'#ffd040'); [[5,96],[149,96]].forEach(([x,y])=>{ for(let b=0;b<40;b+=6){ r(x-2,y+b,10,4,'#a85a28'); r(x-2,y+b,10,1,'#f0b070'); } e(x+3,y-4,8,6,'#c8d8f0'); e(x+3,y-5,5,3,'#ffffff'); }); }
   if(i===6){ p([[-2,98],[4,84],[156,84],[162,98],[150,93],[10,93]],'#3a1414'); for(let x=10;x<152;x+=8) r(x,85,3,8,'#c8443a'); [18,136].forEach(x=>{ e(x+3,112,6,9,'#e8483a'); r(x,103,7,2,'#2a1414'); r(x-2,111,11,1,'#ffb060'); }); }
   if(i===7){ for(let x=4;x<156;x+=17){ p([[x,95],[x+4,82],[x+8,95]],'#4a1c7a'); p([[x+1.6,94],[x+4,85],[x+6.4,94]],'#e0a0ff'); } r(0,93,160,3,'#f0d060'); [[4,140],[146,140]].forEach(([x,y])=>{ p([[x-2,y+4],[x+5,y-34],[x+12,y+4]],'#4a1c7a'); p([[x,y+3],[x+5,y-28],[x+6,y+3]],'#ffd8ff'); p([[x+6,y+3],[x+5,y-28],[x+10,y+3]],'#c07af0'); }); }
-  if(i===8){ for(let x=3;x<158;x+=13){ r(x+2,92,1.4,5,'#1a1c40'); e(x+2.6,100,3.6,4.2,'#141838'); e(x+2.6,100,2.6,3.2,(x*7)%3?'#ffd84a':'#8ad0ff'); r(x+1.6,98.4,1.2,1.2,'#ffffff'); } r(0,90,160,3,'#8a94e0'); [[3,104],[147,104]].forEach(([x,y])=>{ r(x+3,y,4,40,'#141838'); r(x+4,y,1.4,40,'#6a78d0'); r(x-1,y-14,12,15,'#141838'); r(x+1,y-12,8,11,'#ffd84a'); r(x+2,y-11,3,8,'#fffbe0'); p([[x-3,y-13],[x+5,y-20],[x+13,y-13]],'#2a3070'); }); }
+  if(i===8){ for(let x=3;x<158;x+=13){ if(x>34&&x<118) continue; r(x+2,92,1.4,5,'#1a1c40'); e(x+2.6,100,3.6,4.2,'#141838'); e(x+2.6,100,2.6,3.2,(x*7)%3?'#ffd84a':'#8ad0ff'); r(x+1.6,98.4,1.2,1.2,'#ffffff'); } r(0,90,160,3,'#8a94e0'); [[3,104],[147,104]].forEach(([x,y])=>{ r(x+3,y,4,40,'#141838'); r(x+4,y,1.4,40,'#6a78d0'); r(x-1,y-14,12,15,'#141838'); r(x+1,y-12,8,11,'#ffd84a'); r(x+2,y-11,3,8,'#fffbe0'); p([[x-3,y-13],[x+5,y-20],[x+13,y-13]],'#2a3070'); });
+    r(40,88,80,20,'#0c1030'); r(41,89,78,18,'#ffd84a'); r(42.4,90.4,75.2,15.2,'#1c2460'); r(42.4,90.4,75.2,1.4,'#4a58b0'); c.fillStyle='#ffffff'; c.font="bold 13px 'Trebuchet MS',sans-serif"; c.textAlign='center'; c.fillText('ARÈNE',80,103.4); c.textAlign='left'; }
   e(80,46,30,31,G.k); e(80,46,27,28,'#fbf6e4'); c.save(); c.translate(56,22); G.f(K); c.restore(); }); }
 // Curiosités de chaque bourg : 96 px de large, posées sur 3 cases
 const SIGHTS={
@@ -17342,7 +17733,7 @@ const BattleFX = (()=>{
       const g=c.createLinearGradient(L?0:W,0,W/2,H); g.addColorStop(0,'#0c1026'); g.addColorStop(.45,col); g.addColorStop(1,'#0c1026'); c.fillStyle=g; c.fillRect(-W,0,W*3,H);
       for(let k=0;k<16;k++){ const y=(k*53)%H, len=60+(k*37)%90, x=((k*91+t*(420+k*23))%(W+200))-150; c.globalAlpha=.13+(k%3)*.06; c.fillStyle='#fff'; c.fillRect(L?x:W-x-len,y,len,k%4?2:4); } c.globalAlpha=1;
       const cx=L?96:304, bob=Math.sin(t*3+(L?0:1.4))*1.5; c.fillStyle='rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(cx,H-34,76,11,0,0,7); c.fill();
-      c.save(); c.translate(cx,Math.round(H-22+bob)); if(L) c.scale(-1,1); if(!L&&vs.foe2){ c.drawImage(vs.foe2,-74,-192,184,184); c.drawImage(img,-158,-206,206,206); } else c.drawImage(img,-112,-224,224,224); c.restore(); c.restore();
+      c.save(); c.translate(cx,Math.round(H-22+bob)); if(L) c.scale(-1,1); if(L?vs.hero2:vs.foe2){ c.drawImage(L?vs.hero2:vs.foe2,-74,-192,184,184); c.drawImage(img,-158,-206,206,206); } else c.drawImage(img,-112,-224,224,224); c.restore(); c.restore();
       // bandeau du nom
       const bw=182, bx=L?8:W-8-bw, by=H-40; c.fillStyle='rgba(8,11,30,.92)'; c.fillRect(bx,by,bw,33); c.fillStyle=L?'#3fd8c0':'#ffc04a'; c.fillRect(L?bx:bx+bw-5,by,5,33); c.textAlign=L?'left':'right'; c.textBaseline='alphabetic'; const tx=L?bx+13:bx+bw-13; c.fillStyle='#fff'; fitText(name,bw-24,15); c.fillText(name,tx,by+16); c.fillStyle=L?'#8ff0dc':'#ffd890'; fitText(sub,bw-24,11); c.fillText(sub,tx,by+28);
       c.restore(); };
@@ -17764,7 +18155,7 @@ const BattleFX = (()=>{
   function start(o){ // renvoie la durée d'introduction en ms
     cv=document.getElementById('battleCanvas'); if(!cv) return 0; c=cv.getContext('2d'); c.imageSmoothingEnabled=false; stop(); placer(o.duo); bg=makeBg(o.info); amb=ambient(o.info); parts=[];tw=[];texts=[];rings=[];bolts=[];shows=[];veils=[];gems=[];gem=null;flash=null;shake=0;intro=.5;boost=1;vs=null; A={}; CAMPS.forEach(k=>{ A[k]=actor(); }); running=true; last=0; time=0; raf=requestAnimationFrame(loop);
     let d; const stage=document.getElementById('battleStage'); stage.classList.add('intro'); const plates=ms=>after(ms,()=>stage.classList.remove('intro')); // les plaques de PV n'arrivent qu'avec les monstres
-    if(o.look){ vs={t:0,hero:TrainerArt.portrait(o.hero),foe:TrainerArt.portrait(o.look),c1:'#147a86',c2:o.accent||'#a8322e',n1:o.names[0],n2:o.names[1],s1:o.subs[0],s2:o.subs[1],foe2:o.duo&&o.duo.look?TrainerArt.portrait(o.duo.look):null};
+    if(o.look){ vs={t:0,hero:TrainerArt.portrait(o.hero),foe:TrainerArt.portrait(o.look),c1:'#147a86',c2:o.accent||'#a8322e',n1:o.names[0],n2:o.names[1],s1:o.subs[0],s2:o.subs[1],foe2:o.duo&&o.duo.look?TrainerArt.portrait(o.duo.look):null,hero2:o.duo&&o.duo.ami?TrainerArt.portrait(o.duo.ami):null};
       if(o.duo){ enter('foe2',o.duo.foe,2620); enter('player2',o.duo.player,2900); }
       enter('foe',o.foe,2500); enter('player',o.player,2760); plates(2650); d=3400; }
     else { trainerIn('player',o.hero); plates(1250); const a=A.foe; Object.assign(a,{cr:o.foe,ref:monRef(o.foe),gone:false,x:190,white:0}); if(o.foe.chroma) after(760,()=>eclat('foe')); a.hp=a.ghost=o.foe.hp/o.foe.maxHp; tween(a,{x:0},620,'out',120); if(o.foe.isLegendary) after(700,()=>{ shake=10; flash={col:'#ffe8a0',a:.6}; for(let i=0;i<3;i++) rings.push({x:X0.foe,y:GY.foe-50,r:8+i*14,vr:190,col:'#ffe066',life:.7,max:.7}); }); trainerOut('player',1150); enter('player',o.player,1250); d=1950; }
@@ -18127,8 +18518,9 @@ let courantsFx=[];
 // La houle : une crête d'écume se forme, avance vers la plage et s'éteint ; près du rivage, de longues vagues déferlent
 function vague(v){ const cells=visibleWater(v), sea=(x,y)=>(WORLD[y]||[])[x]===WATER_TILE||(WORLD[y]||[])[x]===LARGE;
   canvasTexture('fx_vague',112,30,c=>{ for(let x=0;x<56;x++){ const u=x/55, h=Math.sin(u*Math.PI), y=22-h*15+Math.sin(u*9)*1.4; if(h<.08) continue; c.fillStyle='rgba(22,66,150,.4)'; c.fillRect(x*2,y+4,2,3+h*5); c.fillStyle='rgba(150,220,255,.75)'; c.fillRect(x*2,y+2,2,1+h*4); c.fillStyle='#f4fdff'; c.fillRect(x*2,y,2,1.5+h*3); if((x*7)%11<3) c.fillRect(x*2,y-3,2,2); } });
-  if(placeFor(state.player.x)==='mer'&&state.player.x<SEA_X0+17&&Math.random()<.55){ const y=(6+Math.random()*13)*TILE, x=(SEA_X0+14.5)*TILE, s=scene.add.image(x,y,'fx_vague').setRotation(-Math.PI/2).setScale(.3,.3).setAlpha(0).setDepth(1.05); vagues.push(s); scene.tweens.add({targets:s,x:(SEA_X0+11.7)*TILE,duration:2700,ease:'Sine.easeIn'}); scene.tweens.add({targets:s,alpha:.95,scaleX:.52,duration:1500,yoyo:true,hold:300,ease:'Sine.easeInOut',onComplete:()=>finVague(s)}); return; }
-  for(let q=0;q<8;q++){ const c=cells[Math.random()*cells.length|0]; if(!c) return; const [x,y]=c; if(x>=BOAT_X0&&x<TUNNEL_X0&&x>BOAT_X0+10&&x<BOAT_X0+44&&y>7&&y<20) continue; if(![-2,-1,0,1].every(d=>sea(x+d,y))||courantAt(x,y)||courantAt(x-1,y)||Math.hypot(x-state.player.x,y-state.player.y)<1.6) continue; const k=.16+Math.random()*.13, s=scene.add.image(x*TILE+8,y*TILE+9,'fx_vague').setScale(k*.6,k*.5).setAlpha(0).setDepth(1.05); vagues.push(s);
+  if(placeFor(state.player.x)==='mer'&&state.player.x<SEA_X0+17&&Math.random()<.55){ const Y=3+Math.random()*18; for(let b=Math.floor(Y-2);b<=Math.floor(Y+2);b++) for(let a=11;a<=15;a++) if(!sea(SEA_X0+a,b)&&VILLAGE.kind[(SEA_X0+a)+','+b]!=='recif') return; // elles déferlent à côté du ponton, jamais dessus
+    const y=Y*TILE, x=(SEA_X0+14.5)*TILE, s=scene.add.image(x,y,'fx_vague').setRotation(-Math.PI/2).setScale(.3,.3).setAlpha(0).setDepth(1.05); vagues.push(s); scene.tweens.add({targets:s,x:(SEA_X0+11.7)*TILE,duration:2700,ease:'Sine.easeIn'}); scene.tweens.add({targets:s,alpha:.95,scaleX:.52,duration:1500,yoyo:true,hold:300,ease:'Sine.easeInOut',onComplete:()=>finVague(s)}); return; }
+  for(let q=0;q<8;q++){ const c=cells[Math.random()*cells.length|0]; if(!c) return; const [x,y]=c; if(x>=BOAT_X0&&x<TUNNEL_X0&&x>BOAT_X0+10&&x<BOAT_X0+44&&y>7&&y<20) continue; if(![-3,-2,-1,0,1].every(d=>sea(x+d,y))||courantAt(x,y)||courantAt(x-1,y)||Math.hypot(x-state.player.x,y-state.player.y)<1.6) continue; const k=.16+Math.random()*.13, s=scene.add.image(x*TILE+8,y*TILE+9,'fx_vague').setScale(k*.6,k*.5).setAlpha(0).setDepth(1.05); vagues.push(s);
     scene.tweens.add({targets:s,x:s.x-13-Math.random()*8,duration:2300}); scene.tweens.add({targets:s,alpha:.9,scaleX:k,scaleY:k,duration:1000,yoyo:true,hold:300,ease:'Sine.easeInOut',onComplete:()=>finVague(s)}); return; } }
 let vagues=[]; const finVague=s=>{ vagues=vagues.filter(q=>q!==s); s.destroy(); };
 // Averses sur le Marais Profond : la pluie arrive, dure un moment, puis s'arrête, et ainsi de suite.
@@ -18195,7 +18587,7 @@ function livingWorldTick(time,delta){
   foamSprites.forEach(s=>{ if(s.x<x0||s.x>x1||s.y<y0||s.y>y1) return; const q=Math.sin(t*1.7+s.ph); s.x=s.fx-s.dx*(q+1)*.7; s.y=s.fy-s.dy*(q+1)*.7; s.setAlpha(.42+.34*q); });
   liveT.tw-=delta; liveT.fish-=delta;
   if(liveT.tw<0||liveT.fish<0){ const cells=visibleWater(v); if(liveT.tw<0){ liveT.tw=190+Math.random()*260; if(cells.length){ const [x,y]=cells[Math.random()*cells.length|0]; twinkle(x*TILE+3+Math.random()*10,y*TILE+4+Math.random()*9); } }
-    if(liveT.fish<0){ liveT.fish=2600+Math.random()*3800; const deep=cells.filter(([x,y])=>WORLD[y][x-1]===WATER_TILE&&WORLD[y][x+1]===WATER_TILE&&!TRAINER_AT[x+","+y]); if(deep.length) jumpFish(...deep[Math.random()*deep.length|0]); } }
+    if(liveT.fish<0){ liveT.fish=2600+Math.random()*3800; const deep=cells.filter(([x,y])=>[-1,0,1].every(d=>(WORLD[y-1]||[])[x+d]===WATER_TILE)&&WORLD[y][x-1]===WATER_TILE&&WORLD[y][x+1]===WATER_TILE&&!TRAINER_AT[x+","+y]); if(deep.length) jumpFish(...deep[Math.random()*deep.length|0]); } }
   // halos de nuit aux portes et aux fenêtres
   nightGlows.forEach((g,i)=>{ if(g.x<x0-20||g.x>x1+20) return; g.setAlpha(nightLevel*g.strength*(.9+.1*Math.sin(t*5+i*1.7))); });
   // un courant emporte qui ne nage pas contre lui
@@ -18231,12 +18623,25 @@ function spawnCritter(kind,v,i,C){
   else { const x=v.x+8+Math.random()*(v.width-16), y=v.y+10+Math.random()*(v.height-20); s=kind==='butterfly'?scene.add.image(x,y,'fx_butterfly').setScale(.24).setTint([0xffd84a,0xff8ac8,0x8ad8ff,0xffffff,0xffa050][Math.random()*5|0]).setDepth(11):scene.add.image(x,y,glowTexture()).setScale(.05).setTint(0xffe0a0).setBlendMode('ADD').setAlpha(0).setDepth(47); }
   o.s=s; critters.push(o);
 }
-// Le héros à la nage : immergé jusqu'aux épaules, porté par la houle, entouré d'écume.
+// À dos de monstre : celui qui connaît Crawl nage sous le héros, tourné dans le bon sens, à moitié dans l'eau.
+const nageur=()=>state.party.find(c=>c.knowsCrawl&&c.uid&&c.uid===state.buddyUid)||state.party.find(c=>c.knowsCrawl);
+let monture=null, montureT=0;
 function updateSwimLook(t){
   const {x,y}=state.player, on=state.currentMap==="world" && WORLD[y] && WORLD[y][x]===WATER_TILE;
-  if(on){ if(!swimFoam){ swimFoam=scene.add.image(0,0,foamTexture()).setScale(ART_SCALE); playerContainer.add(swimFoam); }
-    playerSprite.setCrop(0,0,32,21); playerSprite.setOrigin(.5,.84); swimFoam.setVisible(true).setPosition(0,-3+Math.sin(t*3)*.4).setScale(ART_SCALE*(1+.12*Math.sin(t*3)),ART_SCALE); shadowGfx.setVisible(false); }
-  else if(swimFoam && swimFoam.visible){ playerSprite.setCrop(); playerSprite.setOrigin(.5,1); swimFoam.setVisible(false); shadowGfx.setVisible(true); }
+  if(on){
+    if(!swimFoam){ swimFoam=scene.add.image(0,0,foamTexture()); monture=scene.add.image(0,0,'char_down_idle').setVisible(false); playerContainer.add([monture,swimFoam]); }
+    if(!swimFoam.visible){ montureT=t; splash(x*TILE+8,y*TILE+12,3); if(!state.battle&&!fading) AudioEngine.sfx('Eau'); }
+    const c=nageur(), dir=playerAnim.dir, v={down:'bas',left:'gauche',up:'haut',right:'droite'}[dir], n=c&&monRef(c), m=c&&Buddy.mesure(n,v), cote=c&&Buddy.mesure(n,'gauche'), k=m&&Buddy.tex(c,v), p=Math.min(1,Math.max(0,(t-montureT)/.38)), bob=Math.sin(t*2.6)*.8, saut=Math.sin(p*Math.PI)*7;
+    shadowGfx.setVisible(false);
+    if(!k||!cote){ monture.setVisible(false); playerSprite.setCrop(0,0,32,21).setOrigin(.5,.84).setPosition(0,0); swimFoam.setVisible(true).setPosition(0,-3+Math.sin(t*3)*.4).setScale(ART_SCALE*(1+.12*Math.sin(t*3)),ART_SCALE); return; }
+    const L=dir==='left'||dir==='right', debout=cote.w<cote.h*1.1, z=[25,29,32,34][Math.min(3,c.stage||0)]/Math.max(cote.h,cote.w*.8), sec=.8, H=m.h*z*sec, eau=-1.5+bob, e=z*(.35+.65*p);
+    if(monture.texture.key!==k) monture.setTexture(k); monture.setVisible(true).setOrigin((m.a+m.w/2)/96,(m.e+m.h*sec)/96).setCrop(0,0,96,m.e+m.h*sec).setScale(e).setPosition(0,eau);
+    // de face, ou sur un monstre qui se tient debout, le héros est derrière ses épaules ; sinon il est assis sur son dos
+    const derriere=dir==='down'||(L&&debout), assise=dir==='down'?H*.62:dir==='up'?H*.34:debout?H*.42:H*.56;
+    if(derriere!==(playerContainer.getIndex(playerSprite)<playerContainer.getIndex(monture))) playerContainer[derriere?'moveBelow':'moveAbove'](playerSprite,monture);
+    playerContainer.bringToTop(swimFoam); playerSprite.setCrop(0,0,32,25).setOrigin(.5,25/32).setPosition(L?(dir==='left'?1:-1)*m.w*z*(debout?.2:.08):0,eau-assise*p-saut);
+    const w=Math.max(16,m.w*z*1.12)/88; swimFoam.setVisible(true).setPosition(0,eau+.6).setScale(w*(1+.05*Math.sin(t*3)),ART_SCALE);
+  } else if(swimFoam && swimFoam.visible){ playerSprite.setCrop(); playerSprite.setOrigin(.5,1).setPosition(0,0); swimFoam.setVisible(false); monture.setVisible(false); shadowGfx.setVisible(true); splash(playerContainer.x,playerContainer.y-3,2); }
 }
 function setupLivingWorld(){
   try{
@@ -19079,7 +19484,8 @@ const Repaire=(()=>{
   function person(x,y,look,dir,q){ const o=put({x,y,look,dir,...q}); o.img=D?img(x,y,lookTexture(look,dir),TrainerArt.LOOKS[look].custom?BOSS_SCALE:NPC_SCALE):null; return o; }
   function duel(o){ const t=o.tr, who={look:t.look,name:t.name}, go=()=>{ if(o.img) o.img.setPosition(o.x*16+8,o.y*16+16); startTrainerBattle(t); };
     if(t.id==='zero'&&!beaten(STORY_TR.onyx)) return duel(G.all.find(q=>q.tr===STORY_TR.onyx)); // les deux chefs, dans l'ordre
-    if(t.story) tellStory(t.story,who,"Accepter le combat",go); else openMsg(t.line,[{label:"Accepter le combat",onClick:go}],who); }
+    const P=[STORY_TR.rep2,STORY_TR.rep3]; if(P.includes(t)&&!P.some(beaten)&&Tel.cles().length) return Tel.paire(P); // Carlo et Beppe attaquent ensemble : il faut un ami
+    if(t.story) tellStory(t.story,who,"Accepter le combat",go); else openMsg(t.line,[{label:"Accepter le combat",onClick:go},...Tel.bouton(t,()=>duel(o))],who); }
   const fighter=(x,y,t)=>person(...(t.aside&&beaten(t)?t.aside:[x,y]),t.look,t.facing,{tr:t,talk(){ if(t.id==='zero'&&beaten(t)&&!state.story.conclave) return machine(); if(beaten(t)) openMsg(t.story?HISTOIRES[t.story].battu:t.hint,[{label:"OK"}],{look:t.look,name:t.name}); else duel(this); }});
   const wall=(x,y,k,t)=>{ const o=put({x,y,q:k,talk:()=>{ sfx('hurt'); showMsg(t); }}); o.img=img(x,y,tex(k)); if(o.img) scene.tweens.add({targets:o.img,alpha:.75,duration:420,yoyo:true,repeat:-1}); return o; };
   function load(draw){ D=draw; G={at:{},all:[]}; const m=state.currentMap, S=state.story, cells=q=>sceneCells(m,q);
@@ -19265,7 +19671,7 @@ function movePlayer(dx,dy){
   if(!document.getElementById('mapScreen').classList.contains('hidden')) return;
   if(!document.getElementById('testScreen').classList.contains('hidden')) return;
   if(!document.getElementById('evoScreen').classList.contains('hidden')) return;
-  if(!document.getElementById('decoScreen').classList.contains('hidden')||!document.getElementById('cuisineScreen').classList.contains('hidden')) return;
+  if(['decoScreen','cuisineScreen','telScreen'].some(k=>!document.getElementById(k).classList.contains('hidden'))) return;
   const grid = currentGrid(); const {c:cols,r:rows} = gridDims();
   const nx=state.player.x+dx, ny=state.player.y+dy;
   if(nx<0||ny<0||nx>=cols||ny>=rows) return;
@@ -19277,7 +19683,7 @@ function movePlayer(dx,dy){
     return;
   }
   if(t===WATER_TILE && state.canSurf){
-    const holder = state.party.find(c=>c.knowsCrawl);
+    const holder = nageur();
     if(!holder){
       showMsg("Aucun monstre de ton équipe ne connaît Crawl. Ouvre ton sac 🎒 et apprends la CS à l'un d'eux pour nager.");
       return;
@@ -19334,7 +19740,9 @@ function movePlayer(dx,dy){
       }
       if(Course.passe(nx,ny)) return;
       updateHud(); // tient le bouton pêche (et le reste) à jour à chaque pas
+      if(nx===SKI_X0+24&&ny===16&&dir==='up'&&state.currentMap==='world') return Descente.teleski(); // au bout du tapis rouge : on embarque
       handleTile(t,nx,ny);
+      if(!state.battle&&!state.rivalAmbushing&&!fading&&!msgBusy()) Tel.sonne();
     }
   });
 }
@@ -19360,7 +19768,7 @@ const Course=(()=>{
   function passe(x,y){ if(!on) return false; const [a,b]=DEPARTS[1-sens]; if(x!==a||Math.abs(y-b)>1) return false; const t=Math.round((performance.now()-t0)/100)/10, v=V(), m=t<=TEMPS[0]?2:t<=TEMPS[1]?1:0, neuf=!v.best||t<v.best, avant=v.med===undefined?-1:v.med; stop(); AudioEngine.sfx('badge'); popWord(x*TILE+8,y*TILE-14,"ARRIVÉE !",'#ffe27a'); if(neuf) v.best=t; v.med=Math.max(avant,m); autosave();
     const lots=PRIX.slice(avant+1,m+1), who=COACH[1-sens]; lots.forEach(p=>gift(p[0],p[1])); state.rivalAmbushing=true;
     setTimeout(()=>{ state.rivalAmbushing=false; openMsg("⏱ "+dit(t)+"\n"+traduire(MEDAILLES[m])+(neuf&&avant>=0?"\n"+traduire("C'est ton nouveau record !"):""),[{label:"Super !",onClick:()=>{ if(lots.length) openMsg("Tu reçois : {0} !".replace('{0}',lots.map(p=>traduire(p[2])).join(', ')),[{label:"OK"}],who); }}],who); },700); return true; }
-  return {parle,depart,passe,affiche,dit,PRIX,MEDAILLES,get on(){ return on; }};
+  return {parle,depart,passe,affiche,stop,dit,PRIX,MEDAILLES,get on(){ return on; }};
 })();
 /* ============================================================
    LE SAUZE — la station de ski : télécabine, dresseurs des neiges, et la
@@ -19377,20 +19785,35 @@ const Descente=(()=>{
     openMsg(monte?"« Le Sauze, tout là-haut ! De la neige, une piste, et la meilleure fondue des Pics Glacés. Je t'emmène en télécabine ? C'est gratuit pour les dresseurs. »":"« On redescend à Blanche-Cime ? La cabine part quand tu veux. »",[{label:monte?"Monter au Sauze":"Redescendre",onClick:()=>{ AudioEngine.sfx('catch'); state.bikeActive=false; Voyage.go(d.x,d.y,()=>{ if(monte&&!V().vu){ V().vu=true; autosave(); showMsg("Le Sauze ! L'air pique un peu les joues. Quelque part, quelqu'un crie « PISTE ! ». Céleste et Léandre, au milieu du village, ont l'air de bien connaître l'endroit."); } }); }},{label:"Pas maintenant"}],who); }
   function copain(id){ const S=V(), C=id==='celeste', who={look:id,name:C?"Céleste":"Léandre"}, t=SKI_TR[id], fini=state.defeatedTrainers.includes(t.id), duel=()=>openMsg(C?"« Ici, c'est Le Sauze : de la neige, des copains, et la plus belle piste du monde. On fait un combat ? Si tu gagnes, je te donne des skis ! »":"« Un combat dans la poudreuse ? Si tu gagnes, je t'offre un snowboard. Si tu perds, tu nous paies un chocolat chaud ! »",[{label:"Accepter le combat",onClick:()=>startTrainerBattle(t)},{label:"Pas maintenant"}],who);
     const duoPret=state.defeatedTrainers.includes('skiCeleste')&&state.defeatedTrainers.includes('skiLeandre'), aDeux={label:"👥 À deux contre deux !",onClick:()=>enDuo()};
-    if(fini) return openMsg(C?(S.best?"« Alors, cette descente ? {0} ! Pas mal du tout. Demain, on se lève tôt et on recommence ! »".replace('{0}',dit(S.best)):"« Tes skis sont prêts ! Va voir le téléski, au bout du chemin. Et n'oublie pas : regarde loin devant, jamais tes pieds. »"):"« La neige, c'est comme un bon copain : elle te rattrape toujours. Les sapins aussi, mais moins gentiment. »",[...(duoPret?[aDeux]:[]),{label:"OK"}],who);
+    if(fini) return openMsg(C?(S.best?"« Alors, cette descente ? {0} ! Pas mal du tout. Demain, on se lève tôt et on recommence ! »".replace('{0}',dit(S.best)):"« Tes skis sont prêts ! Va prendre le télésiège, la grande gare rouge à l'est du village. Et n'oublie pas : regarde loin devant, jamais tes pieds. »"):"« La neige, c'est comme un bon copain : elle te rattrape toujours. Les sapins aussi, mais moins gentiment. »",[...(duoPret?[aDeux]:[]),{label:"OK"}],who);
     if(S['dit'+id]) return duel(); S['dit'+id]=true; openMsg(C?"« Salut ! Moi, c'est Céleste. Oui, c'est un prénom de garçon ! Ma mère adore le ciel. Moi, je préfère la neige. »":"« Salut, moi c'est Léandre ! J'ai appris le snowboard sur un plateau de cantine. Maintenant j'ai une vraie planche, mais le plateau était plus confortable. »",[{label:"Continuer",onClick:duel}],who); }
   // Céleste et Léandre ensemble : leur équipe suit le niveau du joueur, on peut recommencer autant qu'on veut
   function enDuo(){ const S=V(), C={look:'celeste',name:"Céleste"}, L={look:'leandre',name:"Léandre"}, lv=Math.max(24,Math.min(90,Math.max(...state.party.map(c=>c.level))-1)), fam=n=>SKI_TR.F.filter((f,i)=>i%2===n);
     const go=()=>Duo.start({id:'skiDuo',isStory:true,story:true,name:"Céleste et Léandre",look:'celeste',look2:'leandre',role:"Les inséparables du Sauze",accent:'#2a78c8',equipes:[0,1].map(n=>buildTeam(fam(n),lv>40?3:2,lv,n*7+4)),team:[],reward:200+lv*10,onWin:()=>{ const un=!S.duo; S.duo=true; if(un) objAjoute('trefle'); autosave(); sayAll(un?[["« On a perdu ! Ensemble ! On n'avait jamais perdu ensemble ! »",C],["« Techniquement, c'est moins grave : on a perdu la moitié chacun. Tiens, notre porte-bonheur. Il marche mieux avec toi. »",L],["Tu reçois : Trèfle porte-bonheur ! Un monstre peut le tenir pendant ses combats."]]:[["« Encore ! Encore ! Enfin... après le goûter. »",C]]); }});
     S.dduo?go():(S.dduo=true,sayAll([["« Deux contre deux ? Alors écoute bien : tes deux premiers monstres se battent en même temps. Tu donnes un ordre à chacun, et tu choisis qui ils visent. »",C],["« Nous, on n'a pas besoin de se parler. On se connaît depuis le bac à sable. Prépare-toi ! »",L]],go)); }
-  function gagne(k){ const S=V(), C=k==='skis'; S[k]=true; autosave(); openMsg(C?"« Bravo ! Tiens, des skis à ta taille. Plie les genoux, regarde loin, et crie si tu veux : tout le monde crie. »":"« Wouah, respect ! Ce snowboard est pour toi. Souviens-toi : la neige est molle. Les sapins, non. »",[{label:"Merci !",onClick:()=>openMsg(C?"Tu reçois des Skis ! Au bout du chemin, le téléski t'emmène en haut de la piste.":"Tu reçois un Snowboard ! Au bout du chemin, le téléski t'emmène en haut de la piste.",[{label:"OK"}])}],{look:C?'celeste':'leandre',name:C?"Céleste":"Léandre"}); }
+  function gagne(k){ const S=V(), C=k==='skis'; S[k]=true; autosave(); openMsg(C?"« Bravo ! Tiens, des skis à ta taille. Plie les genoux, regarde loin, et crie si tu veux : tout le monde crie. »":"« Wouah, respect ! Ce snowboard est pour toi. Souviens-toi : la neige est molle. Les sapins, non. »",[{label:"Merci !",onClick:()=>openMsg(C?"Tu reçois des Skis ! À l'est du village, le télésiège t'emmène en haut de la piste.":"Tu reçois un Snowboard ! À l'est du village, le télésiège t'emmène en haut de la piste.",[{label:"OK"}])}],{look:C?'celeste':'leandre',name:C?"Céleste":"Léandre"}); }
   function skieur(i){ const t=SKI_TR.s[i], who={look:t.look,name:t.name}; if(state.defeatedTrainers.includes(t.id)) return openMsg("\"Beau combat ! Je m'entraîne déjà pour la revanche.\"",[{label:"OK"}],who); openMsg("« "+t.flavor+" »",[{label:"Accepter le combat",onClick:()=>startTrainerBattle(t)},{label:"Pas maintenant"}],who); }
   function buvette(){ const who={look:'mamie',name:"Mémé Raclette"}; openMsg("« Assieds-toi donc ! Un chocolat chaud pour toi, une couverture pour chacun de tes monstres. C'est la maison qui offre. »",[{label:"Avec plaisir !",onClick:()=>{ healParty(); updateHud(); AudioEngine.sfx('heal'); openMsg("Tes monstres ronronnent sous leurs couvertures. Toute l'équipe est en pleine forme ! « Et reviens quand tu veux, il y en a toujours une marmite sur le feu. »",[{label:"Merci !"}],who); }},{label:"Pas maintenant"}],who); }
   function teleski(){ const S=V(); if(!S.skis&&!S.snow) return openMsg("« Sans skis ni planche, tu descends sur les fesses. C'est interdit depuis l'été dernier. Va voir Céleste et Léandre, au milieu du village ! »",[{label:"OK"}],GASTON);
     const choix=[...(S.skis?[{label:"⛷️ En skis",onClick:()=>monter('skis')}]:[]),...(S.snow?[{label:"🏂 En snowboard",onClick:()=>monter('snow')}]:[])];
     openMsg("« Passe entre les drapeaux et évite les sapins ! Pousse vers l'avant pour foncer, vers l'arrière pour freiner. »"+(S.best?"\n"+"Ton record : {0}.".replace('{0}',dit(S.best)):''),[...choix,{label:"Que gagne-t-on ?",onClick:()=>openMsg("« En moins de {0} secondes, c'est la médaille d'or. En moins de {1}, l'argent. Et pour tous ceux qui arrivent au bout, le bronze ! Chaque médaille a son cadeau, une seule fois. »".replace('{0}',TEMPS[0]).replace('{1}',TEMPS[1])+"\n"+"« Chaque porte manquée coûte une seconde. »",[...choix,{label:"Pas maintenant"}],GASTON)},{label:"Pas maintenant"}],GASTON); }
-  function monter(m){ mode=m; state.bikeActive=false; Voyage.go(SAUZE.depart.x,SAUZE.depart.y,()=>{ if(state.currentMap!=='world'||state.battle) return; const {x,y}=SAUZE.depart; state.rivalAmbushing=true; chausse(1,0);
-    ['3','2','1'].forEach((n,k)=>setTimeout(()=>{ popWord(x*TILE+8,y*TILE-14,n,'#ffffff'); AudioEngine.sfx('Terre'); },k*600)); setTimeout(()=>{ if(state.battle||state.currentMap!=='world'){ fini(); return; } popWord(x*TILE+8,y*TILE-14,"PARTEZ !",'#ffe27a'); AudioEngine.sfx('badge'); on=true; rate=0; der=0; t0=performance.now(); pas(); },1800); }); }
+  // le télésiège : on marche jusqu'au tapis, le siège arrive, et la caméra suit toute la montée
+  const TAPIS={x:X+24,y:16}, BAS=[(X+24.5)*TILE,236], HAUT=[(X+28.9)*TILE,56], PEND=28; let tour=0, montee=null;
+  const siege=()=>canvasTexture('fx_siege',96,144,c=>{ const {r,e}=drawKit(c); r(45,0,6,24,'#1c2440'); e(48,4,8,5,'#1c2440'); r(4,20,88,7,'#1c2440'); r(4,20,7,98,'#1c2440'); r(85,20,7,98,'#1c2440'); r(6,22,84,3,'#c8d2e6'); r(6,27,3,88,'#8a96b4'); r(87,27,3,88,'#8a96b4'); r(4,84,88,30,'#1c2440'); r(8,88,80,22,'#e0343c'); r(8,88,80,6,'#ff7a6a'); r(8,104,80,6,'#a8202c'); r(2,112,92,8,'#1c2440'); r(5,114,86,3,'#8a96b4'); });
+  function monter(m){ mode=m; state.bikeActive=false; syncBike(); const n=++tour, p=state.player; state.rivalAmbushing=true;
+    const pret=()=>{ if(n!==tour) return; state.player={...TAPIS}; state.moving=false; embarque(n); };
+    if(Math.abs(p.x-TAPIS.x)+Math.abs(p.y-TAPIS.y)>4||state.currentMap!=='world') return Voyage.go(TAPIS.x,TAPIS.y,pret);
+    scene.tweens.add({targets:playerContainer,x:TAPIS.x*TILE+8,y:TAPIS.y*TILE+16,duration:320,onComplete:pret}); }
+  function embarque(n){ chausse(1,0); playerAnim.dir='up'; playerSprite.setTexture('char_up_idle'); const s=scene.add.image(BAS[0]-26,BAS[1]-9,siege()).setOrigin(.5,0).setScale(.25).setDepth(13.6).setAlpha(0), ok=()=>n===tour&&s.scene; montee={s,u:0}; AudioEngine.chime('E4',.2,'triangle',.4);
+    scene.tweens.add({targets:s,x:BAS[0],y:BAS[1]+2,alpha:1,duration:800,ease:'Sine.easeOut',onComplete:()=>{ if(!ok()) return; AudioEngine.sfx('Terre'); playerContainer.setDepth(13.5); shadowGfx.setVisible(false); planche.y=4; const y0=TAPIS.y*TILE+16; let q=0;
+      scene.tweens.add({targets:playerContainer,y:y0-2,duration:160,yoyo:true,onComplete:()=>{ if(!ok()) return;
+        const tw=scene.tweens.addCounter({from:0,to:1,duration:7600,ease:'Sine.easeInOut',onUpdate:t=>{ if(!ok()){ t.stop(); return; } t.timeScale=heldDir?2.6:1; const u=montee.u=t.getValue(), x=BAS[0]+(HAUT[0]-BAS[0])*u, y=BAS[1]+2+(HAUT[1]-BAS[1]-2)*u+Math.sin(u*40)*.8*Math.min(1,u*8,(1-u)*8), a=Math.sin(u*26)*2.2; s.setPosition(x,y).setAngle(a); playerContainer.setPosition(x-Math.sin(a*.01745)*PEND,y+PEND); if(u>q+.24){ q=u; AudioEngine.chime('C4',.08,'triangle',.18); } },onComplete:()=>{ if(!ok()) return; const D=SAUZE.depart; state.player={...D};
+          playerContainer.setDepth(10); shadowGfx.setVisible(true); chausse(1,0); AudioEngine.sfx('Eau'); scene.tweens.add({targets:s,x:s.x+16,alpha:0,duration:500,onComplete:()=>s.destroy()}); montee=null;
+          scene.tweens.add({targets:playerContainer,x:D.x*TILE+8,y:D.y*TILE+16,duration:520,ease:'Quad.easeOut',onComplete:()=>{ if(n===tour) depart(n); }}); }}); }}); }}); }
+  function descend(){ tour++; if(montee){ if(montee.s.scene) montee.s.destroy(); montee=null; } if(playerContainer){ playerContainer.setDepth(10); shadowGfx.setVisible(true); } }
+  function depart(n){ const {x,y}=SAUZE.depart;
+    ['3','2','1'].forEach((k,i)=>setTimeout(()=>{ if(n!==tour) return; popWord(x*TILE+8,y*TILE-14,k,'#ffffff'); AudioEngine.sfx('Terre'); },i*600)); setTimeout(()=>{ if(n!==tour) return; if(state.battle||state.currentMap!=='world'){ fini(); return; } popWord(x*TILE+8,y*TILE-14,"PARTEZ !",'#ffe27a'); AudioEngine.sfx('badge'); on=true; rate=0; der=0; t0=performance.now(); pas(); },1800); }
+  // les skis ou la planche, sous les pieds
   // les skis ou la planche, sous les pieds du héros, tournés dans le sens de la glisse
   function chausse(dx,dy){ const v=dy?'v':'h', k=canvasTexture('fx_'+mode+v,104,104,c=>{ const W=(x,y,w,h,q)=>{ c.fillStyle=q; c.beginPath(); c.roundRect?c.roundRect(x,y,w,h,Math.min(w,h)/2):c.rect(x,y,w,h); c.fill(); }; if(mode==='skis'){ (v==='h'?[[8,46],[14,58]]:[[36,10],[58,10]]).forEach(([x,y])=>{ v==='h'?(W(x-2,y-2,86,10,'#1c2440'),W(x,y,82,6,'#ff5a7a'),W(x+34,y,14,6,'#ffffff')):(W(x-2,y-2,12,86,'#1c2440'),W(x,y,8,82,'#ff5a7a'),W(x,y+34,8,14,'#ffffff')); }); } else v==='h'?(W(8,44,88,20,'#1c2440'),W(11,47,82,14,'#2ad0b0'),W(30,47,8,14,'#ffe27a'),W(66,47,8,14,'#ffe27a')):(W(42,8,20,88,'#1c2440'),W(45,11,14,82,'#2ad0b0'),W(45,30,14,8,'#ffe27a'),W(45,66,14,8,'#ffe27a')); });
     if(!planche||!planche.scene){ planche=scene.add.image(0,0,k).setScale(.25); playerContainer.addAt(planche,1); } planche.setTexture(k).setVisible(true).setPosition(0,dy?-1:-1); const d=dx>0?'right':dx<0?'left':dy<0?'up':'down'; playerAnim.dir=d; playerSprite.setTexture('char_'+d+'_idle').setAngle(0); }
@@ -19407,15 +19830,33 @@ const Descente=(()=>{
     setTimeout(()=>{ if(!on) return; const c=[1,-1,2,-2].map(q=>fx?[x,y+q]:[x+q,y]).find(([a,b])=>!isSolid(a,b)&&VILLAGE.glisse.has(a+","+b)&&!isSolid(a+fx,b+fy)); if(c){ state.player={x:c[0],y:c[1]}; positionInstant(...c); } playerSprite.setAngle(0); pas(); },850); }
   function arrivee(){ const t=Math.round(temps()*10)/10, S=V(), m=t<=TEMPS[0]?2:t<=TEMPS[1]?1:0, neuf=!S.best||t<S.best, avant=S.med===undefined?-1:S.med, ratees=rate, {x,y}=state.player; on=false; AudioEngine.sfx('badge'); popWord(x*TILE+8,y*TILE-14,"ARRIVÉE !",'#ffe27a'); if(neuf) S.best=t; S.med=Math.max(avant,m); const lots=Course.PRIX.slice(avant+1,m+1); lots.forEach(p=>gift(p[0],p[1])); autosave();
     setTimeout(()=>{ fini(); playerAnim.dir='down'; playerSprite.setTexture('char_down_idle'); openMsg("⏱ "+dit(t)+"\n"+traduire(Course.MEDAILLES[m])+"\n"+traduire(ratees?"Portes manquées : {0}.":"Toutes les portes, sans une faute !").replace('{0}',ratees)+(neuf&&avant>=0?"\n"+traduire("C'est ton nouveau record !"):""),[{label:"Super !",onClick:()=>{ if(lots.length) openMsg("Tu reçois : {0} !".replace('{0}',lots.map(p=>traduire(p[2])).join(', ')),[{label:"OK"}],GASTON); }},{label:"Encore une !",onClick:()=>teleski()}],GASTON); },800); }
-  // le décor qui bouge : drapeaux, téléski, télécabines et skieurs sur la piste
+  // les deux gares du télésiège, son tapis rouge, ses câbles et ses sièges
+  function gares(add){ const I=(x,y,k,s,d)=>add(scene.add.image(x,y,k).setOrigin(.5,1).setScale(s).setDepth(d)), cx=BAS[0];
+    I(cx,16*TILE,canvasTexture('fx_gare_bas',176,168,c=>{ const {r,e,p}=drawKit(c); e(88,162,86,6,'rgba(20,40,80,.28)');
+      r(6,64,164,98,'#1c2440'); r(10,68,156,90,'#c8323c'); r(10,68,156,10,'#e8584e'); for(let i=0;i<7;i++) r(10,84+i*11,156,2,'#a0242e');
+      r(40,80,96,82,'#1c2440'); r(44,84,88,78,'#2c3a5e'); r(44,150,88,12,'#4a587e'); for(let i=0;i<5;i++) r(44+i*20,152,10,8,'#ffd23a');
+      [[14,92],[142,92]].forEach(([x,y])=>{ r(x,y,20,26,'#1c2440'); r(x+3,y+3,14,20,'#8ad8f8'); r(x+3,y+3,14,6,'#d8f4ff'); });
+      e(88,118,34,12,'#0e1428'); e(88,116,34,12,'#ffb03a'); e(88,115,28,9,'#1c2440'); e(88,115,24,7,'#8a96b4'); r(85,84,6,32,'#1c2440');
+      p([[0,70],[20,34],[156,34],[176,70]],'#1c2440'); p([[6,67],[23,37],[153,37],[170,67]],'#f4f9ff'); p([[6,67],[12,56],[164,56],[170,67]],'#c4d8ee'); for(let i=0;i<9;i++) p([[14+i*18,67],[22+i*18,67],[18+i*18,78]],'#eaf6ff');
+      r(52,4,72,48,'#1c2440'); r(56,8,64,40,'#2a6ae0'); r(56,8,64,5,'#6aa4ff'); r(85,12,4,14,'#fff'); r(70,24,34,4,'#fff'); r(70,24,4,16,'#fff'); r(100,24,4,16,'#fff'); r(68,36,38,6,'#fff'); p([[112,40],[112,22],[108,22],[114.5,13],[121,22],[117,22],[117,40]],'#ffd23a'); }),.5,2.2);
+    // le quai : dalle grise bordée de jaune, tapis rouge et flèches
+    add(scene.add.image(cx,16*TILE,canvasTexture('fx_quai',192,192,c=>{ const {r,p}=drawKit(c); r(0,0,192,192,'#3a4668'); r(4,0,184,188,'#8a98b8'); for(let y=0;y<188;y+=16) for(let x=4;x<188;x+=16) if((x+y)/16%2<1) r(x,y,16,Math.min(16,188-y),'#97a5c4'); for(let y=0;y<188;y+=24){ r(4,y,8,12,'#ffd23a'); r(180,y,8,12,'#ffd23a'); } r(62,0,68,188,'#7a1420'); r(66,0,60,184,'#d8303c'); r(70,0,3,184,'#ff8a7a'); r(119,0,3,184,'#ff8a7a'); })).setOrigin(.5,0).setScale(.25).setDepth(1.03));
+    for(let i=0;i<3;i++){ const f=add(scene.add.image(cx,(18.55-i)*TILE,canvasTexture('fx_fleche',64,48,c=>{ const {p}=drawKit(c); p([[4,40],[32,8],[60,40],[46,40],[32,24],[18,40]],'#ffffff'); })).setScale(.18).setDepth(1.04).setAlpha(.25)); scene.tweens.add({targets:f,alpha:1,duration:420,delay:i*260,yoyo:true,repeat:-1,repeatDelay:520}); }
+    const lu=add(scene.add.image(cx,13.3*TILE,glowTexture()).setTint(0x7affa0).setBlendMode('ADD').setScale(1.1).setAlpha(.12).setDepth(2.3)); scene.tweens.add({targets:lu,alpha:.32,duration:900,yoyo:true,repeat:-1});
+    const pyl=canvasTexture('fx_pylone',128,176,c=>{ const {r,e}=drawKit(c); e(64,170,16,4,'rgba(20,40,80,.3)'); r(57,14,14,156,'#1c2440'); r(60,16,8,152,'#8a96b4'); r(60,16,3,152,'#c8d2e6'); r(6,10,116,10,'#1c2440'); r(9,12,110,4,'#ffb03a'); [14,114].forEach(x=>{ e(x,20,8,6,'#1c2440'); e(x,19,5,3.4,'#c8d2e6'); }); });
+    const mx=(BAS[0]+HAUT[0])/2-12, my=(BAS[1]+HAUT[1])/2; I(mx,my+40,pyl,.25,12.9);
+    I(HAUT[0],6*TILE,canvasTexture('fx_gare_haut',96,120,c=>{ const {r,e,p}=drawKit(c); e(48,115,40,5,'rgba(20,40,80,.28)'); r(12,50,72,66,'#1c2440'); r(16,54,64,58,'#c8323c'); r(16,54,64,7,'#e8584e'); r(26,68,44,46,'#2c3a5e'); p([[4,54],[18,30],[78,30],[92,54]],'#1c2440'); p([[9,51],[20,33],[76,33],[87,51]],'#f4f9ff'); r(44,10,8,26,'#1c2440'); e(48,14,30,8,'#1c2440'); e(48,12,26,6,'#ffb03a'); e(48,12,19,3.6,'#1c2440'); }),.5,2.2);
+    const g=add(scene.add.graphics().setDepth(13)); g.lineStyle(1,0x2a3450,.95); [0,-25].forEach(o=>g.lineBetween(BAS[0]+o,BAS[1],HAUT[0]+o,HAUT[1]));
+    for(let i=0;i<6;i++){ const s=add(scene.add.image(...BAS,siege()).setOrigin(.5,0).setScale(.25).setDepth(13.1)), bas=i%2, o=bas?-25:0; s.setTint(bas?0xc4cce0:0xffffff); scene.tweens.addCounter({from:0,to:1,duration:15200,repeat:-1,onUpdate:t=>{ const v=(t.getValue()+i/6)%1, u=bas?1-v:v, pres=montee&&(!bas&&Math.abs(u-montee.u)<.2||montee.u<.02&&u<.3); s.setPosition(BAS[0]+o+(HAUT[0]-BAS[0])*u,BAS[1]+(HAUT[1]-BAS[1])*u).setAlpha(pres?0:Math.min(1,u*9,(1-u)*9)); }}); } }
+  // le décor qui bouge : drapeaux, télésiège, télécabines et skieurs sur la piste
   function decor(){ const add=s=>{ worldOnlySprites.push(s); return s; }, P=(x,y)=>[(X+x+.5)*TILE,(y+1)*TILE];
     PORTES.forEach(([x,a,b],i)=>{ const col=i%2?'#e8343c':'#2a7ae8', k=canvasTexture('fx_porte'+i%2,40,72,c=>{ c.fillStyle='#1c2440'; c.fillRect(17,6,7,64); c.fillStyle='#f4f8ff'; c.fillRect(19,8,3,61); c.fillStyle='#1c2440'; c.fillRect(21,6,19,24); c.fillStyle=col; c.fillRect(23,8,15,20); c.fillStyle='rgba(255,255,255,.4)'; c.fillRect(23,8,15,4); }); [[a-1,.55],[b,.8]].forEach(([y,o])=>add(scene.add.image((X+x+.5)*TILE,(y+o)*TILE+4,k).setOrigin(.5,1).setScale(.25).setDepth(y===b?11:1.9))); });
     const cable=(x0,y0,x1,y1,n,kind,ms)=>{ const g=add(scene.add.graphics().setDepth(13)); g.lineStyle(1,0x2a3450,.9); g.lineBetween(x0,y0,x1,y1); const k=canvasTexture('fx_'+kind,40,56,c=>{ if(kind==='perche'){ c.fillStyle='#2a3450'; c.fillRect(19,0,3,40); c.fillRect(8,38,25,5); c.fillStyle='#ffb03a'; c.fillRect(8,38,25,2); } else { c.fillStyle='#2a3450'; c.fillRect(18,0,4,16); c.fillStyle='#141a30'; c.fillRect(3,14,34,32); c.fillStyle='#ff7a2a'; c.fillRect(5,16,30,28); c.fillStyle='#8ad8f8'; c.fillRect(8,21,11,11); c.fillRect(21,21,11,11); c.fillStyle='#fff'; c.fillRect(5,37,30,3); } });
       for(let i=0;i<n;i++){ const s=add(scene.add.image(x0,y0,k).setOrigin(.5,0).setScale(kind==='perche'?.3:.42).setDepth(13.1)); scene.tweens.addCounter({from:0,to:1,duration:ms,repeat:-1,onUpdate:t=>{ const u=(t.getValue()+i/n)%1; s.setPosition(x0+(x1-x0)*u,y0+(y1-y0)*u).setAlpha(Math.min(1,u*8,(1-u)*8)); }}); } };
-    cable((X+23.6)*TILE,18*TILE,(X+28.4)*TILE,4.4*TILE,4,'perche',9000); cable((X+4)*TILE,8*TILE,(X+13)*TILE,-1*TILE,2,'cabinet',12000); { const x=TRANSITION_X0[2]+30; cable(x*TILE,8*TILE,(x+11)*TILE,-1*TILE,2,'cabinet',12000); }
+    gares(add); cable((X+4)*TILE,8*TILE,(X+13)*TILE,-1*TILE,2,'cabinet',12000); { const x=TRANSITION_X0[2]+30; cable(x*TILE,8*TILE,(x+11)*TILE,-1*TILE,2,'cabinet',12000); }
     const R=[[30,6],[66,6],[66,12],[31,12],[31,18],[68,18]]; [['skieur','#e8483f'],['skieurF','#ffd23a'],['skieurF2','#3ac88a']].forEach(([look,col],i)=>{ const k=v=>canvasTexture('fx_skis'+i+v,80,40,c=>{ c.fillStyle='#1c2440'; if(v){ c.fillRect(28,0,8,40); c.fillRect(44,0,8,40); c.fillStyle=col; c.fillRect(30,2,4,36); c.fillRect(46,2,4,36); } else { c.fillRect(4,12,68,7); c.fillRect(8,24,68,7); c.fillStyle=col; c.fillRect(6,14,64,3); c.fillRect(10,26,64,3); } }), a=scene.add.image(0,-2,k('')).setScale(.25), b=scene.add.image(0,0,lookTexture(look,'right')).setOrigin(.5,1).setScale(NPC_SCALE), box=add(scene.add.container(...P(...R[0]),[a,b]).setDepth(2.4)); deco.push(box); let n=0;
       const go=()=>{ if(!box.scene) return; n=(n+1)%R.length; const [px,py]=P(...(n?R[n-1]:R[0])), [qx,qy]=P(...R[n]); if(!n){ box.setPosition(qx,qy).setAlpha(0); setTimeout(go,2500+i*1700); return; } const o=(i-1)*9, v=Math.abs(qy-py)>Math.abs(qx-px); a.setTexture(k(v?'v':'')); b.setTexture(lookTexture(look,v?'down':qx>px?'right':'left')); box.setPosition(px,py+o); scene.tweens.add({targets:box,x:qx,y:qy+o,duration:Math.hypot(qx-px,qy-py)*(15+i*2),ease:'Linear',onUpdate:()=>{ box.y+=0; b.setAngle(Math.sin(box.x*.05)*5); box.setAlpha(on||(planche&&planche.visible)?0:1); },onComplete:go}); }; setTimeout(go,i*4200); }); }
-  return {gare,copain,gagne,skieur,buvette,teleski,enDuo,monter,decor,flux,PORTES,get on(){ return on; }};
+  return {TAPIS,get monte(){ return montee; },stop:()=>{ descend(); if(planche) fini(); on=false; },gare,copain,gagne,skieur,buvette,teleski,enDuo,monter,decor,flux,PORTES,get on(){ return on; }};
 })();
 /* ============================================================
    VOYAGES — le tunnel (portes, noir complet percé par la lampe) et le
@@ -19484,7 +19925,7 @@ function spotTrainer(guard){
 }
 function spotTransitionTrainer(guard){
   const portrait={look:TrainerArt.lookFor(guard), name:guard.name}, go=()=>startTrainerBattle(guard);
-  if(HISTOIRES[guard.story||guard.id]) tellStory(guard.story||guard.id,portrait,"Accepter le combat",go);
+  if(HISTOIRES[guard.story||guard.id]) tellStory(guard.story||guard.id,portrait,"Accepter le combat",go,Tel.bouton(guard,()=>spotTransitionTrainer(guard)));
   else openMsg(guard.flavor&&(guard.mer||/^tunnel|^bateau/.test(guard.id)) ? "« "+guard.flavor+" »" : "\"Un combat s'impose.\"", [{label:"Accepter le combat", onClick:go},...(guard.bateau?[{label:"Pas maintenant"}]:[])], portrait);
 }
 // Les dresseurs ne provoquent que ce qu'ils voient : droit devant eux, à trois cases au plus,
@@ -19712,8 +20153,8 @@ function exitCave(){
 }
 /* Raconte l'histoire d'un boss page par page, puis propose le combat. Toucher le texte l'affiche d'un coup, mais on ne saute pas l'histoire ;
    déjà entendue une fois, seule la dernière phrase est redite (avec « Réécouter »). */
-function tellStory(key, portrait, label, go){
-  const h=HISTOIRES[key], pages=h.avant, defi=()=>{ if(!state.heard.includes(key)) state.heard.push(key); openMsg(h.defi,[{label, onClick:go},...(again?[{label:"Réécouter son histoire", onClick:()=>page(0)}]:[])],portrait); };
+function tellStory(key, portrait, label, go, plus){
+  const h=HISTOIRES[key], pages=h.avant, defi=()=>{ if(!state.heard.includes(key)) state.heard.push(key); openMsg(h.defi,[{label, onClick:go},...(plus||[]),...(again?[{label:"Réécouter son histoire", onClick:()=>page(0)}]:[])],portrait); };
   const again=state.heard.includes(key), page=i=>{ if(i>=pages.length) defi(); else openMsg(pages[i],[{label:"Continuer", onClick:()=>page(i+1)}],portrait); };
   if(again) defi(); else page(0);
 }
@@ -20007,7 +20448,7 @@ const Buddy=(()=>{
   function place(){ if(!box) return; scene.tweens.killTweensOf(box); walking=false; const P=state.player, B={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[playerAnim.dir]||[0,-1]; shownKey='';
     const s=[B,[-1,0],[1,0],[0,-1],[0,1]].find(([a,b])=>free(P.x+a,P.y+b)); x=P.x+(s?s[0]:0); y=P.y+(s?s[1]:0); box.setPosition(px(x),py(y)); look(s?toward():playerAnim.dir); }
   const toward=()=>{ const a=state.player.x-x,b=state.player.y-y; return Math.abs(a)>=Math.abs(b)?(a<0?'left':a>0?'right':'down'):(b<0?'up':'down'); };
-  const hidden=()=>{ const P=state.player,c=mon(); return !c||!playerContainer.visible||playerContainer.alpha<.5||flying||Cine.isOn()||(!state.moving&&!walking&&x===P.x&&y===P.y)||(onWater(P.x,P.y)&&!swims(c))||(onWater(x,y)&&!swims(c)); };
+  const hidden=()=>{ const P=state.player,c=mon(); return !c||(c===nageur()&&(onWater(P.x,P.y)||onWater(x,y)))||!playerContainer.visible||playerContainer.alpha<.5||flying||Cine.isOn()||(!state.moving&&!walking&&x===P.x&&y===P.y)||(onWater(P.x,P.y)&&!swims(c))||(onWater(x,y)&&!swims(c)); };
   function step(ox,oy,ms){ if(!box||!mon()||mood!=='suit'||busy) return; const a=ox-x,b=oy-y; if(++steps%60===0) love(1); if(!a&&!b) return;
     if(Math.abs(a)+Math.abs(b)>2){ x=ox; y=oy; box.setPosition(px(x),py(y)); look(playerAnim.dir); return; }
     x=ox; y=oy; look(Math.abs(a)>=Math.abs(b)?(a<0?'left':'right'):(b<0?'up':'down')); walking=true; scene.tweens.killTweensOf(box); scene.tweens.add({targets:box,x:px(x),y:py(y),duration:ms,ease:'Cubic.easeOut',onComplete:()=>{ walking=false; }}); }
@@ -20057,7 +20498,7 @@ const Buddy=(()=>{
     if(mood==='suit') look(toward()); const L=c.lien||0, n=Care.hearts(L), near=Math.abs(state.player.x-x)+Math.abs(state.player.y-y)<=1;
     openMsg((L<20?"{0} te regarde du coin de l'œil. Il apprend à te connaître.":L<45?"{0} s'approche de toi. Il aime bien se promener à tes côtés.":L<80?"{0} te fait un grand sourire. Vous êtes amis !":"{0} ne te quitte plus des yeux. Tu es son meilleur ami.").replace('{0}',c.name)+"\n"+'❤️'.repeat(n)+'🤍'.repeat(5-n)+"\n"+(L>=LIEN_XP?"⭐ Votre amitié lui donne 2 % d'expérience en plus au combat.":"⭐ À trois cœurs, il gagnera un peu plus d'expérience au combat."),[...(mood==='suit'?[]:[{label:"🐾 Debout, on y va !",onClick:up}]),...(near?[{label:"💛 Caresser",onClick:pet}]:[]),{label:"🎾 Lancer la balle",onClick:fetch},...(mood==='sit'?[]:[{label:"🪑 Assis !",onClick:()=>pose('sit')}]),...(mood==='lie'?[]:[{label:"💤 Couché !",onClick:()=>pose('lie')}]),{label:"🌀 Tourne !",onClick:spin},{label:"⬆️ Saute !",onClick:hop},{label:"✨ Montre ton talent !",onClick:talent},change,{label:"OK"}],{mon:monRef(c),name:c.name}); }
   document.addEventListener('keydown',e=>{ if((e.key==='c'||e.key==='C')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')) menu(); });
-  return {init,step,menu,set,choose,mon,info:()=>({x,y,dir,mood,vue:ANG[ang],image:spr&&spr.texture.key,busy,visible:!!box&&box.visible,scale:base})};
+  return {init,step,menu,set,choose,mon,tex,mesure,info:()=>({x,y,dir,mood,vue:ANG[ang],image:spr&&spr.texture.key,busy,visible:!!box&&box.visible,scale:base})};
 })();
 document.getElementById('btnBuddy').onclick=()=>Buddy.menu();
 
@@ -20347,6 +20788,7 @@ function updateHud(){
   hudEls.potionsRow.textContent = "🧪×"+totalPotions+"  "+(isNight()?"🌙":"☀️");
   hudEls.badges.innerHTML =
     BADGE_NAMES.map((n,i)=>`<span class="badge-dot ${state.badges.includes(i)?'on':''}" title="${n}">${BADGE_ICONS[i]}</span>`).join('');
+  document.getElementById('btnTel').classList.toggle('hidden', !state.party.length);
   hudEls.btnBike.classList.toggle('hidden', !state.hasBike);
   hudEls.btnBike.textContent = state.bikeActive ? "🚲✅" : "🚲";
   hudEls.btnBike.title = state.bikeActive ? "Vélo activé — retour à pied" : "À pied — activer le vélo";
@@ -21456,9 +21898,17 @@ document.getElementById('btnSave').onclick = openSaveScreen;
    sur la page /test/ et quand le fichier est ouvert depuis l'ordinateur.
    ============================================================ */
 const TEST_MODE = location.protocol==='file:' || /\/test\//.test(location.pathname);
-let testPower = 'normal';
+let testPower = 'normal', testDefile = 0; // le menu de test se rouvre là où on l'avait laissé
+// Avant chaque saut : on arrête ce qui était en cours (combat, course, descente, cuisine, téléphone...),
+// pour pouvoir enchaîner les essais sans relancer le jeu.
+function testPropre(){
+  if(Cine.isOn()) Cine.end(); Course.stop(); Descente.stop(); Tel.raz(); state.battle=null; state.rivalAmbushing=false; state.moving=false; heldDir=null; chromaForce=false;
+  ['partyScreen','pcScreen','endGameScreen','optionsScreen','pokedexScreen','decoScreen','cuisineScreen','mapScreen','saveScreen','casinoScreen','evoScreen'].forEach(k=>document.getElementById(k).classList.add('hidden'));
+  try{ scene.tweens.killTweensOf(playerContainer); scene.cameras.main.resetFX(); playerContainer.setAlpha(1).setVisible(true); }catch(e){}
+}
 function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
-  if(fading || !phaserReady) return;
+  if(!phaserReady) return; if(fading){ setTimeout(()=>testJump(z,then),200); return; }
+  testPropre();
   const zi=Math.min(7,z), lv=testPower==='fort'?100:Math.min(100,(z>=8?66:ZONE_LEVELS[zi][1])+1), fams=[STARTER_FAMILIES[0],STARTER_FAMILIES[1],STARTER_FAMILIES[2],...REG_FAMILIES.filter(f=>f.tier===Math.max(0,zi-1)).slice(0,2)];
   if(z>=4) fams[4]=REG_FAMILIES.find(f=>f.stages[0].name==='Volzonak')||fams[4];
   const party=fams.map(f=>makeCreature(f,lv)), done=[]; if(z>=4){ party[4].knowsFly=true; party[1].moves[party[1].moves.length<4?party[1].moves.length:0]=makeResilienceMove(); done.push('iceMaster'); }
@@ -21471,7 +21921,7 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
     malvoroDefeated:z>=8, lastSafeSpot:spot, caveReturn:null, collectedItems:[], canSurf:z>=2, crawlHolderUid:party[1].uid||null, resilienceHolderUid:z>=4?party[1].uid:null, hasRod:true, hasMagicRod:false,
     characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:true, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
   if(z>1||z===1&&then) state.story.lila=true; // Lila a déjà tout expliqué
-  if(z>=8) state.story.siphon=true;
+  if(z>=8) state.story.siphon=true; state.story.tel=Tel.cles();
   document.getElementById('testScreen').classList.add('hidden'); lastZoneShown=zi;
   setZoneWeather(zi); if(then) setTimeout(then,60);
 }
@@ -21514,18 +21964,21 @@ function renderTestScreen(){
     add("L'île, le bateau, le tunnel et le vélo (nouveau)",[["La plage de la Ligue",()=>testJump(8,()=>pose(536,14))],["Au milieu de la mer",()=>testJump(8,()=>pose(562,12))],["Maëlys et la CS Siphon (Oraclia)",()=>testJump(8,()=>{ state.story.siphon=false; state.party[1].knowsSiphon=false; pose(487,20); })],["Devant le premier courant",()=>testJump(8,()=>pose(551,18))],["Devant le courant, sans Siphon",()=>testJump(8,()=>{ state.party[1].knowsSiphon=false; pose(551,18); })],["L'Île des Lanternes",()=>testJump(8,()=>{ state.story.ile=true; pose(606,13); })],["Devant l'Arène du Phare",()=>testJump(8,()=>{ state.story.ile=true; pose(k9[0],k9[1]+1); })],["Combat contre Ombeline",()=>testJump(8,()=>{ state.story.ile=true; startTrainerBattle(GYM_LEADERS[8]); })],
       ["Le bateau, sur le pont",()=>testJump(8,()=>{ state.story.ile=true; pose(BOAT_ARRIVAL.x,BOAT_ARRIVAL.y); })],["L'entrée du tunnel (Terres Ardentes)",()=>testJump(5,()=>{ state.hasLamp=true; setLamp(true); pose(324,19); })],["Au fond du tunnel",()=>testJump(6,()=>{ state.hasLamp=true; setLamp(true); state.story.k2=true; pose(734,10); })],["La piste cyclable, côté Braiseval",()=>testJump(5,()=>{ state.bikeActive=true; updateHud(); syncBike(); pose(303,12); })],["La piste cyclable, côté Voltaplaine",()=>testJump(5,()=>{ state.bikeActive=true; updateHud(); syncBike(); pose(343,16); })],["Les 9 badges, devant le Cercle",()=>testJump(8,()=>{ state.badges.push(8); updateHud(); })]]); }
   { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); syncStory(); AudioEngine.refresh(); };
-    add("La station de ski du Sauze (nouveau)",[["La télécabine, à Blanche-Cime",()=>testJump(3,()=>pose(SAUZE.retour.x,SAUZE.retour.y))],["Le Sauze, devant Céleste et Léandre",()=>testJump(3,()=>pose(SKI_X0+15,18))],["Au téléski, avec skis et snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; pose(SKI_X0+21,18); })],["Une descente à skis, tout de suite",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('skis'); })],["Une descente en snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('snow'); })]]); }
+    add("La station de ski du Sauze (nouveau)",[["La télécabine, à Blanche-Cime",()=>testJump(3,()=>pose(SAUZE.retour.x,SAUZE.retour.y))],["Le Sauze, devant Céleste et Léandre",()=>testJump(3,()=>pose(SKI_X0+15,18))],["Au télésiège, avec skis et snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; pose(SKI_X0+24,19); })],["Une descente à skis, tout de suite",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('skis'); })],["Une descente en snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('snow'); })]]); }
   { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); syncStory(); AudioEngine.refresh(); }, panier=()=>{ for(const k in BAIES) objAjoute('b:'+k,6); }, fin=()=>{ state.defeatedTrainers.push('ef0','ef1','ef2','ef3','rivalFinal'); state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); };
     add("Haute-Ramure, baies, cuisine et base secrète (nouveau)",[["L'échelle de corde, en Forêt Dense",()=>testJump(2,()=>pose(CIMES.bas.x,CIMES.bas.y))],["Haute-Ramure, sur la grande place",()=>testJump(2,()=>pose(CIME_X0+21,16))],["Les jumeaux, à deux contre deux",()=>testJump(2,()=>pose(CIME_X0+34,19))],["Le jardin, avec un panier plein",()=>testJump(2,()=>{ panier(); pose(CIME_X0+17,21); })],["Le jardin, avec des baies mûres",()=>testJump(2,()=>{ state.story.jardin={}; JARDINS.slice(0,5).forEach(([x,y],i)=>{ state.story.jardin[x+","+y]={k:Object.keys(BAIES)[i],pas:999,eau:0,soin:2}; }); pose(CIME_X0+16,21); })],["Cuisiner tout de suite",()=>testJump(2,()=>{ panier(); pose(CIME_X0+38,20); Cuisine.ouvrir(); })],["Ta base secrète, avec tous les meubles",()=>testJump(2,()=>{ Base.ouvrir(); Object.keys(Base.MEUBLES).forEach(k=>Base.donne(k)); state.pc=REG_FAMILIES.slice(3,9).map(f=>makeCreature(f,14)); enterHouse(Base.num()); })],["Les baies de Val-Trèfle, et Hector",()=>testJump(0,()=>{ panier(); pose(8,21); })]]);
     add("Jour et nuit, couleurs rares, herbes et Tour (nouveau)",[["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],["Un monstre chromatique dans l'herbe",()=>testJump(2,()=>{ pose(CIME_X0+5,20); chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); })],["Des monstres visibles dans l'herbe",()=>testJump(2,()=>{ pose(CIME_X0+5,20); Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); })],["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Céleste et Léandre, à deux contre deux",()=>testJump(3,()=>{ state.defeatedTrainers.push('skiCeleste','skiLeandre'); pose(SKI_X0+15,16); Descente.enDuo(); })],["La Tour de combat, sur la place",()=>testJump(8,()=>{ fin(); pose(LEAGUE_X0+3,17); })],["À l'accueil de la Tour, avec 30 Jetons",()=>testJump(8,()=>{ fin(); state.story.tour={jet:30,solo:0,duo:0}; enterHouse(HOUSES.findIndex(h=>h.tour)); })]]); }
   add("Compagnon de promenade (nouveau)",[["Un petit compagnon, en prairie",()=>testJump(0,()=>{ const c=makeCreature(STARTER_FAMILIES[0],5); state.party[0]=c; Buddy.set(c); })],["Un grand compagnon, en ville",()=>testJump(6,()=>Buddy.set(state.party[0]))],["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())]]);
-  add("Vol, CT et pêche (nouveau)",[["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())],["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],...[["Entrer au volcan, sans Résilience",false],["Entrer au volcan, avec Résilience",true]].map(([n,oui])=>[n,()=>testJump(4,()=>{ if(!oui){ state.party[1].moves=state.party[1].moves.filter(m=>!m.isResilience); state.defeatedTrainers=state.defeatedTrainers.filter(i=>i!=='iceMaster'); state.resilienceHolderUid=null; } const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })]),["Rouler à vélo",()=>testJump(4,()=>{ state.bikeActive=true; updateHud(); })],
+  add("Vol, CT et pêche (nouveau)",[["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())],["Sur la mer, à dos de monstre",()=>testJump(8,()=>{ state.player={x:SEA_X0+13,y:14}; positionInstant(SEA_X0+13,14); })],["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],...[["Entrer au volcan, sans Résilience",false],["Entrer au volcan, avec Résilience",true]].map(([n,oui])=>[n,()=>testJump(4,()=>{ if(!oui){ state.party[1].moves=state.party[1].moves.filter(m=>!m.isResilience); state.defeatedTrainers=state.defeatedTrainers.filter(i=>i!=='iceMaster'); state.resilienceHolderUid=null; } const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })]),["Rouler à vélo",()=>testJump(4,()=>{ state.bikeActive=true; updateHud(); })],
     ["Pêcher avec les deux cannes",()=>testJump(5,()=>{ state.hasMagicRod=true; let best=null; for(let x=ZONE_X0[5];x<ZONE_X0[5]+ZONE_WIDTHS[5];x++) for(let y=5;y<23;y++) if(!best&&!isSolid(x,y)&&WORLD[y][x]!==WATER_TILE&&(WORLD[y][x+1]===WATER_TILE||(WORLD[y+1]||[])[x]===WATER_TILE||WORLD[y-1][x]===WATER_TILE)) best={x,y}; if(best){ state.player=best; positionInstant(best.x,best.y); updateHud(); } })]]);
   add('Le Cercle des Quatre, salle par salle',ELITE_FOUR.map((e,i)=>['Salle '+(i+1)+' · '+e.name,()=>testJump(8,()=>{ for(let j=0;j<i;j++) state.defeatedTrainers.push('ef'+j); enterLeagueRoom(i,ELITE_ENTRANCE_X,8); })]));
   add('Visiter les intérieurs',[...ZONE_GYM_TYPE.map((t,i)=>['Salle d’Arène '+(i+1)+' · '+t,()=>testJump(i,()=>{ const k=Object.keys(GYM_AT).find(k=>GYM_AT[k]===i).split(',').map(Number); enterGymInterior(i,...k); })]),...SHOP_AT_LIST().map((p,i)=>['Boutique '+(i+1),()=>testJump(i,()=>enterShopRoom(p.x,p.y))])]);
   add('Visiter les maisons',[...HOUSES.map((h,i)=>{ const z=zoneIndexForX(h.door.x); return [(z+1)+' · '+(/^duel/.test(h.tex)?'Maison des duels':h.lab?'Laboratoire du Professeur Olise':h.name||'Maison'),()=>testJump(z,()=>enterHouse(i))]; }),['Centre de soins',()=>testJump(0,()=>enterCenterRoom(CENTER_AT[0].x,CENTER_AT[0].y))],['La cabane du pêcheur',()=>testJump(zoneIndexForX(FISHERMAN_HOUSE_AT.x),()=>enterFisherRoom(FISHERMAN_HOUSE_AT.x,FISHERMAN_HOUSE_AT.y))],['Casino',()=>testJump(2,()=>enterCasino())]]);
+  { const tous=()=>{ state.story.telTous=true; state.story.tel=Object.keys(Tel.G); }, sbire=i=>{ const k=Object.keys(TRAINER_AT).find(k=>TRAINER_AT[k].id===SBIRES[i].id), [x,y]=k.split(',').map(Number), [a,b]=[[0,1],[-1,0],[1,0],[0,-1]].find(([a,b])=>!isSolid(x+a,y+b)); state.player={x:x+a,y:y+b}; positionInstant(x+a,y+b); talkToTrainer(TRAINER_AT[k],b>0?'up':b<0?'down':a<0?'right':'left'); };
+    add("Le téléphone et l'ami à la rescousse (nouveau)",[["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Le premier appel d'Erosphère",()=>testJump(1,()=>{ delete state.story.tel; Tel.sonne(); })],["Un sbire au canyon : appelle un ami",()=>testJump(1,()=>sbire(1))],["Un sbire en Forêt Dense, tous les amis",()=>testJump(2,()=>{ tous(); sbire(2); })],
+      ["Carlo et Beppe, au repaire",()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={k1:true,k2:true}; tous(); state.defeatedTrainers.push('rep0','rep1'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:7,y:19}); setTimeout(()=>Tel.paire([STORY_TR.rep2,STORY_TR.rep3]),900); })],["La Tour de combat, avec un ami",()=>testJump(8,()=>{ tous(); state.defeatedTrainers.push('ef0','ef1','ef2','ef3','rivalFinal'); state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); enterHouse(HOUSES.findIndex(h=>h.tour)); })]]); }
   add('Voir un personnage en grand',PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)]));
-  if(inGame) add('Outils',[['☀️ Mettre le jour',()=>{ state.dayNightStartTime=Date.now(); box.classList.add('hidden'); }],['🌙 Mettre la nuit',()=>{ state.dayNightStartTime=Date.now()-DAYNIGHT_CYCLE_MS*.42; box.classList.add('hidden'); }],['❤️ Soigner l’équipe',()=>{ healParty(); box.classList.add('hidden'); }],['🐾 Combat sauvage',()=>{ box.classList.add('hidden'); startWildBattle(state.player.x); }],...(state.currentMap==='gymInterior'&&!GymPuzzle.solved()?[['🧩 Résoudre l’énigme',()=>{ box.classList.add('hidden'); GymPuzzle.solve(); }]]:[])]);
+  if(inGame&&!state.battle) add('Outils',[['☀️ Mettre le jour',()=>{ state.dayNightStartTime=Date.now(); box.classList.add('hidden'); }],['🌙 Mettre la nuit',()=>{ state.dayNightStartTime=Date.now()-DAYNIGHT_CYCLE_MS*.42; box.classList.add('hidden'); }],['❤️ Soigner l’équipe',()=>{ healParty(); box.classList.add('hidden'); }],['🐾 Combat sauvage',()=>{ box.classList.add('hidden'); startWildBattle(state.player.x); }],...(state.currentMap==='gymInterior'&&!GymPuzzle.solved()?[['🧩 Résoudre l’énigme',()=>{ box.classList.add('hidden'); GymPuzzle.solve(); }]]:[])]);
 }
 /* ============================================================
    L'ACCUEIL — grande image animée (dragons, héros, premiers monstres)
@@ -21643,7 +22096,7 @@ const HomeArt=(()=>{
   return {show,saves,lancerIntro};
 })();
 { const p=readPerso(); if(p&&p.look){ state.characterDesign='perso'; state.characterLook=TrainerArt.clean(p.look); TrainerArt.setPerso(p.look); if(p.name) state.characterName=String(p.name).slice(0,12); rebuildCharacterFrames(); } HomeArt.show(); HomeArt.lancerIntro(); }
-if(TEST_MODE) ['btnTest','btnTestTitle'].forEach(id=>{ const b=document.getElementById(id); b.classList.remove('hidden'); b.onclick=()=>{ if(state.battle||fading) return; renderTestScreen(); document.getElementById('testScreen').classList.remove('hidden'); }; });
+if(TEST_MODE){ document.body.classList.add('essai'); ['btnTest','btnTestTitle','testFlot'].forEach(id=>{ const b=document.getElementById(id); b.classList.remove('hidden'); b.onclick=()=>{ const box=document.getElementById('testScreen'), y=testDefile; document.getElementById('mapScreen').classList.add('hidden'); renderTestScreen(); box.classList.remove('hidden'); box.scrollTop=y; box.onscroll=()=>{ testDefile=box.scrollTop; }; }; }); }
 document.getElementById('closeSave').onclick=()=>{
   document.getElementById('saveScreen').classList.add('hidden');
   document.getElementById('phaserContainer').classList.remove('hidden');
@@ -21727,18 +22180,20 @@ const Tour=(()=>{
   const nomLot=k=>k==='candy'?["🍬","Bonbon d'Élan"]:k.startsWith('m:')?Base.MEUBLES[k.slice(2)]:objInfo(k);
   function accueil(){ const S=V();
     if(!beatFinal()) return openMsg("« Bienvenue à la Tour ! Ici s'affrontent ceux qui ont vaincu le Cercle des Quatre et leur plus grand rival. Tu n'y es pas encore ? Alors je te garde une place, tout en haut. »",[{label:"Je reviendrai"}],who);
-    const m=()=>openMsg("« Solo ou à deux contre deux ? Sept combats d'affilée, on soigne ton équipe entre chaque. Si tu perds, la série s'arrête, mais tu ne paies rien. »"+"\n"+"🎟️ Jetons : {0}".replace('{0}',S.jet)+(S.solo||S.duo?"\n"+"🏆 Séries gagnées : {0} en solo, {1} à deux.".replace('{0}',S.solo).replace('{1}',S.duo):""),[{label:"⚔️ En solo",onClick:()=>debut(false)},{label:"👥 À deux contre deux !",onClick:()=>debut(true)},{label:"🎟️ Échanger mes Jetons",onClick:()=>lots()},{label:"Pas maintenant"}],who);
+    const choix=()=>Tel.ouvrir({niv:Math.max(50,...state.party.map(c=>c.level)),retour:m,choisi:k=>Tel.appel(k,()=>openMsg(Tel.G[k].aide,[{label:"On y va !",onClick:()=>debut(true,k)}],Tel.por(k)))});
+    const m=()=>openMsg("« Solo ou à deux contre deux ? Sept combats d'affilée, on soigne ton équipe entre chaque. Si tu perds, la série s'arrête, mais tu ne paies rien. »"+"\n"+"🎟️ Jetons : {0}".replace('{0}',S.jet)+(S.solo||S.duo?"\n"+"🏆 Séries gagnées : {0} en solo, {1} à deux.".replace('{0}',S.solo).replace('{1}',S.duo):""),[{label:"⚔️ En solo",onClick:()=>debut(false)},{label:"👥 À deux contre deux !",onClick:()=>debut(true)},...(Tel.cles().length?[{label:"🤝 Avec un ami",onClick:choix}]:[]),{label:"🎟️ Échanger mes Jetons",onClick:()=>lots()},{label:"Pas maintenant"}],who);
     if(S.vu) return m(); S.vu=true; sayAll([["« Félicitations, Champion ! La Tour de combat t'ouvre ses portes. Sept étages, sept dresseurs, et une vue superbe. Enfin, on m'a dit. Moi, je garde l'entrée. »",who],["« Chaque victoire rapporte un Jeton, et la dernière en rapporte cinq de plus. Tu les échanges ici, contre des choses qu'on ne trouve nulle part ailleurs. »",who]],m); }
-  function debut(d){ if(d&&state.party.filter(c=>c.hp>0).length<2) return openMsg("Il te faut au moins deux monstres en forme pour un combat à deux contre deux.",[{label:"OK"}],who); n=0; duo=d; healParty(); updateHud(); etage(); }
+  let copain=null; // l'ami appelé au téléphone, s'il y en a un
+  function debut(d,k){ copain=k||null; if(d&&!k&&state.party.filter(c=>c.hp>0).length<2) return openMsg("Il te faut au moins deux monstres en forme pour un combat à deux contre deux.",[{label:"OK"}],who); n=0; duo=d; healParty(); updateHud(); etage(); }
   const niveau=()=>{ const S=V(); return Math.min(100,Math.max(50,Math.max(...state.party.map(c=>c.level)))+Math.min(6,S[duo?'duo':'solo'])+(n===6?2:0)); };
   function adversaire(){ const lv=niveau(), F=[...REG_FAMILIES.filter(f=>f.tier>=2&&!f.fishOnly),...ISLE_FAMILIES], chef=n===6, sd=Math.floor(Math.random()*9999), P=[...F].sort(()=>Math.random()-.5), arme=T=>{ T.forEach((c,i)=>{ if(chef||i===T.length-1||Math.random()<n*.12) c.held=pick(['bandeau','gilet','miettes','b:citro','trefle','ceinture']); }); return T; }, a=pick(GENS), b=pick(GENS.filter(g=>g!==a)), q={id:'tour'+(duo?'D':'S'),isStory:true,tour:true,accent:chef?'#d8a83a':'#5a4a8a',reward:200+n*50,role:"Étage {0} sur 7".replace('{0}',n+1),onWin:gagne};
     if(!duo) return {...q,name:chef?"Maître Céladon":a[0],look:chef?'veilleur':a[1],story:chef,team:arme(buildTeam(P,chef?4:3,lv,sd))};
     return {...q,name:chef?"Maître Céladon et Victoire":a[0]+" & "+b[0],look:chef?'veilleur':a[1],look2:chef?'hotesse':b[1],story:chef,equipes:[0,1].map(i=>arme(buildTeam(P.filter((f,j)=>j%2===i),2,lv,sd+i))),team:[]}; }
-  function etage(){ const t=adversaire(), por={look:t.look,name:t.name}; openMsg("Étage {0} sur 7".replace('{0}',n+1)+"\n"+(n===6?"« Le dernier étage, enfin quelqu'un ! Je suis Maître Céladon. J'ai fait installer un fauteuil, tellement j'attends. En garde ! »":pick(PH)),[{label:"Accepter le combat",onClick:()=>duo?Duo.start(t):startTrainerBattle(t)}],por); }
+  function etage(){ const t=adversaire(), por={look:t.look,name:t.name}; openMsg("Étage {0} sur 7".replace('{0}',n+1)+"\n"+(n===6?"« Le dernier étage, enfin quelqu'un ! Je suis Maître Céladon. J'ai fait installer un fauteuil, tellement j'attends. En garde ! »":pick(PH)),[{label:"Accepter le combat",onClick:()=>duo?Duo.start({...t,ami:copain&&Tel.ami(copain,niveau(),2)}):startTrainerBattle(t)}],por); }
   function gagne(){ const S=V(); state.defeatedTrainers=state.defeatedTrainers.filter(i=>!/^tour[SD]$/.test(i)); n++; S.jet++; S.best=Math.max(S.best||0,n); healParty(); updateHud();
     if(n<7){ autosave(); return openMsg("Étage {0} franchi ! Ton équipe est soignée. Tu continues ?".replace('{0}',n)+"\n"+"🎟️ Jetons : {0}".replace('{0}',S.jet),[{label:"Étage suivant !",onClick:etage},{label:"Je m'arrête là"}],who); }
     const un=!S.solo&&!S.duo; S[duo?'duo':'solo']++; S.jet+=5; if(un) Base.donne('trophee'); autosave(); AudioEngine.sfx('badge'); sayAll([["« Sept sur sept ! Toute la Tour a tremblé. Ou alors c'était l'ascenseur. Bravo, Champion ! »",who],["Tu reçois 5 Jetons de plus !"],...(un?[["Tu reçois le Trophée de la Tour ! Il t'attend dans le coffre de ta base secrète, à Haute-Ramure."]]:[]),["« La prochaine série sera un peu plus dure. C'est moi qui recrute. »",who]]); }
-  function perdu(){ if(state.battle) state.battle.onEnd=null; const k=n; n=0; healParty(); closeBattleUI(); updateHud(); autosave(); setTimeout(()=>openMsg("« Aïe. Tu t'arrêtes à l'étage {0}. Ton équipe est déjà soignée, et tes Jetons restent à toi. On remet ça ? »".replace('{0}',k+1),[{label:"Encore un essai !",onClick:()=>debut(duo)},{label:"Une autre fois"}],who),350); }
+  function perdu(){ if(state.battle) state.battle.onEnd=null; const k=n; n=0; healParty(); closeBattleUI(); updateHud(); autosave(); setTimeout(()=>openMsg("« Aïe. Tu t'arrêtes à l'étage {0}. Ton équipe est déjà soignée, et tes Jetons restent à toi. On remet ça ? »".replace('{0}',k+1),[{label:"Encore un essai !",onClick:()=>debut(duo,copain)},{label:"Une autre fois"}],who),350); }
   function lots(mot){ const S=V(); openMsg((mot||"« Que des belles choses. Les meubles vont directement dans ta base secrète. »")+"\n"+"🎟️ Jetons : {0}".replace('{0}',S.jet),[...LOTS.map(([k,p])=>{ const o=nomLot(k); return {label:o[0]+" "+o[1]+" · "+p+"🎟️",cls:'shop-btn',onClick:()=>{ if(S.jet<p) return lots("« Il te manque des Jetons. Il y a sept étages pour ça ! »"); S.jet-=p; if(k==='candy') gift({},{candy:1}); else if(k.startsWith('m:')) Base.donne(k.slice(2)); else objAjoute(k); AudioEngine.sfx('catch'); autosave(); lots("« Excellent choix ! Autre chose ? »"); }}; }),{label:"Retour",onClick:accueil}],who); }
   return {accueil,perdu,debut,gagne,lots,get etage(){ return n; },set etage(v){ n=v; }};
 })();
@@ -21822,8 +22277,8 @@ function openBattleUI(){
   const gi = state.currentGymIndex||0;
   const look = tr?TrainerArt.lookFor(tr):null, [who,more] = tr?tr.name.split(" — "):[""];
   const role = !tr?"":tr.role?tr.role:tr.isGym?more:tr.isLeague?"Cercle des Quatre":tr.isBoss?"Boss de la Team Mafia":tr.isMafia?"Team Mafia":tr.isRival?"Ton rival de toujours":tr.isIceMaster?"Igloo des Pics Glacés":tr.isGymGuard?"Garde de l'Arène":tr.isGymTrainer?"S'entraîne dans l'Arène":tr.isRematch?"Combat de revanche":"Équipe de "+tr.team.length+" monstres";
-  const wait = BattleFX.start({player:p, foe:b.foe, hero:heroLook(), look, names:[state.characterName||"Dresseur",who], subs:[state.badges.length+" badge"+(state.badges.length>1?"s":"")+" · "+state.party.length+" monstre"+(state.party.length>1?"s":""),role],
-    accent:tr&&tr.accent?tr.accent:tr&&tr.isGym?TYPE_COLORS[tr.gymType]:look?(look==="mat"?"#3a8ac8":look==="boss"||look==="mafia"?"#7a1428":look==="ef2"?"#d89a18":look==="ef1"?"#1f9a54":TrainerArt.LOOKS[look].top):null, duo:b.duo?{player:b.mine[1],foe:b.foes[1],look:tr.look2}:null, info:{ night:nightLevel, league:state.currentMap==="leagueRoom"?state.leagueRoomIndex:-1,
+  const wait = BattleFX.start({player:p, foe:b.foe, hero:heroLook(), look, names:[(state.characterName||"Dresseur")+(b.ami?" & "+b.ami.nom:""),who], subs:[state.badges.length+" badge"+(state.badges.length>1?"s":"")+" · "+state.party.length+" monstre"+(state.party.length>1?"s":""),role],
+    accent:tr&&tr.accent?tr.accent:tr&&tr.isGym?TYPE_COLORS[tr.gymType]:look?(look==="mat"?"#3a8ac8":look==="boss"||look==="mafia"?"#7a1428":look==="ef2"?"#d89a18":look==="ef1"?"#1f9a54":TrainerArt.LOOKS[look].top):null, duo:b.duo?{player:b.mine[1],foe:b.foes[1],look:tr.look2,ami:b.ami&&b.ami.look}:null, info:{ night:nightLevel, league:state.currentMap==="leagueRoom"?state.leagueRoomIndex:-1,
     lieu:inWorld?ailleurs(gx):null, map:inWorld&&placeFor(gx)==='tunnel'?'tunnel':state.currentMap, theme:inWorld?themeForX(gx):(state.currentMap==="gymInterior"?gi:0), seed:gx*31+gy*7+5,
     water:inWorld && (WORLD[gy][gx]===WATER_TILE || !!(tr&&tr.isSwimmer) || !!b.onWater),
     color:state.currentMap==="gymInterior"?TYPE_COLORS[ZONE_GYM_TYPE[gi]]:state.currentMap==="mafiaRoom"?"#ff4a5a":state.currentMap==="leagueRoom"||state.currentMap==="starRoom"?"#ffd86a":null }});
@@ -22442,6 +22897,7 @@ function suiteVictoire(b){
       renderBattle();
       setTimeout(()=>BattleFX.trainerIn('foe',TrainerArt.lookFor(b.trainer)),480);
       setTimeout(()=>{
+        if(state.battle!==b) return;
         const tr = b.trainer;
         if(tr.isStory){
           if(!state.defeatedTrainers.includes(tr.id)) state.defeatedTrainers.push(tr.id);
@@ -22519,6 +22975,7 @@ function suiteVictoire(b){
           updateHud();
           closeBattleUI();
           if(tr.isGymTrainer) setTimeout(GymPuzzle.eleve,350);
+          if(tr.isMafia&&tr.story) tellAfter(tr.story,{look:'mafia',name:tr.name}); // ce que le sbire avoue après sa défaite
         }
       },1700);
     }
@@ -22535,7 +22992,7 @@ function suiteVictoire(b){
       b.log.push(b.foe.name+" prend la fuite au fond de la grotte... Tu pourras retenter ta chance.");
     }
     renderBattle();
-    setTimeout(closeBattleUI,1500);
+    setTimeout(()=>{ if(state.battle===b) closeBattleUI(); },1500);
   }
 }
 
@@ -22544,17 +23001,19 @@ function suiteVictoire(b){
    Deux monstres de chaque côté. On donne un ordre à chacun des siens, puis le tour se joue.
    Un dresseur « duo » a deux équipes (equipes), une par place, et deux portraits (look, look2).
    b.mine et b.foes : les deux places (null quand plus personne ne peut la tenir).
+   b.ami : un ami tient la deuxième place avec ses propres monstres (ami.file) et joue tout seul.
    ============================================================ */
 const Duo=(()=>{
   const $=id=>document.getElementById(id), CARTES={player:'playerCard',player2:'playerCard2',foe:'foeCard',foe2:'foeCard2'}, M=['player','player2'], F=['foe','foe2'];
   const vif=c=>!!c&&c.hp>0, ici=b=>state.battle===b, dors=ms=>new Promise(r=>setTimeout(r,ms)), dit=(b,t,...a)=>b.log.push(a.reduce((s,v,i)=>s.replace('{'+i+'}',v),t));
   const banc=b=>state.party.filter(c=>c.hp>0&&!b.mine.includes(c));
   function start(tr){
-    const mine=state.party.filter(c=>c.hp>0).slice(0,2); if(mine.length<2) return showMsg("Il te faut au moins deux monstres en forme pour un combat à deux contre deux.");
+    const ami=tr.ami?{...tr.ami,file:tr.ami.equipe.map(freshFoe)}:null, mine=state.party.filter(c=>c.hp>0).slice(0,ami?1:2); if(ami&&mine.length) mine.push(ami.file.shift()); if(mine.length<2) return showMsg("Il te faut au moins deux monstres en forme pour un combat à deux contre deux.");
     const equipes=tr.equipes.map(e=>e.map(freshFoe)), foes=equipes.map(e=>e.shift());
-    state.battle={kind:"trainer",duo:true,trainer:tr,teamIndex:0,foe:foes[0],foes,file:equipes,mine,quel:0,phase:'ordre',ordres:[],participants:new Set(),log:["{0} veulent se battre à deux contre deux !".replace('{0}',tr.name)]};
+    state.battle={kind:"trainer",duo:true,trainer:tr,teamIndex:0,foe:foes[0],foes,file:equipes,mine,ami,quel:0,phase:'ordre',ordres:[],participants:new Set(),log:["{0} veulent se battre à deux contre deux !".replace('{0}',tr.name)]};
+    if(ami) dit(state.battle,"{0} se bat à tes côtés !",ami.nom);
     openBattleUI(); foes.forEach(f=>dexMarkSeen(f.pokedexKey)); }
-  function pips(moi,c){ const b=state.battle; if(!moi){ const i=b.foes.indexOf(c); return [vif(c),...(b.file[i]||[]).map(()=>true)]; } return b.mine[1]===c||!b.mine[1]?state.party.map(m=>m.hp>0):[]; }
+  function pips(moi,c){ const b=state.battle; if(!moi){ const i=b.foes.indexOf(c); return [vif(c),...(b.file[i]||[]).map(()=>true)]; } if(b.ami) return b.mine[1]===c?[vif(c),...b.ami.file.map(()=>true)]:state.party.map(m=>m.hp>0); return b.mine[1]===c||!b.mine[1]?state.party.map(m=>m.hp>0):[]; }
   function render(){
     const b=state.battle; if(!b) return; b.mine.forEach((c,i)=>plaque(M[i],c,true)); b.foes.forEach((c,i)=>plaque(F[i],c,false));
     M.forEach((s,i)=>$(CARTES[s]).classList.toggle('choix',!b.busy&&b.phase!=='tour'&&b.quel===i));
@@ -22572,23 +23031,25 @@ const Duo=(()=>{
   function changer(){ const b=state.battle, pris=(b.ordres[0]||{}).c2, L=banc(b).filter(c=>c!==pris); if(!L.length) return showMsg("Aucun autre monstre disponible !");
     openMsg("Choisis ton prochain monstre :",[...L.map(c=>({label:c.name+" (Niv."+c.level+", "+c.hp+"/"+c.maxHp+" PV)",onClick:()=>ordre({k:'change',c2:c})})),{label:"Annuler"}]); }
   function objet(i){ const b=state.battle, c=state.party[i]; dit(b,"Tu utilises un objet sur "+c.name+" !"); const s=b.mine.indexOf(c); render(); if(s>=0) BattleFX.healFx(M[s],0); ordre({k:'objet'}); }
-  function ordre(o){ const b=state.battle; if(!b||b.busy) return; b.ordres[b.quel]=o; b.phase='ordre'; if(b.quel===0&&vif(b.mine[1])){ b.quel=1; return render(); } tour(b); }
+  function ordre(o){ const b=state.battle; if(!b||b.busy) return; b.ordres[b.quel]=o; b.phase='ordre'; if(b.quel===0&&!b.ami&&vif(b.mine[1])){ b.quel=1; return render(); } tour(b); }
   // --- le tour ---
   async function tour(b){
     b.busy=true; b.phase='tour'; render(); const O=b.ordres; b.ordres=[];
     for(let i=0;i<2;i++) if(O[i]&&O[i].k==='change'){ b.mine[i]=O[i].c2; dit(b,"Vas-y, "+O[i].c2.name+" !"); render(); await dors(950); if(!ici(b)) return; }
-    const suite=[]; for(let i=0;i<2;i++){ if(O[i]&&O[i].k==='coup') suite.push([M[i],b.mine[i],O[i]]); if(vif(b.foes[i])) suite.push([F[i],b.foes[i],null]); }
+    const suite=[]; for(let i=0;i<2;i++){ if(b.ami&&i===1){ if(vif(b.mine[1])) suite.push([M[1],b.mine[1],null]); } else if(O[i]&&O[i].k==='coup') suite.push([M[i],b.mine[i],O[i]]); if(vif(b.foes[i])) suite.push([F[i],b.foes[i],null]); }
     for(const [s,u,o] of suite){ if(!vif(u)) continue; if(!b.foes.some(vif)||!b.mine.some(vif)) break; await joue(b,s,u,o||pense(b,u)); if(!ici(b)) return; }
     if(b.niavlysBuffTurns>0) b.niavlysBuffTurns--;
     for(const [L,S] of [[b.mine,M],[b.foes,F]]) for(let i=0;i<2;i++){ const c=L[i]; if(!vif(c)) continue; const h=c.hp; tickStatusDamage(c,b.log); if(c.hp<h) BattleFX.impact(S[i],c.status==='burn'?'Feu':'Ténèbres',1,h-c.hp,0); const n=Effets.finTour(b,c); if(n) BattleFX.healFx(S[i],n); if(c.hp!==h){ render(); await dors(520); if(!ici(b)) return; } if(c.hp<=0){ await tombe(b,S[i],c); if(!ici(b)) return; } }
     // les remplaçants
     for(let i=0;i<2;i++) if(!vif(b.foes[i])&&b.foes[i]){ const n=b.file[i].shift()||null; b.foes[i]=n; if(n){ b.foe=n; dexMarkSeen(n.pokedexKey); dit(b,b.trainer.name+" envoie "+n.name+" !"); render(); await dors(1000); if(!ici(b)) return; } }
     if(!b.foes.some(Boolean)) return gagne(b);
-    if(!state.party.some(c=>c.hp>0)) return perdu(b);
+    if(b.ami&&b.mine[1]&&!vif(b.mine[1])){ const n=b.ami.file.shift()||null; b.mine[1]=n; if(n){ dit(b,"{0} envoie {1} !",b.ami.nom,n.name); render(); await dors(1000); if(!ici(b)) return; } }
+    if(!state.party.some(c=>c.hp>0)&&!(b.ami&&vif(b.mine[1]))) return perdu(b);
     for(let i=0;i<2;i++) if(b.mine[i]&&!vif(b.mine[i])){ const L=banc(b); if(!L.length){ b.mine[i]=null; continue; } const c=await new Promise(r=>openMsg("Ton monstre est K.O. ! Choisis le suivant :",L.map(c=>({label:c.name+" (Niv."+c.level+", "+c.hp+"/"+c.maxHp+" PV)",onClick:()=>r(c)})))); if(!ici(b)) return; b.mine[i]=c; dit(b,"Vas-y, "+c.name+" !"); render(); await dors(850); if(!ici(b)) return; }
+    if(b.ami&&!vif(b.mine[0])){ dit(b,"{0} continue le combat pour toi !",b.ami.nom); render(); await dors(700); if(ici(b)) tour(b); return; } // toute ton équipe est K.O. : ton ami finit le combat
     b.quel=vif(b.mine[0])?0:1; b.phase='ordre'; b.busy=false; render(); }
   // l'adversaire choisit son attaque et sa cible : le plus souvent la meilleure des deux
-  function pense(b,u){ const L=u.moves.filter(m=>m.pp>0), T=[0,1].filter(i=>vif(b.mine[i])); if(!L.length) return {move:STRUGGLE_MOVE,c:T[0]}; const C=L.flatMap(m=>T.map(i=>({move:m,c:i,n:(m.pow||6)*typeMult(m.type,b.mine[i].types)+(b.mine[i].hp<b.mine[i].maxHp*.3?8:0)}))).sort((a,z)=>z.n-a.n); return Math.random()<.7?C[0]:C[Math.floor(Math.random()*C.length)]; }
+  function pense(b,u){ const E=b.mine.includes(u)?b.foes:b.mine, L=u.moves.filter(m=>m.pp>0), T=[0,1].filter(i=>vif(E[i])); if(!L.length) return {move:STRUGGLE_MOVE,c:T[0]}; const C=L.flatMap(m=>T.map(i=>({move:m,c:i,n:(m.pow||6)*typeMult(m.type,E[i].types)+(E[i].hp<E[i].maxHp*.3?8:0)}))).sort((a,z)=>z.n-a.n); return Math.random()<.7?C[0]:C[Math.floor(Math.random()*C.length)]; }
   async function joue(b,s,u,o){
     const moi=M.includes(s), opp=moi?b.foes:b.mine, S=moi?F:M; let i=o.c; if(!vif(opp[i])) i=1-i; const t=opp[i]; if(!vif(t)) return; const ts=S[i], move=o.move; b.foe=moi?t:u;
     if(u.status==="freeze"){ if(Math.random()<.2){ u.status=null; dit(b,u.name+" n'est plus gelé !"); } else { dit(b,u.name+" est gelé et ne peut pas attaquer !"); render(); return dors(800); } }
@@ -22605,11 +23066,79 @@ const Duo=(()=>{
     if(!move.isResilience){ const e=effectivenessMessage(mult); if(e) dit(b,e); applyStatusChance(move,t,b.log,u); }
     render(); BattleFX.viser(s); BattleFX.impact(ts,move.type,mult,dmg,soin); await dors(820); if(!ici(b)) return;
     if(t.hp<=0) await tombe(b,ts,t); if(ici(b)&&u.hp<=0) await tombe(b,s,u); }
-  async function tombe(b,s,c){ const moi=M.includes(s); dit(b,moi?"{0} est K.O. !":"{0} est vaincu !",c.name); BattleFX.faint(s); render(); if(moi) triggerNiavlysReviveBoost(); else { const x=Math.round(c.level*27); state.party.forEach(q=>{ if(b.mine.includes(q)&&q.hp>0) xpEnSilence(b,q,x); else if(q.hp>0) xpEnSilence(b,q,x*XP_BANC); }); render(); } await dors(700); }
+  async function tombe(b,s,c){ const moi=M.includes(s); dit(b,moi?"{0} est K.O. !":"{0} est vaincu !",c.name); BattleFX.faint(s); render(); if(moi){ if(!(b.ami&&s==='player2')) triggerNiavlysReviveBoost(); } else { const x=Math.round(c.level*27); state.party.forEach(q=>{ if(b.mine.includes(q)&&q.hp>0) xpEnSilence(b,q,x); else if(q.hp>0) xpEnSilence(b,q,x*XP_BANC); }); render(); } await dors(700); }
   async function gagne(b){ const tr=b.trainer; dit(b,"{0} sont vaincus !",tr.name); Effets.piece(b,tr.reward||0); render(); BattleFX.trainerIn('foe',tr.look); if(tr.look2) BattleFX.trainerIn('foe2',tr.look2); await dors(1700); if(!ici(b)) return;
     if(tr.id&&!state.defeatedTrainers.includes(tr.id)) state.defeatedTrainers.push(tr.id); state.money+=tr.reward||0; updateHud(); closeBattleUI(); if(tr.reward) showMsg("Victoire contre {0} ! Tu gagnes {1}💰 !".replace('{0}',tr.name).replace('{1}',tr.reward)); setTimeout(()=>tr.onWin?tr.onWin():autosave(),400); }
   async function perdu(b){ await dors(900); if(ici(b)) blackout(); }
   return {start,render,pips,objet};
+})();
+
+/* ============================================================
+   LE TÉLÉPHONE — certaines personnes qu'on a battues laissent leur numéro.
+   On peut les appeler pour bavarder, ou à la rescousse contre la Team Mafia :
+   l'ami arrive en courant et se bat à côté de nous (voir Duo, b.ami), avec
+   des monstres au niveau du combat.
+   Le répertoire se déduit de la partie ; state.story.tel : les numéros déjà annoncés.
+   ============================================================ */
+const Tel=(()=>{
+  const $=id=>document.getElementById(id), battu=id=>()=>state.defeatedTrainers.includes(id), badge=i=>()=>state.badges.includes(i), arene=i=>()=>[GYM_LEADERS.find(g=>g.badgeIndex===i).gymType];
+  const G={
+    eros:{nom:"Erosphère",look:()=>beatFinal()?'rivalF':'rival',quand:battu('rival0'),types:()=>[],tel:"« Allô ? Attends, je suis en haut d'un arbre. Ne me demande pas pourquoi. Tu voulais savoir où aller, avoue ! »",aide:"« Tu m'as appelé, je suis là ! J'ai couru si vite que j'ai perdu une chaussure. Bon. On les bat, et après on la cherche ? »",fin:"« On fait une sacrée équipe ! Mais que ce soit clair : la prochaine fois, c'est toi que je bats. »"},
+    flora:{nom:"Flora",look:'gym0',quand:badge(0),types:arene(0),tel:"« Bonjour, {name} ! Je parle à mes fleurs, elles adorent le téléphone. Tiens, je te passe la tulipe. »",aide:"« J'ai posé mon arrosoir et je suis venue. Personne ne piétine mes amis, ni mes plates-bandes. »",fin:"« Tu as poussé, tu sais ? Comme une petite graine bien têtue. »"},
+    marin:{nom:"Marin",look:'gym1',quand:badge(1),types:arene(1),tel:"« Allô ? Parle plus fort, je suis sous l'eau ! ... Non, je plaisante. Je suis sur l'eau. Presque pareil. »",aide:"« Tu as crié, la vague a répondu. Allons rafraîchir ces messieurs. »",fin:"« Et voilà, tout est propre. Je rentre avant que ma barque ne parte sans moi. »"},
+    zeph:{nom:"Zéphyrine",look:'gym3',quand:badge(3),types:arene(3),tel:"« Le vent souffle du bon côté, aujourd'hui. Profites-en : ces jours-là, on peut tout réussir. »",aide:"« J'ai pris le premier courant d'air. Alors, qui veut apprendre à voler sans ailes ? »",fin:"« Un bon coup de vent, et tout redevient calme. Prends soin de toi, là en bas. »"},
+    volt:{nom:"Volt",look:'gym5',quand:badge(5),types:arene(5),tel:"« Attends, je baisse la musique... Voilà ! Quoi ? ... Attends, je baisse ENCORE la musique. »",aide:"« J'ai entendu Team Mafia, j'ai enlevé mon casque. Tu te rends compte ? Mon CASQUE ! »",fin:"« Ça, c'était du bon son ! Je rentre, j'ai laissé un morceau en pause. »"},
+    kenzo:{nom:"Kenzo",look:'gym6',quand:badge(6),types:arene(6),tel:"« Tu m'appelles à l'heure de l'entraînement. Donc tu ne t'entraînes pas. Dix pompes, {name}. »",aide:"« Tu as su demander de l'aide. C'est plus difficile que de frapper. Reste à ma gauche. »",fin:"« Bien. Ta garde est meilleure qu'avant. Pas bonne. Meilleure. »"},
+    mat:{nom:"Mat",look:'mat',quand:battu('iceMaster'),types:()=>["Glace"],tel:"« Hé, {name} ! Je joue de la guitare dans l'igloo. Ça résonne tellement que le plafond a bougé. »",aide:"« On m'a dit qu'il y avait du bruit ici. J'adore le bruit. On les refroidit ? »",fin:"« Ils tremblent encore. Et cette fois, ce n'est même pas à cause du froid ! »"},
+    celeste:{nom:"Céleste",look:'celeste',quand:battu('skiCeleste'),types:()=>["Glace","Vol"],tel:"« Salut ! La neige est parfaite, Léandre est tombé trois fois, et il n'est que dix heures. »",aide:"« Je suis venu tout schuss ! J'ai encore mes chaussures de ski. Ne me demande pas de courir. »",fin:"« Trop facile ! Je raconterai tout à Léandre. En exagérant un peu, évidemment. »"},
+    leandre:{nom:"Léandre",look:'leandre',quand:battu('skiLeandre'),types:()=>["Glace","Eau"],tel:"« Si Céleste t'a dit que je suis tombé trois fois, c'est faux. C'était quatre. »",aide:"« J'ai laissé Céleste avec les deux chocolats chauds. Il faut faire vite, il va boire le mien. »",fin:"« Gagné ! Bon, je file. Mon chocolat est en danger. »"},
+    kairo:{nom:"Kaïro",look:'lieutD',quand:()=>!!state.story.k3,types:()=>["Combat","Ténèbres"],tel:"« Bo dort sur mes pieds, alors je parle doucement. Merci d'appeler. On n'appelait pas beaucoup, là où j'étais avant. »",aide:"« Je connais leurs habitudes : ils attaquent toujours trop vite. Laisse-les venir. »",fin:"« C'est étrange de se battre à côté de quelqu'un. J'avais oublié comme c'est mieux. »"},
+    ombeline:{nom:"Ombeline",look:'gym8',quand:badge(8),types:arene(8),tel:"« Le phare tourne, la mer dort et moi, je compte les bateaux. J'en suis à un. »",aide:"« J'ai vu ton appel clignoter au loin, comme une petite lanterne. Me voilà. »",fin:"« La nuit est plus claire, maintenant. Rappelle-moi quand tu veux, le phare ne dort jamais. »"},
+    geo:{nom:"Geovanna",look:'ef1',quand:battu('ef1'),types:()=>[],tel:"« Oi, {name} ! Je suis sur la plage, ballon au pied. Tu entends les tambours ? Danse un peu, personne ne regarde ! »",aide:"« Un match à deux contre deux ? Mais il fallait m'appeler plus tôt ! Je prends l'attaque. »",fin:"« Goool ! Quelle équipe ! Allez, un petit pas de samba et je rentre. »"}
+  };
+  const cles=()=>Object.keys(G).filter(k=>state.story.telTous||G[k].quand()), look=k=>typeof G[k].look==='function'?G[k].look():G[k].look, por=k=>({look:look(k),name:G[k].nom});
+  const equipes=t=>t.paire?t.paire.map(q=>q.team):[t.team], niveau=t=>Math.max(...equipes(t).flat().map(c=>c.level));
+  const vivier=lv=>{ const i=ZONE_LEVELS.findIndex(q=>lv<=q[1]+3), z=i<0?8:i; return REG_FAMILIES.filter(f=>!f.fishOnly&&f.tier<=z+1&&f.tier>=(z>4?3:0)); }; // des monstres de la région, ni trop petits ni trop rares
+  // les monstres de l'ami, au niveau demandé ; Erosphère amène son tout premier monstre
+  function ami(k,lv,n){ const T=G[k].types(), P=vivier(lv), F=P.filter(f=>!T.length||f.types.some(t=>T.includes(t))), E=buildTeam(F.length?F:P,n,lv-2*(n-1),k.length*13+lv);
+    if(k==='eros'){ const r={isRival:true,team:E}; rivalPartner(r); }
+    return {cle:k,nom:G[k].nom,look:look(k),equipe:E}; }
+  // --- l'écran du téléphone ---
+  const face=k=>{ const c=document.createElement('canvas'); c.width=c.height=96; drawPortrait(c,por(k)); return c; }, el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x) e.textContent=x; return e; };
+  let appelN=0, img=null, dernier=null;
+  function coque(){ const S=$('telScreen'), t=el('div','tel'), e=el('div','tel-ecran'), h=el('div','tel-haut'), d=new Date(); S.innerHTML=''; h.append(el('span','',String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')),el('span','','📶 🔋')); e.append(h); t.append(e); S.append(t); S.classList.remove('hidden'); return e; }
+  const ferme=()=>{ appelN++; $('telScreen').classList.add('hidden'); };
+  function ouvrir(o){ o=o||{}; dernier=o; appelN++; const e=coque(), L=el('div','tel-liste'), C=cles(), b=el('button','tel-bas',o.choisi?"Finalement, non":"Ranger le téléphone"); e.append(el('h4','',o.choisi?"Qui veux-tu appeler ?":"Mes numéros"),L,b);
+    if(!C.length) L.append(el('p','',"Aucun numéro pour l'instant. Certaines personnes que tu bats te laisseront le leur."));
+    C.forEach(k=>{ const q=el('button','tel-qui'), s=el('span'), T=G[k].types(), m=el('small'); T.forEach(t=>{ const c=el('span','chip',typeNom(t)); c.style.cssText='background:'+TYPE_COLORS[t]+';flex:none;margin-right:4px'; m.append(c); }); if(o.niv) m.append(el('span','',"Niv. "+o.niv)); s.append(el('b','',G[k].nom),m); q.append(face(k),s,el('i','','📞')); q.onclick=()=>(o.choisi||bavarde)(k); L.append(q); });
+    if(C.length&&!o.choisi) L.append(el('p','',"Face à la Team Mafia, tu peux appeler un ami à la rescousse !"));
+    b.onclick=()=>{ ferme(); if(o.retour) o.retour(); }; }
+  // ça sonne, puis quelqu'un décroche
+  function appel(k,then){ const e=coque(), z=el('div','tel-appel'), b=el('button','tel-bas rouge',"Raccrocher"), n=++appelN; z.append(face(k),el('b','',G[k].nom),el('p','',"Ça sonne...")); e.append(z,b); b.onclick=()=>{ if(n===appelN) ouvrir(dernier); };
+    [0,620].forEach(ms=>setTimeout(()=>{ if(n===appelN) AudioEngine.chime(ms?'G5':'E5',.18,'triangle',.4); },ms)); setTimeout(()=>{ if(n!==appelN) return; ferme(); then(); },1350); }
+  function bavarde(k){ appel(k,()=>openMsg(G[k].tel,[...(k==='eros'?[{label:"Où dois-je aller ?",onClick:()=>openMsg(storyGoal(),[{label:"Merci !",onClick:()=>ouvrir()}],por(k))}]:[]),{label:"Raccrocher",onClick:()=>ouvrir()}],por(k))); }
+  // --- à la rescousse ! ---
+  const bouton=(t,retour)=>t.isMafia&&!state.defeatedTrainers.includes(t.id)&&cles().length?[{label:"📞 Appeler un ami",onClick:()=>secours(t,retour)}]:[];
+  function secours(t,retour){ ouvrir({niv:niveau(t),retour,choisi:k=>appel(k,()=>arrive(k,()=>openMsg(G[k].aide,[{label:"On y va !",onClick:()=>t.paire?combat(t,k):openMsg("« Hein ? Tu appelles du renfort ? Très bien ! Moi aussi, j'ai un collègue ! »",[{label:"Accepter le combat",onClick:()=>combat(t,k)}],{look:'mafia',name:t.name})}],por(k))))}); }
+  function paire(P){ const t={paire:P,isMafia:true,id:P[0].id}, demande=()=>openMsg("« Et si on attaquait tous les deux ensemble, Beppe ? » « Bonne idée, Carlo ! Deux contre un, c'est plus juste. Enfin, pour nous. »",[{label:"📞 Appeler un ami",onClick:()=>secours(t,demande)}],{look:'mafia',name:"Carlo et Beppe"}); demande(); }
+  function arrive(k,then){ range(); const n=appelN, L=look(k), p=state.player, eau=(x,y)=>state.currentMap==='world'&&WORLD[y][x]===WATER_TILE, c=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[p.x+a,p.y+b]).find(([x,y])=>!isSolid(x,y)&&!eau(x,y))||[p.x,p.y+1], big=TrainerArt.LOOKS[L].custom; state.rivalAmbushing=true;
+    const me=img=scene.add.image(c[0]*TILE+8,c[1]*TILE+16+88,lookTexture(L,'up')).setOrigin(.5,1).setScale(big?BOSS_SCALE:NPC_SCALE).setDepth(c[1]>p.y?11.5:9); me.qui=L; popWord(p.x*TILE+8,p.y*TILE-12,"J'ARRIVE !",'#8affc0');
+    scene.tweens.add({targets:me,x:me.x+1.4,duration:90,yoyo:true,repeat:4}); scene.tweens.add({targets:me,y:c[1]*TILE+16,duration:950,ease:'Quad.easeOut'});
+    setTimeout(()=>{ if(n!==appelN||img!==me) return; state.rivalAmbushing=false; if(me.scene) me.setTexture(lookTexture(L,playerAnim.dir)); then(); },1050); }
+  function range(){ if(img){ if(img.scene){ scene.tweens.killTweensOf(img); img.destroy(); } img=null; } }
+  function part(){ const me=img; img=null; if(!me||!me.scene) return; me.setTexture(lookTexture(me.qui,'down')); scene.tweens.add({targets:me,y:me.y+80,alpha:0,duration:900,onComplete:()=>me.destroy()}); }
+  function combat(t,k){ const lv=niveau(t), E=t.paire?equipes(t):[t.team,buildTeam(vivier(lv),Math.max(1,t.team.length-1),lv-2*Math.max(0,t.team.length-2),lv*7+3)], L=t.paire||[t], who={look:'mafia',name:t.name};
+    const e=trainerSprites[t.id]; if(e) e.s.setPosition(e.x,e.y).setDepth(2);
+    Duo.start({id:L[0].id,isStory:true,isMafia:true,story:true,name:t.paire?"Carlo et Beppe":"{0} et son collègue".replace('{0}',t.name),look:'mafia',look2:'mafia',role:"Team Mafia",equipes:E,team:[],reward:Math.round(L.reduce((n,q)=>n+q.reward,0)*(t.paire?1:1.5)),ami:ami(k,lv,Math.max(...E.map(q=>q.length))),
+      onWin:()=>{ L.forEach(q=>{ if(!state.defeatedTrainers.includes(q.id)) state.defeatedTrainers.push(q.id); if(Repaire.on()) Repaire.aside(q.id); }); healParty(); updateHud(); autosave();
+        sayAll([[G[k].fin,por(k)],["{0} soigne toute ton équipe avant de repartir.".replace('{0}',G[k].nom)]],()=>{ part(); if(t.story) tellAfter(t.story,who); }); }}); }
+  // --- les nouveaux numéros sont annoncés dehors, au calme ---
+  function sonne(){ if(state.currentMap!=='world'||Course.on||Descente.on||!state.party.length) return; const S=state.story, N=cles().filter(k=>!(S.tel||[]).includes(k)); if(!N.length) return;
+    S.tel=[...(S.tel||[]),...N]; autosave(); AudioEngine.sfx('badge'); popWord(state.player.x*TILE+8,state.player.y*TILE-12,"DRING !",'#ffe27a'); const A=N.filter(k=>k!=='eros'), suite=A.length?[["📞 Nouveau numéro dans ton téléphone : {0}".replace('{0}',A.map(k=>G[k].nom).join(', ')),A.length===1?por(A[0]):undefined]]:[];
+    sayAll(N.includes('eros')?[["DRING ! Au fond de ton sac, le téléphone offert par le Professeur Olise sonne pour la toute première fois."],["« Allô, {name} ? C'est Erosphère ! Ça marche, ces trucs-là ! Bon, écoute : des types en costume noir embêtent tout le monde, dans la région. »",por('eros')],["« S'ils te cherchent des ennuis, appelle-moi. J'arrive en courant, et on se bat côte à côte. Les autres dresseurs que tu bats te donneront leur numéro aussi, tu verras ! »",por('eros')],["Le bouton 📞 ouvre ton téléphone. Face à la Team Mafia, choisis « Appeler un ami » pour te battre à deux contre deux."],...suite]:suite); }
+  function raz(){ ferme(); range(); dernier=null; }
+  $('btnTel').onclick=()=>{ if(state.battle||fading||state.rivalAmbushing||msgBusy()||!state.party.length) return; ouvrir(); };
+  return {G,cles,ouvrir,appel,bouton,paire,secours,ami,sonne,raz,por};
 })();
 
 const BALL_TYPES = {
@@ -22649,7 +23178,7 @@ function attemptCatch(ballKey){
         b.log.push(ivQualityLabel(b.foe));
         renderBattle();
         updateHud();
-        setTimeout(closeBattleUI,900);
+        setTimeout(()=>{ if(state.battle===b) closeBattleUI(); },900);
       } else {
         renderBattle();
         updateHud();
@@ -22670,6 +23199,7 @@ function attemptCatch(ballKey){
 }
 
 function blackout(){
+  Tel.raz();
   if(state.battle&&state.battle.trainer&&state.battle.trainer.tour) return Tour.perdu();
   showMsg("Ton équipe est à court de forces... Retour au dernier point de soin.");
   healParty();
