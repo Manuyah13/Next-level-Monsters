@@ -21990,15 +21990,15 @@ const Manoir=(()=>{
 
 /* ============================================================
    LA CARTE MAGIQUE — deux traces fraîches, tirées au sort toutes les
-   vingt minutes : une chromatique, une mythique. Sur place, +5 %.
+   dix minutes : une chromatique, une mythique. Sur place, +5 %.
    ============================================================ */
 const Carte=(()=>{
-  const DUREE=20*60000, BONUS=.05, a=()=>!!state.story.carteM, creneau=()=>Math.floor(Date.now()/DUREE), hz=(n,k)=>{ let q=(n*2654435761+k*40503+12345)>>>0; q^=q>>>13; q=(q*1274126177)>>>0; q^=q>>>16; return (q>>>0)/4294967296; };
+  const DUREE=10*60000, BONUS=.05, a=()=>!!state.story.carteM, creneau=()=>Math.floor(Date.now()/DUREE), hz=(n,k)=>{ let q=(n*2654435761+k*40503+12345)>>>0; q^=q>>>13; q=(q*1274126177)>>>0; q^=q>>>16; return (q>>>0)/4294967296; };
   let triche=null; // bouton du mode test : la région où l'on est
   function traces(){ const n=creneau(), Z=[0,1,2,3,4,5,6,7,9], M=mythicsLeft().length?[4,5,6,7,9]:Z, c=Z[Math.floor(hz(n,1)*Z.length)]; let m=M[Math.floor(hz(n,2)*M.length)]; if(m===c) m=M[(M.indexOf(m)+1)%M.length]; return [{t:'chroma',z:triche===null?c:triche},{t:mythicsLeft().length?'mythe':'chroma',z:triche===null?m:Math.max(MYTHIC_FROM_ZONE,triche)}]; }
   const ici=()=>{ const p=state.currentMap==='world'?state.player:state.caveReturn||state.player; const x=p.x, t=transitionIndexForX(x); return t>=0&&t<8?t:zoneIndexForX(x); };
   const plus=t=>a()&&traces().some(q=>q.t===t&&q.z===ici())?BONUS:0;
-  const age=()=>Math.max(1,Math.floor((Date.now()%DUREE)/60000)), reste=()=>Math.max(1,20-Math.floor((Date.now()%DUREE)/60000)), nomZ=z=>traduire(ZONE_NAMES[z]);
+  const age=()=>Math.max(1,Math.floor((Date.now()%DUREE)/60000)), reste=()=>Math.max(1,10-Math.floor((Date.now()%DUREE)/60000)), nomZ=z=>traduire(ZONE_NAMES[z]);
   const MOT={chroma:["✨ Un monstre chromatique est passé ici il y a {0} min.","✨ Trace chromatique : {0}"],mythe:["🌀 Un monstre mythique est passé ici il y a {0} min.","🌀 Trace mythique : {0}"]};
   const lignes=z=>a()?traces().filter(q=>q.z===z).map(q=>MOT[q.t][0].replace('{0}',age())):[];
   const texte=()=>traces().map(q=>traduire(MOT[q.t][1]).replace('{0}',nomZ(q.z))).join(" · ");
