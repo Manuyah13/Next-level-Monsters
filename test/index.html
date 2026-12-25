@@ -289,6 +289,7 @@
   #msgScreen #msgButtons.many{display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:6px;} #msgScreen #msgButtons.many button{width:100%; min-height:34px;}
   /* --- écrans de menu : toujours au premier plan, à la taille de l'image (avant, ils s'ouvraient en dessous) --- */
   #testScreen h4{margin:9px 0 5px; font-size:12px;} #testScreen .tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:5px;} #testScreen button{text-transform:none; font:700 12px/1.2 'Trebuchet MS',Verdana,sans-serif; padding:8px 6px; min-height:38px;} #testScreen button.on{background:#ffd86a;}
+  #testScreen button.chap{display:flex; flex-wrap:wrap; align-items:center; gap:2px 7px; width:100%; margin:4px 0 0; padding:8px; text-align:left; font-size:13px; border-left:9px solid var(--c);} #testScreen .chap b{background:var(--c); color:#fff; border-radius:6px; padding:3px 7px; min-width:12px; text-align:center; white-space:nowrap;} #testScreen .chap span{flex:1 1 140px;} #testScreen .chap i{font-style:normal; font-weight:400; font-size:11px; opacity:.8;} #testScreen .volet{border-left:9px solid var(--c); padding:7px 0 9px 7px;}
   #pokedexScreen,#optionsScreen,#endGameScreen,#testScreen,#decoScreen,#cuisineScreen{position:absolute; inset:0; margin:0; max-height:none; z-index:34;}
   #testScreen{z-index:55;}
   /* le bouton de test reste accessible quand la barre du bas disparaît : combats, mini-jeux, carte */
@@ -3173,6 +3174,21 @@ fr:["Feu",
 "Partout dans le monde, la voix se tait. Les yeux violets s'éteignent. Dans les villes, les monstres clignent des yeux, puis courent retrouver leurs amis.",
 "Empêche le Conclave de dominer le monde : Don Malvoro t'attend près de la Ligue pour ouvrir la porte du ciel.",
 "La machine du Conclave (nouveau)",
+"Arriver au village",
+"Erosphère, 1er combat",
+"Erosphère, 2e combat",
+"Erosphère, 3e combat",
+"Maisons et boutiques à visiter",
+"La boutique",
+"La force de ton équipe",
+"Le déroulé du jeu, dans l'ordre",
+"Le repaire de la Team Mafia",
+"La mer et l'Île des Lanternes",
+"Le Parc des Merveilles et le Manoir des Jeux",
+"Après la victoire : la Tour, le Conclave et Ornalys",
+"Partout dans le jeu",
+"La machine du Conclave",
+"Le Cercle des Quatre",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -5820,6 +5836,21 @@ en:["Fire",
 "All over the world, the voice falls silent. The purple eyes fade. In the cities, the monsters blink, then run back to their friends.",
 "Stop the Conclave from ruling the world: Don Malvoro is waiting for you near the League to open the door to the sky.",
 "The Conclave's machine (new)",
+"Arrive in the village",
+"Erosphère, 1st battle",
+"Erosphère, 2nd battle",
+"Erosphère, 3rd battle",
+"Houses and shops to visit",
+"The shop",
+"Your team's strength",
+"The course of the game, in order",
+"Team Mafia's hideout",
+"The sea and Lantern Island",
+"The Park of Wonders and the Manor of Games",
+"After the victory: the Tower, the Conclave and Ornalys",
+"Everywhere in the game",
+"The Conclave's machine",
+"The Circle of Four",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -8467,6 +8498,21 @@ es:["Fuego",
 "En todo el mundo, la voz se calla. Los ojos violetas se apagan. En las ciudades, los monstruos parpadean y luego corren a reunirse con sus amigos.",
 "Impide que el Cónclave domine el mundo: Don Malvoro te espera cerca de la Liga para abrir la puerta del cielo.",
 "La máquina del Cónclave (nuevo)",
+"Llegar al pueblo",
+"Erosphère, 1.er combate",
+"Erosphère, 2.º combate",
+"Erosphère, 3.er combate",
+"Casas y tiendas para visitar",
+"La tienda",
+"La fuerza de tu equipo",
+"El recorrido del juego, en orden",
+"La guarida del Team Mafia",
+"El mar y la Isla de los Faroles",
+"El Parque de las Maravillas y la Mansión de los Juegos",
+"Después de la victoria: la Torre, el Cónclave y Ornalys",
+"En todo el juego",
+"La máquina del Cónclave",
+"El Círculo de los Cuatro",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -11114,6 +11160,21 @@ pt:["Fogo",
 "No mundo inteiro, a voz se cala. Os olhos roxos se apagam. Nas cidades, os monstros piscam e depois correm para reencontrar seus amigos.",
 "Impeça o Conclave de dominar o mundo: Don Malvoro espera você perto da Liga para abrir a porta do céu.",
 "A máquina do Conclave (novo)",
+"Chegar à vila",
+"Erosphère, 1ª batalha",
+"Erosphère, 2ª batalha",
+"Erosphère, 3ª batalha",
+"Casas e lojas para visitar",
+"A loja",
+"A força do seu time",
+"O percurso do jogo, em ordem",
+"O esconderijo da Team Mafia",
+"O mar e a Ilha das Lanternas",
+"O Parque das Maravilhas e o Solar dos Jogos",
+"Depois da vitória: a Torre, o Conclave e Ornalys",
+"Em todo o jogo",
+"A máquina do Conclave",
+"O Círculo dos Quatro",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -13761,6 +13822,21 @@ zh:["火",
 "全世界，那个声音沉寂了。紫色的眼睛暗了下去。城市里的怪兽眨了眨眼，然后跑回朋友身边。",
 "阻止密会统治世界：Don Malvoro在联盟附近等你，准备打开天空之门。",
 "密会的机器（新）",
+"到达村庄",
+"Erosphère，第1战",
+"Erosphère，第2战",
+"Erosphère，第3战",
+"可以参观的房屋和商店",
+"商店",
+"队伍的强度",
+"游戏流程（按顺序）",
+"Team Mafia的老巢",
+"大海与灯笼岛",
+"奇迹乐园与游戏庄园",
+"胜利之后：战斗塔、密会与Ornalys",
+"游戏中随处可用",
+"密会的机器",
+"四天王",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -23444,7 +23520,6 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
   document.getElementById('testScreen').classList.add('hidden'); lastZoneShown=zi;
   setZoneWeather(zi); if(then) setTimeout(then,60);
 }
-const SHOP_AT_LIST=()=>[0,1,2,3,4,5,6,7,9].map(i=>SHOP_AT[i]);
 const PERSONNAGES=()=>[...ELITE_FOUR.map((e,i)=>['ef'+i,e.name,'Cercle des Quatre, salle '+(i+1)]),...GYM_LEADERS.map((g,i)=>['gym'+i,g.name,'Arène '+(i+1)+', '+ZONE_NAMES[i===8?9:i]]),['mat','Mat','L’igloo éclairé, Pics Glacés'],['marvin','Marvin','En haut de sa tour, Pics Glacés'],['boss','Don Malvoro','Repaire de la Team Mafia, avant la Ligue'],['lieut',"Kaïro","Lieutenant de la Mafia, croisé trois fois"],['lieutD',"Kaïro, de retour au dojo","Près du dojo, après le repaire"],['onyx',"Madame Onyx","Sanctuaire Stellaire, dernier chapitre"],['zero',"Baron Zéro","Sanctuaire Stellaire, dernier chapitre"],['rivalF','Erosphère','Combat final, après le Cercle des Quatre'],['thomas','Thomas, le maître des jeux','Atelier secret du Manoir des Jeux, Île des Lanternes'],['prof','Professeur Olise','Laboratoire de Val-Trèfle'],['fisher','Le vieux pêcheur','Bord de l’étang, Plaine Électrique']];
 // Fiche d'un personnage : son grand dessin de combat et sa petite silhouette sur la carte
 function showCharacterSheet([look,name,where]){
@@ -23455,51 +23530,76 @@ function showCharacterSheet([look,name,where]){
   const row=document.createElement('div'); row.style.cssText='display:flex;gap:10px;justify-content:center;align-items:flex-end;background:#5a6ab0;border-radius:6px;padding:10px'; box.appendChild(row);
   [[TrainerArt.portrait(look),'62%'],[TrainerArt.frame(look,'down',0),'22%']].forEach(([src,w])=>{ const cv=document.createElement('canvas'); cv.width=src.width; cv.height=src.height; cv.getContext('2d').drawImage(src,0,0); cv.style.cssText='width:'+w+';height:auto;image-rendering:pixelated'; row.appendChild(cv); });
 }
+/* Le menu suit le déroulé du jeu : un chapitre par lieu, dans l'ordre où on le découvre. Les numéros sont ceux
+   de l'image « déroulé du jeu ». Un seul chapitre est ouvert à la fois, et le menu se souvient duquel. */
+let testChap=null;
+const CHAPITRES=[ // [clé, numéro, titre, village, niveaux, couleur]
+  ['z0','1',ZONE_NAMES[0],0,ZONE_LEVELS[0],'#58b050'],['z1','2',ZONE_NAMES[1],1,ZONE_LEVELS[1],'#d08a48'],['cimes','2 bis',PLACE_NAMES.cimes,null,null,'#3a8a5a'],['z2','3',ZONE_NAMES[2],2,ZONE_LEVELS[2],'#7a8a50'],
+  ['z3','4',ZONE_NAMES[3],3,ZONE_LEVELS[3],'#58a8d8'],['sauze','4 bis',PLACE_NAMES.sauze,null,null,'#88b8e0'],['z4','5',ZONE_NAMES[4],4,ZONE_LEVELS[4],'#d85038'],['z5','6',ZONE_NAMES[5],5,ZONE_LEVELS[5],'#d8a820'],
+  ['z6','7',ZONE_NAMES[6],6,ZONE_LEVELS[6],'#a85a40'],['z7','8',ZONE_NAMES[7],7,ZONE_LEVELS[7],'#b858b0'],['mafia','9',"Le repaire de la Team Mafia",null,null,'#50485e'],['ile','10',"La mer et l'Île des Lanternes",9,ALL_LEVELS[9],'#2880a8'],
+  ['parc','10 bis',"Le Parc des Merveilles et le Manoir des Jeux",null,null,'#d8609a'],['cercle','11',"Le Cercle des Quatre",null,EF_LEVELS,'#7058c8'],['apres','12',"Après la victoire : la Tour, le Conclave et Ornalys",null,null,'#b89020'],
+  ['tout','★',"Partout dans le jeu",null,null,'#4a5a8a'],['gens','👤',"Voir un personnage en grand",null,null,'#4a5a8a']];
+const chapDe=x=>{ const p=placeFor(x); return p==='bateau'||p==='mer'?'ile':p==='tunnel'?'z4':p||(x>=LEAGUE_X0?'cercle':'z'+Math.min(7,zoneIndexForX(x))); };
 function renderTestScreen(){
   const box=document.getElementById('testScreen'); box.innerHTML='';
-  const add=(title,list)=>{ if(title){ const h=document.createElement('h4'); h.textContent=title; box.appendChild(h); } const g=document.createElement('div'); g.className='tg'; list.forEach(([label,fn,on])=>{ const b=document.createElement('button'); b.textContent=label; if(on) b.className='on'; b.onclick=fn; g.appendChild(b); }); box.appendChild(g); };
+  const grille=(list,ou)=>{ const g=document.createElement('div'); g.className='tg'; list.forEach(([label,fn,on])=>{ const b=document.createElement('button'); b.textContent=label; if(on) b.className='on'; b.onclick=fn; g.appendChild(b); }); ou.appendChild(g); };
+  const titre=(t,ou)=>{ const h=document.createElement('h4'); h.textContent=t; ou.appendChild(h); }, add=(t,list,ou=box)=>{ if(t) titre(t,ou); grille(list,ou); };
   const inGame=state.party.length>0 && document.getElementById('titleScreen').classList.contains('hidden');
+  // --- petits raccourcis pour préparer chaque situation ---
+  const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); setZoneWeather(climatForX(x)); syncStory(); Voyage.quai(); AudioEngine.refresh(); };
+  const bat=(...a)=>state.defeatedTrainers.push(...a), va=(z,x,y,f)=>()=>testJump(z,()=>{ if(f) f(); pose(x,y); }), maison=t=>HOUSES.findIndex(h=>h.tex===t);
+  const lampe=()=>{ state.hasLamp=true; setLamp(true); }, tous9=()=>{ state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); }, gagnant=()=>{ bat('ef0','ef1','ef2','ef3','rivalFinal'); tous9(); }, tous=()=>{ state.story.telTous=true; state.story.tel=Object.keys(Tel.G); };
+  const K={k1:true,k2:true}, fini={...K,k3:true,bat:2,letter:2}, panier=()=>{ for(const k in BAIES) objAjoute('b:'+k,6); }, velo=()=>{ state.bikeActive=true; updateHud(); syncBike(); };
+  const porteArene=i=>Object.keys(GYM_AT).find(k=>GYM_AT[k]===i).split(',').map(Number), T=i=>ZONE_GYM_TYPE[i];
+  const arene=i=>[['Salle d’Arène '+(i+1)+' · '+T(i),()=>testJump(Math.min(8,i),()=>enterGymInterior(i,...porteArene(i)))],['⚔️ '+traduire('Arène '+(i+1)+' · '+T(i)),()=>testJump(Math.min(8,i),()=>{ if(i===8) state.story.ile=true; startTrainerBattle(GYM_LEADERS[i]); })]];
+  const rival=k=>[['Erosphère, 1er combat','Erosphère, 2e combat','Erosphère, 3e combat'][k],()=>testJump(RIVAL_GATE_TRANSITIONS[k],()=>startTrainerBattle(RIVAL_BATTLES[k]))], village=i=>['Arriver au village',()=>testJump(i)];
+  const cabane=maison('cabane'), glace=()=>makeCreature(REG_FAMILIES.find(f=>f.types.includes('Glace')),30), pret=()=>{ state.badges=[0,1,2,3]; bat('iceMaster',...GYM_GUARD_IDS[3]); const c=glace(); state.party[4]=c; teachResilience(c); hideMsg(); };
+  const dragon=(c,i)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(3,()=>{ state.hasLamp=state.mafiaAside=true; setLamp(true); syncGuards(); enterCave(c,...[[CAVE_A_X,CAVE_A_Y],[CAVE_B_X,CAVE_B_Y],[CAVE_C_X,CAVE_C_Y]][i]);
+    const go=n=>setTimeout(()=>{ if(state.currentMap!==c||fading){ if(n<40) go(n+1); return; } const L=LEGENDARY_SPOTS[c], y=[1,2,3].map(k=>L.y+k).find(y=>!isSolid(L.x,y)); if(y&&!state.moving){ state.player={x:L.x,y}; positionInstant(L.x,y); setTimeout(()=>{ if(state.currentMap===c&&state.player.x===L.x&&state.player.y===y&&!state.battle&&!fading&&!state.moving) approachLegendary(CAVE_LEGENDARY_KEY[c]); },1800); } },100); go(0); })]; // directement devant le dragon
+  const volcan=(n,oui)=>[n,()=>testJump(4,()=>{ if(!oui){ state.party[1].moves=state.party[1].moves.filter(m=>!m.isResilience); state.defeatedTrainers=state.defeatedTrainers.filter(i=>i!=='iceMaster'); state.resilienceHolderUid=null; } const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })];
+  const repaire=(st,spot,...b)=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...K,...st}; bat(...b); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,spot); }), R=['rep0','rep1','rep2','rep3'], ligue=(st,f)=>testJump(8,()=>{ state.story={...fini,...st}; state.legendaryChosen='norac'; bat('ef0','ef1','ef2','ef3','rivalFinal'); f(); });
+  const H=()=>Manoir.num(), der=(n,f)=>()=>testJump(8,()=>{ tous9(); Object.assign(state.story,{ile:true,parc:true,hubert:true,jeux:{g:{}}}); if(f) f(); enterHouse(H()+n); }), parc=(x,y,f)=>()=>testJump(8,()=>{ Object.assign(state.story,{ile:true,parc:true}); if(f) f(); pose(PARC_X0+x,y); }), gagnes={des:1,quatre:1,puzzle:1};
+  const jeu=k=>()=>testJump(8,()=>{ Object.assign(state.story,{ile:true,parc:true,hubert:true,jeux:{g:{}}}); fadeTransition(()=>{ placeInHouse(H()+({des:0,couleurs:1,quatre:1,memoire:1,baby:2,billard:2,briques:3,puzzle:3})[k],k==='des'?{x:4,y:7}:{x:5,y:5}); setTimeout(()=>Jeux.ouvre(k),500); }); });
+  const ski=f=>()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; f(); }), etang=()=>{ state.hasMagicRod=true; let best=null; for(let x=ZONE_X0[5];x<ZONE_X0[5]+ZONE_WIDTHS[5];x++) for(let y=5;y<23;y++) if(!best&&!isSolid(x,y)&&WORLD[y][x]!==WATER_TILE&&(WORLD[y][x+1]===WATER_TILE||(WORLD[y+1]||[])[x]===WATER_TILE||WORLD[y-1][x]===WATER_TILE)) best={x,y}; if(best){ state.player=best; positionInstant(best.x,best.y); updateHud(); } };
+  // --- ce qu'on peut essayer dans chaque chapitre, dans l'ordre du jeu ---
+  const C={
+    z0:[village(0),["Un petit compagnon, en prairie",()=>testJump(0,()=>{ const c=makeCreature(STARTER_FAMILIES[0],5); state.party[0]=c; Buddy.set(c); })],["Les baies de Val-Trèfle, et Hector",va(0,8,21,panier)],...arene(0),["Rencontrer Lila, après l'Arène 1",()=>testJump(0,()=>{ state.badges=[0]; pose(36,9); updateHud(); })],rival(0),["Le premier appel d'Erosphère",()=>testJump(1,()=>{ delete state.story.tel; Tel.sonne(); })]],
+    z1:[village(1),["Timéo et Pipou",va(1,69,16)],["Devant la pension",va(1,66,8)],["Pension : un monstre y a grandi",()=>testJump(3,()=>{ const c=makeCreature(REG_FAMILIES[2],14); c.lv0=14; c.pas=1500; state.pension=[c]; enterHouse(HOUSES.findIndex(h=>h.pension)); })],["Un œuf prêt à éclore",()=>testJump(1,()=>{ state.egg={left:3}; state.story.eggs=1; })],...arene(1)],
+    cimes:[["L'échelle de corde, en Forêt Dense",va(2,CIMES.bas.x,CIMES.bas.y)],["Haute-Ramure, sur la grande place",va(2,CIME_X0+21,16)],["Le jardin, avec un panier plein",va(2,CIME_X0+17,21,panier)],["Le jardin, avec des baies mûres",va(2,CIME_X0+16,21,()=>{ state.story.jardin={}; JARDINS.slice(0,5).forEach(([x,y],i)=>{ state.story.jardin[x+","+y]={k:Object.keys(BAIES)[i],pas:999,eau:0,soin:2}; }); })],["Cuisiner tout de suite",()=>testJump(2,()=>{ panier(); pose(CIME_X0+38,20); Cuisine.ouvrir(); })],["Les jumeaux, à deux contre deux",va(2,CIME_X0+34,19)],["Ta base secrète, avec tous les meubles",()=>testJump(2,()=>{ Base.ouvrir(); Object.keys(Base.MEUBLES).forEach(k=>Base.donne(k)); state.pc=REG_FAMILIES.slice(3,9).map(f=>makeCreature(f,14)); enterHouse(Base.num()); })]],
+    z2:[village(2),["Odile et les champignons",va(2,120,14)],["Nino, au Marais Profond",va(2,115,12)],['Casino',()=>testJump(2,()=>enterCasino())],...arene(2),["Kaïro, 1er combat (marais)",va(3,145,9)]],
+    z3:[village(3),['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],['CS Résilience dans le sac',()=>testJump(3,()=>{ bat('iceMaster'); state.party[4]=glace(); document.getElementById('btnParty').click(); })],...arene(3),["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],['Devant une grotte, sans lampe',va(3,CAVE_A_X,CAVE_A_Y+3)],['Au pied de la tour de Marvin',()=>testJump(3,()=>pose(HOUSES[cabane].door.x,HOUSES[cabane].door.y+1))],['Sur la terrasse, rien de fait',()=>testJump(3,()=>enterHouse(cabane+3))],['Sur la terrasse, tout est prêt',()=>testJump(3,()=>{ pret(); enterHouse(cabane+3); })],['Devant une grotte, avec la lampe',va(3,CAVE_A_X,CAVE_A_Y+3,()=>{ pret(); lampe(); })],...['caveA','caveB','caveC'].map(dragon),rival(1)],
+    sauze:[["La télécabine, à Blanche-Cime",va(3,SAUZE.retour.x,SAUZE.retour.y)],["Le Sauze, devant Céleste et Léandre",va(3,SKI_X0+15,18)],["Au télésiège, avec skis et snowboard",ski(()=>pose(SKI_X0+24,19))],["Une descente à skis, tout de suite",ski(()=>Descente.monter('skis'))],["Une descente en snowboard",ski(()=>Descente.monter('snow'))],["Céleste et Léandre, à deux contre deux",()=>testJump(3,()=>{ bat('skiCeleste','skiLeandre'); pose(SKI_X0+15,16); Descente.enDuo(); })]],
+    z4:[volcan("Entrer au volcan, sans Résilience",false),volcan("Entrer au volcan, avec Résilience",true),village(4),["Papi Braise et son œuf (Terres Ardentes)",va(4,288,13)],["Rouler à vélo",()=>testJump(4,()=>{ state.bikeActive=true; updateHud(); })],...arene(4),["La piste cyclable, côté Braiseval",va(5,303,12,velo)],["L'entrée du tunnel (Terres Ardentes)",va(5,324,19,lampe)],...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))])],
+    z5:[village(5),["La piste cyclable, côté Voltaplaine",va(5,343,16,velo)],["Olga, à la Plaine Électrique",va(5,346,16)],["Pêcher avec les deux cannes",()=>testJump(5,etang)],...arene(5),["Kaïro, 2e combat (plaine)",va(6,371,14)],["Au fond du tunnel",va(6,734,10,()=>{ lampe(); state.story.k2=true; })]],
+    z6:[village(6),["Un grand compagnon, en ville",()=>testJump(6,()=>Buddy.set(state.party[0]))],...arene(6),["La lettre de Kenzo",()=>testJump(7,()=>{ state.story={...K}; state.gymsSolved.push(6); enterGymInterior(6,...porteArene(6)); })],rival(2)],
+    z7:[village(7),...arene(7),["Maëlys et la CS Siphon (Oraclia)",va(8,487,20,()=>{ state.story.siphon=false; state.party[1].knowsSiphon=false; })]],
+    mafia:[["Le grand repaire, du début",()=>repaire({})],["Le repaire, devant Kaïro",()=>repaire({bat:1,letter:1},{x:7,y:9},...R)],["Le piège de Malvoro : un seul appel",()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...fini}; tous(); state.heard.push('boss'); bat(...R,'kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+1}); setTimeout(()=>{ if(state.currentMap==='mafiaRoom'&&!state.battle) Tel.piege(); },1100); })],['Malvoro (Team Mafia)',()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...fini,piege:true}; bat(...R,'kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+3}); })]],
+    ile:[["La plage de la Ligue",va(8,536,14)],["Sur la mer, à dos de monstre",va(8,SEA_X0+13,14)],["Devant le courant, sans Siphon",va(8,551,18,()=>{ state.party[1].knowsSiphon=false; })],["Devant le premier courant",va(8,551,18)],["Au milieu de la mer",va(8,562,12)],["L'Île des Lanternes",va(8,606,13,()=>{ state.story.ile=true; })],["Le bateau, sur le pont",va(8,BOAT_ARRIVAL.x,BOAT_ARRIVAL.y,()=>{ state.story.ile=true; })],["Devant l'Arène du Phare",()=>testJump(8,()=>{ state.story.ile=true; const [x,y]=porteArene(8); pose(x,y+1); })],...arene(8)],
+    parc:[["Le tourniquet caché, sur l'île",va(8,PARC.retour.x,PARC.retour.y,()=>{ state.story.ile=true; })],["Le Parc des Merveilles",parc(5,18)],["Tour de grande roue",parc(12,14,()=>setTimeout(()=>Parc.monter('roue'),300))],["Tour de manège",parc(23,14,()=>setTimeout(()=>Parc.monter('manege'),300))],["Grand huit",parc(29,10,()=>setTimeout(()=>Parc.monter('huit'),300))],["L'entrée du labyrinthe",parc(32,19)],["Devant le manoir",parc(40,9)],["Dans le grand hall",der(0)],
+      ...Object.keys(Jeux.LISTE).map(k=>[Jeux.LISTE[k][0]+" "+traduire(Jeux.LISTE[k][1]),jeu(k)]),["La porte secrète s'ouvre",der(0,()=>{ state.story.jeux={g:{...gagnes}}; })],["Thomas, le maître des jeux",der(4,()=>{ state.story.jeux={g:{...gagnes},ouvert:true}; })],["La Carte magique",parc(5,18,()=>{ Object.assign(state.story,{carteM:true,thomasBattu:true}); setTimeout(()=>Carte.regarde(),500); })]],
+    cercle:[["Les 9 badges, devant le Cercle",()=>testJump(8,()=>{ state.badges.push(8); updateHud(); })],...ELITE_FOUR.map((e,i)=>['Salle '+(i+1)+' · '+e.name,()=>testJump(8,()=>{ for(let j=0;j<i;j++) bat('ef'+j); enterLeagueRoom(i,ELITE_ENTRANCE_X,8); })]),['Rival final',()=>testJump(8,()=>{ state.caveReturn={x:ELITE_ENTRANCE_X,y:8}; enterSpaceRoom(); })]],
+    apres:[["La Tour de combat, sur la place",va(8,LEAGUE_X0+3,17,gagnant)],["À l'accueil de la Tour, avec 30 Jetons",()=>testJump(8,()=>{ gagnant(); state.story.tour={jet:30,solo:0,duo:0}; enterHouse(maison('tour')); })],["La Tour de combat, avec un ami",()=>testJump(8,()=>{ tous(); gagnant(); enterHouse(maison('tour')); })],["Malvoro près de la Ligue",()=>ligue({},()=>pose(521,12))],["Le Sanctuaire Stellaire",()=>ligue({malv:true},enterStarRoom)],["Les deux chefs du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1'); enterStarRoom({x:7,y:14}); })],
+      ["La machine du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],["Le refuge de Malvoro",va(0,23,16,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true}; })]],
+    tout:[["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())],["Compagnon à trois cœurs (+2 % d'expérience)",()=>testJump(3,()=>{ state.party[0].lien=65; Buddy.set(state.party[0]); })],["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Des monstres visibles dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); },0))],["Un monstre chromatique dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); },0))],["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],
+      ["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())]],
+    gens:PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)])
+  };
+  // les maisons, boutiques et centres de chaque lieu, rangés dans le même chapitre
+  const V={}, range=(k,...b)=>(V[k]=V[k]||[]).push(...b);
+  [0,1,2,3,4,5,6,7,9].forEach(i=>{ const k=i===9?'ile':'z'+i, z=Math.min(8,i), s=SHOP_AT[i], c=CENTER_AT[i]; if(c) range(k,['Centre de soins',()=>testJump(z,()=>enterCenterRoom(c.x,c.y))]); if(s) range(k,['La boutique',()=>testJump(z,()=>enterShopRoom(s.x,s.y))]); });
+  HOUSES.forEach((h,i)=>{ const x=h.door.x, k=h.tex==='tour'?'apres':h.tex==='manoir'?'parc':chapDe(x); range(k,[/^duel/.test(h.tex)?'Maison des duels':h.lab?'Laboratoire du Professeur Olise':h.name||'Maison',()=>testJump(zoneIndexForX(x),()=>enterHouse(i))]); });
+  range('z5',['La cabane du pêcheur',()=>testJump(5,()=>enterFisherRoom(FISHERMAN_HOUSE_AT.x,FISHERMAN_HOUSE_AT.y))]);
+
   add('',[['✕ Fermer',()=>{ box.classList.add('hidden'); }]]);
-  add('1. La force de ton équipe',[['Normale (niveau de la zone)',()=>{ testPower='normal'; renderTestScreen(); },testPower==='normal'],['Très forte (niveau 100)',()=>{ testPower='fort'; renderTestScreen(); },testPower==='fort']]);
-  add('2. Où veux-tu aller ?',ZONE_NAMES.slice(0,8).map((n,i)=>[(i+1)+'. '+n+' (niv. '+ZONE_LEVELS[i][0]+'-'+ZONE_LEVELS[i][1]+')',()=>testJump(i)]));
-  add('Combats importants',[...GYM_LEADERS.map((g,i)=>['Arène '+(i+1)+' · '+g.gymType,()=>testJump(i,()=>startTrainerBattle(g))]),
-    ['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],
-    ...['caveA','caveB','caveC'].map((c,i)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(3,()=>{ state.hasLamp=state.mafiaAside=true; setLamp(true); syncGuards(); enterCave(c,...[[CAVE_A_X,CAVE_A_Y],[CAVE_B_X,CAVE_B_Y],[CAVE_C_X,CAVE_C_Y]][i]);
-      const go=n=>setTimeout(()=>{ if(state.currentMap!==c||fading){ if(n<40) go(n+1); return; } const L=LEGENDARY_SPOTS[c], y=[1,2,3].map(k=>L.y+k).find(y=>!isSolid(L.x,y)); if(y&&!state.moving){ state.player={x:L.x,y}; positionInstant(L.x,y); setTimeout(()=>{ if(state.currentMap===c&&state.player.x===L.x&&state.player.y===y&&!state.battle&&!fading&&!state.moving) approachLegendary(CAVE_LEGENDARY_KEY[c]); },1800); } },100); go(0); })]), // directement devant le dragon
-    ...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))]),
-    ['Malvoro (Team Mafia)',()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={k1:true,k2:true,k3:true,bat:2,letter:2,piege:true}; state.defeatedTrainers.push('rep0','rep1','rep2','rep3','kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+3}); })],['Rival final',()=>testJump(8,()=>{ state.caveReturn={x:ELITE_ENTRANCE_X,y:8}; enterSpaceRoom(); })]]);
-  { const cabane=HOUSES.findIndex(h=>h.tex==='cabane'), pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); }, pret=()=>{ state.badges=[0,1,2,3]; state.defeatedTrainers.push('iceMaster',...GYM_GUARD_IDS[3]); const c=makeCreature(REG_FAMILIES.find(f=>f.types.includes('Glace')),30); state.party[4]=c; teachResilience(c); hideMsg(); };
-    add('La lampe de Marvin et les grottes gardées',[['Au pied de la tour de Marvin',()=>testJump(3,()=>pose(HOUSES[cabane].door.x,HOUSES[cabane].door.y+1))],['Sur la terrasse, rien de fait',()=>testJump(3,()=>enterHouse(cabane+3))],['Sur la terrasse, tout est prêt',()=>testJump(3,()=>{ pret(); enterHouse(cabane+3); })],['Devant une grotte, sans lampe',()=>testJump(3,()=>pose(CAVE_A_X,CAVE_A_Y+3))],
-      ['Devant une grotte, avec la lampe',()=>testJump(3,()=>{ pret(); state.hasLamp=true; setLamp(true); pose(CAVE_A_X,CAVE_A_Y+3); })],['CS Résilience dans le sac',()=>testJump(3,()=>{ state.defeatedTrainers.push('iceMaster'); state.party[4]=makeCreature(REG_FAMILIES.find(f=>f.types.includes('Glace')),30); document.getElementById('btnParty').click(); })]]); }
-  { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); syncStory(); }, K={k1:true,k2:true}, fini={...K,k3:true,bat:2,letter:2}, bat=(...a)=>state.defeatedTrainers.push(...a),
-      repaire=(st,spot,...b)=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...K,...st}; bat(...b); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,spot); }), ligue=(st,f)=>testJump(8,()=>{ state.story={...fini,...st}; state.legendaryChosen='norac'; bat('ef0','ef1','ef2','ef3','rivalFinal'); f(); });
-    add("La grande histoire (nouveau)",[["Kaïro, 1er combat (marais)",()=>testJump(3,()=>pose(145,9))],["Kaïro, 2e combat (plaine)",()=>testJump(6,()=>pose(371,14))],["La lettre de Kenzo",()=>testJump(7,()=>{ state.story={...K}; state.gymsSolved.push(6); enterGymInterior(6,...Object.keys(GYM_AT).find(k=>GYM_AT[k]===6).split(',').map(Number)); })],
-      ["Le grand repaire, du début",()=>repaire({})],["Le repaire, devant Kaïro",()=>repaire({bat:1,letter:1},{x:7,y:9},'rep0','rep1','rep2','rep3')],["Malvoro près de la Ligue",()=>ligue({},()=>pose(521,12))],["Le Sanctuaire Stellaire",()=>ligue({malv:true},enterStarRoom)],
-      ["Les deux chefs du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1'); enterStarRoom({x:7,y:14}); })],["La machine du Conclave (nouveau)",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],
-      ["Le refuge de Malvoro",()=>testJump(0,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true}; pose(23,16); })],["Timéo et Pipou",()=>testJump(1,()=>pose(69,16))],["Odile et les champignons",()=>testJump(2,()=>pose(120,14))]]); }
-  { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); }, k=HOUSES.findIndex(h=>h.pension);
-    add("Pension, œuf et échanges (nouveau)",[["Rencontrer Lila, après l'Arène 1",()=>testJump(0,()=>{ state.badges=[0]; pose(36,9); updateHud(); })],["Papi Braise et son œuf (Terres Ardentes)",()=>testJump(4,()=>pose(288,13))],["Devant la pension",()=>testJump(1,()=>pose(66,8))],["Pension : un monstre y a grandi",()=>testJump(3,()=>{ const c=makeCreature(REG_FAMILIES[2],14); c.lv0=14; c.pas=1500; state.pension=[c]; enterHouse(k); })],["Un œuf prêt à éclore",()=>testJump(1,()=>{ state.egg={left:3}; state.story.eggs=1; })],["Nino, au Marais Profond",()=>testJump(2,()=>pose(115,12))],["Olga, à la Plaine Électrique",()=>testJump(5,()=>pose(346,16))],["Compagnon à trois cœurs (+2 % d'expérience)",()=>testJump(3,()=>{ state.party[0].lien=65; Buddy.set(state.party[0]); })]]); }
-  { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); setZoneWeather(climatForX(x)); syncStory(); Voyage.quai(); AudioEngine.refresh(); }, k9=Object.keys(GYM_AT).find(k=>GYM_AT[k]===8).split(',').map(Number);
-    add("L'île, le bateau, le tunnel et le vélo (nouveau)",[["La plage de la Ligue",()=>testJump(8,()=>pose(536,14))],["Au milieu de la mer",()=>testJump(8,()=>pose(562,12))],["Maëlys et la CS Siphon (Oraclia)",()=>testJump(8,()=>{ state.story.siphon=false; state.party[1].knowsSiphon=false; pose(487,20); })],["Devant le premier courant",()=>testJump(8,()=>pose(551,18))],["Devant le courant, sans Siphon",()=>testJump(8,()=>{ state.party[1].knowsSiphon=false; pose(551,18); })],["L'Île des Lanternes",()=>testJump(8,()=>{ state.story.ile=true; pose(606,13); })],["Devant l'Arène du Phare",()=>testJump(8,()=>{ state.story.ile=true; pose(k9[0],k9[1]+1); })],["Combat contre Ombeline",()=>testJump(8,()=>{ state.story.ile=true; startTrainerBattle(GYM_LEADERS[8]); })],
-      ["Le bateau, sur le pont",()=>testJump(8,()=>{ state.story.ile=true; pose(BOAT_ARRIVAL.x,BOAT_ARRIVAL.y); })],["L'entrée du tunnel (Terres Ardentes)",()=>testJump(5,()=>{ state.hasLamp=true; setLamp(true); pose(324,19); })],["Au fond du tunnel",()=>testJump(6,()=>{ state.hasLamp=true; setLamp(true); state.story.k2=true; pose(734,10); })],["La piste cyclable, côté Braiseval",()=>testJump(5,()=>{ state.bikeActive=true; updateHud(); syncBike(); pose(303,12); })],["La piste cyclable, côté Voltaplaine",()=>testJump(5,()=>{ state.bikeActive=true; updateHud(); syncBike(); pose(343,16); })],["Les 9 badges, devant le Cercle",()=>testJump(8,()=>{ state.badges.push(8); updateHud(); })]]); }
-  { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); syncStory(); AudioEngine.refresh(); };
-    add("La station de ski du Sauze (nouveau)",[["La télécabine, à Blanche-Cime",()=>testJump(3,()=>pose(SAUZE.retour.x,SAUZE.retour.y))],["Le Sauze, devant Céleste et Léandre",()=>testJump(3,()=>pose(SKI_X0+15,18))],["Au télésiège, avec skis et snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; pose(SKI_X0+24,19); })],["Une descente à skis, tout de suite",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('skis'); })],["Une descente en snowboard",()=>testJump(3,()=>{ state.story.ski={skis:true,snow:true}; Descente.monter('snow'); })]]); }
-  { const pose=(x,y)=>{ state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); syncStory(); AudioEngine.refresh(); }, panier=()=>{ for(const k in BAIES) objAjoute('b:'+k,6); }, fin=()=>{ state.defeatedTrainers.push('ef0','ef1','ef2','ef3','rivalFinal'); state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); };
-    add("Haute-Ramure, baies, cuisine et base secrète (nouveau)",[["L'échelle de corde, en Forêt Dense",()=>testJump(2,()=>pose(CIMES.bas.x,CIMES.bas.y))],["Haute-Ramure, sur la grande place",()=>testJump(2,()=>pose(CIME_X0+21,16))],["Les jumeaux, à deux contre deux",()=>testJump(2,()=>pose(CIME_X0+34,19))],["Le jardin, avec un panier plein",()=>testJump(2,()=>{ panier(); pose(CIME_X0+17,21); })],["Le jardin, avec des baies mûres",()=>testJump(2,()=>{ state.story.jardin={}; JARDINS.slice(0,5).forEach(([x,y],i)=>{ state.story.jardin[x+","+y]={k:Object.keys(BAIES)[i],pas:999,eau:0,soin:2}; }); pose(CIME_X0+16,21); })],["Cuisiner tout de suite",()=>testJump(2,()=>{ panier(); pose(CIME_X0+38,20); Cuisine.ouvrir(); })],["Ta base secrète, avec tous les meubles",()=>testJump(2,()=>{ Base.ouvrir(); Object.keys(Base.MEUBLES).forEach(k=>Base.donne(k)); state.pc=REG_FAMILIES.slice(3,9).map(f=>makeCreature(f,14)); enterHouse(Base.num()); })],["Les baies de Val-Trèfle, et Hector",()=>testJump(0,()=>{ panier(); pose(8,21); })]]);
-    { const H=()=>Manoir.num(), der=(n,f)=>()=>testJump(8,()=>{ state.badges=[0,1,2,3,4,5,6,7,8]; Object.assign(state.story,{ile:true,parc:true,hubert:true,jeux:{g:{}}}); if(f) f(); if(n!==null) enterHouse(H()+n); }), J=k=>()=>testJump(8,()=>{ Object.assign(state.story,{ile:true,parc:true,hubert:true,jeux:{g:{}}}); fadeTransition(()=>{ placeInHouse(H()+({des:0,couleurs:1,quatre:1,memoire:1,baby:2,billard:2,briques:3,puzzle:3})[k],k==='des'?{x:4,y:7}:{x:5,y:5}); setTimeout(()=>Jeux.ouvre(k),500); }); }), parc=(x,y,f)=>()=>testJump(8,()=>{ Object.assign(state.story,{ile:true,parc:true}); if(f) f(); pose(PARC_X0+x,y); });
-      add("Le parc caché et le Manoir des Jeux (nouveau)",[["Le tourniquet caché, sur l'île",()=>testJump(8,()=>{ state.story.ile=true; pose(PARC.retour.x,PARC.retour.y); })],["Le Parc des Merveilles",parc(5,18)],["Tour de grande roue",parc(12,14,()=>setTimeout(()=>Parc.monter('roue'),300))],["Tour de manège",parc(23,14,()=>setTimeout(()=>Parc.monter('manege'),300))],["Grand huit",parc(29,10,()=>setTimeout(()=>Parc.monter('huit'),300))],["L'entrée du labyrinthe",parc(32,19)],["Devant le manoir",parc(40,9)],["Dans le grand hall",der(0)],["La porte secrète s'ouvre",der(0,()=>{ state.story.jeux={g:{des:1,quatre:1,puzzle:1}}; })],["Thomas, le maître des jeux",der(4,()=>{ state.story.jeux={g:{des:1,quatre:1,puzzle:1},ouvert:true}; })],["La Carte magique",parc(5,18,()=>{ Object.assign(state.story,{carteM:true,thomasBattu:true}); setTimeout(()=>Carte.regarde(),500); })]]);
-      add("Les huit jeux du manoir (nouveau)",Object.keys(Jeux.LISTE).map(k=>[Jeux.LISTE[k][0]+" "+traduire(Jeux.LISTE[k][1]),J(k)])); }
-    add("Jour et nuit, couleurs rares, herbes et Tour (nouveau)",[["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],["Un monstre chromatique dans l'herbe",()=>testJump(2,()=>{ pose(CIME_X0+5,20); chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); })],["Des monstres visibles dans l'herbe",()=>testJump(2,()=>{ pose(CIME_X0+5,20); Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); })],["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Céleste et Léandre, à deux contre deux",()=>testJump(3,()=>{ state.defeatedTrainers.push('skiCeleste','skiLeandre'); pose(SKI_X0+15,16); Descente.enDuo(); })],["La Tour de combat, sur la place",()=>testJump(8,()=>{ fin(); pose(LEAGUE_X0+3,17); })],["À l'accueil de la Tour, avec 30 Jetons",()=>testJump(8,()=>{ fin(); state.story.tour={jet:30,solo:0,duo:0}; enterHouse(HOUSES.findIndex(h=>h.tour)); })]]); }
-  add("Compagnon de promenade (nouveau)",[["Un petit compagnon, en prairie",()=>testJump(0,()=>{ const c=makeCreature(STARTER_FAMILIES[0],5); state.party[0]=c; Buddy.set(c); })],["Un grand compagnon, en ville",()=>testJump(6,()=>Buddy.set(state.party[0]))],["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())]]);
-  add("Vol, CT et pêche (nouveau)",[["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())],["Sur la mer, à dos de monstre",()=>testJump(8,()=>{ state.player={x:SEA_X0+13,y:14}; positionInstant(SEA_X0+13,14); })],["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],...[["Entrer au volcan, sans Résilience",false],["Entrer au volcan, avec Résilience",true]].map(([n,oui])=>[n,()=>testJump(4,()=>{ if(!oui){ state.party[1].moves=state.party[1].moves.filter(m=>!m.isResilience); state.defeatedTrainers=state.defeatedTrainers.filter(i=>i!=='iceMaster'); state.resilienceHolderUid=null; } const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })]),["Rouler à vélo",()=>testJump(4,()=>{ state.bikeActive=true; updateHud(); })],
-    ["Pêcher avec les deux cannes",()=>testJump(5,()=>{ state.hasMagicRod=true; let best=null; for(let x=ZONE_X0[5];x<ZONE_X0[5]+ZONE_WIDTHS[5];x++) for(let y=5;y<23;y++) if(!best&&!isSolid(x,y)&&WORLD[y][x]!==WATER_TILE&&(WORLD[y][x+1]===WATER_TILE||(WORLD[y+1]||[])[x]===WATER_TILE||WORLD[y-1][x]===WATER_TILE)) best={x,y}; if(best){ state.player=best; positionInstant(best.x,best.y); updateHud(); } })]]);
-  add('Le Cercle des Quatre, salle par salle',ELITE_FOUR.map((e,i)=>['Salle '+(i+1)+' · '+e.name,()=>testJump(8,()=>{ for(let j=0;j<i;j++) state.defeatedTrainers.push('ef'+j); enterLeagueRoom(i,ELITE_ENTRANCE_X,8); })]));
-  add('Visiter les intérieurs',[...ZONE_GYM_TYPE.map((t,i)=>['Salle d’Arène '+(i+1)+' · '+t,()=>testJump(i,()=>{ const k=Object.keys(GYM_AT).find(k=>GYM_AT[k]===i).split(',').map(Number); enterGymInterior(i,...k); })]),...SHOP_AT_LIST().map((p,i)=>['Boutique '+(i+1),()=>testJump(i,()=>enterShopRoom(p.x,p.y))])]);
-  add('Visiter les maisons',[...HOUSES.map((h,i)=>{ const z=zoneIndexForX(h.door.x); return [(z+1)+' · '+(/^duel/.test(h.tex)?'Maison des duels':h.lab?'Laboratoire du Professeur Olise':h.name||'Maison'),()=>testJump(z,()=>enterHouse(i))]; }),['Centre de soins',()=>testJump(0,()=>enterCenterRoom(CENTER_AT[0].x,CENTER_AT[0].y))],['La cabane du pêcheur',()=>testJump(zoneIndexForX(FISHERMAN_HOUSE_AT.x),()=>enterFisherRoom(FISHERMAN_HOUSE_AT.x,FISHERMAN_HOUSE_AT.y))],['Casino',()=>testJump(2,()=>enterCasino())]]);
-  { const tous=()=>{ state.story.telTous=true; state.story.tel=Object.keys(Tel.G); };
-    add("Le téléphone et l'ami à la rescousse (nouveau)",[["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Le premier appel d'Erosphère",()=>testJump(1,()=>{ delete state.story.tel; Tel.sonne(); })],["Le piège de Malvoro : un seul appel",()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={k1:true,k2:true,k3:true,bat:2,letter:2}; tous(); state.heard.push('boss'); state.defeatedTrainers.push('rep0','rep1','rep2','rep3','kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+1}); setTimeout(()=>{ if(state.currentMap==='mafiaRoom'&&!state.battle) Tel.piege(); },1100); })],["La Tour de combat, avec un ami",()=>testJump(8,()=>{ tous(); state.defeatedTrainers.push('ef0','ef1','ef2','ef3','rivalFinal'); state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); enterHouse(HOUSES.findIndex(h=>h.tour)); })]]); }
-  add('Voir un personnage en grand',PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)]));
   if(inGame&&!state.battle) add('Outils',[['☀️ Mettre le jour',()=>{ state.dayNightStartTime=Date.now(); box.classList.add('hidden'); }],['🌙 Mettre la nuit',()=>{ state.dayNightStartTime=Date.now()-DAYNIGHT_CYCLE_MS*.42; box.classList.add('hidden'); }],['❤️ Soigner l’équipe',()=>{ healParty(); box.classList.add('hidden'); }],['🐾 Combat sauvage',()=>{ box.classList.add('hidden'); startWildBattle(state.player.x); }],...(state.currentMap==='gymInterior'&&!GymPuzzle.solved()?[['🧩 Résoudre l’énigme',()=>{ box.classList.add('hidden'); GymPuzzle.solve(); }]]:[])]);
+  add('La force de ton équipe',[['Normale (niveau de la zone)',()=>{ testPower='normal'; renderTestScreen(); },testPower==='normal'],['Très forte (niveau 100)',()=>{ testPower='fort'; renderTestScreen(); },testPower==='fort']]);
+  titre("Le déroulé du jeu, dans l'ordre",box);
+  if(testChap===null) testChap=inGame&&state.currentMap==='world'?chapDe(state.player.x):'z0';
+  const volets={}, ouvre=(k,suivre)=>{ testChap=k; for(const q in volets){ volets[q][0].classList.toggle('on',q===k); volets[q][1].classList.toggle('hidden',q!==k); } if(suivre&&k) box.scrollTop=volets[k][0].offsetTop-6; };
+  CHAPITRES.forEach(([k,num,nom,ville,niv,col])=>{ const b=document.createElement('button'), d=document.createElement('div'), mot=(t,s)=>{ const e=document.createElement(t); e.textContent=s; return e; };
+    b.className='chap'; b.style.setProperty('--c',col); b.append(mot('b',num),mot('span',nom)); if(ville!==null) b.append(mot('i',VILLAGE_NAMES[ville])); if(niv) b.append(mot('i','· niv. '+niv[0]+'-'+niv[1]));
+    d.className='volet'; d.style.setProperty('--c',col); add('',C[k],d); if(V[k]) add('Maisons et boutiques à visiter',V[k],d); b.onclick=()=>ouvre(testChap===k?'':k,true); volets[k]=[b,d]; box.append(b,d); });
+  ouvre(testChap); if(testChap) setTimeout(()=>{ if(volets[testChap]&&volets[testChap][0].isConnected) ouvre(testChap,true); },0);
 }
 /* ============================================================
    L'ACCUEIL — grande image animée (dragons, héros, premiers monstres)
