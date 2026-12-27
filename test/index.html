@@ -23331,8 +23331,10 @@ function drawHeadlamp(c,dir){
 /* Le vélo : dessiné sous le personnage (par carrés de 2, comme lui). Il disparaît tout seul
    dans les maisons, les salles et sur l'eau. */
 let bikeShown=false, flying=false;
+const enGrotte=()=>state.currentMap!=='world'||inTunnel(); // grottes, tunnel, bâtiments : le vélo reste dehors
+ let grotteVue=false;
 function onBike(tile){
-  if(!state.hasBike||!state.bikeActive||flying||!(state.currentMap==='world'||/^cave/.test(state.currentMap))) return false;
+  if(!state.hasBike||!state.bikeActive||flying||state.currentMap!=='world'||inTunnel()) return false; // ni dans les maisons, ni sous terre
   const t=tile!==undefined?tile:(currentGrid()[state.player.y]||[])[state.player.x]; return t!==WATER_TILE;
 }
 function syncBike(tile){
@@ -23684,6 +23686,7 @@ function livingWorldTick(time,delta){
   updateSwimLook(t); Elfes.regard(); Pluie.tick(delta,inWorld); Voyage.tick();
   cloudShadows.forEach(s=>{ s.x+=s.sp*delta/1000; const m=70; if(s.x-m>v.right) s.x=v.x-m; if(s.x+m<v.x) s.x=v.right+m; if(s.y-m>v.bottom) s.y=v.y-m/2; if(s.y+m<v.y) s.y=v.bottom+m/2; s.setVisible(inWorld&&!inTunnel()).setAlpha(.13*(1-nightLevel)); });
   if(inWorld) paintAround(Cine.isOn()?(v.x+v.right)/2/TILE:playerContainer.x/TILE,5); // pendant le film, le décor suit la caméra
+  if(enGrotte()!==grotteVue){ grotteVue=!grotteVue; updateHud(); }
   MARCHEURS.forEach(s=>{ if(!s.scene) MARCHEURS.delete(s); else poseProf(s,profondeur(s.y)-.001); });
   if(!inWorld || state.battle) return;
   const x0=v.x-24,x1=v.right+24,y0=v.y-24,y1=v.bottom+24;
@@ -26309,14 +26312,14 @@ function updateHud(){
   hudEls.badges.innerHTML =
     BADGE_NAMES.map((n,i)=>`<span class="badge-dot ${state.badges.includes(i)?'on':''}" title="${n}">${BADGE_ICONS[i]}</span>`).join('');
   document.getElementById('btnTel').classList.toggle('hidden', !state.party.length); document.getElementById('btnMap').classList.toggle('hidden', !aCarte()); ['btnTeam','btnBuddy'].forEach(k=>document.getElementById(k).classList.toggle('hidden',!state.party.length));
-  hudEls.btnBike.classList.toggle('hidden', !state.hasBike);
+  hudEls.btnBike.classList.toggle('hidden', !state.hasBike||enGrotte());
   hudEls.btnBike.classList.toggle('actif', !!state.bikeActive);
   hudEls.btnBike.title = state.bikeActive ? "Vélo activé — retour à pied" : "À pied — activer le vélo";
   hudEls.btnFish.classList.toggle('hidden', !(state.hasRod && isAdjacentToWater()));
   syncBike();
 }
 document.getElementById('btnBike').onclick=()=>{
-  if(!state.hasBike) return;
+  if(!state.hasBike||enGrotte()) return;
   if(Poste.surPiste()&&state.bikeActive) return showMsg("Sur la piste cyclable, on reste à vélo. La sortie est au bout, dans le poste.");
   state.bikeActive = !state.bikeActive;
   updateHud();
@@ -27334,7 +27337,7 @@ function applyLoadedState(data){
   state.crawlHolderUid = data.crawlHolderUid || null;
   state.resilienceHolderUid = data.resilienceHolderUid || null;
   state.buddyUid = data.buddyUid || null; state.pension = data.pension || []; state.egg = data.egg || null;
-  state.hasBike = !!data.hasBike;
+  state.hasBike = !!data.hasBike&&(data.badges||[]).length>=4; // jamais avant les Terres Ardentes
   state.bikeActive = !!data.bikeActive;
   state.items = Object.assign({potion:0, candy:0, superpotion:0, hyperpotion:0, maxpotion:0, fullheal:0, antidote:0, paralyzeheal:0, burnheal:0, iceheal:0, elixir:0}, data.items);
   state.pokedex = data.pokedex || {}; state.heard = data.heard || []; state.gymsSolved = data.gymsSolved || [];
@@ -27496,7 +27499,7 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
   applyLoadedState({party, pc:[], badges:Array.from({length:Math.min(8,z)},(_,i)=>i), money:5000, inventory:{poke:20,super:10,hyper:10,master:3},
     items:{potion:5,superpotion:5,hyperpotion:5,maxpotion:5,candy:20,antidote:3,paralyzeheal:3,burnheal:3,iceheal:3,elixir:5}, legendaryChosen:null, player:spot, currentMap:'world', defeatedTrainers:done,
     malvoroDefeated:z>=8, lastSafeSpot:spot, caveReturn:null, collectedItems:[], canSurf:z>=2, crawlHolderUid:party[1].uid||null, resilienceHolderUid:z>=4?party[1].uid:null, hasRod:true, hasMagicRod:false,
-    characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:true, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
+    characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:z>=5, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
   if(z>1||z===1&&then) state.story.lila=true; // Lila a déjà tout expliqué
   if(z>=2) state.story.foret=true; if(z>=6) state.story.percee=true; if(z>=3) state.story.guitare=3; if(z>=6) state.hasLamp=true;
   if(z>=8) state.story.siphon=state.story.cle9=true; state.story.tel=Tel.cles();
@@ -27532,7 +27535,7 @@ function renderTestScreen(){
   const pose=(x,y)=>{ if(isSolid(x,y)) ({x,y}=openSpot({x,y})); state.player={x,y}; positionInstant(x,y); lastZoneShown=-1; maybeShowZoneBanner(x); setZoneWeather(climatForX(x)); syncStory(); Voyage.quai(); AudioEngine.refresh(); };
   const bat=(...a)=>state.defeatedTrainers.push(...a), va=(z,x,y,f)=>()=>testJump(z,()=>{ if(f) f(); pose(x,y); }), maison=t=>HOUSES.findIndex(h=>h.tex===t);
   const lampe=()=>{ state.hasLamp=true; setLamp(true); }, tous9=()=>{ state.badges=[0,1,2,3,4,5,6,7,8]; updateHud(); }, gagnant=()=>{ bat('ef0','ef1','ef2','ef3','rivalFinal'); tous9(); }, tous=()=>{ state.story.telTous=true; state.story.tel=Object.keys(Tel.G); };
-  const K={k1:true,k2:true}, fini={...K,k3:true,bat:2,letter:2}, panier=()=>{ for(const k in BAIES) objAjoute('b:'+k,6); }, velo=()=>{ state.bikeActive=true; updateHud(); syncBike(); };
+  const K={k1:true,k2:true}, fini={...K,k3:true,bat:2,letter:2}, panier=()=>{ for(const k in BAIES) objAjoute('b:'+k,6); }, velo=()=>{ state.hasBike=true; state.bikeActive=true; updateHud(); syncBike(); };
   const porteArene=i=>Object.keys(GYM_AT).find(k=>GYM_AT[k]===i).split(',').map(Number), T=i=>ZONE_GYM_TYPE[i];
   const arene=i=>[['Salle d’Arène '+(i+1)+' · '+T(i),()=>testJump(Math.min(8,i),()=>enterGymInterior(i,...porteArene(i)))],['⚔️ '+traduire('Arène '+(i+1)+' · '+T(i)),()=>testJump(Math.min(8,i),()=>{ if(i===8) state.story.ile=true; startTrainerBattle(GYM_LEADERS[i]); })]];
   const rival=k=>[['Erosphère, 1er combat','Erosphère, 2e combat','Erosphère, 3e combat'][k],()=>testJump(RIVAL_GATE_TRANSITIONS[k],()=>startTrainerBattle(RIVAL_BATTLES[k]))], village=i=>['Arriver au village',()=>testJump(i)];
@@ -27553,7 +27556,7 @@ function renderTestScreen(){
     z2:[village(2),["Odile et les champignons",va(2,120,14)],["Nino, au Marais Profond",va(2,115,12)],['Casino',()=>testJump(2,()=>enterCasino())],...arene(2),["Kaïro, 1er combat (marais)",va(3,145,9)]],
     z3:[village(3),["Mat, sans sa guitare",()=>testJump(3,()=>{ state.story.guitare=0; enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y); })],['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],["Les gardes s'écartent des grottes",va(3,CAVE_A_X,CAVE_A_Y+2,()=>{ lampe(); state.mafiaAside=false; state.badges=[0,1,2,3]; bat('iceMaster'); syncGuards(); })],["Le labo de la Mafia, chez Rellek",preG(0)],["Le labo de la Mafia, chez Norac",preG(1)],["Le labo de la Mafia, chez Niavlys",preG(2)],['CS Résilience dans le sac',()=>testJump(3,()=>{ bat('iceMaster'); state.party[4]=glace(); document.getElementById('btnParty').click(); })],...arene(3),["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],['Devant une grotte, sans lampe',va(3,CAVE_A_X,CAVE_A_Y+3)],['Au pied de la tour de Marvin',()=>testJump(3,()=>pose(HOUSES[cabane].door.x,HOUSES[cabane].door.y+1))],['Sur la terrasse, rien de fait',()=>testJump(3,()=>enterHouse(cabane+3))],['Sur la terrasse, tout est prêt',()=>testJump(3,()=>{ pret(); enterHouse(cabane+3); })],['Devant une grotte, avec la lampe',va(3,CAVE_A_X,CAVE_A_Y+3,()=>{ pret(); lampe(); })],...['caveA','caveB','caveC'].map(dragon),rival(1)],
     sauze:[["La télécabine, à Blanche-Cime",va(3,SAUZE.retour.x,SAUZE.retour.y)],["Le Sauze, devant Céleste et Léandre",va(3,SKI_X0+15,18)],["Au télésiège, avec skis et snowboard",ski(()=>pose(SKI_X0+24,19))],["Récupérer la guitare de Mat",ski(()=>{ state.story.guitare=1; bat('skiCeleste'); Descente.monter('skis'); })],["Une descente à skis, tout de suite",ski(()=>Descente.monter('skis'))],["Une descente en snowboard",ski(()=>Descente.monter('snow'))],["Céleste et Léandre, à deux contre deux",()=>testJump(3,()=>{ bat('skiCeleste','skiLeandre'); pose(SKI_X0+15,16); Descente.enDuo(); })]],
-    z4:[volcan("Entrer au volcan, sans Résilience",false),volcan("Entrer au volcan, avec Résilience",true),village(4),["Papi Braise et son œuf (Terres Ardentes)",va(4,288,13)],["Rouler à vélo",()=>testJump(4,()=>{ state.bikeActive=true; updateHud(); })],...arene(4),["La piste cyclable, côté Braiseval",va(4,316,12,velo)],...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))])],
+    z4:[volcan("Entrer au volcan, sans Résilience",false),volcan("Entrer au volcan, avec Résilience",true),village(4),["Papi Braise et son œuf (Terres Ardentes)",va(4,288,13)],["Rouler à vélo",()=>testJump(4,velo)],...arene(4),["La piste cyclable, côté Braiseval",va(4,316,12,velo)],...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))])],
     z5:[village(5),["La piste cyclable, côté Voltaplaine",va(5,345,16,velo)],["Olga, à la Plaine Électrique",va(5,346,16)],["Pêcher avec les deux cannes",()=>testJump(5,etang)],...arene(5),["Kaïro, 2e combat (plaine)",va(6,371,14)]],
     tunnel:[["Azurite et les deux fossiles",va(6,TUNNEL_X0+43,8,()=>{ lampe(); state.story.k2=true; delete state.story.fossile; delete state.story.ambre; })],["L'éboulement des Falaises",va(6,383,6,()=>{ state.story.k2=true; state.story.percee=false; })],["L'entrée du tunnel des Mineurs",va(6,379,20-1,()=>{ lampe(); state.story.k2=true; state.story.percee=false; })],["Au fond du tunnel",va(6,TUNNEL_X0+50,20,()=>{ lampe(); state.story.k2=true; state.story.percee=false; })]],
     z6:[village(6),["Un grand compagnon, en ville",()=>testJump(6,()=>Buddy.set(state.party[0]))],...arene(6),["La lettre de Kenzo",()=>testJump(7,()=>{ state.story={...K}; state.gymsSolved.push(6); enterGymInterior(6,...porteArene(6)); })],rival(2)],
