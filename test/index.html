@@ -21723,7 +21723,7 @@ function paintVillage(){
     on(); [L,H].forEach(c=>c.translate(-c0*P,0)); tufts(c0,w); off(); let n=0; for(const j of jobs) if(j.b>=c0&&j.a<=c0+w){ on(); j.fn(); off(); if(++n%14===0) yield; }
     const key='terre_'+ci, imgs=[], add=(c,k,d)=>{ if(scene.textures.exists(k)) scene.textures.remove(k); scene.textures.addCanvas(k,c.canvas); const s=scene.add.image(c0*TILE,0,k).setOrigin(0,0).setScale(TILE/P).setDepth(d); imgs.push(s); };
     add(L,key,.7); if(used2) add(H,key+'h',11);
-    for(let y=0;y<ROWS;y++) for(let x=c0;x<c0+w;x++) if(WORLD[y][x]===GRASS_BASE) [false,true].forEach(front=>{ const s=scene.add.image(x*TILE+TILE/2,y*TILE+TILE,tallGrassTexture(front,LX[x])).setOrigin(.5,.97).setScale(.5).setDepth(front?10.5:1+y*.0005); grassSprites.push(s); imgs.push(s); });
+    for(let y=0;y<ROWS;y++) for(let x=c0;x<c0+w;x++) if(WORLD[y][x]===GRASS_BASE) [false,true].forEach(front=>{ const s=scene.add.image(x*TILE+TILE/2,y*TILE+TILE,tallGrassTexture(front,LX[x])).setOrigin(.5,.97).setScale(.5).setDepth(front?10.5:1+y*.0005); s.devant=front; grassSprites.push(s); imgs.push(s); });
     const vis=state.currentMap==='world'; imgs.forEach(s=>{ s.setVisible(vis); worldOnlySprites.push(s); }); return {imgs,key}; }
   bakeChunk=bake;
   // l'eau de la fontaine jaillit vraiment
@@ -22711,7 +22711,8 @@ function fillMonsters(root){ const list=[...root.querySelectorAll('[data-mon]')]
   top.forEach((t,i)=>{ TrainerArt.LOOKS['eleveM'+i]={b:[3,2,1,0][i%4],skin:['#f0c090','#c98a58'][i%2],hair:['#5a3a24','#2a2030','#33241c','#a84a2a'][i%4],top:t,pants:leg[i],cap:cap[i],shoe:'#2a2430'}; TrainerArt.LOOKS['eleveF'+i]={b:4,skin:['#ffd9b8','#d89a68'][(i>>1)%2],hair:['#8a4a2a','#2a2a4a','#d8a040','#6a3a24'][i%4],top:t,pants:leg[i],cap:cap[i],shoe:'#4a3a3a'}; }); }
 const NPC_SCALE=0.5; // tous les personnages sont en double résolution
 const BOSS_SCALE=0.25; // les boss sont dessinés plus en détail : à cette taille, chaque point du dessin tombe pile sur un point de l'écran
-function lookTexture(look,dir,pose){ if(look==='prof'&&pose){ const k='npc_prof_'+dir+pose; if(!scene.textures.exists(k)) scene.textures.addCanvas(k,TrainerArt.frame('prof',dir,pose)); return k; } if(TrainerArt.LOOKS[look].moto){ const d=dir||'down', k='npc_moto_'+look+'_'+d+(pose||0); if(!scene.textures.exists(k)) scene.textures.addCanvas(k,drawOnBike(TrainerArt.frame(look,d,0),d,pose||0)); return k; } if(TrainerArt.LOOKS[look].custom&&look!=='prof') dir='down'; /* les grands personnages sont dessinés de face */ const k='npc_look_'+look+'_'+(dir||'down'); if(!scene.textures.exists(k)){ const f=TrainerArt.frame(look,dir||'down',0), cv=document.createElement('canvas'); cv.width=f.width; cv.height=f.height; cv.getContext('2d').drawImage(f,0,0); scene.textures.addCanvas(k,cv); } return k; }
+// Olise est un adulte : à peine plus grand que le héros (18 points de haut contre 16)
+function lookTexture(look,dir,pose){ if(look==='prof'){ const k='npc_prof_'+(dir||'down')+(pose||0); if(!scene.textures.exists(k)){ const f=TrainerArt.frame('prof',dir||'down',pose||0), cv=document.createElement('canvas'); cv.width=Math.round(f.width*.76); cv.height=Math.round(f.height*.76); const c=cv.getContext('2d'); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(f,0,0,cv.width,cv.height); scene.textures.addCanvas(k,cv); } return k; } if(TrainerArt.LOOKS[look].moto){ const d=dir||'down', k='npc_moto_'+look+'_'+d+(pose||0); if(!scene.textures.exists(k)) scene.textures.addCanvas(k,drawOnBike(TrainerArt.frame(look,d,0),d,pose||0)); return k; } if(TrainerArt.LOOKS[look].custom&&look!=='prof') dir='down'; /* les grands personnages sont dessinés de face */ const k='npc_look_'+look+'_'+(dir||'down'); if(!scene.textures.exists(k)){ const f=TrainerArt.frame(look,dir||'down',0), cv=document.createElement('canvas'); cv.width=f.width; cv.height=f.height; cv.getContext('2d').drawImage(f,0,0); scene.textures.addCanvas(k,cv); } return k; }
 function heroLook(){ return TrainerArt.LOOKS[state.characterDesign]?state.characterDesign:'M1'; }
 /* ============================================================
    SCÈNE DE COMBAT — duel vu de profil, dessiné en continu sur un canevas :
@@ -23673,6 +23674,8 @@ function jumpFish(x,y){
   scene.tweens.add({targets:f,x:px+d*7,duration:560}); scene.tweens.add({targets:f,rotation:d*.9,duration:560}); scene.tweens.add({targets:f,y:py-13,duration:280,yoyo:true,ease:'Quad.easeOut',onComplete:()=>{ splash(f.x,py,2); f.destroy(); }});
 }
 function twinkle(x,y){ canvasTexture('fx_twinkle',20,20,c=>{ c.fillStyle='#fff'; c.fillRect(8,0,4,20); c.fillRect(0,8,20,4); }); const s=scene.add.image(x,y,'fx_twinkle').setScale(.02).setDepth(1.3).setAlpha(.95); scene.tweens.add({targets:s,scale:.26,angle:45,duration:260,yoyo:true,onComplete:()=>s.destroy()}); }
+// Qui est devant, qui est derrière : on compare la hauteur des pieds, pour les marcheurs comme pour les hautes herbes
+const MARCHEURS=new Set(), profondeur=y=>10+Math.max(-60,Math.min(60,y-playerContainer.y))*.008, poseProf=(s,z)=>{ if(Math.abs(s.depth-z)>.0005) s.setDepth(z); };
 let liveT={frame:0,wf:0,wt:0,tw:0,fish:1500,fly:0,bird:4000};
 function livingWorldTick(time,delta){
   if(!scene || !playerContainer) return; delta=Math.min(delta,60);
@@ -23681,10 +23684,11 @@ function livingWorldTick(time,delta){
   updateSwimLook(t); Elfes.regard(); Pluie.tick(delta,inWorld); Voyage.tick();
   cloudShadows.forEach(s=>{ s.x+=s.sp*delta/1000; const m=70; if(s.x-m>v.right) s.x=v.x-m; if(s.x+m<v.x) s.x=v.right+m; if(s.y-m>v.bottom) s.y=v.y-m/2; if(s.y+m<v.y) s.y=v.bottom+m/2; s.setVisible(inWorld&&!inTunnel()).setAlpha(.13*(1-nightLevel)); });
   if(inWorld) paintAround(Cine.isOn()?(v.x+v.right)/2/TILE:playerContainer.x/TILE,5); // pendant le film, le décor suit la caméra
+  MARCHEURS.forEach(s=>{ if(!s.scene) MARCHEURS.delete(s); else poseProf(s,profondeur(s.y)-.001); });
   if(!inWorld || state.battle) return;
   const x0=v.x-24,x1=v.right+24,y0=v.y-24,y1=v.bottom+24;
   // vent dans les herbes hautes
-  grassSprites.forEach(s=>{ if(s.x<x0||s.x>x1||s.y<y0||s.y>y1) return; s.rotation=Math.sin(t*1.9+s.x*.045+s.y*.02)*.045+Math.sin(t*4.3+s.x*.11)*.015; });
+  grassSprites.forEach(s=>{ if(s.x<x0||s.x>x1||s.y<y0||s.y>y1) return; if(s.devant) poseProf(s,profondeur(s.y+10)); s.rotation=Math.sin(t*1.9+s.x*.045+s.y*.02)*.045+Math.sin(t*4.3+s.x*.11)*.015; });
   // eau : le fond dérive, les reflets se déforment
   liveT.wt+=delta; const step=liveT.wt>125; if(step){ liveT.wt=0; liveT.wf=(liveT.wf+1)%WATER_FRAMES; }
   waterSprites.forEach(w=>{ if(w.x1*TILE<x0||w.x0*TILE>x1||w.y*TILE<y0||w.y*TILE>y1) return; w.base.tilePositionX+=delta*.007; w.base.tilePositionY=Math.sin(t*.7)*5; w.caus.tilePositionX-=delta*.004; w.caus.tilePositionY=w.base.tilePositionY*.6; if(step) w.caus.setTexture('water_c'+liveT.wf); });
@@ -25686,7 +25690,7 @@ const Buddy=(()=>{
     if(ang!==goal&&t-turnT>38){ turnT=t; ang=(ang+(((goal-ang+8)%8)<=4?1:7))%8; } if(walking||state.moving) turnT=Math.max(turnT,t-100);
     paint(walking?[1,0,2,0][Math.floor(t/75)%4]:0);
     const h=hovers(c)&&mood==='suit'?3+Math.sin(t*.004)*1.4:0, run=walking||busy&&air===0&&walking; spr.y=-h-air-(run?Math.abs(Math.sin(t*.021))*1.5:0); spr.setScale(base,base*(mood==='lie'?1+Math.sin(t*.002)*.03:run?1:1+Math.sin(t*.0035)*.022)); sh.setAlpha(.34-Math.min(.2,(h+air)*.012));
-    box.setVisible(!hidden()).setDepth(box.y<playerContainer.y-1?9.9:10.1); if(carry&&ball) ball.setPosition(box.x+(dir==='left'?-6:dir==='right'?6:0),box.y-6).setDepth(dir==='up'?9.8:10.2); }
+    box.setVisible(!hidden()).setDepth(box.y<playerContainer.y-1?Math.min(9.99,profondeur(box.y)):profondeur(box.y)+.002); if(carry&&ball) ball.setPosition(box.x+(dir==='left'?-6:dir==='right'?6:0),box.y-6).setDepth(dir==='up'?9.8:10.2); }
   function init(){ sh=scene.add.ellipse(0,0,12,4.5,0x141a30,.34); spr=scene.add.sprite(0,0,'char_down_idle').setOrigin(.5,1); box=scene.add.container(0,0,[sh,spr]).setDepth(9.9).setVisible(false); scene.events.on('update',tick);
     // toucher le monstre à l'écran ouvre le menu du compagnon
     // (pointerup et non click : au doigt, le moteur du jeu avale parfois le click)
@@ -26752,7 +26756,7 @@ const Thor=(()=>{
   // si le joueur quitte la partie en route, la scène s'arrête là sans rien casser
   const garde=q=>{ const me=jeton; return q.then(v=>me===jeton?v:new Promise(()=>{})); }, dors=ms=>garde(new Promise(f=>setTimeout(f,ms))), dit=(t,l)=>garde(new Promise(f=>openMsg(t,[{label:l||"Continuer",onClick:f}],O()))), vers=(s,q)=>garde(new Promise(f=>scene.tweens.add({targets:s,...q,onComplete:f}))), fondu=fn=>garde(new Promise(f=>fadeTransition(()=>{ fn(); f(); })));
   const sens=(a,b)=>Math.abs(b[0]-a[0])>Math.abs(b[1]-a[1])?(b[0]<a[0]?'left':'right'):b[1]<a[1]?'up':'down', tourne=d=>{ playerAnim.dir=d; playerSprite.setTexture('char_'+d+'_idle'); };
-  const pose=([x,y],d)=>{ const s=scene.add.image(x*TILE+8,y*TILE+16,lookTexture('prof',d)).setOrigin(.5,1).setScale(BOSS_SCALE).setDepth(9.9); s.pos=[x,y]; S.push(s); return s; };
+  const pose=([x,y],d)=>{ const s=scene.add.image(x*TILE+8,y*TILE+16,lookTexture('prof',d)).setOrigin(.5,1).setScale(BOSS_SCALE).setDepth(9.9); s.pos=[x,y]; S.push(s); MARCHEURS.add(s); return s; };
   // Olise ouvre la marche, le héros le suit pas à pas
   async function marche(prof,cases,ms){ let n=0; for(const q of cases){ const av=prof.pos, moi=[state.player.x,state.player.y], d=sens(av,q), h=sens(moi,av), t=ms||205; n++; state.moving=true; state.rivalAmbushing=true; prof.setTexture(lookTexture('prof',d,1+n%2)); playerAnim.dir=h; playerSprite.setTexture('char_'+h+(n%2?'_stepL':'_stepR')); state.player={x:av[0],y:av[1]};
       scene.tweens.add({targets:playerContainer,x:av[0]*TILE+8,y:av[1]*TILE+TILE,duration:t}); setTimeout(()=>{ if(prof.scene) prof.setTexture(lookTexture('prof',d)); playerSprite.setTexture('char_'+h+'_idle'); },t*.55); await vers(prof,{x:q[0]*TILE+8,y:q[1]*TILE+16,duration:t}); prof.pos=q; state.moving=false; } }
@@ -26780,13 +26784,13 @@ const Thor=(()=>{
       if(houseNpcSprite) houseNpcSprite.setVisible(false); prof=pose([HOUSES[LAB_HOUSE].spot.x,HOUSES[LAB_HOUSE].spot.y],'down'); await marche(prof,chemin(prof.pos,[6,6],moi())); await dors(80);
       await fondu(()=>{ range(true); dehors(); prof=pose(EXT,'down'); }); state.rivalAmbushing=true; await dors(260); await marche(prof,chemin(EXT,HERBE,moi()),190); await dors(180); prof.setTexture(lookTexture('prof','left')); tourne('right');
       await dit("« Voici les hautes herbes. C'est ici que vivent les monstres sauvages. »"); prof.setTexture(lookTexture('prof','right'));
-      const X=26*TILE+8, Y=14*TILE+15, m=scene.add.image(X,Y,canvasTexture('refuge_'+nom,96,96,c=>{ const q=MonsterArt.get(nom,96,'bas'); if(q) c.drawImage(q,0,0); })).setOrigin(.5,1).setScale(.02).setDepth(9.8); S.push(m); for(let i=0;i<3;i++){ AudioEngine.sfx('Plante'); splash(X,Y-3,3); await dors(240); } exclaim(X,Y-26); await vers(m,{scale:.34,duration:240,ease:'Back.easeOut'});
+      const X=26*TILE+8, Y=14*TILE+15, m=scene.add.image(X,Y,canvasTexture('refuge_'+nom,96,96,c=>{ const q=MonsterArt.get(nom,96,'bas'); if(q) c.drawImage(q,0,0); })).setOrigin(.5,1).setScale(.02).setDepth(9.8); S.push(m); MARCHEURS.add(m); for(let i=0;i<3;i++){ AudioEngine.sfx('Plante'); splash(X,Y-3,3); await dors(240); } exclaim(X,Y-26); await vers(m,{scale:.34,duration:240,ease:'Back.easeOut'});
       await dit("« En voilà un ! Reste près de moi, et regarde bien comment se passe un combat. »","Je regarde !");
       await demo(); m.setVisible(false); state.rivalAmbushing=true; await dors(500); prof.setTexture(lookTexture('prof','left'));
       await dit("« Et voilà, il est capturé. Plus un monstre est affaibli, plus il est facile à attraper. »"); await dit("« Si ton équipe est fatiguée, le Centre au toit rouge la soigne gratuitement. Rentrons : il est temps de choisir ton compagnon. »","Rentrons !");
       await marche(prof,chemin(prof.pos,[12,7],moi()),165); await dors(60);
-      await fondu(()=>{ range(true); setWorldSpritesVisible(false); placeInHouse(LAB_HOUSE,{x:6,y:6}); tourne('up'); if(houseNpcSprite) houseNpcSprite.setVisible(false); prof=pose([6,5],'up'); }); state.rivalAmbushing=true; await marche(prof,chemin([6,5],[3,2],moi()));
-      if(state.player.x!==3||state.player.y!==3){ const h=[state.player.x,state.player.y]; tourne(sens(h,[3,3])); state.player={x:3,y:3}; await vers(playerContainer,{x:3*TILE+8,y:3*TILE+TILE,duration:200}); } tourne('up'); prof.setTexture(lookTexture('prof','down')); await dors(200);
+      await fondu(()=>{ range(true); setWorldSpritesVisible(false); placeInHouse(LAB_HOUSE,{x:6,y:6}); tourne('up'); if(houseNpcSprite) houseNpcSprite.setVisible(false); prof=pose([6,5],'up'); }); state.rivalAmbushing=true; await marche(prof,[...chemin([6,5],[4,2],moi()),[3,2]]); /* sa place compte comme occupée : on y entre par la case d'à côté */
+      { const h=[state.player.x,state.player.y], pas=h[0]!==3&&h[1]!==3?[[h[0],3],[3,3]]:h[0]!==3||h[1]!==3?[[3,3]]:[]; for(const q of pas){ tourne(sens([state.player.x,state.player.y],q)); state.player={x:q[0],y:q[1]}; await vers(playerContainer,{x:q[0]*TILE+8,y:q[1]*TILE+TILE,duration:200}); } } tourne('up'); prof.setTexture(lookTexture('prof','down')); await dors(200);
     } finally { range(true); if(houseNpcSprite&&houseNpcSprite.scene) houseNpcSprite.setVisible(true); state.moving=false; state.rivalAmbushing=false; }
     state.story.cours=true; autosave(); talkToOlise();
   }
@@ -27781,7 +27785,7 @@ const Rodeurs=(()=>{
   let L=[], pas=0; const herbe=(x,y)=>(WORLD[y]||[])[x]===GRASS_BASE&&!storyAt(x,y), tex=(n,v)=>canvasTexture('rod_'+n+v,96,96,c=>{ const m=MonsterArt.get(n,96,v); if(m) c.drawImage(m,0,0); });
   const calme=()=>phaserReady&&state.currentMap==='world'&&!state.battle&&!fading&&!flying&&!state.rivalAmbushing&&!Cine.isOn()&&!msgBusy();
   const ote=o=>{ L=L.filter(q=>q!==o); [o.s,o.h].forEach(q=>{ if(q.scene){ scene.tweens.killTweensOf(q); q.destroy(); } }); }, vide=()=>[...L].forEach(ote);
-  function place(x,y,c){ const n=monRef(c), h=scene.add.ellipse(x*TILE+8,y*TILE+14,12,4.5,0x141a30,.3).setDepth(9.6), s=scene.add.image(x*TILE+8,y*TILE+15,tex(n,'bas')).setOrigin(.5,1).setScale(.05).setDepth(9.7), o={c,n,x,y,s,h,t:0,vie:70+Math.random()*50,curieux:Math.random()<.45,k:[.26,.3,.36,.4][Math.min(3,c.stage||0)]}; L.push(o); scene.tweens.add({targets:s,scale:o.k,duration:340,ease:'Back.easeOut'}); spawnGrassRustle(s.x,s.y); AudioEngine.chime('E4',.07,'triangle',.25); return o; }
+  function place(x,y,c){ const n=monRef(c), h=scene.add.ellipse(x*TILE+8,y*TILE+14,12,4.5,0x141a30,.3).setDepth(9.6), s=scene.add.image(x*TILE+8,y*TILE+15,tex(n,'bas')).setOrigin(.5,1).setScale(.05).setDepth(9.7), o={c,n,x,y,s,h,t:0,vie:70+Math.random()*50,curieux:Math.random()<.45,k:[.26,.3,.36,.4][Math.min(3,c.stage||0)]}; MARCHEURS.add(s); L.push(o); scene.tweens.add({targets:s,scale:o.k,duration:340,ease:'Back.easeOut'}); spawnGrassRustle(s.x,s.y); AudioEngine.chime('E4',.07,'triangle',.25); return o; }
   // à chaque pas : une petite chance qu'un monstre sorte la tête, à l'écran mais pas sous nos pieds
   function marche(x,y){ if(!state.party.length||L.length>1||++pas<14||Math.random()>.1) return; const P=[]; for(let b=-3;b<=3;b++) for(let a=-4;a<=4;a++) if(Math.abs(a)+Math.abs(b)>2&&herbe(x+a,y+b)) P.push([x+a,y+b]); if(P.length<3) return; pas=0; const [a,b]=P[Math.floor(Math.random()*P.length)]; place(a,b,sauvageEn(a)); }
   function combat(o){ const c=o.c; exclaim(o.s.x,o.s.y-22); ote(o); vide(); heldDir=null; state.rivalAmbushing=true; setTimeout(()=>{ state.rivalAmbushing=false; if(state.currentMap==='world'&&!state.battle&&state.party.length) startFoe(c); },420); }
