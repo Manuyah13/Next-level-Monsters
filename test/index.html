@@ -346,7 +346,7 @@
   .tel-appel{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;} .tel-appel canvas{width:128px; height:128px; border-radius:50%; image-rendering:pixelated; border:4px solid #fff; animation:telSonne .55s ease-in-out infinite;} .tel-appel b{font-size:20px;} .tel-appel p{margin:0; font-size:14px;}
   @keyframes telSonne{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55);}50%{box-shadow:0 0 0 16px rgba(255,255,255,0);}}
   #decoScreen,#cuisineScreen{text-align:center; overflow:auto; -webkit-overflow-scrolling:touch;} #decoScreen h4,#cuisineScreen h4{margin:6px 0; font-size:15px;} #decoScreen canvas{width:min(78%,330px,46vh); image-rendering:pixelated; display:block; margin:4px auto; border-radius:4px; cursor:pointer; touch-action:manipulation;}
-  #decoScreen .meubles{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:6px 0;} #decoScreen button,#cuisineScreen button{text-transform:none; font:700 13px/1.2 'Trebuchet MS',Verdana,sans-serif; padding:9px 10px; min-height:40px;} #decoScreen button.on{background:#ffd86a;} #decoScreen p,#cuisineScreen p{font-size:12px; margin:5px 8px;}
+  #decoScreen .medals{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:7px; margin:8px 4px;} #decoScreen .medal{display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; padding:9px 6px; border-radius:10px; background:#d9d4c4; color:#4a4658; font:12px/1.3 'Trebuchet MS',Verdana,sans-serif;} #decoScreen .medal.ok{background:#ffe9a8; color:#3a2a08; box-shadow:0 0 0 2px #e0a53a inset;} #decoScreen .medal i{font-style:normal; font-size:26px;} #decoScreen .medal b{font-size:13px;} #dexPrix{flex:0 0 auto; margin:0 0 7px; font:12px 'Trebuchet MS',Verdana,sans-serif; text-align:center;} #dexPrix p{margin:2px 0 4px;} #dexPrix .jauge{height:8px; border-radius:5px; background:rgba(0,0,0,.25); overflow:hidden; margin:0 6px 6px;} #dexPrix .jauge i{display:block; height:100%; background:#ffc83a;} #dexPrix .paliers{display:grid; grid-template-columns:repeat(4,1fr); gap:5px;} #dexPrix button{font:700 12px 'Trebuchet MS',Verdana,sans-serif; padding:7px 2px; min-height:36px; margin:0;} #dexPrix button.on{background:#ffd86a; box-shadow:0 0 0 3px #e0932a inset;} #decoScreen .meubles{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:6px 0;} #decoScreen button,#cuisineScreen button{text-transform:none; font:700 13px/1.2 'Trebuchet MS',Verdana,sans-serif; padding:9px 10px; min-height:40px;} #decoScreen button.on{background:#ffd86a;} #decoScreen p,#cuisineScreen p{font-size:12px; margin:5px 8px;}
   #cuisineScreen canvas{width:min(92%,420px); display:block; margin:6px auto; image-rendering:pixelated;} #cuisineScreen button.gros{font-size:18px; min-width:200px; min-height:58px;}
   #jeuScreen{position:absolute; inset:0; margin:0; max-height:none; z-index:35; padding:6px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:4px; box-sizing:border-box; overflow:hidden; container-type:size;} #jeuScreen.hidden{display:none;}
   #spirale{position:absolute; inset:0; width:100%; height:100%; z-index:36; display:block;} #emprise{position:absolute; inset:0; z-index:36; background:#0a0420; overflow:hidden; cursor:pointer; touch-action:none; display:flex; flex-direction:column;} #emprise canvas{width:100%; flex:1 1 0; min-height:0; display:block;} #emprise p{flex:none; margin:6px 8px 8px; padding:8px 12px; box-sizing:border-box; background:rgba(16,8,34,.9); border:2px solid #c890ff; border-radius:10px; color:#fff; font:700 15px/1.35 'Trebuchet MS',Verdana,sans-serif; text-align:center;} @media(max-width:520px){ #emprise p{font-size:13px;} }
@@ -3919,6 +3919,132 @@ fr:["Feu",
 "Aura de niveau 100 : le compagnon à l'arrêt",
 "Aura de niveau 100 : en combat",
 "Une longue galerie sous la montagne, entre la Plaine Électrique et la Contrée du Combat. Il faut la Lampe frontale de Marvin pour y entrer.",
+"L'homme au visage de métal. « Je t'avais dit que nous nous reverrions plus haut. »",
+"Madame Onyx est à genoux dans la terre, les manches retroussées. Autour d'elle, des dizaines de jeunes arbres, plantés en lignes bien droites.",
+"« Je me suis rendue à la Ligue avec tous mes carnets. Chaque monstre vendu, chaque acheteur, chaque adresse. Ils les ont retrouvés un par un. Tous. »",
+"« On m'a demandé comment je comptais rembourser. J'ai regardé cette forêt. Un arbre par monstre. Ils seront grands dans cent ans. »",
+"« C'est le premier placement que je fais pour quelqu'un d'autre. Tiens. Ma pièce porte-bonheur. Elle attire l'argent, et je n'en ai plus besoin. »",
+"« Cent douze arbres plantés. Il m'en reste beaucoup. Pour une fois, je ne suis pas pressée d'arriver au total. »",
+"« Un petit monstre a dormi contre ma robe, ce matin. Je n'ai pas bougé pendant deux heures. Je ne sais pas dans quelle colonne noter ça. »",
+"Au bord de la route, un homme immense regarde la fumée des volcans. Un long manteau noir, une casquette d'officier, et la moitié du visage couverte de métal.",
+"« Trois dragons ont quitté leurs montagnes ce matin. » Il parle sans se retourner. « On ne les a ni achetés, ni enchaînés. Quelqu'un leur a simplement parlé. Intéressant. »",
+"Il note quelque chose dans un petit carnet et s'éloigne. Tes monstres, eux, restent collés contre toi.",
+"L'homme au visage de métal est là, sur la route d'Oraclia. Cette fois, il te regarde.",
+"« Tu tombes, tu te relèves, et ils te suivent encore. Sans cage et sans ordre. Je voulais le voir de mes propres yeux. »",
+"« Malvoro croit que tu es son problème. Il se trompe. Nous nous reverrons plus haut. Beaucoup plus haut. »",
+"Le temps de cligner des yeux, il n'y a plus personne. Seulement des traces de pas, parfaitement alignées.",
+"C'est Bo, le tout premier monstre de Kaïro ! Il porte encore une petite cicatrice à la patte. Il te renifle longuement, puis pose son front contre ta main.",
+"Bo gratte le sol du pied et regarde le dojo. Il a l'air de compter les coups de Kaïro, lui aussi.",
+"Bo fait trois fois le tour de Kaïro en courant, puis revient s'asseoir comme si de rien n'était.",
+"Les trois dragons des Pics Glacés barrent la route des volcans. Pour entrer dans leurs grottes, il te faut une lampe : va voir Marvin, en haut de sa tour.",
+"Affronte les trois dragons dans leurs grottes des Pics Glacés, et captures-en un seul. Dragons affrontés : {0}/3.",
+"Il reste des dragons à affronter dans les grottes des Pics Glacés : {0}/3.",
+"Quelqu'un plante des arbres dans la Forêt Dense, au pied de l'arbre Millénaire.",
+"Revanches contre les Maîtres d'Arène : {0}/9.",
+"Une récompense t'attend dans ton Monstrodex.",
+"Les trois dragons ont quitté les montagnes. Le vent glacé tombe d'un coup : la route des volcans est ouverte !",
+"Dragons affrontés : {0}/3. Les autres t'attendent dans leurs grottes.",
+"« Belle scène. Tu as déjà choisi ton compagnon de route, et je ne joue pas les doublures. Je suivrai la suite de ton histoire depuis le ciel. »",
+"« Tu n'as pas reculé. C'est tout ce que je voulais savoir. Reste loyal envers celui que tu as choisi. »",
+"« Mon cœur est en paix : tu te bats pour protéger, pas pour posséder. Le jour où le ciel nous appellera, nous reviendrons tous les trois. »",
+"{0} déploie ses ailes et s'envole par une ouverture, tout en haut de la grotte.",
+"Un rugissement descend des Pics Glacés et un vent glacé te repousse. Il reste des dragons à affronter dans leurs grottes : {0}/3.",
+"Trois rugissements descendent des Pics Glacés et un vent glacé te repousse. Tant que les trois dragons veillent dans leurs grottes, personne ne part vers les volcans. Va les affronter.",
+"« Madame Onyx, elle, n'a pas fui. Elle s'est rendue à la Ligue, avec tous ses carnets de comptes sous le bras. »",
+"« Tu as encore grandi. Moi aussi, mais pas autant que toi. Prends ça, tu l'as mérité. »",
+"« Encore perdu ! Je vais finir par aimer ça. Reviens quand tu veux. »",
+"Tu gagnes 3000💰, 3 Bonbons d'Élan et 2 Capsules Ambre. Revanches gagnées : {0}/9.",
+"Tu gagnes 1000💰.",
+"Neuf Maîtres d'Arène, neuf revanches. Un coursier de la Ligue arrive en courant avec une grande boîte : une Capsule Royale et une Ceinture de cran, avec les félicitations de toutes les Arènes !",
+"\"Un dragon à tes côtés, déjà ! Mais les autres grottes grondent encore. Va les affronter aussi : ils ne quitteront pas la montagne sans s'être mesurés à toi.\"",
+"\"La Team Mafia te laissera passer, maintenant. Trois grottes, trois dragons. Affronte-les tous, mais tu ne pourras en capturer qu'un : personne n'est assez fort pour en garder plusieurs. Pas encore. Et surtout, n'éteins jamais.\"",
+"🏅 Voir mes médailles",
+"Voir mes médailles",
+"La grotte est vide. Tout en haut, par une ouverture dans la roche, on voit un morceau de ciel.",
+"Tu as déjà un dragon à tes côtés, et tu n'es pas encore assez puissant pour en garder deux. Tu ne pourras pas capturer celui-ci : gagne le combat, et il s'envolera.",
+"Attention : tu vas affronter les trois dragons, mais tu ne pourras en capturer qu'UN SEUL. Pour le moment, tu n'es pas assez puissant pour en garder plusieurs. Choisis bien !",
+"Combattre !",
+"Le 2e dragon : combat sans capture, puis il s'envole",
+"Le dernier dragon : la route s'ouvre",
+"La route des volcans, barrée par les dragons",
+"Le Baron Zéro, aperçu près des volcans",
+"Le Baron Zéro, sur la route d'Oraclia",
+"Madame Onyx, après la fin",
+"Kaïro et Bo, devant le dojo",
+"Revanche contre un Maître d'Arène",
+"Le mur de médailles",
+"Les récompenses du Monstrodex",
+"Tu n'es pas encore assez puissant pour garder deux dragons.",
+"{0} s'incline devant toi.",
+"{0} se retire au fond de la grotte... Tu pourras retenter ta chance.",
+"{0} est battu, mais il ne t'a pas suivi. Reviens l'affronter pour le capturer, ou choisis un autre dragon. N'oublie pas : un seul des trois !",
+"Tu as battu les trois dragons, mais aucun ne t'a encore suivi. Retourne voir celui que tu préfères et capture-le avant qu'il soit K.O.",
+"Au loin, deux rugissements se répondent. Les dragons que tu as battus acceptent ton choix et s'envolent.",
+"Au loin, un rugissement répond. Le dragon que tu as battu accepte ton choix et s'envole.",
+"Premier badge",
+"Gagner un badge d'Arène.",
+"Neuf badges",
+"Gagner les neuf badges.",
+"Ami des elfes",
+"Sauver Haute-Ramure de la Team Mafia.",
+"Choisi par un dragon",
+"Capturer un des trois dragons.",
+"Les trois rugissements",
+"Affronter les trois dragons.",
+"Le retour de Kaïro",
+"Aider Kaïro à rentrer au dojo.",
+"Fin de la Mafia",
+"Battre Don Malvoro.",
+"Par-delà la mer",
+"Atteindre l'Île des Lanternes.",
+"Maître des jeux",
+"Battre Thomas dans son manoir.",
+"Champion",
+"Battre le Cercle des Quatre et Erosphère.",
+"La machine brisée",
+"Arrêter le Conclave dans les étoiles.",
+"Le monde est libre",
+"Vaincre le Baron Zéro sur sa plateforme.",
+"L'or des trois",
+"Gagner la confiance d'Ornalys.",
+"Cent ans d'avance",
+"Retrouver Madame Onyx après la fin.",
+"Neuf revanches",
+"Rebattre les neuf Maîtres d'Arène.",
+"Bon collectionneur",
+"Remplir la moitié du Monstrodex.",
+"Monstrodex complet",
+"Remplir tout le Monstrodex.",
+"Niveau 100",
+"Amener un monstre au niveau 100.",
+"Couleur rarissime",
+"Attraper un monstre chromatique.",
+"Inséparables",
+"Atteindre trois cœurs avec un compagnon.",
+"Réveil préhistorique",
+"Réveiller un fossile du Tunnel des Mineurs.",
+"En haut de la Tour",
+"Gravir la Tour de combat.",
+"But !",
+"Gagner un match contre Enzo.",
+"Rencontre mythique",
+"Attraper un monstre mythique.",
+"À voir sur le mur de ta base secrète",
+"Médaille gagnée",
+"{0} médailles d'un coup",
+"🏅 Tes médailles",
+"Tes médailles",
+"Médailles gagnées : {0}/{1}",
+"5 Capsules Ambre et 5 Bonbons d'Élan",
+"un Cahier d'école et 10 Bonbons d'Élan",
+"une Capsule Royale et un Trèfle porte-bonheur",
+"2 Capsules Royales et 20000💰",
+"Le Professeur Olise t'envoie sa récompense : {0} !",
+"Collection : {0} %",
+"Récompense déjà reçue : {0}.",
+"Récompense à venir : {0}.",
+"Ouvre-le pour la récupérer",
+"Récompense à prendre",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -7278,6 +7404,132 @@ en:["Fire",
 "Level 100 aura: the companion standing still",
 "Level 100 aura: in battle",
 "A long gallery under the mountain, between the Electric Plain and the Fighting Lands. You need Marvin's Headlamp to enter.",
+"The man with the metal face. “I told you we would meet again, higher up.”",
+"Madam Onyx is kneeling in the soil, her sleeves rolled up. Around her, dozens of young trees, planted in perfectly straight lines.",
+"“I turned myself in to the League with all my notebooks. Every monster sold, every buyer, every address. They found them one by one. All of them.”",
+"“They asked me how I intended to pay it back. I looked at this forest. One tree per monster. They will be tall in a hundred years.”",
+"“It's the first investment I've ever made for someone else. Here. My lucky coin. It attracts money, and I don't need it anymore.”",
+"“A hundred and twelve trees planted. I have many left. For once, I'm in no hurry to reach the total.”",
+"“A little monster slept against my dress this morning. I didn't move for two hours. I don't know which column to put that in.”",
+"By the roadside, a huge man is watching the smoke of the volcanoes. A long black coat, an officer's cap, and half his face covered in metal.",
+"“Three dragons left their mountains this morning.” He speaks without turning around. “They were neither bought nor chained. Someone simply talked to them. Interesting.”",
+"He writes something in a small notebook and walks away. Your monsters stay pressed against you.",
+"The man with the metal face is there, on the road to Oraclia. This time, he is looking at you.",
+"“You fall, you get up again, and they still follow you. Without cages, without orders. I wanted to see it with my own eyes.”",
+"“Malvoro thinks you are his problem. He is wrong. We will meet again, higher up. Much higher up.”",
+"In the blink of an eye, there is no one left. Only footprints, perfectly aligned.",
+"It's Bo, Kaïro's very first monster! He still has a little scar on his leg. He sniffs you for a long time, then rests his forehead against your hand.",
+"Bo scratches the ground with his foot and looks at the dojo. He seems to be counting Kaïro's punches too.",
+"Bo runs around Kaïro three times, then comes back and sits down as if nothing had happened.",
+"The three dragons of the Icy Peaks block the road to the volcanoes. To enter their caves, you need a lamp: go and see Marvin, at the top of the tower.",
+"Face the three dragons in their caves in the Icy Peaks, and capture only one of them. Dragons faced: {0}/3.",
+"There are still dragons to face in the caves of the Icy Peaks: {0}/3.",
+"Someone is planting trees in the Dense Forest, at the foot of the Millennium Tree.",
+"Rematches against the Arena Masters: {0}/9.",
+"A reward is waiting for you in your Monsterdex.",
+"The three dragons have left the mountains. The icy wind suddenly drops: the road to the volcanoes is open!",
+"Dragons faced: {0}/3. The others are waiting for you in their caves.",
+"“A fine scene. You have already chosen your travelling companion, and I do not play understudies. I will follow the rest of your story from the sky.”",
+"“You did not back down. That is all I wanted to know. Stay loyal to the one you have chosen.”",
+"“My heart is at peace: you fight to protect, not to possess. The day the sky calls us, all three of us will return.”",
+"{0} spreads its wings and flies out through an opening at the very top of the cave.",
+"A roar comes down from the Icy Peaks and a freezing wind pushes you back. There are still dragons to face in their caves: {0}/3.",
+"Three roars come down from the Icy Peaks and a freezing wind pushes you back. As long as the three dragons keep watch in their caves, no one leaves for the volcanoes. Go and face them.",
+"“Madam Onyx didn't run away. She turned herself in to the League, with all her account books under her arm.”",
+"“You've grown again. So have I, but not as much as you. Take this, you've earned it.”",
+"“Lost again! I'm going to end up enjoying it. Come back whenever you like.”",
+"You win 3000💰, 3 Boost Candies and 2 Amber Capsules. Rematches won: {0}/9.",
+"You win 1000💰.",
+"Nine Arena Masters, nine rematches. A League courier comes running with a big box: a Royal Capsule and a Grit Belt, with congratulations from every Arena!",
+"\"A dragon at your side already! But the other caves are still rumbling. Go and face them too: they won't leave the mountain without measuring themselves against you.\"",
+"\"Team Mafia will let you through now. Three caves, three dragons. Face them all, but you can only capture one: nobody is strong enough to keep several. Not yet. And above all, never switch it off.\"",
+"🏅 See my medals",
+"See my medals",
+"The cave is empty. High above, through an opening in the rock, you can see a piece of sky.",
+"You already have a dragon at your side, and you are not yet powerful enough to keep two. You cannot capture this one: win the battle, and it will fly away.",
+"Warning: you will face all three dragons, but you can capture ONLY ONE. For now, you are not powerful enough to keep several. Choose well!",
+"Fight!",
+"The 2nd dragon: battle without capture, then it flies away",
+"The last dragon: the road opens",
+"The road to the volcanoes, blocked by the dragons",
+"Baron Zero, glimpsed near the volcanoes",
+"Baron Zero, on the road to Oraclia",
+"Madam Onyx, after the ending",
+"Kaïro and Bo, in front of the dojo",
+"Rematch against an Arena Master",
+"The medal wall",
+"The Monsterdex rewards",
+"You are not yet powerful enough to keep two dragons.",
+"{0} bows before you.",
+"{0} withdraws to the back of the cave... You can try again.",
+"{0} is beaten, but did not follow you. Come back and face it to capture it, or choose another dragon. Don't forget: only one of the three!",
+"You have beaten all three dragons, but none has followed you yet. Go back to the one you like best and capture it before it is knocked out.",
+"In the distance, two roars answer each other. The dragons you defeated accept your choice and fly away.",
+"In the distance, a roar answers. The dragon you defeated accepts your choice and flies away.",
+"First badge",
+"Win an Arena badge.",
+"Nine badges",
+"Win all nine badges.",
+"Friend of the elves",
+"Save Haute-Ramure from Team Mafia.",
+"Chosen by a dragon",
+"Capture one of the three dragons.",
+"The three roars",
+"Face the three dragons.",
+"Kaïro's return",
+"Help Kaïro return to the dojo.",
+"End of the Mafia",
+"Defeat Don Malvoro.",
+"Across the sea",
+"Reach Lantern Island.",
+"Master of games",
+"Defeat Thomas in his manor.",
+"Champion",
+"Defeat the Circle of Four and Erosphère.",
+"The broken machine",
+"Stop the Conclave among the stars.",
+"The world is free",
+"Defeat Baron Zero on his platform.",
+"The gold of the three",
+"Earn the trust of Ornalys.",
+"A hundred years ahead",
+"Find Madam Onyx after the ending.",
+"Nine rematches",
+"Defeat the nine Arena Masters again.",
+"Good collector",
+"Fill half of the Monsterdex.",
+"Complete Monsterdex",
+"Fill the whole Monsterdex.",
+"Level 100",
+"Raise a monster to level 100.",
+"Ultra-rare colour",
+"Catch a shiny monster.",
+"Inseparable",
+"Reach three hearts with a companion.",
+"Prehistoric awakening",
+"Awaken a fossil from the Miners' Tunnel.",
+"At the top of the Tower",
+"Climb the Battle Tower.",
+"Goal!",
+"Win a match against Enzo.",
+"Mythical encounter",
+"Catch a mythical monster.",
+"See it on the wall of your secret base",
+"Medal earned",
+"{0} medals at once",
+"🏅 Your medals",
+"Your medals",
+"Medals earned: {0}/{1}",
+"5 Amber Capsules and 5 Boost Candies",
+"a School Notebook and 10 Boost Candies",
+"a Royal Capsule and a Lucky Clover",
+"2 Royal Capsules and 20000💰",
+"Professor Olise sends you a reward: {0}!",
+"Collection: {0}%",
+"Reward already received: {0}.",
+"Upcoming reward: {0}.",
+"Open it to collect it",
+"Reward to collect",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -10637,6 +10889,132 @@ es:["Fuego",
 "Aura de nivel 100: el compañero quieto",
 "Aura de nivel 100: en combate",
 "Una larga galería bajo la montaña, entre la Llanura Eléctrica y la Tierra del Combate. Hace falta la Linterna frontal de Marvin para entrar.",
+"El hombre del rostro de metal. «Te dije que nos volveríamos a ver más arriba.»",
+"Madame Onyx está de rodillas en la tierra, con las mangas remangadas. A su alrededor, decenas de árboles jóvenes plantados en líneas bien rectas.",
+"«Me entregué a la Liga con todos mis cuadernos. Cada monstruo vendido, cada comprador, cada dirección. Los encontraron uno por uno. A todos.»",
+"«Me preguntaron cómo pensaba devolverlo. Miré este bosque. Un árbol por monstruo. Serán altos dentro de cien años.»",
+"«Es la primera inversión que hago para otra persona. Toma. Mi moneda de la suerte. Atrae el dinero, y yo ya no lo necesito.»",
+"«Ciento doce árboles plantados. Me quedan muchos. Por una vez, no tengo prisa por llegar al total.»",
+"«Un monstruito durmió contra mi vestido esta mañana. No me moví en dos horas. No sé en qué columna anotar eso.»",
+"Al borde del camino, un hombre inmenso mira el humo de los volcanes. Un largo abrigo negro, una gorra de oficial y la mitad del rostro cubierta de metal.",
+"«Tres dragones han dejado sus montañas esta mañana.» Habla sin darse la vuelta. «Nadie los ha comprado ni encadenado. Alguien simplemente les habló. Interesante.»",
+"Anota algo en una libretita y se aleja. Tus monstruos se quedan pegados a ti.",
+"El hombre del rostro de metal está ahí, en el camino de Oraclia. Esta vez, te mira.",
+"«Caes, te levantas, y ellos te siguen todavía. Sin jaulas y sin órdenes. Quería verlo con mis propios ojos.»",
+"«Malvoro cree que eres su problema. Se equivoca. Nos volveremos a ver más arriba. Mucho más arriba.»",
+"En un abrir y cerrar de ojos, ya no hay nadie. Solo huellas, perfectamente alineadas.",
+"¡Es Bo, el primer monstruo de Kaïro! Todavía tiene una pequeña cicatriz en la pata. Te olfatea un buen rato y luego apoya la frente en tu mano.",
+"Bo rasca el suelo con el pie y mira el dojo. Parece que él también cuenta los golpes de Kaïro.",
+"Bo da tres vueltas corriendo alrededor de Kaïro y vuelve a sentarse como si nada.",
+"Los tres dragones de los Picos Helados cierran el camino de los volcanes. Para entrar en sus grutas necesitas una lámpara: ve a ver a Marvin, en lo alto de la torre.",
+"Enfréntate a los tres dragones en sus grutas de los Picos Helados y captura solo uno. Dragones enfrentados: {0}/3.",
+"Quedan dragones por enfrentar en las grutas de los Picos Helados: {0}/3.",
+"Alguien planta árboles en el Bosque Denso, al pie del árbol Milenario.",
+"Revanchas contra los Maestros de Arena: {0}/9.",
+"Te espera una recompensa en tu Monstrodex.",
+"Los tres dragones han dejado las montañas. El viento helado cesa de golpe: ¡el camino de los volcanes está abierto!",
+"Dragones enfrentados: {0}/3. Los demás te esperan en sus grutas.",
+"«Bonita escena. Ya has elegido a tu compañero de viaje, y yo no hago de suplente. Seguiré tu historia desde el cielo.»",
+"«No has retrocedido. Es todo lo que quería saber. Sé leal al que has elegido.»",
+"«Mi corazón está en paz: luchas para proteger, no para poseer. El día en que el cielo nos llame, volveremos los tres.»",
+"{0} despliega las alas y sale volando por una abertura, en lo más alto de la gruta.",
+"Un rugido baja de los Picos Helados y un viento helado te empuja hacia atrás. Quedan dragones por enfrentar en sus grutas: {0}/3.",
+"Tres rugidos bajan de los Picos Helados y un viento helado te empuja hacia atrás. Mientras los tres dragones vigilen en sus grutas, nadie irá hacia los volcanes. Ve a enfrentarte a ellos.",
+"«Madame Onyx no ha huido. Se ha entregado a la Liga, con todos sus libros de cuentas bajo el brazo.»",
+"«Has vuelto a crecer. Yo también, pero no tanto como tú. Toma esto, te lo mereces.»",
+"«¡Otra vez he perdido! Al final me va a gustar. Vuelve cuando quieras.»",
+"Ganas 3000💰, 3 Caramelos de Impulso y 2 Cápsulas Ámbar. Revanchas ganadas: {0}/9.",
+"Ganas 1000💰.",
+"Nueve Maestros de Arena, nueve revanchas. Un mensajero de la Liga llega corriendo con una gran caja: ¡una Cápsula Real y un Cinturón de aguante, con las felicitaciones de todas las Arenas!",
+"\"¡Un dragón a tu lado, ya! Pero las otras grutas siguen rugiendo. Ve a enfrentarte también a ellos: no dejarán la montaña sin medirse contigo.\"",
+"\"El Team Mafia te dejará pasar ahora. Tres grutas, tres dragones. Enfréntate a todos, pero solo podrás capturar uno: nadie es lo bastante fuerte para tener varios. Todavía no. Y sobre todo, no la apagues nunca.\"",
+"🏅 Ver mis medallas",
+"Ver mis medallas",
+"La gruta está vacía. En lo más alto, por una abertura en la roca, se ve un trozo de cielo.",
+"Ya tienes un dragón a tu lado, y todavía no tienes poder suficiente para tener dos. No podrás capturar a este: gana el combate y se irá volando.",
+"Atención: te enfrentarás a los tres dragones, pero solo podrás capturar UNO. Por ahora, no tienes poder suficiente para tener varios. ¡Elige bien!",
+"¡Luchar!",
+"El 2.º dragón: combate sin captura y luego se va volando",
+"El último dragón: se abre el camino",
+"El camino de los volcanes, cerrado por los dragones",
+"El Barón Cero, visto cerca de los volcanes",
+"El Barón Cero, en el camino de Oraclia",
+"Madame Onyx, después del final",
+"Kaïro y Bo, delante del dojo",
+"Revancha contra un Maestro de Arena",
+"La pared de medallas",
+"Las recompensas del Monstrodex",
+"Todavía no tienes poder suficiente para tener dos dragones.",
+"{0} se inclina ante ti.",
+"{0} se retira al fondo de la gruta... Podrás volver a intentarlo.",
+"{0} ha caído, pero no te ha seguido. Vuelve a enfrentarte a él para capturarlo, o elige otro dragón. No lo olvides: ¡solo uno de los tres!",
+"Has vencido a los tres dragones, pero ninguno te ha seguido todavía. Vuelve a ver al que prefieras y captúralo antes de que quede K.O.",
+"A lo lejos, dos rugidos se responden. Los dragones que venciste aceptan tu elección y se van volando.",
+"A lo lejos, un rugido responde. El dragón que venciste acepta tu elección y se va volando.",
+"Primera medalla de Arena",
+"Ganar una medalla de Arena.",
+"Nueve medallas de Arena",
+"Ganar las nueve medallas de Arena.",
+"Amistad de los elfos",
+"Salvar Haute-Ramure del Team Mafia.",
+"La elección del dragón",
+"Capturar uno de los tres dragones.",
+"Los tres rugidos",
+"Enfrentarse a los tres dragones.",
+"El regreso de Kaïro",
+"Ayudar a Kaïro a volver al dojo.",
+"Fin de la Mafia",
+"Vencer a Don Malvoro.",
+"Más allá del mar",
+"Llegar a la Isla de los Faroles.",
+"Maestría en los juegos",
+"Vencer a Thomas en su mansión.",
+"Campeonato",
+"Vencer al Círculo de los Cuatro y a Erosphère.",
+"La máquina rota",
+"Detener al Cónclave en las estrellas.",
+"El mundo es libre",
+"Vencer al Barón Cero en su plataforma.",
+"El oro de los tres",
+"Ganarse la confianza de Ornalys.",
+"Cien años de adelanto",
+"Encontrar a Madame Onyx después del final.",
+"Nueve revanchas",
+"Volver a vencer a los nueve Maestros de Arena.",
+"Buena colección",
+"Completar la mitad del Monstrodex.",
+"Monstrodex completo",
+"Completar todo el Monstrodex.",
+"Nivel 100",
+"Llevar un monstruo al nivel 100.",
+"Color rarísimo",
+"Atrapar un monstruo cromático.",
+"Inseparables",
+"Llegar a tres corazones con un compañero.",
+"Despertar prehistórico",
+"Despertar un fósil del Túnel de los Mineros.",
+"En lo alto de la Torre",
+"Subir la Torre de combate.",
+"¡Gol!",
+"Ganar un partido contra Enzo.",
+"Encuentro mítico",
+"Atrapar un monstruo mítico.",
+"Mírala en la pared de tu base secreta",
+"Medalla ganada",
+"{0} medallas de golpe",
+"🏅 Tus medallas",
+"Tus medallas",
+"Medallas ganadas: {0}/{1}",
+"5 Cápsulas Ámbar y 5 Caramelos de Impulso",
+"un Cuaderno escolar y 10 Caramelos de Impulso",
+"una Cápsula Real y un Trébol de la suerte",
+"2 Cápsulas Reales y 20000💰",
+"El Profesor Olise te envía su recompensa: ¡{0}!",
+"Colección: {0} %",
+"Recompensa ya recibida: {0}.",
+"Próxima recompensa: {0}.",
+"Ábrelo para recogerla",
+"Recompensa por recoger",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -13996,6 +14374,132 @@ pt:["Fogo",
 "Aura de nível 100: o companheiro parado",
 "Aura de nível 100: em combate",
 "Uma longa galeria sob a montanha, entre a Planície Elétrica e a Terra do Combate. É preciso a Lanterna de cabeça de Marvin para entrar.",
+"O homem do rosto de metal. “Eu disse que nos veríamos de novo, mais acima.”",
+"Madame Onyx está de joelhos na terra, com as mangas arregaçadas. Ao redor dela, dezenas de árvores jovens, plantadas em linhas bem retas.",
+"“Eu me entreguei à Liga com todos os meus cadernos. Cada monstro vendido, cada comprador, cada endereço. Encontraram um por um. Todos.”",
+"“Perguntaram como eu pretendia pagar. Olhei para esta floresta. Uma árvore por monstro. Elas serão altas daqui a cem anos.”",
+"“É o primeiro investimento que faço para outra pessoa. Tome. Minha moeda da sorte. Ela atrai dinheiro, e eu não preciso mais.”",
+"“Cento e doze árvores plantadas. Ainda faltam muitas. Pela primeira vez, não tenho pressa de chegar ao total.”",
+"“Um monstrinho dormiu encostado no meu vestido hoje de manhã. Não me mexi por duas horas. Não sei em que coluna anotar isso.”",
+"À beira da estrada, um homem imenso olha a fumaça dos vulcões. Um longo casaco preto, um quepe de oficial e metade do rosto coberta de metal.",
+"“Três dragões deixaram suas montanhas esta manhã.” Ele fala sem se virar. “Ninguém os comprou nem acorrentou. Alguém simplesmente falou com eles. Interessante.”",
+"Ele anota algo num caderninho e se afasta. Seus monstros continuam grudados em você.",
+"O homem do rosto de metal está ali, na estrada de Oraclia. Desta vez, ele olha para você.",
+"“Você cai, você se levanta, e eles ainda seguem você. Sem jaula e sem ordens. Eu queria ver com meus próprios olhos.”",
+"“Malvoro acha que você é um problema dele. Está enganado. Nós nos veremos de novo, mais acima. Muito mais acima.”",
+"Num piscar de olhos, não há mais ninguém. Só pegadas, perfeitamente alinhadas.",
+"É o Bo, o primeiro monstro do Kaïro! Ele ainda tem uma pequena cicatriz na pata. Ele cheira você por um bom tempo e depois encosta a testa na sua mão.",
+"Bo arranha o chão com o pé e olha para o dojo. Parece que ele também está contando os golpes do Kaïro.",
+"Bo dá três voltas correndo ao redor do Kaïro e volta a se sentar como se nada tivesse acontecido.",
+"Os três dragões dos Picos Gelados bloqueiam a estrada dos vulcões. Para entrar nas grutas, você precisa de uma lanterna: vá ver Marvin, no alto da torre.",
+"Enfrente os três dragões nas grutas dos Picos Gelados e capture apenas um. Dragões enfrentados: {0}/3.",
+"Ainda há dragões para enfrentar nas grutas dos Picos Gelados: {0}/3.",
+"Alguém está plantando árvores na Floresta Densa, ao pé da árvore Milenar.",
+"Revanches contra os Mestres de Arena: {0}/9.",
+"Uma recompensa espera por você no seu Monstrodex.",
+"Os três dragões deixaram as montanhas. O vento gelado para de repente: a estrada dos vulcões está aberta!",
+"Dragões enfrentados: {0}/3. Os outros esperam por você nas grutas.",
+"“Bela cena. Você já escolheu quem vai ao seu lado na estrada, e eu não faço papel de dublê. Vou acompanhar o resto da sua história lá do céu.”",
+"“Você não recuou. Era tudo o que eu queria saber. Seja leal àquele que você escolheu.”",
+"“Meu coração está em paz: você luta para proteger, não para possuir. No dia em que o céu nos chamar, nós três voltaremos.”",
+"{0} abre as asas e sai voando por uma abertura, bem no alto da gruta.",
+"Um rugido desce dos Picos Gelados e um vento gelado empurra você para trás. Ainda há dragões para enfrentar nas grutas: {0}/3.",
+"Três rugidos descem dos Picos Gelados e um vento gelado empurra você para trás. Enquanto os três dragões vigiarem em suas grutas, ninguém parte para os vulcões. Vá enfrentá-los.",
+"“Já Madame Onyx não fugiu. Ela se entregou à Liga, com todos os seus livros de contas debaixo do braço.”",
+"“Você cresceu de novo. Eu também, mas não tanto quanto você. Pegue isto, você merece.”",
+"“Perdi de novo! Vou acabar gostando. Volte quando quiser.”",
+"Você ganha 3000💰, 3 Balas de Impulso e 2 Cápsulas Âmbar. Revanches vencidas: {0}/9.",
+"Você ganha 1000💰.",
+"Nove Mestres de Arena, nove revanches. Um mensageiro da Liga chega correndo com uma grande caixa: uma Cápsula Real e um Cinto de garra, com os parabéns de todas as Arenas!",
+"\"Um dragão ao seu lado, já! Mas as outras grutas ainda rugem. Vá enfrentá-los também: eles não vão deixar a montanha sem se medir com você.\"",
+"\"A Team Mafia vai deixar você passar agora. Três grutas, três dragões. Enfrente todos, mas você só poderá capturar um: ninguém é forte o bastante para ter vários. Ainda não. E, acima de tudo, nunca apague.\"",
+"🏅 Ver minhas medalhas",
+"Ver minhas medalhas",
+"A gruta está vazia. Lá no alto, por uma abertura na rocha, dá para ver um pedaço do céu.",
+"Você já tem um dragão ao seu lado e ainda não tem poder suficiente para ter dois. Não vai poder capturar este: vença o combate, e ele sairá voando.",
+"Atenção: você vai enfrentar os três dragões, mas só poderá capturar UM. Por enquanto, você não tem poder suficiente para ter vários. Escolha bem!",
+"Lutar!",
+"O 2º dragão: combate sem captura, depois ele sai voando",
+"O último dragão: a estrada se abre",
+"A estrada dos vulcões, bloqueada pelos dragões",
+"O Barão Zero, visto perto dos vulcões",
+"O Barão Zero, na estrada de Oraclia",
+"Madame Onyx, depois do final",
+"Kaïro e Bo, na frente do dojo",
+"Revanche contra um Mestre de Arena",
+"O mural de medalhas",
+"As recompensas do Monstrodex",
+"Você ainda não tem poder suficiente para ter dois dragões.",
+"{0} se curva diante de você.",
+"{0} se retira para o fundo da gruta... Você poderá tentar de novo.",
+"{0} foi vencido, mas não seguiu você. Volte a enfrentá-lo para capturá-lo, ou escolha outro dragão. Não esqueça: só um dos três!",
+"Você venceu os três dragões, mas nenhum seguiu você ainda. Volte ao que você prefere e capture-o antes que ele fique nocauteado.",
+"Ao longe, dois rugidos se respondem. Os dragões que você venceu aceitam sua escolha e saem voando.",
+"Ao longe, um rugido responde. O dragão que você venceu aceita sua escolha e sai voando.",
+"Primeira insígnia",
+"Ganhar uma insígnia de Arena.",
+"Nove insígnias",
+"Ganhar as nove insígnias.",
+"Amizade dos elfos",
+"Salvar Haute-Ramure da Team Mafia.",
+"A escolha do dragão",
+"Capturar um dos três dragões.",
+"Os três rugidos",
+"Enfrentar os três dragões.",
+"O retorno de Kaïro",
+"Ajudar Kaïro a voltar ao dojo.",
+"Fim da Máfia",
+"Vencer Don Malvoro.",
+"Além do mar",
+"Chegar à Ilha das Lanternas.",
+"Mestre dos jogos",
+"Vencer Thomas em sua mansão.",
+"Campeão",
+"Vencer o Círculo dos Quatro e Erosphère.",
+"A máquina quebrada",
+"Deter o Conclave nas estrelas.",
+"O mundo está livre",
+"Vencer o Barão Zero em sua plataforma.",
+"O ouro dos três",
+"Ganhar a confiança de Ornalys.",
+"Cem anos à frente",
+"Encontrar Madame Onyx depois do final.",
+"Nove revanches",
+"Vencer de novo os nove Mestres de Arena.",
+"Boa coleção",
+"Completar metade do Monstrodex.",
+"Monstrodex completo",
+"Completar todo o Monstrodex.",
+"Nível 100",
+"Levar um monstro ao nível 100.",
+"Cor raríssima",
+"Pegar um monstro cromático.",
+"Inseparáveis",
+"Chegar a três corações com um companheiro.",
+"Despertar pré-histórico",
+"Despertar um fóssil do Túnel dos Mineiros.",
+"No alto da Torre",
+"Subir a Torre de combate.",
+"Gol!",
+"Ganhar uma partida contra Enzo.",
+"Encontro mítico",
+"Pegar um monstro mítico.",
+"Veja no mural da sua base secreta",
+"Medalha conquistada",
+"{0} medalhas de uma vez",
+"🏅 Suas medalhas",
+"Suas medalhas",
+"Medalhas conquistadas: {0}/{1}",
+"5 Cápsulas Âmbar e 5 Balas de Impulso",
+"um Caderno escolar e 10 Balas de Impulso",
+"uma Cápsula Real e um Trevo da sorte",
+"2 Cápsulas Reais e 20000💰",
+"O Professor Olise envia sua recompensa: {0}!",
+"Coleção: {0}%",
+"Recompensa já recebida: {0}.",
+"Próxima recompensa: {0}.",
+"Abra para pegar",
+"Recompensa para pegar",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -17355,6 +17859,132 @@ zh:["火",
 "100级光环：静止的伙伴",
 "100级光环：战斗中",
 "山下的长长坑道，位于闪电平原和格斗之乡之间。需要Marvin的头灯才能进入。",
+"那个金属面孔的男人。“我说过，我们会在更高的地方再见。”",
+"Madame Onyx卷着袖子，跪在泥土里。她的周围有几十棵小树，种得整整齐齐。",
+"“我带着所有的账本向联盟自首了。卖掉的每一只怪兽、每一个买家、每一个地址。他们一只一只地找了回来。全部。”",
+"“他们问我打算怎么偿还。我看了看这片森林。一只怪兽一棵树。一百年后，它们就会长大。”",
+"“这是我第一次为别人做的投资。拿着，我的幸运金币。它能招来钱财，而我已经不需要了。”",
+"“已经种了一百一十二棵树。还剩很多。这一次，我不急着算出总数。”",
+"“今天早上，一只小怪兽靠着我的裙子睡着了。我两个小时没有动。我不知道该把这件事记在哪一栏。”",
+"路边，一个高大的男人望着火山的浓烟。他穿着黑色长大衣，戴着军官帽，半张脸覆盖着金属。",
+"“今天早上，三条龙离开了它们的山。”他头也不回地说。“没有人收买它们，也没有人锁住它们。只是有人和它们说了话。有意思。”",
+"他在小本子上写了些什么，然后走开了。你的怪兽们紧紧地贴着你。",
+"那个金属面孔的男人就在通往神谕城的路上。这一次，他看着你。",
+"“你跌倒，又站起来，而它们依然跟着你。没有笼子，也没有命令。我想亲眼看一看。”",
+"“Malvoro以为你是他的麻烦。他错了。我们会在更高的地方再见。高得多的地方。”",
+"一眨眼的工夫，人就不见了。只留下一串排得笔直的脚印。",
+"是Bo，Kaïro的第一只怪兽！它的腿上还留着一道小小的伤疤。它闻了你很久，然后把额头贴在你的手上。",
+"Bo用脚刨着地面，望着道场。它好像也在数Kaïro出拳的次数。",
+"Bo绕着Kaïro跑了三圈，然后若无其事地坐了回来。",
+"冰封群峰的三条龙挡住了通往火山的路。要进入它们的洞穴，你需要一盏灯：去塔顶找Marvin吧。",
+"在冰封群峰的洞穴里挑战三条龙，但只能捕捉其中一条。已挑战的龙：{0}/3。",
+"冰封群峰的洞穴里还有龙等你挑战：{0}/3。",
+"有人在茂密森林的千年古树下种树。",
+"与竞技场大师的再战：{0}/9。",
+"怪兽图鉴里有一份奖励在等你。",
+"三条龙离开了群山。寒风一下子停了：通往火山的路打开了！",
+"已挑战的龙：{0}/3。其他的龙在洞穴里等着你。",
+"“精彩的一幕。你已经选好了旅伴，而我从不当替补。我会在天空中看着你接下来的故事。”",
+"“你没有退缩。我想知道的就是这个。对你选择的伙伴保持忠诚吧。”",
+"“我的心很平静：你战斗是为了守护，而不是占有。当天空呼唤我们的那一天，我们三个都会回来。”",
+"{0}展开翅膀，从洞穴最高处的开口飞走了。",
+"冰封群峰传来一声咆哮，寒风把你推了回来。洞穴里还有龙等你挑战：{0}/3。",
+"冰封群峰传来三声咆哮，寒风把你推了回来。只要三条龙还守在洞穴里，谁也不能前往火山。去挑战它们吧。",
+"“Madame Onyx没有逃跑。她夹着所有的账本，向联盟自首了。”",
+"“你又成长了。我也是，但没有你那么多。拿着这个，这是你应得的。”",
+"“又输了！我都要喜欢上这种感觉了。随时再来。”",
+"你获得3000💰、3颗成长糖果和2枚琥珀胶囊。再战胜利：{0}/9。",
+"你获得1000💰。",
+"九位竞技场大师，九场再战。联盟的信使抱着一个大箱子跑来：一枚皇家胶囊和一条毅力腰带，还有所有竞技场的祝贺！",
+"\"已经有一条龙在你身边了！但其他洞穴还在轰鸣。也去挑战它们吧：不和你较量一番，它们是不会离开这座山的。\"",
+"\"黑手党队现在会让你过去了。三个洞穴，三条龙。去挑战它们吧，但你只能捕捉一条：没有人强大到能同时拥有好几条。现在还不行。最重要的是，千万别关灯。\"",
+"🏅 查看我的奖牌",
+"查看我的奖牌",
+"洞穴空了。透过高处岩石的开口，可以看见一小片天空。",
+"你身边已经有一条龙了，而你还不够强大，无法同时拥有两条。你不能捕捉这一条：赢得战斗，它就会飞走。",
+"注意：你将挑战三条龙，但只能捕捉其中一条。目前你还不够强大，无法同时拥有好几条。好好选择吧！",
+"战斗！",
+"第二条龙：不能捕捉的战斗，然后它飞走",
+"最后一条龙：道路打开",
+"被龙挡住的火山之路",
+"在火山附近瞥见零男爵",
+"零男爵，在通往神谕城的路上",
+"Madame Onyx，结局之后",
+"道场前的Kaïro和Bo",
+"与竞技场大师再战",
+"奖牌墙",
+"怪兽图鉴的奖励",
+"你还不够强大，无法同时拥有两条龙。",
+"{0}向你低下了头。",
+"{0}退到了洞穴深处……你可以再试一次。",
+"你打败了{0}，但它没有跟你走。回来再次挑战并捕捉它，或者选择另一条龙。别忘了：三条里只能选一条！",
+"你打败了三条龙，但还没有一条跟你走。回去找你最喜欢的那条，在它倒下之前捕捉它。",
+"远处，两声咆哮彼此呼应。被你打败的龙接受了你的选择，飞走了。",
+"远处传来一声咆哮作为回应。被你打败的龙接受了你的选择，飞走了。",
+"第一枚徽章",
+"获得一枚竞技场徽章。",
+"九枚徽章",
+"获得全部九枚徽章。",
+"精灵之友",
+"从黑手党队手中拯救高枝村。",
+"龙的选择",
+"捕捉三条龙中的一条。",
+"三声咆哮",
+"挑战三条龙。",
+"Kaïro的归来",
+"帮助Kaïro回到道场。",
+"黑手党的终结",
+"打败Don Malvoro。",
+"越过大海",
+"到达灯笼岛。",
+"游戏大师",
+"在庄园里打败Thomas。",
+"冠军",
+"打败四天王和Erosphère。",
+"破碎的机器",
+"在星空中阻止密会。",
+"世界自由了",
+"在平台上打败零男爵。",
+"三者之金",
+"赢得Ornalys的信任。",
+"提前一百年",
+"在结局之后找到Madame Onyx。",
+"九场再战",
+"再次打败九位竞技场大师。",
+"优秀收藏家",
+"完成一半怪兽图鉴。",
+"完整的怪兽图鉴",
+"完成整本怪兽图鉴。",
+"100级",
+"把一只怪兽培养到100级。",
+"极其稀有的颜色",
+"捕捉一只闪光怪兽。",
+"形影不离",
+"与伙伴达到三颗心。",
+"史前觉醒",
+"唤醒矿工隧道里的一块化石。",
+"登上塔顶",
+"登上对战塔。",
+"进球！",
+"赢得一场与Enzo的比赛。",
+"幻之邂逅",
+"捕捉一只幻之怪兽。",
+"可以在秘密基地的墙上看到",
+"获得奖牌",
+"一次获得{0}枚奖牌",
+"🏅 你的奖牌",
+"你的奖牌",
+"已获得奖牌：{0}/{1}",
+"5枚琥珀胶囊和5颗成长糖果",
+"1本学习笔记本和10颗成长糖果",
+"1枚皇家胶囊和1个幸运三叶草",
+"2枚皇家胶囊和20000💰",
+"Olise教授送来了奖励：{0}！",
+"收集：{0}%",
+"已领取的奖励：{0}。",
+"即将获得的奖励：{0}。",
+"打开图鉴领取",
+"可领取的奖励",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -18627,7 +19257,7 @@ Object.assign(HISTOIRES,{
   kairo2:{nom:"Kaïro",get avant(){ return ["« On se retrouve, {name}. » Kaïro s'essuie les mains, noires de graisse. « La batterie de Volt tourne jour et nuit, là-bas, à l'est. Soixante cages à alimenter. C'est moi qui l'ai branchée. Je n'en suis pas fier. »",state.legendaryChosen?"« Tu portes un Éclat. Je le sens d'ici, il fait vibrer l'air. Le dragon te l'a confié, n'est-ce pas ? À nous, ils n'ont donné que des coups de griffe. »":"« Tu n'as pas encore l'amitié d'un dragon ? Tant mieux. Tant que les Éclats dorment avec eux, personne ne peut ouvrir la porte du ciel. Ni Malvoro, ni ceux qui lui donnent des ordres. »","« Mon premier monstre s'appelle Bo. Il s'est blessé parce que je voulais gagner trop vite. Malvoro l'a soigné. Depuis, je paie ma dette. Voilà, tu sais tout. »"]; },defi:"« On m'a demandé de te barrer la route, par n'importe quel moyen. Je préfère te le demander dans un vrai combat. »",apres:["« Encore perdu. » Kaïro sourit presque. « Je dirai à Malvoro que je ne t'ai pas trouvé. Ce sera le premier mensonge dont je suis content. »","« Plus loin, il y a un dojo. Si tu vois Kenzo... non. Rien. Salue-le bien bas, c'est tout. »"]},
   kairo3:{nom:"Kaïro",get avant(){ return ["Kaïro est debout devant la porte, les bras le long du corps. « Tu as débranché la batterie. J'ai entendu les cages s'ouvrir. J'ai fait semblant de ne rien entendre. »",state.story.letter?"Tu lui tends la lettre de Kenzo. Il la déplie, lentement. Elle ne contient qu'une seule ligne : « La porte est ouverte. Ton bol est toujours à sa place. »":"« Kenzo t'a parlé de moi ? Il a dit que la porte du dojo était toujours ouverte ? » Il reste longtemps silencieux. « Trois ans. Et il ne l'a jamais fermée. »","Il range son écharpe rouge dans sa poche. « Bo va bien, tu sais. Il court partout. Ma dette est payée depuis longtemps. J'avais seulement peur de rentrer. »"]; },defi:"« Un dernier combat, {name}. Pas pour Malvoro. Pour moi. Après ça, je rends ce manteau. »",apres:["Kaïro s'incline très bas, comme on le fait au dojo. « Merci. » Il pose son manteau noir sur une caisse et soigne tes monstres, un par un.","« Malvoro est derrière moi. Ce n'est pas un monstre. C'est un homme qui a eu peur une fois, et qui n'a jamais arrêté. Vas-y. Moi, je rentre à la maison. »"]},
   onyx:{nom:"Madame Onyx",avant:["Une femme aux cheveux d'argent se retourne lentement. « Malvoro. Toujours en retard, et toujours avec de mauvaises fréquentations. Et voilà donc {name}, la petite étincelle qui a mis le feu à nos affaires. »","« Je suis Madame Onyx. J'achète ce qui est rare et je revends ce qui fait peur. Un monstre unique au monde, c'est les deux à la fois. »","« Avec Ornalys dans notre cage, tous les monstres nous appartiendront. Les villes paieront pour qu'ils restent calmes. Le monde entier sera notre client. Il n'aura pas le choix. »"],defi:"« Tu n'es pas à vendre ? Quel dommage. Il ne me reste que l'autre méthode. »",apres:["« Impossible... J'avais tout calculé. Tout, sauf des monstres qui se battent par amitié. Il n'y a pas de colonne pour ça dans mes comptes. »"],battu:"« Ne me parle pas. Je refais mes calculs. »"},
-  zero:{nom:"Baron Zéro",avant:["Derrière un homme immense, une machine bourdonne et tisse des barreaux de lumière. « Baron Zéro. C'est aussi le nombre de combats que j'ai perdus. »","« Ce dragon s'est coupé en trois pour nous échapper. Quelle idée ridicule. Quand on possède une telle force, on ne la partage pas. On s'en sert. »","« Fini, les Arènes et les amitiés. Tous les monstres de la Terre, debout, en rang, sous mes ordres. Voilà mon rêve. Je le trouve très bien rangé. »"],defi:"« Assez parlé. Viens, {name}. Dans une minute, la cage sera fermée et le ciel aura un propriétaire. »",apres:["« Un. » Le Baron regarde ses mains. « J'ai perdu un combat. Mais toi, tu as perdu du temps. La cage est prête ! »"],battu:"« Un. Un seul. Je suppose qu'il faudra que je change de nom. »"}});
+  zero:{nom:"Baron Zéro",get avant(){ return [...(state.story.zB?["L'homme au visage de métal. « Je t'avais dit que nous nous reverrions plus haut. »"]:[]),"Derrière un homme immense, une machine bourdonne et tisse des barreaux de lumière. « Baron Zéro. C'est aussi le nombre de combats que j'ai perdus. »","« Ce dragon s'est coupé en trois pour nous échapper. Quelle idée ridicule. Quand on possède une telle force, on ne la partage pas. On s'en sert. »","« Fini, les Arènes et les amitiés. Tous les monstres de la Terre, debout, en rang, sous mes ordres. Voilà mon rêve. Je le trouve très bien rangé. »"]; },defi:"« Assez parlé. Viens, {name}. Dans une minute, la cage sera fermée et le ciel aura un propriétaire. »",apres:["« Un. » Le Baron regarde ses mains. « J'ai perdu un combat. Mais toi, tu as perdu du temps. La cage est prête ! »"],battu:"« Un. Un seul. Je suppose qu'il faudra que je change de nom. »"}});
 // ce que disent les six gardes des grottes, puis leur dernière question
 const GARDES=["« Stop ! Grotte privée. Enfin, privée... elle appartient à un dragon, mais c'est nous qui tenons la porte. »","« Mon collègue joue les durs. Moi, j'ai peur du noir depuis tout petit. Je crois qu'on m'a donné ce poste exprès. »","« Tu entends ces coups, au fond ? Le dragon s'entraîne. Il frappe la pierre depuis ce matin. Moi, je reste ici, merci bien. »","« Le chef veut l'Éclat que garde ce dragon. Il a dit : allez le lui demander gentiment. On a essayé. Mauvaise idée. »","« Si tu écoutes bien, ça chante là-dedans. Toutes les nuits, je rêve d'un jardin. Je n'ose pas en parler aux autres. »","« Lui ? Il dort debout. Il dit que la grotte lui envoie des rêves. Moi, elle m'envoie surtout des courants d'air. »","« Et si le dragon te confie quelque chose qui brille, tu nous le montreras, hein ? Juste pour voir. »"];
 const ZONE_GYM_TYPE = ["Plante","Eau","Terre","Vol","Feu","Electrique","Combat","Psy","Ténèbres"]; // 8 zones, 8 types différents, puis le phare de l'île
@@ -20741,6 +21371,14 @@ const kairoTalk=n=>()=>tellStory('kairo'+n,KAIRO_POR,"Accepter le combat",()=>st
 // Les petits arbres à couper : derrière chacun, une clairière et une trouvaille. state.story.coupes : ceux qui sont tombés.
 function couper(i){ const S=state.story, c=state.party.find(c=>c.knowsCoupe); if(!c) return showMsg(S.coupe?"Un petit arbre au tronc clair bouche le passage. Ouvre ton sac 🎒 et apprends la CS Coupe à un monstre.":"Un petit arbre au tronc clair bouche le passage. Avec la CS Coupe, un monstre pourrait le trancher. Les jumeaux de Haute-Ramure doivent savoir ça.");
   openMsg("Un petit arbre au tronc clair. {0} peut le trancher. On y va ?".replace('{0}',c.name),[{label:"✂️ Couper !",onClick:()=>{ (S.coupes=S.coupes||[]).push(i); const s=storySprite('taille'+i); AudioEngine.sfx('Plante'); popWord(TAILLIS[i].x*TILE+8,TAILLIS[i].y*TILE-6,"COUPE !",'#b8ff8a'); if(s&&s.scene) scene.tweens.add({targets:s,angle:80,alpha:0,duration:380,onComplete:()=>{ s.setAngle(0); syncStory(); }}); autosave(); }},{label:"Non"}]); }
+// Le Baron Zéro, aperçu de loin : il parle, puis s'en va. Il n'approche jamais.
+const ZA=[290,10,[287,5,288,12]];
+function apercu(f,pages){ const S=state.story; S[f.vu]=true; const s=storySprite(f.id); state.rivalAmbushing=true; AudioEngine.chime('C3',1.4,'triangle',.7); if(s&&s.scene) exclaim(playerContainer.x,playerContainer.y-24); if(s&&s.scene){ const d=f.x>=state.player.x?'right':'left'; playerAnim.dir=d; playerSprite.setTexture('char_'+d+'_idle'); s.setVisible(true).setAlpha(1); }
+  setTimeout(()=>{ state.rivalAmbushing=false; if(state.currentMap!=='world'||state.battle) return; sayAll(pages.map(t=>[t,{look:'zero',name:"???"}]),()=>storyLeave(f.id)); },700); }
+// Madame Onyx, après la fin : elle rembourse, un arbre après l'autre
+const ONYX_POR={look:'onyx',name:"Madame Onyx"};
+function onyxParle(){ const S=state.story; if(!S.onyxD) return sayAll([["Madame Onyx est à genoux dans la terre, les manches retroussées. Autour d'elle, des dizaines de jeunes arbres, plantés en lignes bien droites.",ONYX_POR],["« Je me suis rendue à la Ligue avec tous mes carnets. Chaque monstre vendu, chaque acheteur, chaque adresse. Ils les ont retrouvés un par un. Tous. »",ONYX_POR],["« On m'a demandé comment je comptais rembourser. J'ai regardé cette forêt. Un arbre par monstre. Ils seront grands dans cent ans. »",ONYX_POR],["« C'est le premier placement que je fais pour quelqu'un d'autre. Tiens. Ma pièce porte-bonheur. Elle attire l'argent, et je n'en ai plus besoin. »",ONYX_POR]],()=>{ S.onyxD=1; objAjoute('piece'); updateHud(); autosave(); });
+  S.onyxD=S.onyxD%2+1; openMsg(S.onyxD===2?"« Cent douze arbres plantés. Il m'en reste beaucoup. Pour une fois, je ne suis pas pressée d'arriver au total. »":"« Un petit monstre a dormi contre ma robe, ce matin. Je n'ai pas bougé pendant deux heures. Je ne sais pas dans quelle colonne noter ça. »",[{label:"OK"}],ONYX_POR); }
 var STORY_FOLK=[
   ...Tyro.L.flatMap((q,i)=>q.map((p,b)=>({id:'tyro'+i+b,x:p.x,y:p.y,thing:'tyro',show:()=>true,talk:()=>Tyro.monte(i,b)}))),
   ...[0,1].map(k=>({id:'fossile'+k,x:TUNNEL_X0+[40,45][k],y:6,thing:'fossile'+k,show:()=>state.story.fossile!==k,talk:()=>Fossiles.pierre(k)})), {id:'azurite',x:TUNNEL_X0+43,y:7,look:'savantF',facing:'down',show:()=>true,talk:()=>Fossiles.chercheuse()},
@@ -20751,6 +21389,10 @@ var STORY_FOLK=[
   {id:'k1',x:151,y:7,look:'lieut',facing:'left',zone:[148,5,152,12],show:()=>!state.story.k1,talk:kairoTalk(1)},
   {id:'k2',x:377,y:12,look:'lieut',facing:'left',zone:[374,12,378,16],show:()=>!state.story.k2,talk:kairoTalk(2)},
   {id:'k3',x:399,y:12,look:'lieutD',facing:'down',show:()=>!!state.story.k3,talk:()=>openMsg(state.story.conclave?"« Onyx et Zéro, vaincus là-haut, dans les étoiles... J'aurais voulu voir ça. La prochaine fois, emmène-moi ! »":state.malvoroDefeated?"« Tu as arrêté Malvoro sans jamais le mépriser. C'est la chose la plus forte que j'aie vue. Passe boire le thé quand tu veux. »":"« Mille coups le matin, mille coups le soir. J'en suis à quarante. Kenzo dit que c'est un bon début. »",[{label:"OK"}],{look:'lieutD',name:"Kaïro"})},
+  {id:'zeroA',x:ZA[0],y:ZA[1],look:'zero',facing:'down',vu:'zA',zone:ZA[2],show:()=>!state.story.zA&&state.badges.includes(3)&&!state.badges.includes(4),talk(){ apercu(this,["Au bord de la route, un homme immense regarde la fumée des volcans. Un long manteau noir, une casquette d'officier, et la moitié du visage couverte de métal.","« Trois dragons ont quitté leurs montagnes ce matin. » Il parle sans se retourner. « On ne les a ni achetés, ni enchaînés. Quelqu'un leur a simplement parlé. Intéressant. »","Il note quelque chose dans un petit carnet et s'éloigne. Tes monstres, eux, restent collés contre toi."]); }},
+  {id:'zeroB',x:459,y:8,look:'zero',facing:'down',vu:'zB',zone:[455,9,460,12],show:()=>!state.story.zB&&state.badges.includes(6)&&!state.malvoroDefeated,talk(){ apercu(this,["L'homme au visage de métal est là, sur la route d'Oraclia. Cette fois, il te regarde.","« Tu tombes, tu te relèves, et ils te suivent encore. Sans cage et sans ordre. Je voulais le voir de mes propres yeux. »","« Malvoro croit que tu es son problème. Il se trompe. Nous nous reverrons plus haut. Beaucoup plus haut. »","Le temps de cligner des yeux, il n'y a plus personne. Seulement des traces de pas, parfaitement alignées."]); }},
+  {id:'bo',x:400,y:12,mon:'Chevaroc',show:()=>!!state.story.k3,talk:()=>{ popWord(400*TILE+8,12*TILE-8,'♥','#ff9ad0'); const S=state.story; S.bo=(S.bo||0)+1; openMsg(S.bo===1?"C'est Bo, le tout premier monstre de Kaïro ! Il porte encore une petite cicatrice à la patte. Il te renifle longuement, puis pose son front contre ta main.":S.bo%2?"Bo gratte le sol du pied et regarde le dojo. Il a l'air de compter les coups de Kaïro, lui aussi.":"Bo fait trois fois le tour de Kaïro en courant, puis revient s'asseoir comme si de rien n'était.",[{label:"OK"}]); }},
+  {id:'onyxR',x:101,y:9,look:'onyx',facing:'right',show:()=>!!state.story.fin,talk:()=>onyxParle()},
   {id:'timeo',x:69,y:14,look:'trainerC',facing:'down',show:()=>true,talk:talkTimeo},
   ...[[101,14],[128,13],[143,22]].map(([x,y],i)=>({id:'champ'+i,x,y,thing:'champi',show:()=>state.story.odile===1&&!(state.story.champ||[]).includes(i),talk:()=>pickShroom(i)})),
   {id:'coquille',x:64,y:7,look:'mamie',facing:'down',show:()=>true,talk:()=>Care.granny()},
@@ -20810,6 +21452,7 @@ function talkStory(f,dir){ const s=storySprite(f.id); if(f.look&&s) s.setTexture
 // Kaïro barre la sortie du marais, puis celle de la plaine : dès qu'on approche, il vient à notre rencontre
 function storyTrigger(x,y){ return STORY_FOLK.find(f=>f.zone&&f.show()&&x>=f.zone[0]&&y>=f.zone[1]&&x<=f.zone[2]&&y<=f.zone[3])||null; }
 function storyComes(f){
+  if(f.vu) return f.talk();
   const s=storySprite(f.id), side=f.x>=state.player.x?1:-1, X=(state.player.x+side)*TILE+TILE/2, Y=state.player.y*TILE+TILE; state.rivalAmbushing=true; AudioEngine.sfx('encounter');
   if(s){ exclaim(s.x,s.y-24); s.setTexture(lookTexture(f.look,side>0?'left':'right')); } playerAnim.dir=side>0?'right':'left'; playerSprite.setTexture('char_'+playerAnim.dir+'_idle');
   const go=()=>{ state.rivalAmbushing=false; if(state.currentMap==="world"&&!state.battle) f.talk(); };
@@ -20844,11 +21487,11 @@ function leaderStory(idx){ const S=state.story, who={look:'gym'+idx,name:HISTOIR
 function talkLeagueMalvoro(){ const S=state.story, last=()=>{ S.malv=true; if(state.legendaryChosen) openMsg("« Ton Éclat d'Étoile peut nous y emmener. Soigne bien ton équipe : là-haut, il n'y a ni boutique ni infirmière. On y va ? »",[{label:"On y va !",onClick:()=>enterStarRoom()},{label:"Pas encore"}],DON_POR); else openMsg("« Mais pour les suivre, il faut un Éclat d'Étoile. Un vrai, offert par un dragon. Va voir les trois grottes des Pics Glacés. Quand un dragon t'aura choisi, reviens. Je t'attendrai ici. »",[{label:"D'accord"}],DON_POR); };
   if(S.malv) last(); else sayAll([["« {name}... Tu ne me dois rien, alors écoute juste un instant. Tu te souviens de ceux dont je t'ai parlé ? Ceux au-dessus de moi. Ils s'appellent le Conclave. »",DON_POR],["« Madame Onyx et le Baron Zéro. Ils ont forcé la porte du ciel. Là-haut, dans les étoiles, ils construisent une cage de lumière pour enfermer Ornalys, le monstre suprême. »",DON_POR],["« Quand Ornalys chante, tous les monstres l'écoutent. S'ils volent sa voix, ils commanderont à tous les monstres du monde d'un seul mot. Les sauvages, ceux des Arènes... et les tiens. »",DON_POR],["« Celui qui tient les monstres tient les villes, les routes et la mer. Ils seront les maîtres du monde, {name}. Et plus personne n'aura d'ami pour les arrêter. »",DON_POR],["« J'ai aidé à fabriquer cette machine, {name}. Alors je vais t'aider à la casser. C'est la première bonne idée que j'ai depuis cinquante ans. »",DON_POR]],last); }
 // Le carnet : où en est l'histoire, et ce qu'on a promis
-function storyGoal(){ const S=state.story; if(!state.party.length) return "Choisis ton premier monstre chez le Professeur Olise."; if(!aCarte()) return "Va voir ta grand-mère Nicole, la maire du Thor : elle a une carte du monde pour toi."; const a=[0,1,2,3,4,5,6,7].find(i=>!state.badges.includes(i)); if(a===2&&!foretLibre()&&S.elfes!==2) return "De la fumée monte de la Forêt Dense, à l'est du Canyon. Va voir ce qui se passe au pied de l'arbre Millénaire."; if(a===2&&!foretLibre()) return state.story.scie?"Apporte la Grande Scie à Aulne et Ronce, les jumeaux de Haute-Ramure, pour dégager la Forêt Dense.":"Un arbre barre la Forêt Dense, à l'est du Canyon. Grimpe à l'échelle de corde et parle au maire de Haute-Ramure."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===1) return "Va au Sauze par la télécabine de Blanche-Cime, bats Céleste et descends la piste : il te rendra la guitare de Mat."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===2) return "Rapporte sa guitare à Mat, dans son igloo des Pics Glacés."; if(a===6&&!falaisesLibres()) return state.hasLamp?"Les Falaises sont bloquées. Traverse le Tunnel des Mineurs, au sud-est de Voltaplaine, jusqu'à la Contrée du Combat.":"Les Falaises sont bloquées, il faut passer par le Tunnel des Mineurs. Il te faut une lampe : va voir Marvin, dans les Pics Glacés."; if(a===4&&!coolOne()) return "Bats Mat dans son igloo des Pics Glacés et apprends la CS Résilience à un monstre : sans elle, personne ne traverse les Terres Ardentes."; if(a===5&&!state.hasBike) return "Va voir le gardien de la piste cyclable, au bout de la grande rue de Braiseval : il te donnera un vélo pour rejoindre Voltaplaine."; if(a!==undefined) return "Gagne le badge de l'Arène numéro {0}, à {1}.".replace('{0}',a+1).replace('{1}',VILLAGE_NAMES[a]); if(!state.malvoroDefeated) return "Entre dans le repaire de la Team Mafia, à l'est de la Cité Psychique.";
+function storyGoal(){ const S=state.story; if(!state.party.length) return "Choisis ton premier monstre chez le Professeur Olise."; if(!aCarte()) return "Va voir ta grand-mère Nicole, la maire du Thor : elle a une carte du monde pour toi."; const a=[0,1,2,3,4,5,6,7].find(i=>!state.badges.includes(i)); if(a===2&&!foretLibre()&&S.elfes!==2) return "De la fumée monte de la Forêt Dense, à l'est du Canyon. Va voir ce qui se passe au pied de l'arbre Millénaire."; if(a===2&&!foretLibre()) return state.story.scie?"Apporte la Grande Scie à Aulne et Ronce, les jumeaux de Haute-Ramure, pour dégager la Forêt Dense.":"Un arbre barre la Forêt Dense, à l'est du Canyon. Grimpe à l'échelle de corde et parle au maire de Haute-Ramure."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===1) return "Va au Sauze par la télécabine de Blanche-Cime, bats Céleste et descends la piste : il te rendra la guitare de Mat."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===2) return "Rapporte sa guitare à Mat, dans son igloo des Pics Glacés."; if(a===6&&!falaisesLibres()) return state.hasLamp?"Les Falaises sont bloquées. Traverse le Tunnel des Mineurs, au sud-est de Voltaplaine, jusqu'à la Contrée du Combat.":"Les Falaises sont bloquées, il faut passer par le Tunnel des Mineurs. Il te faut une lampe : va voir Marvin, dans les Pics Glacés."; if(a===4&&!coolOne()) return "Bats Mat dans son igloo des Pics Glacés et apprends la CS Résilience à un monstre : sans elle, personne ne traverse les Terres Ardentes."; if(a===4&&!dragonsFaits()) return !state.hasLamp?"Les trois dragons des Pics Glacés barrent la route des volcans. Pour entrer dans leurs grottes, il te faut une lampe : va voir Marvin, en haut de sa tour.":!state.legendaryChosen?"Affronte les trois dragons dans leurs grottes des Pics Glacés, et captures-en un seul. Dragons affrontés : {0}/3.".replace('{0}',dragonsVus()):"Il reste des dragons à affronter dans les grottes des Pics Glacés : {0}/3.".replace('{0}',dragonsVus()); if(a===5&&!state.hasBike) return "Va voir le gardien de la piste cyclable, au bout de la grande rue de Braiseval : il te donnera un vélo pour rejoindre Voltaplaine."; if(a!==undefined) return "Gagne le badge de l'Arène numéro {0}, à {1}.".replace('{0}',a+1).replace('{1}',VILLAGE_NAMES[a]); if(!state.malvoroDefeated) return "Entre dans le repaire de la Team Mafia, à l'est de la Cité Psychique.";
   if(!beatFinal()&&!state.badges.includes(8)&&!cercleOuvert()&&!S.ile&&!S.siphon) return "Va voir Maëlys devant l'Arène d'Oraclia : sa CS Siphon permet de traverser les courants de la mer.";
   if(!beatFinal()&&!state.badges.includes(8)&&!cercleOuvert()) return state.story.ile&&!state.story.cle9?"Ombeline est enfermée dans son phare. Trouve le Manoir des Jeux, par le tourniquet du Bois des Alizés, et gagne trois jeux : Thomas te rendra la clé.":state.story.ile?"Gagne le neuvième badge à l'Arène du Phare, sur l'Île des Lanternes.":"Le neuvième badge est sur l'Île des Lanternes : à l'est de la Ligue, traverse la plage et nage droit devant.";
   if(!beatFinal()) return "Affronte le Cercle des Quatre."; if(!S.conclave) return state.legendaryChosen?S.malv?"Empêche le Conclave de dominer le monde : Don Malvoro t'attend près de la Ligue pour ouvrir la porte du ciel.":"Don Malvoro t'attend près de la Ligue. Ton Éclat d'Étoile ouvrira la porte du ciel.":"Don Malvoro t'attend près de la Ligue. Il te faut l'Éclat d'un dragon des Pics Glacés."; if(!S.fin) return "Le Baron Zéro s'est enfui sur une plateforme, en pleine mer. À la plage de la Ligue, le Capitaine Armel peut t'y emmener."; return S.orn?"Tu as tout accompli. Le monde est à toi !":"Ornalys dort au sommet du Sanctuaire Stellaire. Près de la Ligue, Erosphère peut t'y emmener."; }
-function openNotebook(){ const S=state.story, p=[]; if(S.timeo!==2){ if(state.defeatedTrainers.includes(SBIRES[1].id)) p.push("Rendre Pipou à Timéo, au Canyon Aride."); else if(S.timeo) p.push("Retrouver Pipou, le monstre volé de Timéo, vers la mine du canyon."); } if(S.odile===1) p.push("Champignons luisants pour Odile : {0}/3.".replace('{0}',(S.champ||[]).length)); if(S.bat===1) p.push("Rendre la batterie à Volt, à la Plaine Électrique."); if(S.letter===1) p.push("Donner la lettre de Kenzo à Kaïro, au repaire de la Mafia."); if(S.elfes===2) Elfes.CLES.filter(Elfes.dehors).forEach(k=>p.push("{0}, le légendaire des elfes : vu du côté de {1}.".replace('{0}',ELFES3[k].name).replace('{1}',Elfes.lieu(k)))); if(S.conclave&&!S.fin) p.push("Arrêter le Baron Zéro, sur sa plateforme en mer."); if(S.cimes&&!Base.cle()) p.push("Rendre visite au maire de Haute-Ramure, dans les arbres."); if(beatFinal()&&!(S.tour&&S.tour.solo+S.tour.duo)) p.push("Gravir les sept étages de la Tour de combat, près de la Ligue.");
+function openNotebook(){ const S=state.story, p=[]; if(S.timeo!==2){ if(state.defeatedTrainers.includes(SBIRES[1].id)) p.push("Rendre Pipou à Timéo, au Canyon Aride."); else if(S.timeo) p.push("Retrouver Pipou, le monstre volé de Timéo, vers la mine du canyon."); } if(S.odile===1) p.push("Champignons luisants pour Odile : {0}/3.".replace('{0}',(S.champ||[]).length)); if(S.bat===1) p.push("Rendre la batterie à Volt, à la Plaine Électrique."); if(S.letter===1) p.push("Donner la lettre de Kenzo à Kaïro, au repaire de la Mafia."); if(S.elfes===2) Elfes.CLES.filter(Elfes.dehors).forEach(k=>p.push("{0}, le légendaire des elfes : vu du côté de {1}.".replace('{0}',ELFES3[k].name).replace('{1}',Elfes.lieu(k)))); if(S.conclave&&!S.fin) p.push("Arrêter le Baron Zéro, sur sa plateforme en mer."); if(S.fin&&!S.onyxD) p.push("Quelqu'un plante des arbres dans la Forêt Dense, au pied de l'arbre Millénaire."); if(beatFinal()&&revanches()<9) p.push("Revanches contre les Maîtres d'Arène : {0}/9.".replace('{0}',revanches())); if(Dex.attend()) p.push("Une récompense t'attend dans ton Monstrodex."); if(S.cimes&&!Base.cle()) p.push("Rendre visite au maire de Haute-Ramure, dans les arbres."); if(beatFinal()&&!(S.tour&&S.tour.solo+S.tour.duo)) p.push("Gravir les sept étages de la Tour de combat, près de la Ligue.");
   openMsg("Ton but :"+"\n"+storyGoal()+"\n\n"+(p.length?"Tes promesses :"+"\n"+p.join("\n"):"Aucune promesse en cours. Parle aux habitants !"),[{label:"OK"}]); }
 // Le Sanctuaire Stellaire, où dort Ornalys
 function enterStarRoom(spot){
@@ -20863,10 +21506,25 @@ function startSupremeBattle(){
   AudioEngine.sfx('encounter'); openBattleUI();
 }
 // Peut-on franchir la porte d'une grotte ? Il faut la lampe frontale, et l'avoir sur la tête.
+/* LES TROIS DRAGONS — il faut les affronter tous les trois avant de partir vers les volcans, mais on
+   n'en capture qu'un. state.story.drag : ceux qu'on a battus. Une fois le compagnon choisi, chaque
+   dragon battu s'envole. Les parties déjà passées par les volcans gardent la route ouverte. */
+const DRAGONS=['rellek','norac','nainvlys'], volcanDeja=()=>!!state.story.heat||state.badges.includes(4), dragonBattu=k=>!!(state.story.drag||{})[k];
+const dragonParti=k=>!!state.legendaryChosen&&(k===state.legendaryChosen||dragonBattu(k)||volcanDeja());
+const dragonsVus=()=>DRAGONS.filter(k=>k===state.legendaryChosen||dragonBattu(k)).length, dragonsFaits=()=>volcanDeja()||!!state.legendaryChosen&&dragonsVus()===3;
+const niveauDragon=l=>volcanDeja()?l.level:Math.max(24,Math.min(l.level,Math.max(...state.party.map(c=>c.level))-1)); // ils se mesurent à toi, sans t'écraser
+// Première rencontre, avant les volcans : le dragon retient ses coups (il retrouve toute sa vie s'il te suit)
+const dragonDoux=(b,k)=>{ if(volcanDeja()) return; const n=k==='nainvlys', f=b.foe; b.frein=n?.55:.65; b.plein=f.maxHp; f.maxHp=f.hp=Math.round(f.maxHp*(n?.75:.8)); };
+function dragonSuite(){ showMsg(dragonsFaits()?"Les trois dragons ont quitté les montagnes. Le vent glacé tombe d'un coup : la route des volcans est ouverte !":"Dragons affrontés : {0}/3. Les autres t'attendent dans leurs grottes.".replace('{0}',dragonsVus())); autosave(); }
+const ADIEUX={rellek:"« Belle scène. Tu as déjà choisi ton compagnon de route, et je ne joue pas les doublures. Je suivrai la suite de ton histoire depuis le ciel. »",norac:"« Tu n'as pas reculé. C'est tout ce que je voulais savoir. Reste loyal envers celui que tu as choisi. »",nainvlys:"« Mon cœur est en paix : tu te bats pour protéger, pas pour posséder. Le jour où le ciel nous appellera, nous reviendrons tous les trois. »"};
+function dragonPart(key){ const L=LEGENDARIES[key], map=state.currentMap; sayAll([[ADIEUX[key],{mon:L.dexKey,name:L.name}]],()=>{ state.rivalAmbushing=true; AudioEngine.chime('C3',1.6,'triangle',.8); try{ scene.cameras.main.shake(420,.006); scene.cameras.main.flash(500,225,235,255); }catch(e){}
+  if(state.currentMap===map) legendaryAuraObjs.forEach(o=>{ if(o&&o.scene){ scene.tweens.killTweensOf(o); scene.tweens.add({targets:o,y:o.y-150,alpha:0,duration:1300,ease:'Quad.easeIn'}); } });
+  setTimeout(()=>{ state.rivalAmbushing=false; if(state.currentMap===map) clearLegendaryAura(); sayAll([["{0} déploie ses ailes et s'envole par une ouverture, tout en haut de la grotte.".replace('{0}',L.name)]],dragonSuite); },1400); }); }
 const coolOne=()=>state.party.find(c=>c.moves.some(m=>m.isResilience));
 // L'entrée des volcans, par la Toundra : sans un monstre qui connaît Résilience, on fait demi-tour.
 function tooHot(){
   const c=coolOne(); if(!c){ showMsg(hasResilienceCS()?"Un mur d'air brûlant te coupe le souffle. Il te faut dans ton équipe un monstre qui connaît Résilience. Ouvre ton sac 🎒 : apprends la CS à un monstre Eau ou Glace.":"Un mur d'air brûlant te coupe le souffle. Personne ne tient dans les volcans sans la Résilience. Il te faut un monstre qui la connaît dans ton équipe. On raconte que Mat, dans son igloo des Pics Glacés, sait l'enseigner."); return true; }
+  if(!dragonsFaits()){ showMsg(state.legendaryChosen?"Un rugissement descend des Pics Glacés et un vent glacé te repousse. Il reste des dragons à affronter dans leurs grottes : {0}/3.".replace('{0}',dragonsVus()):"Trois rugissements descendent des Pics Glacés et un vent glacé te repousse. Tant que les trois dragons veillent dans leurs grottes, personne ne part vers les volcans. Va les affronter."); return true; }
   if(!state.story.heat){ state.story.heat=true; AudioEngine.sfx('badge'); showMsg("{0} utilise Résilience ! Une brume fraîche entoure toute l'équipe. La chaleur devient supportable : tu peux traverser les Terres Ardentes.".replace('{0}',c.name)); return true; }
   return false;
 }
@@ -24606,7 +25264,7 @@ const RoomLife=(()=>{
       const sky=[['#2a1c5e','#e87a5a'],['#1c3a5e','#8ae0c0'],['#3a1030','#ff6a8a'],['#101a3a','#ffd070']], T=n=>canvasTexture('vie_tableau'+n,60,52,c=>{ const {r,e,p}=drawKit(c); r(0,0,60,52,'#4a2c08'); r(2,2,56,48,'#f0c050'); r(6,6,48,40,'#3a2008'); r(8,8,44,36,sky[n][0]); if(n===0){ e(30,34,12,12,sky[n][1]); p([[8,44],[22,26],[34,44]],'#14102c'); p([[26,44],[42,22],[52,44]],'#1c1640'); } else if(n===1){ r(8,34,44,10,'#2a6a8a'); p([[16,34],[44,34],[38,40],[22,40]],'#8a5a30'); p([[29,12],[29,33],[43,33]],'#fff4e0'); e(16,16,4,4,sky[n][1]); } else if(n===2){ e(30,26,11,13,'#f8f0dc'); r(24,22,4,3,'#14102c'); r(32,22,4,3,'#14102c'); p([[23,30],[37,30],[34,35],[26,35]],'#8a1c2c'); } else { for(let k=0;k<14;k++) r(10+(k*17)%40,10+(k*11)%20,1.6,1.6,'#ffffff'); e(30,38,5,5,'#0a0a14'); r(27,40,6,4,'#0a0a14'); e(42,15,5,5,sky[n][1]); } });
       [4,7,15,18].forEach((x,n)=>{ let k=n; const o=spr(x*16+8,16*16+2,T(k),.25,1.2); glow(o.x,o.y+2,.7,'#ffe0a0',.1,.24,1300+n*110,1.3); on(x,16,()=>{ k=(k+1)%4; tw({targets:o,scaleX:.02,duration:130,yoyo:true,onYoyo:()=>o.setTexture(T(k)),onComplete:()=>o.setScale(.25)}); tone(['C4','E4','G4','A4'][k],.6,'triangle'); word(x,17,['LE CRÉPUSCULE','LE DÉPART','LE MASQUE','LE RÊVEUR'][k],'#ffe0a0'); }); });
       // Rellek : pellicules en orbite, et illusions de lui-même
-      if(!state.legendaryChosen){ const fr=Array.from({length:16},(_,k)=>spr(184,46,canvasTexture('vie_pelli'+k%4,30,24,c=>{ const {r}=drawKit(c); r(0,0,30,24,'#0c0814'); for(let a=2;a<30;a+=7){ r(a,1.4,4,3,'#e8e0ff'); r(a,19.6,4,3,'#e8e0ff'); } r(3,6.4,24,11,['#c890ff','#8ac8ff','#ffd080','#ff9ab0'][k%4]); r(3,6.4,24,3,'rgba(255,255,255,.5)'); }),.25,2.6)); L.ticks.push(t=>fr.forEach((o,k)=>{ o.setVisible(!state.legendaryChosen); const a=t*.0009+k*.3927, s=Math.sin(a); o.x=184+Math.cos(a)*32; o.y=40+s*9+Math.sin(a*2+t*.001)*3; o.setDepth(s>0?2.6:1.9).setScale(.2+s*.05).setAlpha(.75+s*.25); o.angle=-Math.cos(a)*16; }));
+      if(!dragonParti('rellek')){ const fr=Array.from({length:16},(_,k)=>spr(184,46,canvasTexture('vie_pelli'+k%4,30,24,c=>{ const {r}=drawKit(c); r(0,0,30,24,'#0c0814'); for(let a=2;a<30;a+=7){ r(a,1.4,4,3,'#e8e0ff'); r(a,19.6,4,3,'#e8e0ff'); } r(3,6.4,24,11,['#c890ff','#8ac8ff','#ffd080','#ff9ab0'][k%4]); r(3,6.4,24,3,'rgba(255,255,255,.5)'); }),.25,2.6)); L.ticks.push(t=>fr.forEach((o,k)=>{ o.setVisible(!state.legendaryChosen); const a=t*.0009+k*.3927, s=Math.sin(a); o.x=184+Math.cos(a)*32; o.y=40+s*9+Math.sin(a*2+t*.001)*3; o.setDepth(s>0?2.6:1.9).setScale(.2+s*.05).setAlpha(.75+s*.25); o.angle=-Math.cos(a)*16; }));
         every(5200,()=>{ const d=dragon(); if(!d) return; [-1,1].forEach(s=>{ const g=spr(d.x,d.y,d.texture.key,d.scaleX,1.95).setOrigin(.5,.94).setAlpha(.6).setTint(s<0?0x9a7aff:0xffa0d0); tw({targets:g,x:d.x+s*38,duration:700,ease:'Cubic.easeOut'}); tw({targets:g,alpha:0,delay:900,duration:700,onComplete:()=>gone(g)}); }); ring(d.x,d.y-6,'#c890ff',.8,900,1.8,.5); }); }
     },
     function norac(){ // la volonté : l'orage, l'acier et le serment
@@ -24636,7 +25294,7 @@ const RoomLife=(()=>{
       // corbeaux perchés : ils s'envolent à l'approche
       const crow=canvasTexture('vie_corbeau',24,18,c=>{ const {p,r,e}=drawKit(c); e(11,10,7,4.6,'#0c0a14'); e(17,6,3.6,3.4,'#0c0a14'); p([[20,5],[24,7],[20,8]],'#c8a040'); r(17,5,1.4,1.4,'#d050ff'); p([[4,8],[0,14],[7,12]],'#0c0a14'); r(10,14,1,4,'#c8a040'); r(13,14,1,4,'#c8a040'); }), wing=canvasTexture('vie_corbeau2',32,20,c=>{ const {p,e}=drawKit(c); e(16,12,6,3.6,'#0c0a14'); p([[14,12],[2,0],[8,12]],'#1c1830'); p([[18,12],[30,0],[24,12]],'#1c1830'); });
       [[6,27,-22],[16,27,-22],[4,19,0],[18,19,0]].forEach(([x,y,h],n)=>{ const o=spr(x*16+8+(h?0:14),y*16+12+h,crow,.42,11.5); o.setFlipX(n%2===1); let up=false; L.steps.push((a,b)=>{ if(up||Math.abs(a-x)+Math.abs(b-y)>3) return; up=true; o.setTexture(wing); tone(500,.08,'sawtooth',.3); later(120,()=>tone(420,.12,'sawtooth',.3)); tw({targets:o,scaleY:.2,duration:90,yoyo:true,repeat:9}); tw({targets:o,x:o.x+(n%2?-90:90),y:o.y-110,alpha:0,duration:1300,ease:'Quad.easeIn',onComplete:()=>o.setVisible(false)}); }); });
-      if(!state.legendaryChosen){ // Norac : flammes sombres, bonds dans l'ombre et coups de lame
+      if(!dragonParti('norac')){ // Norac : flammes sombres, bonds dans l'ombre et coups de lame
         every(110,()=>{ const d=dragon(); if(!d) return; const o=spr(d.x+R(-24,24),d.y-R(0,8),flameTexture(),R(.2,.4),pick([1.9,2.6])).setTint(pick([0x5a1cb0,0x9a4aff,0x2a0c50])).setAlpha(.7); tw({targets:o,y:o.y-R(14,28),scale:.05,alpha:0,duration:R(500,900),onComplete:()=>gone(o)}); });
         let n=0; every(3400,()=>{ const d=dragon(); if(!d) return; n++; if(n%2){ slash(d.x+R(-14,14),d.y-24,.75,n%4===1?1:-1); tone(240,.12,'sawtooth',.35); later(110,()=>slash(d.x+R(-14,14),d.y-20,.6,n%4===1?-1:1)); } else { const s=n%4?1:-1; for(let k=1;k<5;k++) later(k*55,()=>{ const g=spr(d.x+s*k*11,d.y,d.texture.key,d.scaleX,1.9).setOrigin(.5,.94).setTint(0x3a1070).setAlpha(.6-k*.08); tw({targets:g,alpha:0,duration:420,onComplete:()=>gone(g)}); }); tw({targets:d,alpha:.15,duration:90,yoyo:true,hold:190}); } }); }
     },
@@ -24663,7 +25321,7 @@ const RoomLife=(()=>{
           for(let k=0;k<90;k++){ const a=rn()*6.28,q=Math.sqrt(rn()),x=128+Math.cos(a)*q*98,y=84+Math.sin(a)*q*62,z=16+rn()*10; if(k<34){ e(x,y+3,z,z*.8,'#1a1c4c'); } else { const v=(y-30)/110; e(x,y,z*.8,z*.62,v<.35?['#f8c8ff','#e0b0ff'][k%2]:v<.65?['#c890f0','#b080e8'][k%2]:['#8a68d0','#7858c0'][k%2]); e(x-3,y-3,z*.36,z*.24,v<.6?'#fff0ff':'#c8a8f8'); } } for(let k=0;k<26;k++){ const x=44+rn()*168,y=40+rn()*92; p([[x,y-5],[x+1.4,y-1.4],[x+5,y],[x+1.4,y+1.4],[x,y+5],[x-1.4,y+1.4],[x-5,y],[x-1.4,y-1.4]],k%2?'#fff4b0':'#ffffff'); } [[70,140],[100,150],[158,150],[190,138]].forEach(([x,y],k)=>{ r(x,y-12,1.5,20,'#d8c8ff'); e(x+1,y+10,4,5,P4[k]); }); })).setOrigin(.5,.955).setScale(.43);
       glow(A.x,A.y-46,3,'#e0a8ff',.12,.34,2200,1.7); every(340,()=>{ const o=spr(A.x+R(-46,46),A.y-R(40,96),canvasTexture('vie_petale',10,8,c=>{ const {e}=drawKit(c); e(5,4,4.6,3,'#ffc8f4'); e(4,3,2.4,1.4,'#ffffff'); }),.5,13); tw({targets:o,y:o.y+R(40,70),x:o.x+R(-26,8),angle:R(90,300),duration:R(2600,4200)}); tw({targets:o,alpha:0,delay:2200,duration:500,onComplete:()=>gone(o)}); });
       on(A.gx,A.gy,()=>openMsg("Des centaines de souhaits scintillent dans les branches. Une petite voix te demande : « Et toi, de quoi rêves-tu ? »",[["Devenir Champion",'★','#ffe070',"Une étoile s'accroche à la plus haute branche. « Alors continue d'avancer. Le chemin, c'est déjà le rêve. »"],["Protéger mes amis",'♥','#ff9ad0',"Un cœur de lumière se pose dans les feuilles. « C'est le souhait préféré de Niavlys. »"],["Dormir un peu",'z','#a8d8ff',"Le feuillage tremble de rire. « Celui-là, on peut l'exaucer tout de suite. »"]].map(([label,ch,col,t])=>({label,onClick:()=>{ for(let k=0;k<10;k++) later(k*90,()=>rise(A.x+R(-34,34),A.y-R(26,70),ch,col,44,1900)); ['C5','E5','G5','C6'].forEach((n,k)=>later(k*150,()=>tone(n,1.3,'sine',.9))); ring(A.x,A.y-4,col,1.8,1500,1.5); later(1500,()=>{ if(!state.battle) say(t); }); }}))));
-      if(!state.legendaryChosen){ // Niavlys : il flotte, entouré d'étoiles, et souffle des rêves
+      if(!dragonParti('nainvlys')){ // Niavlys : il flotte, entouré d'étoiles, et souffle des rêves
         const star=canvasTexture('vie_etoile',24,24,c=>{ const {p}=drawKit(c); p([[12,0],[15,9],[24,12],[15,15],[12,24],[9,15],[0,12],[9,9]],'#ffffff'); }), ss=Array.from({length:10},(_,k)=>spr(184,46,star,.3,2.6).setTint(hex(P4[k%4]))); let moved=null; L.ticks.push(t=>{ const d=dragon(); if(d){ if(moved!==d){ moved=d; d.y0=d.y; } d.y=d.y0-3+Math.sin(t*.0016)*2.6; } ss.forEach((o,k)=>{ o.setVisible(!state.legendaryChosen); const a=t*.0007+k*.628,s=Math.sin(a); o.x=184+Math.cos(a)*36; o.y=42+s*11; o.setDepth(s>0?2.6:1.9).setScale((.22+s*.09)*(1+.25*Math.sin(t*.006+k*2))); o.angle=t*.05; }); });
         every(1300,()=>{ const d=dragon(); if(!d) return; const o=spr(d.x+R(-26,26),d.y-24,bubble(Math.floor(R(0,3))),.05,2.9); tw({targets:o,scale:R(.2,.32),duration:700,ease:'Back.easeOut'}); tw({targets:o,y:o.y-R(30,46),x:o.x+R(-12,12),duration:3200,ease:'Sine.easeInOut'}); tw({targets:o,alpha:0,delay:2800,duration:300,onComplete:()=>{ sparks(o.x,o.y,P4,6,9); gone(o); }}); }); }
     }
@@ -24914,7 +25572,7 @@ const Repaire=(()=>{
       if(!S.bat){ cells('+').forEach(([x,y])=>wall(x,y,'barriere',"La porte grésille. Elle est alimentée par la grosse batterie, juste à côté.")); cells('B').forEach(([x,y])=>{ const o=put({x,y,q:'bat',talk:battery}); o.img=img(x,y,tex('batterie'),.72); o.glow=glow(x*16+8,y*16+6,.9,0x6af0ff,.2,.55,300); }); }
       if(!S.k3) cells('K').forEach(([x,y])=>person(x,y,'lieut','down',{id:'kairo',talk:kairoTalk(3)}));
     } else {
-      cells('5').forEach(([x,y])=>fighter(x,y,STORY_TR.con0)); cells('6').forEach(([x,y])=>fighter(x,y,STORY_TR.con1)); [['(','con0'],[')','con1']].forEach(([q,id])=>{ if(!beaten(STORY_TR[id])) cells(q).forEach(([x,y])=>{ wall(x,y,'lumiere','').talk=()=>duel(G.all.find(o=>o.tr===STORY_TR[id])); G.at[key(x,y)].q=id; }); }); cells('o').forEach(([x,y])=>fighter(x,y,STORY_TR.onyx)); if(!S.alerte) cells('z').forEach(([x,y])=>fighter(x,y,STORY_TR.zero));
+      cells('5').forEach(([x,y])=>fighter(x,y,STORY_TR.con0)); cells('6').forEach(([x,y])=>fighter(x,y,STORY_TR.con1)); [['(','con0'],[')','con1']].forEach(([q,id])=>{ if(!beaten(STORY_TR[id])) cells(q).forEach(([x,y])=>{ wall(x,y,'lumiere','').talk=()=>duel(G.all.find(o=>o.tr===STORY_TR[id])); G.at[key(x,y)].q=id; }); }); if(!S.alerte) cells('o').forEach(([x,y])=>fighter(x,y,STORY_TR.onyx)); if(!S.alerte) cells('z').forEach(([x,y])=>fighter(x,y,STORY_TR.zero));
       cells('m').forEach(([x,y])=>{ const o=G.mach=put({x,y,q:'machine',talk:()=>showMsg(state.story.conclave?"La machine est fendue en deux. Elle ne fera plus jamais de mal à personne.":"La machine bourdonne. Ses barreaux de lumière montent vers le sommet du sanctuaire.")}); o.img=img(x,y,tex(S.conclave?'machineX':'machineC'),.62); if(!S.conclave) o.glow=glow(x*16+8,y*16-4,1.1,0xffd050,.25,.65,520); });
       if(!S.conclave) cells('+').forEach(([x,y])=>wall(x,y,'lumiere',"Un rideau de lumière ferme le passage. Il vient de la machine du Conclave."));
       const up=!!S.conclave; [['d','boss',up?[5,10]:0,()=>openMsg(state.story.conclave?"« Monte. Il n'y a que toi qu'il écoutera. »":"« Avance, {name}. Je te suis. Mes jambes sont vieilles, mais ma canne est solide. »",[{label:"OK"}],DON_POR),'don'],['e','rivalF',up?[9,10]:0,()=>openMsg(state.story.conclave?"« Cette machine ne fera plus de mal à personne. Allez, file voir ton dragon ! »":"« Je te couvre ! Avant chaque grand combat, je fatigue leur premier monstre. Ne me remercie pas. »",[{label:"OK"}],EROS_POR),'eros']].forEach(([q,look,p,talk,id])=>{ const c=p||cells(q)[0]; person(c[0],c[1],look,'down',{id,talk}); });
@@ -25605,13 +26263,13 @@ function enterCave(which,x,y,direct){
     buildMapLayer(currentGrid(), gridDims().c, gridDims().r);
     clearFootprints();
     positionInstant(entryX,entryY);
-    if(CAVE_LEGENDARY_KEY[which] && !state.legendaryChosen) spawnLegendaryAura(CAVE_LEGENDARY_KEY[which]); // les trois grottes se vident une fois le choix fait
+    if(CAVE_LEGENDARY_KEY[which] && !dragonParti(CAVE_LEGENDARY_KEY[which])) spawnLegendaryAura(CAVE_LEGENDARY_KEY[which]); // les trois grottes se vident une fois le choix fait
     const caveIdx = which==="caveA"?0 : which==="caveB"?1 : which==="caveC"?2 : null;
     if(caveIdx!==null) spawnCaveCrystals(caveIdx);
   });
 }
 // Le Baron Zéro s'est échappé : Erosphère donne l'alerte à la sortie du Sanctuaire
-function alerteZero(){ if(state.currentMap!=='world'||state.battle||state.story.alerte) return; state.story.alerte=true; autosave(); sayAll([["Ton téléphone sonne. « {name} ! Zéro s'est échappé ! Il a volé un éclat de la machine, et un bateau. Un très beau bateau, d'ailleurs. »",EROS_POR],["« Il s'est installé sur une plateforme, en pleine mer, au milieu d'une tempête. Il a repris la Team Mafia, et il rassemble des monstres aux yeux violets ! »",EROS_POR],["« Va voir le Capitaine Armel, à la plage de la Ligue : lui seul est assez fou pour t'y emmener. Moi, je préviens tout le monde. TOUT le monde. »",EROS_POR]]); }
+function alerteZero(){ if(state.currentMap!=='world'||state.battle||state.story.alerte) return; state.story.alerte=true; autosave(); sayAll([["Ton téléphone sonne. « {name} ! Zéro s'est échappé ! Il a volé un éclat de la machine, et un bateau. Un très beau bateau, d'ailleurs. »",EROS_POR],["« Il s'est installé sur une plateforme, en pleine mer, au milieu d'une tempête. Il a repris la Team Mafia, et il rassemble des monstres aux yeux violets ! »",EROS_POR],["« Madame Onyx, elle, n'a pas fui. Elle s'est rendue à la Ligue, avec tous ses carnets de comptes sous le bras. »",EROS_POR],["« Va voir le Capitaine Armel, à la plage de la Ligue : lui seul est assez fou pour t'y emmener. Moi, je préviens tout le monde. TOUT le monde. »",EROS_POR]]); }
 function exitCave(){
   fadeTransition(()=>{
     clearLegendaryAura();
@@ -25662,19 +26320,21 @@ function getRematchTeam(leader){
   if(leader.rematchTeam) return leader.rematchTeam;
   let team;
   if(leader.isGym){
-    const [,lvMax] = ALL_LEVELS[leader.badgeIndex===8?9:leader.badgeIndex];
-    team = gymTeam(leader.gymType, leader.badgeIndex, 4, Math.min(94, lvMax+20), 1);
+    team = gymTeam(leader.gymType, Math.max(5,leader.badgeIndex), 6, 62+leader.badgeIndex*2, 1); // six monstres, du niveau 62-72 au niveau 78-88
   } else if(leader.isLeague){
-    team = buildTeam(REG_FAMILIES, 4, Math.min(100, 60+leader.leagueIndex*4+20), leader.leagueIndex*23+507);
+    team = buildTeam(REG_FAMILIES, 6, 80+leader.leagueIndex*4, leader.leagueIndex*23+507);
   } else {
     team = leader.team;
   }
   leader.rematchTeam = team;
   return team;
 }
+const revanches=()=>Object.keys(state.story.rev||{}).length;
+function gagneRevanche(tr){ const S=state.story, k=tr.id, un=!(S.rev||{})[k], who={look:tr.look,name:tr.name.replace(" (Revanche)","")}; state.money+=un?3000:1000; if(un){ (S.rev=S.rev||{})[k]=1; gift({hyper:2},{candy:3}); } updateHud(); closeBattleUI(); autosave();
+  setTimeout(()=>sayAll([[un?"« Tu as encore grandi. Moi aussi, mais pas autant que toi. Prends ça, tu l'as mérité. »":"« Encore perdu ! Je vais finir par aimer ça. Reviens quand tu veux. »",who],[un?"Tu gagnes 3000💰, 3 Bonbons d'Élan et 2 Capsules Ambre. Revanches gagnées : {0}/9.".replace('{0}',revanches()):"Tu gagnes 1000💰."],...(un&&revanches()===9?[["Neuf Maîtres d'Arène, neuf revanches. Un coursier de la Ligue arrive en courant avec une grande boîte : une Capsule Royale et une Ceinture de cran, avec les félicitations de toutes les Arènes !"]]:[])],()=>{ if(un&&revanches()===9){ gift({master:1},{}); objAjoute('ceinture'); autosave(); } }),400); }
 function offerRematch(leader, portraitName, emoji, bg){
   const rematchTrainer = {id:(leader.id||"gym"+leader.badgeIndex)+"_rematch", name:leader.name+" (Revanche)", isRematch:true, look:TrainerArt.lookFor(leader),
-    team: getRematchTeam(leader), reward: 500};
+    team: getRematchTeam(leader), reward: 0};
   openMsg("\"Tu es devenu Champion... mais es-tu encore prêt à me tenir tête, avec une équipe autrement plus forte qu'à l'époque ?\"",
     [{label:"Revanche !", onClick:()=>startTrainerBattle(rematchTrainer)}, {label:"Pas aujourd'hui"}],
     {look:TrainerArt.lookFor(leader), name:portraitName, emoji, bg});
@@ -25890,7 +26550,7 @@ function useResilienceCS(){
    rechange à qui a gagné l'Arène des Pics, battu Mat et appris Résilience à un monstre. */
 const MARVIN_PORTRAIT = {look:'marvin', name:"Marvin"};
 function talkToMarvin(){
-  if(state.hasLamp){ openMsg(state.legendaryChosen?"\"Alors c'est toi qui l'as trouvé ! Moi, je les regarde seulement passer. Prends bien soin de lui. Et de la lampe.\"":"\"La Team Mafia te laissera passer, maintenant. Trois grottes, trois dragons. Avance doucement, et surtout, n'éteins jamais.\"",[{label:"Merci Marvin !"}],MARVIN_PORTRAIT); return; }
+  if(state.hasLamp){ openMsg(state.legendaryChosen&&!dragonsFaits()?"\"Un dragon à tes côtés, déjà ! Mais les autres grottes grondent encore. Va les affronter aussi : ils ne quitteront pas la montagne sans s'être mesurés à toi.\"":state.legendaryChosen?"\"Alors c'est toi qui l'as trouvé ! Moi, je les regarde seulement passer. Prends bien soin de lui. Et de la lampe.\"":"\"La Team Mafia te laissera passer, maintenant. Trois grottes, trois dragons. Affronte-les tous, mais tu ne pourras en capturer qu'un : personne n'est assez fort pour en garder plusieurs. Pas encore. Et surtout, n'éteins jamais.\"",[{label:"Merci Marvin !"}],MARVIN_PORTRAIT); return; }
   tellStory('marvin', MARVIN_PORTRAIT, "Oui, je veux les voir !", ()=>{
     const manque = !state.badges.includes(3) ? "\"Doucement ! Les dragons ne se montrent pas à n'importe qui. Gagne d'abord l'Arène des Pics, juste au nord du bois. Je ne bouge pas d'ici. Enfin, si, je cours, mais je reviens.\""
       : !hasResilienceCS() ? "\"Tu as le badge, bravo ! Mais il te manque encore une chose : va battre Mat, dans son igloo au fanion rouge. C'est lui qui m'a appris à tenir quand tout le corps dit stop.\""
@@ -26172,7 +26832,7 @@ const Base=(()=>{
   const V=()=>state.story.base=state.story.base||{m:[],stock:{},mur:0,sol:0,tapis:0,amis:[]}, cle=()=>!!(state.story.base&&state.story.base.cle), num=()=>HOUSES.findIndex(h=>h.base), $=id=>document.getElementById(id);
   const MEUBLES={ // icône, nom, prix (0 : ne se vend pas), ce qu'on lit en le touchant
     plant:["🪴","Plante verte",150], fleurs:["💐","Bac à fleurs",200], table:["🍽️","Table",250], sofa:["🛋️","Canapé",450], lit:["🛏️","Lit douillet",500], shelf:["📚","Bibliothèque",450], tv:["📺","Télévision",900], fourneau:["🍳","Fourneau",800], frigo:["🧊","Frigo",700], barrel:["🛢️","Tonneau",120], crate:["📦","Caisse",100], bearrug:["🐻","Tapis ours",400],
-    lampadaire:["💡","Lampadaire",300], lanterne:["🏮","Lanterne",250], champi:["🍄","Champignon lumineux",350], tambour:["🥁","Tambour",600], ballons:["🎈","Ballons",200], parasol:["⛱️","Parasol",350], palm:["🌴","Palmier",400], sapinN:["🎄","Sapin enneigé",400], bonhomme:["⛄","Bonhomme de neige",450], lunette:["🔭","Lunette astronomique",1200], medailles:["🏅","Mur de médailles",1500], crystal:["💎","Cristal",1200], statue:["🗿","Statue de Capsule",900], corail:["🪸","Corail",500], skis:["🎿","Paire de skis",300], cerisier:["🌸","Cerisier en pot",800],
+    lampadaire:["💡","Lampadaire",300], lanterne:["🏮","Lanterne",250], champi:["🍄","Champignon lumineux",350], tambour:["🥁","Tambour",600], ballons:["🎈","Ballons",200], parasol:["⛱️","Parasol",350], palm:["🌴","Palmier",400], sapinN:["🎄","Sapin enneigé",400], bonhomme:["⛄","Bonhomme de neige",450], lunette:["🔭","Lunette astronomique",1200], medailles:["🏅","Mur de médailles",0], crystal:["💎","Cristal",1200], statue:["🗿","Statue de Capsule",900], corail:["🪸","Corail",500], skis:["🎿","Paire de skis",300], cerisier:["🌸","Cerisier en pot",800],
     trophee:["🏆","Trophée de la Tour",0], armure:["🛡️","Armure ancienne",0], trone:["👑","Trône du Champion",0], orbe:["🔮","Orbe des étoiles",0] };
   const PLATS=['bearrug'], MURS=[["Vert mousse",'#7a9a58','#f4e4b8'],["Bleu nuit",'#3a4a80','#c8d8ff'],["Brique",'#a85a44','#ffe0c0'],["Rose bonbon",'#d87a9a','#fff0f4'],["Soleil",'#d8a83a','#fff8d8'],["Violet",'#7a5aa8','#ecdcff'],["Blanc neige",'#c0d0dc','#ffffff']], SOLS=[["Bois clair",'#c08a50','#b07c44',1],["Bois sombre",'#7a5034','#6c452c',1],["Damier bleu",'#dce8f4','#a8c4e0',0],["Damier rose",'#fce8ec','#f0b8c4',0],["Dalles grises",'#b0b4c0','#9ca0ae',0],["Herbe",'#7cc060','#70b456',0]], TAPIS=[["Vert",'#5a9a6a'],["Rouge",'#c84a4a'],["Bleu",'#4a7ac8'],["Jaune",'#d8a83a'],["Violet",'#8a5ac0']];
   const ici=()=>state.currentMap==='houseRoom'&&!!HOUSES[state.houseIndex||0].base, nom=k=>MEUBLES[k][1], donne=(k,n)=>{ const S=V().stock; S[k]=(S[k]||0)+(n||1); if(S[k]<=0) delete S[k]; };
@@ -26190,9 +26850,9 @@ const Base=(()=>{
   const refait=()=>{ if(ici()) placeInHouse(num(),{x:state.player.x,y:state.player.y}); };
   function touche(x,y){ if(x===1&&y===1) return coffre(); const q=V().m.find(m=>m[0]===x&&m[1]===y), k=q&&q[2]; if(!k) return;
     if(k==='lit') return openMsg("Ton lit douillet. Une petite sieste avec toute l'équipe ?",[{label:"Oui, on se repose",onClick:()=>{ healParty(); updateHud(); AudioEngine.sfx('heal'); showMsg("Quelqu'un a ronflé très fort. Toute l'équipe est en pleine forme !"); }},{label:"Pas maintenant"}]);
-    if(k==='fourneau') return Cuisine.ouvrir(); if(k==='tambour') return void(AudioEngine.chime('C3',.3,'triangle',.8),popWord(x*TILE+8,y*TILE-10,"BOUM !",'#ffd84a'));
+    if(k==='medailles') return Medailles.ouvrir(); if(k==='fourneau') return Cuisine.ouvrir(); if(k==='tambour') return void(AudioEngine.chime('C3',.3,'triangle',.8),popWord(x*TILE+8,y*TILE-10,"BOUM !",'#ffd84a'));
     showMsg({tv:"À la télé, deux présentateurs commentent un match de Spikeball. Ils ne comprennent pas les règles non plus.",frigo:"Le frigo de la base secrète. Il est interdit de demander ce qu'il y a au fond.",shelf:"Des livres d'aventure. Dans le dernier, le héros a exactement ta coiffure.",lunette:"D'ici, on voit le marais, les montagnes... et quelqu'un, très loin, qui te fait coucou.",medailles:"Tes médailles. Il reste de la place. Beaucoup de place.",trophee:"Le Trophée de la Tour ! Tu te vois dedans, un peu déformé, mais très fier.",trone:"Le Trône du Champion. Il est magnifique. Il est aussi très inconfortable."}[k]||"{0} : ça va très bien ici.".replace('{0}',nom(k))); }
-  function coffre(){ openMsg("Le coffre de ta base secrète. Que veux-tu faire ?",[{label:"🪑 Installer les meubles",onClick:deco},{label:"🎨 Changer les couleurs",onClick:couleurs},{label:"🐾 Inviter un monstre",onClick:inviter},{label:"Fermer"}]); }
+  function coffre(){ openMsg("Le coffre de ta base secrète. Que veux-tu faire ?",[{label:"🪑 Installer les meubles",onClick:deco},{label:"🎨 Changer les couleurs",onClick:couleurs},{label:"🐾 Inviter un monstre",onClick:inviter},{label:"🏅 Voir mes médailles",onClick:()=>Medailles.ouvrir()},{label:"Fermer"}]); }
   function couleurs(){ const B=V(), tour=(k,L)=>()=>{ B[k]=((B[k]||0)+1)%L.length; autosave(); refait(); couleurs(); }; openMsg("Touche une ligne pour changer de couleur.",[{label:"🧱 Murs :"+" "+MURS[B.mur||0][0],onClick:tour('mur',MURS)},{label:"🟫 Sol :"+" "+SOLS[B.sol||0][0],onClick:tour('sol',SOLS)},{label:"🟥 Tapis :"+" "+TAPIS[B.tapis||0][0],onClick:tour('tapis',TAPIS)},{label:"C'est parfait"}]); }
   function inviter(){ const B=V(); B.amis=B.amis||[]; const L=state.pc.slice(0,14); if(!L.length&&!B.amis.length) return openMsg("Ta Boîte de réserve est vide. Laisse-y des monstres au Centre de soins : tu pourras les inviter ici.",[{label:"OK"}]);
     openMsg("Qui veux-tu inviter ? Trois monstres de ta réserve peuvent vivre ici.",[...L.map(c=>{ const y=c.uid&&B.amis.includes(c.uid); return {label:(y?"✔ ":"")+c.name+" (Niv."+c.level+")",onClick:()=>{ c.uid=c.uid||(++creatureUidCounter); if(y) B.amis=B.amis.filter(u=>u!==c.uid); else { B.amis=B.amis.filter(u=>state.pc.some(q=>q.uid===u)); if(B.amis.length>=3) B.amis.shift(); B.amis.push(c.uid); } autosave(); refait(); inviter(); }}; }),{label:"Fermer"}]); }
@@ -26674,9 +27334,9 @@ document.getElementById('msgText').addEventListener('click', finishTyping);
    LÉGENDAIRES — on peut leur parler avant de combattre
    ============================================================ */
 function approachLegendary(key){
-  if(state.legendaryChosen){
+  if(dragonParti(key)){
     if(state.legendaryChosen===key) showMsg("La grotte est silencieuse... "+LEGENDARIES[key].name+" n'est plus ici.");
-    else showMsg("Tu as déjà fait ton choix parmi les trois dragons légendaires. Cette grotte est désormais vide.");
+    else showMsg(dragonBattu(key)?"La grotte est vide. Tout en haut, par une ouverture dans la roche, on voit un morceau de ciel.":"Tu as déjà fait ton choix parmi les trois dragons légendaires. Cette grotte est désormais vide.");
     return;
   }
   const leg = LEGENDARIES[key];
@@ -26688,7 +27348,7 @@ function approachLegendary(key){
           openMsg(leg.lore, [
             {label:"Le défier", onClick:()=>{
               openMsg(leg.quote ? "« "+leg.quote+" »" : "\"Grrrr...\"", [
-                {label:"Continuer", onClick:()=>startLegendaryBattle(leg)}
+                {label:"Continuer", onClick:()=>openMsg(state.legendaryChosen?"Tu as déjà un dragon à tes côtés, et tu n'es pas encore assez puissant pour en garder deux. Tu ne pourras pas capturer celui-ci : gagne le combat, et il s'envolera.":"Attention : tu vas affronter les trois dragons, mais tu ne pourras en capturer qu'UN SEUL. Pour le moment, tu n'es pas assez puissant pour en garder plusieurs. Choisis bien !",[{label:"Combattre !", onClick:()=>startLegendaryBattle(leg)},{label:"Je reviendrai"}],legPortrait)}
               ], legPortrait);
             }},
             {label:"S'éloigner"}
@@ -26699,7 +27359,8 @@ function approachLegendary(key){
   ]);
 }
 function startLegendaryBattle(leg){
-  state.battle = {kind:"legendary", key:leg.key, foe:makeCreature(leg,leg.level), log:[leg.name+" te fait face !"+(leg.key==="rellek"?" Il crée un Champ Scénique : les attaques peuvent avoir des effets inattendus...":"")], participants:new Set()};
+  state.battle = {kind:"legendary", key:leg.key, seul:!!state.legendaryChosen, foe:makeCreature(leg,niveauDragon(leg)), log:[leg.name+" te fait face !"+(leg.key==="rellek"?" Il crée un Champ Scénique : les attaques peuvent avoir des effets inattendus...":"")], participants:new Set()};
+  dragonDoux(state.battle,leg.key);
   openBattleUI();
 }
 
@@ -27649,7 +28310,7 @@ function applyLoadedState(data){
     setWorldSpritesVisible(false);
   } else if(state.currentMap==="starRoom"){ setWorldSpritesVisible(false);
   } else if(state.currentMap==="caveA"||state.currentMap==="caveB"||state.currentMap==="caveC"){
-    if(!state.legendaryChosen) spawnLegendaryAura(CAVE_LEGENDARY_KEY[state.currentMap]);
+    if(!dragonParti(CAVE_LEGENDARY_KEY[state.currentMap])) spawnLegendaryAura(CAVE_LEGENDARY_KEY[state.currentMap]);
     spawnCaveCrystals(["caveA","caveB","caveC"].indexOf(state.currentMap));
     setWorldSpritesVisible(false);
   } else {
@@ -27762,7 +28423,7 @@ function testJump(z, then){ // z : 0 à 7 = zones, 8 = devant la Ligue
     malvoroDefeated:z>=8, lastSafeSpot:spot, caveReturn:null, collectedItems:[], canSurf:z>=2, crawlHolderUid:party[1].uid||null, resilienceHolderUid:z>=4?party[1].uid:null, hasRod:true, hasMagicRod:false,
     characterDesign:state.characterDesign||'M1', characterLook:state.characterLook||null, characterName:state.characterName||'Testeur', hasBike:z>=5, bikeActive:false, dayNightStartTime:Date.now(), currentGymIndex:0, leagueRoomIndex:0, pokedex:state.pokedex||{}});
   if(z>1||z===1&&then) state.story.lila=true; // Lila a déjà tout expliqué
-  if(z>=2) state.story.foret=true; if(z>=6) state.story.percee=true; if(z>=3) state.story.guitare=3; if(z>=6) state.hasLamp=true;
+  if(z>=2) state.story.foret=true; if(z>=6) state.story.percee=true; if(z>=3) state.story.guitare=3; if(z>=6) state.hasLamp=true; if(z>=4){ state.story.drag={rellek:1,norac:1,nainvlys:1}; if(!state.legendaryChosen) state.legendaryChosen='rellek'; }
   if(z>=8) state.story.siphon=state.story.cle9=true; state.story.tel=Tel.cles();
   document.getElementById('testScreen').classList.add('hidden'); lastZoneShown=zi;
   setZoneWeather(zi); if(then) setTimeout(then,60);
@@ -27802,7 +28463,7 @@ function renderTestScreen(){
   const rival=k=>[['Erosphère, 1er combat','Erosphère, 2e combat','Erosphère, 3e combat'][k],()=>testJump(RIVAL_GATE_TRANSITIONS[k],()=>startTrainerBattle(RIVAL_BATTLES[k]))], village=i=>['Arriver au village',()=>testJump(i)];
   const cabane=maison('cabane'), glace=()=>makeCreature(REG_FAMILIES.find(f=>f.types.includes('Glace')),30), pret=()=>{ state.badges=[0,1,2,3]; bat('iceMaster',...GYM_GUARD_IDS[3]); const c=glace(); state.party[4]=c; teachResilience(c); hideMsg(); };
   const preG=i=>()=>testJump(3,()=>{ state.hasLamp=state.mafiaAside=true; state.badges=[0,1,2,3]; bat('iceMaster'); setLamp(true); if(!coolOne()){ const m=glace(); state.party[4]=m; teachResilience(m); hideMsg(); } updateHud(); enterHouse(Labo.num()+i); }), perche=(x,y,f)=>va(2,CIME_X0+x,y,f);
-  const dragon=(c,i)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(3,()=>{ state.hasLamp=state.mafiaAside=true; setLamp(true); syncGuards(); enterCave(c,...[[CAVE_A_X,CAVE_A_Y],[CAVE_B_X,CAVE_B_Y],[CAVE_C_X,CAVE_C_Y]][i],1);
+  const dragon=(c,i,av)=>[LEGENDARIES[CAVE_LEGENDARY_KEY[c]].name+' (dragon)',()=>testJump(3,()=>{ state.hasLamp=state.mafiaAside=true; if(typeof av==='function') av(); setLamp(true); syncGuards(); enterCave(c,...[[CAVE_A_X,CAVE_A_Y],[CAVE_B_X,CAVE_B_Y],[CAVE_C_X,CAVE_C_Y]][i],1);
     const go=n=>setTimeout(()=>{ if(state.currentMap!==c||fading){ if(n<40) go(n+1); return; } const L=LEGENDARY_SPOTS[c], y=[1,2,3].map(k=>L.y+k).find(y=>!isSolid(L.x,y)); if(y&&!state.moving){ state.player={x:L.x,y}; positionInstant(L.x,y); setTimeout(()=>{ if(state.currentMap===c&&state.player.x===L.x&&state.player.y===y&&!state.battle&&!fading&&!state.moving) approachLegendary(CAVE_LEGENDARY_KEY[c]); },1800); } },100); go(0); })]; // directement devant le dragon
   const volcan=(n,oui)=>[n,()=>testJump(4,()=>{ if(!oui){ state.party[1].moves=state.party[1].moves.filter(m=>!m.isResilience); state.defeatedTrainers=state.defeatedTrainers.filter(i=>i!=='iceMaster'); state.resilienceHolderUid=null; } const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })];
   const repaire=(st,spot,...b)=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...K,...st}; bat(...b); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,spot); }), R=['rep0','rep1','rep2','rep3'], ligue=(st,f)=>testJump(8,()=>{ state.story={...fini,...st}; state.legendaryChosen='norac'; bat('ef0','ef1','ef2','ef3','rivalFinal'); f(); });
@@ -27815,22 +28476,22 @@ function renderTestScreen(){
     z1:[village(1),["Timéo et Pipou",va(1,69,16)],["Devant la pension",va(1,66,8)],["Pension : un monstre y a grandi",()=>testJump(3,()=>{ const c=makeCreature(REG_FAMILIES[2],14); c.lv0=14; c.pas=1500; state.pension=[c]; enterHouse(HOUSES.findIndex(h=>h.pension)); })],["Un œuf prêt à éclore",()=>testJump(1,()=>{ state.egg={left:3}; state.story.eggs=1; })],...arene(1)],
     cimes:[["L'arbre Millénaire en flammes",va(2,CIMES.bas.x,CIMES.bas.y,()=>{ state.story.elfes=0; state.story.cimes=false; })],["L'attaque du village, sur les passerelles",perche(4,13,()=>{ state.story.elfes=1; const q=Elfes.mise(); setTimeout(()=>Elfes.bataille(q),700); })],["Après la bataille : le gardien raconte",perche(4,13,()=>{ state.story.elfes=1; setTimeout(()=>Elfes.victoire(),900); })],...Elfes.CLES.map(k=>[ELFES3[k].name+' (légendaire)',()=>testJump(5,()=>{ Object.assign(state.story,{elfes:2,leg:{[k]:{n:2,r:0}}}); syncStory(); const q=Elfes.pos(k), o=[[0,3],[0,-3],[3,0],[-3,0],[0,4],[4,0],[-4,0]].map(([a,b])=>({x:q.x+a,y:q.y+b})).find(v=>!isSolid(v.x,v.y))||openSpot({x:q.x-5,y:q.y}); pose(o.x,o.y); })]),["La tyrolienne du village",perche(5,12)],["La tyrolienne du jardin",perche(41,16)],["L'arbre couché en travers du sentier",va(2,TRANSITION_X0[1]+9,19,()=>{ state.story.foret=false; })],["Le maire et la Grande Scie",()=>testJump(2,()=>{ state.story.foret=false; enterHouse(HOUSES.findIndex(h=>h.name==="Alizier, le maire")); })],["Les jumeaux, avec la Grande Scie",va(2,CIME_X0+34,19,()=>{ state.story.foret=false; state.story.scie=true; })],["L'échelle de corde, en Forêt Dense",va(2,CIMES.bas.x,CIMES.bas.y)],["Haute-Ramure, sur la grande place",va(2,CIME_X0+21,16)],["Le jardin, avec un panier plein",va(2,CIME_X0+17,21,panier)],["Le jardin, avec des baies mûres",va(2,CIME_X0+16,21,()=>{ state.story.jardin={}; JARDINS.slice(0,5).forEach(([x,y],i)=>{ state.story.jardin[x+","+y]={k:Object.keys(BAIES)[i],pas:999,eau:0,soin:2}; }); })],["Cuisiner tout de suite",()=>testJump(2,()=>{ panier(); pose(CIME_X0+38,20); Cuisine.ouvrir(); })],["Les jumeaux, à deux contre deux",va(2,CIME_X0+34,19)],["Ta base secrète, avec tous les meubles",()=>testJump(2,()=>{ Base.ouvrir(); Object.keys(Base.MEUBLES).forEach(k=>Base.donne(k)); state.pc=REG_FAMILIES.slice(3,9).map(f=>makeCreature(f,14)); enterHouse(Base.num()); })]],
     z2:[village(2),["Odile et les champignons",va(2,120,14)],["Nino, au Marais Profond",va(2,115,12)],['Casino',()=>testJump(2,()=>enterCasino())],...arene(2),["Kaïro, 1er combat (marais)",va(3,145,9)]],
-    z3:[village(3),["Mat, sans sa guitare",()=>testJump(3,()=>{ state.story.guitare=0; enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y); })],['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],["Les gardes s'écartent des grottes",va(3,CAVE_A_X,CAVE_A_Y+2,()=>{ lampe(); state.mafiaAside=false; state.badges=[0,1,2,3]; bat('iceMaster'); syncGuards(); })],["Le labo de la Mafia, chez Rellek",preG(0)],["Le labo de la Mafia, chez Norac",preG(1)],["Le labo de la Mafia, chez Niavlys",preG(2)],['CS Résilience dans le sac',()=>testJump(3,()=>{ bat('iceMaster'); state.party[4]=glace(); document.getElementById('btnParty').click(); })],...arene(3),["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],['Devant une grotte, sans lampe',va(3,CAVE_A_X,CAVE_A_Y+3)],['Au pied de la tour de Marvin',()=>testJump(3,()=>pose(HOUSES[cabane].door.x,HOUSES[cabane].door.y+1))],['Sur la terrasse, rien de fait',()=>testJump(3,()=>enterHouse(cabane+3))],['Sur la terrasse, tout est prêt',()=>testJump(3,()=>{ pret(); enterHouse(cabane+3); })],['Devant une grotte, avec la lampe',va(3,CAVE_A_X,CAVE_A_Y+3,()=>{ pret(); lampe(); })],...['caveA','caveB','caveC'].map(dragon),rival(1)],
+    z3:[village(3),["Mat, sans sa guitare",()=>testJump(3,()=>{ state.story.guitare=0; enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y); })],['Mat, l’igloo',()=>testJump(3,()=>enterIceRoom(SPECIAL_IGLOO_SPOT.x,SPECIAL_IGLOO_SPOT.y))],["Les gardes s'écartent des grottes",va(3,CAVE_A_X,CAVE_A_Y+2,()=>{ lampe(); state.mafiaAside=false; state.badges=[0,1,2,3]; bat('iceMaster'); syncGuards(); })],["Le labo de la Mafia, chez Rellek",preG(0)],["Le labo de la Mafia, chez Norac",preG(1)],["Le labo de la Mafia, chez Niavlys",preG(2)],['CS Résilience dans le sac',()=>testJump(3,()=>{ bat('iceMaster'); state.party[4]=glace(); document.getElementById('btnParty').click(); })],...arene(3),["Recevoir la CS Vol de Zéphyrine",()=>testJump(4,()=>{ state.party[4].knowsFly=false; grantFlyCS(()=>grantCT(3)); })],['Devant une grotte, sans lampe',va(3,CAVE_A_X,CAVE_A_Y+3)],['Au pied de la tour de Marvin',()=>testJump(3,()=>pose(HOUSES[cabane].door.x,HOUSES[cabane].door.y+1))],['Sur la terrasse, rien de fait',()=>testJump(3,()=>enterHouse(cabane+3))],['Sur la terrasse, tout est prêt',()=>testJump(3,()=>{ pret(); enterHouse(cabane+3); })],['Devant une grotte, avec la lampe',va(3,CAVE_A_X,CAVE_A_Y+3,()=>{ pret(); lampe(); })],...['caveA','caveB','caveC'].map(dragon),["Le 2e dragon : combat sans capture, puis il s'envole",dragon('caveB',1,()=>{ state.legendaryChosen='rellek'; })[1]],["Le dernier dragon : la route s'ouvre",dragon('caveC',2,()=>{ state.legendaryChosen='rellek'; state.story.drag={norac:1}; })[1]],["La route des volcans, barrée par les dragons",()=>testJump(4,()=>{ state.legendaryChosen=null; state.story.drag={}; lampe(); const x=ZONE_X0[4]-1, y=[...Array(ROWS).keys()].find(y=>[0,1].every(k=>!isSolid(x+k,y)&&WORLD[y][x+k]!==WATER_TILE&&WORLD[y][x+k]!==8)); state.player={x,y}; positionInstant(x,y); updateHud(); })],rival(1)],
     sauze:[["La télécabine, à Blanche-Cime",va(3,SAUZE.retour.x,SAUZE.retour.y)],["Le Sauze, devant Céleste et Léandre",va(3,SKI_X0+15,18)],["Au télésiège, avec skis et snowboard",ski(()=>pose(SKI_X0+24,19))],["Récupérer la guitare de Mat",ski(()=>{ state.story.guitare=1; bat('skiCeleste'); Descente.monter('skis'); })],["Une descente à skis, tout de suite",ski(()=>Descente.monter('skis'))],["Une descente en snowboard",ski(()=>Descente.monter('snow'))],["Céleste et Léandre, à deux contre deux",()=>testJump(3,()=>{ bat('skiCeleste','skiLeandre'); pose(SKI_X0+15,16); Descente.enDuo(); })]],
-    z4:[volcan("Entrer au volcan, sans Résilience",false),volcan("Entrer au volcan, avec Résilience",true),village(4),["Papi Braise et son œuf (Terres Ardentes)",va(4,288,13)],["Rouler à vélo",()=>testJump(4,velo)],...arene(4),["La piste cyclable, côté Braiseval",va(4,316,12,velo)],...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))])],
+    z4:[["Le Baron Zéro, aperçu près des volcans",va(4,284,11,()=>{ state.badges=[0,1,2,3]; state.story.heat=true; })],volcan("Entrer au volcan, sans Résilience",false),volcan("Entrer au volcan, avec Résilience",true),village(4),["Papi Braise et son œuf (Terres Ardentes)",va(4,288,13)],["Rouler à vélo",()=>testJump(4,velo)],...arene(4),["La piste cyclable, côté Braiseval",va(4,316,12,velo)],...Object.values(MYTHIQUES).map(m=>[m.name+' (mythique)',()=>testJump(4,()=>startMythicBattle(m.key,ALL_LEVELS[4][1]))])],
     z5:[village(5),["La piste cyclable, côté Voltaplaine",va(5,345,16,velo)],["Olga, à la Plaine Électrique",va(5,346,16)],["Pêcher avec les deux cannes",()=>testJump(5,etang)],...arene(5),["Kaïro, 2e combat (plaine)",va(6,371,14)]],
     tunnel:[["Azurite et les deux fossiles",va(6,TUNNEL_X0+43,8,()=>{ lampe(); state.story.k2=true; delete state.story.fossile; delete state.story.ambre; })],["L'éboulement des Falaises",va(6,383,6,()=>{ state.story.k2=true; state.story.percee=false; })],["L'entrée du tunnel des Mineurs",va(6,379,20-1,()=>{ lampe(); state.story.k2=true; state.story.percee=false; })],["Au fond du tunnel",va(6,TUNNEL_X0+50,20,()=>{ lampe(); state.story.k2=true; state.story.percee=false; })]],
     z6:[village(6),["Un grand compagnon, en ville",()=>testJump(6,()=>Buddy.set(state.party[0]))],...arene(6),["La lettre de Kenzo",()=>testJump(7,()=>{ state.story={...K}; state.gymsSolved.push(6); enterGymInterior(6,...porteArene(6)); })],rival(2)],
-    z7:[village(7),...arene(7),["Maëlys et la CS Siphon (Oraclia)",va(8,487,20,()=>{ state.story.siphon=false; state.party[1].knowsSiphon=false; })]],
+    z7:[village(7),["Le Baron Zéro, sur la route d'Oraclia",va(7,454,9,()=>{ state.malvoroDefeated=false; })],...arene(7),["Maëlys et la CS Siphon (Oraclia)",va(8,487,20,()=>{ state.story.siphon=false; state.party[1].knowsSiphon=false; })]],
     mafia:[["Le grand repaire, du début",()=>repaire({})],["Le repaire, devant Kaïro",()=>repaire({bat:1,letter:1},{x:7,y:9},...R)],["Le piège de Malvoro : un seul appel",()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...fini}; tous(); state.heard.push('boss'); bat(...R,'kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+1}); setTimeout(()=>{ if(state.currentMap==='mafiaRoom'&&!state.battle) Tel.piege(); },1100); })],['Malvoro (Team Mafia)',()=>testJump(8,()=>{ state.malvoroDefeated=false; state.story={...fini,piege:true}; bat(...R,'kairo3'); syncMalvoroGate(); enterMafiaHideout(MALVORO_X,8,{x:MALVORO_SPOT.x,y:MALVORO_SPOT.y+3}); })]],
     ile:[["La plage de la Ligue",va(8,536,14)],["Sur la mer, à dos de monstre",va(8,SEA_X0+13,14)],["Devant le courant, sans Siphon",va(8,551,18,()=>{ state.party[1].knowsSiphon=false; })],["Devant le premier courant",va(8,551,18)],["Au milieu de la mer",va(8,562,12)],["L'Île des Lanternes",va(8,606,13,()=>{ state.story.ile=true; })],["Le bateau, sur le pont",va(8,BOAT_ARRIVAL.x,BOAT_ARRIVAL.y,()=>{ state.story.ile=true; })],["Le phare fermé à clé",()=>testJump(8,()=>{ state.story.ile=true; state.story.cle9=false; const [x,y]=porteArene(8); pose(x,y+1); })],["Devant l'Arène du Phare",()=>testJump(8,()=>{ state.story.ile=true; const [x,y]=porteArene(8); pose(x,y+1); })],...arene(8)],
     parc:[["Le tourniquet caché, sur l'île",va(8,PARC.retour.x,PARC.retour.y,()=>{ state.story.ile=true; })],["Le Parc des Merveilles",parc(5,18)],["Tour de grande roue",parc(12,14,()=>setTimeout(()=>Parc.monter('roue'),300))],["Tour de manège",parc(23,14,()=>setTimeout(()=>Parc.monter('manege'),300))],["Grand huit",parc(29,10,()=>setTimeout(()=>Parc.monter('huit'),300))],["L'entrée du labyrinthe",parc(32,19)],["Devant le manoir",parc(40,9)],["Dans le grand hall",der(0)],
       ...Object.keys(Jeux.LISTE).map(k=>[Jeux.LISTE[k][0]+" "+traduire(Jeux.LISTE[k][1]),jeu(k)]),["La porte secrète s'ouvre",der(0,()=>{ state.story.jeux={g:{...gagnes}}; })],["Thomas et la clé du phare",der(4,()=>{ state.badges=[0,1,2,3,4,5,6,7]; state.story.cle9=false; state.story.jeux={g:{...gagnes},ouvert:true}; })],["Thomas, le maître des jeux",der(4,()=>{ state.story.jeux={g:{...gagnes},ouvert:true}; })],["La Carte magique",parc(5,18,()=>{ Object.assign(state.story,{carteM:true,thomasBattu:true}); setTimeout(()=>Carte.regarde(),500); })]],
     cercle:[["Les 9 badges, devant le Cercle",()=>testJump(8,()=>{ state.badges.push(8); updateHud(); })],...ELITE_FOUR.map((e,i)=>['Salle '+(i+1)+' · '+e.name,()=>testJump(8,()=>{ for(let j=0;j<i;j++) bat('ef'+j); enterLeagueRoom(i,ELITE_ENTRANCE_X,8); })]),['Rival final',()=>testJump(8,()=>{ state.caveReturn={x:ELITE_ENTRANCE_X,y:8}; enterSpaceRoom(); })]],
     apres:[["La Tour de combat, sur la place",va(8,LEAGUE_X0+3,17,gagnant)],["À l'accueil de la Tour, avec 30 Jetons",()=>testJump(8,()=>{ gagnant(); state.story.tour={jet:30,solo:0,duo:0}; enterHouse(maison('tour')); })],["La Tour de combat, avec un ami",()=>testJump(8,()=>{ tous(); gagnant(); enterHouse(maison('tour')); })],["Malvoro près de la Ligue",()=>ligue({},()=>pose(521,12))],["Le Sanctuaire Stellaire",()=>ligue({malv:true},enterStarRoom)],["Les deux chefs du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1'); enterStarRoom({x:7,y:14}); })],
-      ["La machine du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],["L'alerte : Zéro s'est échappé",()=>ligue({conclave:true},()=>{ bat('con0','con1','onyx','zero'); pose(521,12); setTimeout(alerteZero,900); })],["La plateforme : tes amis attaquent le Baron",()=>ligue({conclave:true,alerte:true,ile:true},()=>Final.va())],["La plateforme, tes amis à terre",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true},()=>Final.va())],["Le combat ultime",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true,ultVu:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); setTimeout(()=>Final.parle(),700); })],["La plateforme, après la victoire",()=>ligue({conclave:true,alerte:true,ile:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); Final.fin(); })],["Le générique de fin",()=>ligue({conclave:true,alerte:true,ile:true,fin:true},()=>Final.generique())],["Le refuge de Malvoro",va(0,23,16,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true,fin:true}; })]],
+      ["La machine du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],["L'alerte : Zéro s'est échappé",()=>ligue({conclave:true},()=>{ bat('con0','con1','onyx','zero'); pose(521,12); setTimeout(alerteZero,900); })],["La plateforme : tes amis attaquent le Baron",()=>ligue({conclave:true,alerte:true,ile:true},()=>Final.va())],["La plateforme, tes amis à terre",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true},()=>Final.va())],["Le combat ultime",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true,ultVu:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); setTimeout(()=>Final.parle(),700); })],["La plateforme, après la victoire",()=>ligue({conclave:true,alerte:true,ile:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); Final.fin(); })],["Madame Onyx, après la fin",va(2,103,10,()=>{ state.malvoroDefeated=true; state.story={...fini,elfes:2,foret:true,conclave:true,fin:true}; bat('rivalFinal'); })],["Kaïro et Bo, devant le dojo",va(6,399,13,()=>{ state.malvoroDefeated=true; state.story={...fini,k3:true}; syncStory(); })],["Revanche contre un Maître d'Arène",()=>ligue({conclave:true,fin:true},()=>{ enterGymInterior(0,...porteArene(0)); setTimeout(()=>offerRematch(GYM_LEADERS[0],GYM_LEADERS[0].name),900); })],["Le générique de fin",()=>ligue({conclave:true,alerte:true,ile:true,fin:true},()=>Final.generique())],["Le refuge de Malvoro",va(0,23,16,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true,fin:true}; })]],
     tout:[["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())],["Compagnon à trois cœurs (+2 % d'expérience)",()=>testJump(3,()=>{ state.party[0].lien=65; Buddy.set(state.party[0]); })],["Aura de niveau 100 : le compagnon à l'arrêt",()=>testJump(3,()=>{ state.party[0]=makeCreature(STARTER_FAMILIES[0],100); state.party[0].uid=++creatureUidCounter; Buddy.set(state.party[0]); updateHud(); })],["Aura de niveau 100 : en combat",()=>testJump(7,()=>{ state.party[0]=makeCreature(STARTER_FAMILIES[0],100); updateHud(); startFoe(makeCreature(REG_FAMILIES[7],100)); })],["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Des monstres visibles dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); },0))],["Un monstre chromatique dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); },0))],["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],
-      ["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())]],
+      ["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Le mur de médailles",()=>testJump(8,()=>{ gagnant(); Medailles.ouvrir(); })],["Les récompenses du Monstrodex",()=>testJump(3,()=>{ POKEDEX_ENTRIES.slice(0,100).forEach(e=>dexMarkCaught(e.key)); state.story.dexR=[]; document.getElementById('btnPokedex').click(); })],["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())]],
     gens:PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)])
   };
   // les maisons, boutiques et centres de chaque lieu, rangés dans le même chapitre
@@ -28272,7 +28933,7 @@ function renderBattle(){
   battleEls.log.innerHTML = b.log.slice(-3).map(l=>'<div>'+l+'</div>').join('');
   const actions = battleEls.actions; actions.innerHTML=''; actions.classList.toggle('is-busy', !!b.busy);
   const grid=document.createElement('div'); grid.className='mv-grid'; actions.appendChild(grid);
-  const balls = b.kind!=="trainer" ? Object.keys(BALL_TYPES).filter(k=>(state.inventory[k]||0)>0) : [];
+  const balls = b.kind!=="trainer"&&!b.seul ? Object.keys(BALL_TYPES).filter(k=>(state.inventory[k]||0)>0) : [];
   if(b.menu==='caps' && balls.length){
     const col={poke:'#28b8a8',super:'#3d82e0',hyper:'#e8963a',master:'#9c46c9'};
     balls.forEach(k=>{ const e=battleBtn('mv',`<span>${ballIcon(col[k])} ${BALL_TYPES[k].label}</span><small><span>En stock</span><span>×${state.inventory[k]}</span></small>`,()=>{ b.menu=null; attemptCatch(k); }); e.style.setProperty('--tc',col[k]); grid.appendChild(e); });
@@ -28285,6 +28946,7 @@ function renderBattle(){
   if(b.menu!=='caps' && bloque(p,[b.foe])){ const e=battleBtn('mv large',`<span>💥 ${COUP.name}</span><small><span>Tes attaques ne lui font rien : fonce !</span></small>`,()=>playerAttack(COUP)); e.style.setProperty('--tc','#a8a898'); grid.appendChild(e); }
   const row=document.createElement('div'); row.className='act-row'; actions.appendChild(row);
   if(b.menu==='caps' && balls.length) row.appendChild(battleBtn('act','↩ Attaques',()=>{ b.menu=null; renderBattle(); }));
+  else if(b.seul) row.appendChild(battleBtn('act gem','Capturer',()=>{ b.log.push("Tu n'es pas encore assez puissant pour garder deux dragons."); renderBattle(); }));
   else if(balls.length) row.appendChild(battleBtn('act gem','Capturer',()=>{ b.menu='caps'; renderBattle(); }));
   row.appendChild(battleBtn('act','☰ Menu',()=>Pause.open()));
   row.appendChild(battleBtn('act','Changer',openSwitchMenu));
@@ -28662,7 +29324,7 @@ function foeAttack(){
       const low=lowHpBonus(move,b.foe); effectivePow += low; if(low>=12) b.log.push("Plus ses PV sont bas, plus le rêve de "+b.foe.name+" est puissant !");
       if(b.foe.key==="rellek" && move.type==="Psy") effectivePow = Math.round(effectivePow*1.1); // capacité de Rellek : ses attaques Psy tapent 10% plus fort
       mult = moveMult(move, p.types);
-      dmg = (mult===0 || move.pow<=0) ? 0 : Math.max(1, Math.round((effectivePow+b.foe.atk*0.5*atkMul(b,b.foe)) * mult * nivMul(b.foe,p)));
+      dmg = (mult===0 || move.pow<=0) ? 0 : Math.max(1, Math.round((effectivePow+b.foe.atk*0.5*atkMul(b,b.foe)) * mult * nivMul(b.foe,p) * (b.frein||1)));
       if(b.foe.status==="burn") dmg = Math.round(dmg*0.5);
       dmg = Effets.frappe(b,b.foe,p,move,mult,dmg);
       p.hp = Math.max(0, p.hp-dmg);
@@ -28872,10 +29534,7 @@ function suiteVictoire(b){
             tellAfter('peche', OLD_FISHERMAN_PORTRAIT, ()=>showMsg("Tu obtiens la Canne de M. Caron ! Elle attire des monstres d'Eau bien plus rares que la canne ordinaire."));
           }, 500);
         } else if(tr.isRematch){
-          state.money += tr.reward||0;
-          showMsg(tr.name+" s'incline face à toi une fois de plus ! Tu gagnes "+(tr.reward||0)+"💰 !");
-          updateHud();
-          closeBattleUI();
+          gagneRevanche(tr);
         } else {
           state.defeatedTrainers.push(tr.id);
           state.money += tr.reward||0;
@@ -28897,7 +29556,9 @@ function suiteVictoire(b){
       updateHud();
     } else if(b.kind==="legendary"){
       // affaibli mais pas capturé : il s'enfuit, la grotte reste accessible pour retenter
-      b.log.push(b.foe.name+" prend la fuite au fond de la grotte... Tu pourras retenter ta chance.");
+      (state.story.drag=state.story.drag||{})[b.key]=1;
+      if(b.seul){ b.log.push("{0} s'incline devant toi.".replace('{0}',b.foe.name)); b.onEnd=()=>dragonPart(b.key); }
+      else { b.log.push("{0} se retire au fond de la grotte... Tu pourras retenter ta chance.".replace('{0}',b.foe.name)); b.onEnd=()=>{ showMsg(dragonsVus()<3?"{0} est battu, mais il ne t'a pas suivi. Reviens l'affronter pour le capturer, ou choisis un autre dragon. N'oublie pas : un seul des trois !".replace('{0}',b.foe.name):"Tu as battu les trois dragons, mais aucun ne t'a encore suivi. Retourne voir celui que tu préfères et capture-le avant qu'il soit K.O."); autosave(); }; }
     }
     renderBattle();
     setTimeout(()=>{ if(state.battle===b) closeBattleUI(); },1500);
@@ -29089,7 +29750,7 @@ function attemptCatch(ballKey){
   playCatchAnimation(success, ()=>{
     if(success){
       b.caught = true;
-      if(b.kind==="legendary"){ state.legendaryChosen = b.key; b.onEnd = ()=>{ showMsg("Avant d'entrer dans ta Capsule, {0} dépose quelque chose dans ta main : un Éclat d'Étoile. Il est tiède, et il chante tout bas.".replace('{0}',b.foe.name)); autosave(); }; }
+      if(b.kind==="legendary"){ if(b.plein){ b.foe.hp=Math.max(1,Math.round(b.foe.hp/b.foe.maxHp*b.plein)); b.foe.maxHp=b.plein; } const ancien=volcanDeja(), fuis=DRAGONS.filter(k=>k!==b.key&&dragonBattu(k)).length; state.legendaryChosen = b.key; b.onEnd = ()=>{ clearLegendaryAura(); sayAll([["Avant d'entrer dans ta Capsule, {0} dépose quelque chose dans ta main : un Éclat d'Étoile. Il est tiède, et il chante tout bas.".replace('{0}',b.foe.name)],...(!ancien&&fuis?[[fuis>1?"Au loin, deux rugissements se répondent. Les dragons que tu as battus acceptent ton choix et s'envolent.":"Au loin, un rugissement répond. Le dragon que tu as battu accepte ton choix et s'envole."]]:[])],ancien?autosave:dragonSuite); }; }
       dexMarkCaught(b.foe.pokedexKey); if(b.foe.chroma&&state.pokedex[b.foe.pokedexKey]) state.pokedex[b.foe.pokedexKey].chroma=true;
       AudioEngine.sfx('catch');
       b.busy=false;
@@ -29107,7 +29768,7 @@ function attemptCatch(ballKey){
         openMsg("Ton équipe est déjà pleine (6 monstres) ! Que faire de "+caught.name+" ? "+ivQualityLabel(caught), [
           {label:"📦 Envoyer au PC", onClick:()=>{ state.pc.push(caught); showMsg(caught.name+" a été envoyé à la Boîte de réserve. Tu pourras le récupérer dans un Centre de soins."); }},
           {label:"👋 Le relâcher", onClick:()=>{ showMsg(caught.name+" est relâché dans la nature..."); }}
-        ].slice(0,b.supreme?1:2)); // le monstre suprême ne se relâche pas par erreur
+        ].slice(0,b.supreme||b.kind==="legendary"?1:2)); // le monstre suprême et le dragon ne se relâchent pas par erreur
         closeBattleUI();
       }
     } else {
@@ -29215,15 +29876,27 @@ document.getElementById('btnParty').onclick=ouvreMenu('bagScreen',renderBag); do
 /* ============================================================
    REÇU ! — tout ce qui entre dans le sac s'affiche, avec l'endroit où le retrouver
    ============================================================ */
+/* LES MÉDAILLES — vingt-quatre exploits, accrochés au mur de la base secrète. state.story.med : ceux qu'on a. */
+const Medailles=(()=>{ const S=()=>state.story, tr=i=>state.defeatedTrainers.includes(i), tous=()=>[...state.party,...state.pc,...(state.pension||[])];
+  const L=[['b1','🥉',"Premier badge","Gagner un badge d'Arène.",()=>state.badges.length>=1],['b9','🏆',"Neuf badges","Gagner les neuf badges.",()=>state.badges.length>=9],['elfes','🌳',"Ami des elfes","Sauver Haute-Ramure de la Team Mafia.",()=>S().elfes===2],['dragon','🐉',"Choisi par un dragon","Capturer un des trois dragons.",()=>!!state.legendaryChosen],['trio','🐲',"Les trois rugissements","Affronter les trois dragons.",()=>dragonsVus()===3],
+    ['kairo','🥋',"Le retour de Kaïro","Aider Kaïro à rentrer au dojo.",()=>!!S().k3],['mafia','🕶️',"Fin de la Mafia","Battre Don Malvoro.",()=>state.malvoroDefeated],['ile','🏝️',"Par-delà la mer","Atteindre l'Île des Lanternes.",()=>!!S().ile],['thomas','🎲',"Maître des jeux","Battre Thomas dans son manoir.",()=>!!S().thomasBattu],['champion','👑',"Champion","Battre le Cercle des Quatre et Erosphère.",()=>beatFinal()],
+    ['conclave','🌌',"La machine brisée","Arrêter le Conclave dans les étoiles.",()=>!!S().conclave],['monde','🌍',"Le monde est libre","Vaincre le Baron Zéro sur sa plateforme.",()=>!!S().fin],['ornalys','✨',"L'or des trois","Gagner la confiance d'Ornalys.",()=>!!S().orn],['onyx','🌱',"Cent ans d'avance","Retrouver Madame Onyx après la fin.",()=>!!S().onyxD],['rev','⚔️',"Neuf revanches","Rebattre les neuf Maîtres d'Arène.",()=>revanches()>=9],
+    ['dex50','📗',"Bon collectionneur","Remplir la moitié du Monstrodex.",()=>Dex.part()>=50],['dex100','📖',"Monstrodex complet","Remplir tout le Monstrodex.",()=>Dex.part()>=100],['cent','💯',"Niveau 100","Amener un monstre au niveau 100.",()=>tous().some(c=>c.level>=100)],['chroma','🌈',"Couleur rarissime","Attraper un monstre chromatique.",()=>Object.values(state.pokedex).some(q=>q&&q.chroma)],['coeur','💗',"Inséparables","Atteindre trois cœurs avec un compagnon.",()=>tous().some(c=>(c.lien||0)>=60)],
+    ['fossile','🦴',"Réveil préhistorique","Réveiller un fossile du Tunnel des Mineurs.",()=>S().fossile!==undefined],['tour','🗼',"En haut de la Tour","Gravir la Tour de combat.",()=>!!(S().tour&&S().tour.solo+S().tour.duo)],['foot','⚽',"But !","Gagner un match contre Enzo.",()=>!!S().foot],['mythe','🔮',"Rencontre mythique","Attraper un monstre mythique.",()=>Object.values(MYTHIQUES).some(m=>(state.pokedex[m.dexKey]||{}).caught)]];
+  const a=k=>!!(S().med||{})[k], n=()=>L.filter(q=>a(q[0])).length;
+  function tick(){ if(visible('titleScreen')||visible('charCreateScreen')||state.battle||Cine.isOn()||!state.party.length) return; try{ const neuf=!S().med, M=S().med=S().med||{}; let g=0; L.forEach(([k,ic,nom,,f])=>{ if(!M[k]&&f()){ M[k]=1; g++; if(!neuf) Recu.note(ic,nom,"À voir sur le mur de ta base secrète","Médaille gagnée"); } }); if(neuf&&g>1&&!testSaut) Recu.note('🏅',"{0} médailles d'un coup".replace('{0}',g),"À voir sur le mur de ta base secrète","Médaille gagnée");
+      if(Base.cle()&&!S().murM){ S().murM=1; if(!S().base.stock.medailles&&!S().base.m.some(q=>q[2]==='medailles')) Base.donne('medailles'); } Dex.veille(); }catch(e){} }
+  function ouvrir(){ tick(); const box=document.getElementById('decoScreen'), el=(t,x,p)=>{ const e=document.createElement(t); if(x) e.textContent=x; p.appendChild(e); return e; }; box.innerHTML=''; box.scrollTop=0; el('h4',"🏅 Tes médailles",box); el('p',"Médailles gagnées : {0}/{1}".replace('{0}',n()).replace('{1}',L.length),box); const g=el('div','',box); g.className='medals'; L.forEach(([k,ic,nom,quoi])=>{ const d=el('div','',g); d.className='medal'+(a(k)?' ok':''); el('i',a(k)?ic:'🔒',d); el('b',nom,d); el('small',quoi,d); }); const f=el('button',"C'est parfait",box); f.id='closeMedailles'; f.onclick=()=>box.classList.add('hidden'); box.classList.remove('hidden'); }
+  setInterval(tick,1500); return {L,tick,ouvrir,n,a}; })();
 const Recu=(()=>{ let avant=null, file=[], montre=false; const el=document.getElementById('recu');
   const photo=()=>{ const S=state.story, o={}, met=(k,n,ic,nom,ou)=>{ if(n) o[k]=[n,ic,nom,ou]; }, sac="Rangé dans ton sac 🎒";
     for(const k in state.inventory) if(BALL_TYPES[k]) met('c'+k,state.inventory[k],BALL_TYPES[k].emoji,BALL_TYPES[k].label,sac); OBJ_SOIN.forEach(k=>met('i'+k,state.items[k],objSoin(k)[0],objSoin(k)[1],sac));
     for(const k in S.tenus||{}) if(objInfo(k)) met('t'+k,S.tenus[k],objInfo(k)[0],objNom(k),sac); for(const k in S.baies||{}) if(BAIES[k]) met('b'+k,S.baies[k],BAIES[k][0],BAIES[k][1],sac);
     met('crawl',+!!state.canSurf,'💿',"CS Crawl",sac); met('coupe',+!!S.coupe,'💿',"CS Coupe",sac); met('siphon',+!!S.siphon,'💿',"CS Siphon",sac); met('vol',+!!canFly(),'💿',"CS Vol",sac); met('resi',+!!hasResilienceCS(),'💿',"CS Résilience",sac); GYM_CT.forEach(([n],i)=>met('ct'+i,+!!hasCT(i),'📀',"CT {0}".replace('{0}',traduire(n)),sac));
     met('canne',+!!state.hasRod,'🎣',"Canne à pêche",sac); met('lampe',+!!state.hasLamp,'🔦',"Lampe frontale",sac); met('velo',+!!state.hasBike,'🚲',"Vélo","Le bouton 🚲 est en bas de l'écran"); met('carteM',+!!S.carteM,'🗺️',"Carte magique",sac); met('cle',+!!Base.cle(),'🗝️',"Clé à l'étoile",sac); met('lettre',+(S.letter===1),'✉️',"Lettre de Kenzo",sac); met('bat',+(S.bat===1),'🔋',"Batterie de Volt",sac); met('oeuf',+!!state.egg,'🥚',"Œuf mystère",sac); met('eclat',+!!state.legendaryChosen,'✨',"Éclat d'Étoile",sac); if(S.plan) met('plan',1,'🗺️',"Carte du monde","Le bouton 🗺️ est en bas de l'écran"); return o; };
-  function suite(){ if(montre||!file.length) return; montre=true; const [n,ic,nom,ou]=file.shift(); el.innerHTML=''; const s=document.createElement('small'); s.textContent=ou; el.append("✅ ",Object.assign(document.createElement('span'),{textContent:"Tu as reçu"})," : "+ic+" ",Object.assign(document.createElement('span'),{textContent:nom}),n>1?' ×'+n:'',s); el.classList.add('show'); setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>{ montre=false; suite(); },260); },file.length>2?1300:2400); }
+  function suite(){ if(montre||!file.length) return; montre=true; const [n,ic,nom,ou,titre]=file.shift(); el.innerHTML=''; const s=document.createElement('small'); s.textContent=ou; el.append("✅ ",Object.assign(document.createElement('span'),{textContent:titre||"Tu as reçu"})," : "+ic+" ",Object.assign(document.createElement('span'),{textContent:nom}),n>1?' ×'+n:'',s); el.classList.add('show'); setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>{ montre=false; suite(); },260); },file.length>2?1300:2400); }
   function tick(){ if(visible('titleScreen')||visible('charCreateScreen')){ avant=null; file=[]; return; } let o; try{ o=photo(); }catch(e){ return; } if(avant&&!visible('partyScreen')) for(const k in o){ const n=o[k][0]-(avant[k]?avant[k][0]:0); if(n>0) file.push([n,...o[k].slice(1)]); } avant=o; suite(); }
-  setInterval(tick,350); return {tick,raz(){ avant=null; file=[]; },get file(){ return file; }};
+  setInterval(tick,350); return {tick,note(ic,nom,ou,titre){ if(file.length<8) file.push([1,ic,nom,ou,titre]); },raz(){ avant=null; file=[]; },get file(){ return file; }};
 })();
 
 /* ============================================================
@@ -29344,7 +30017,18 @@ document.getElementById('closePc').onclick=()=>{
    MONSTRODEX — écran de consultation, lecture seule
    ============================================================ */
 const DEX_HEURE={}; [...REG_FAMILIES,...ISLE_FAMILIES].forEach(f=>{ if(heureDe(f)) f.stages.forEach(s=>{ DEX_HEURE[s.dexKey]=heureDe(f); }); });
+/* Quatre paliers. Ce qu'on ne peut pas avoir (les dragons et le fossile qu'on n'a pas choisis, les autres
+   premiers monstres) ne compte pas : on peut vraiment atteindre 100 %. state.story.dexR : paliers déjà pris. */
+const Dex=(()=>{ const P=[25,50,75,100], PRIX=["5 Capsules Ambre et 5 Bonbons d'Élan","un Cahier d'école et 10 Bonbons d'Élan","une Capsule Royale et un Trèfle porte-bonheur","2 Capsules Royales et 20000💰"], pris=()=>state.story.dexR=state.story.dexR||[], eu=k=>!!(state.pokedex[k]&&state.pokedex[k].caught);
+  const seul=e=>/^(starter|fossile)/.test(e.key)||DRAGONS.some(k=>e.key==='leg_'+k), total=()=>POKEDEX_ENTRIES.filter(e=>!seul(e)||eu(e.key)).length+(POKEDEX_ENTRIES.some(e=>/^starter/.test(e.key)&&eu(e.key))?0:4), n=()=>POKEDEX_ENTRIES.filter(e=>eu(e.key)).length;
+  const part=()=>Math.min(100,Math.floor(n()/total()*100)), attend=()=>P.some((v,i)=>part()>=v&&!pris().includes(i));
+  function prend(i){ if(part()<P[i]||pris().includes(i)) return; pris().push(i); [()=>gift({hyper:5},{candy:5}),()=>{ gift({},{candy:10}); objAjoute('livre'); },()=>{ gift({master:1},{}); objAjoute('trefle'); },()=>{ state.money+=20000; gift({master:2},{}); }][i](); AudioEngine.sfx('badge'); autosave(); dessine(); openMsg("Le Professeur Olise t'envoie sa récompense : {0} !".replace('{0}',PRIX[i]),[{label:"Merci !"}],OLISE_PORTRAIT); }
+  function dessine(){ let b=document.getElementById('dexPrix'); if(!b){ b=document.createElement('div'); b.id='dexPrix'; document.getElementById('pokedexCount').after(b); } b.innerHTML=''; const q=part(), jauge=document.createElement('div'), h=document.createElement('p'); jauge.className='jauge'; jauge.innerHTML='<i style="width:'+q+'%"></i>'; h.textContent="Collection : {0} %".replace('{0}',q); b.append(h,jauge); const L=document.createElement('div'); L.className='paliers'; b.appendChild(L);
+    P.forEach((v,i)=>{ const e=document.createElement('button'), ok=pris().includes(i), oui=q>=v&&!ok; e.type='button'; e.textContent=(ok?'✅ ':oui?'🎁 ':'🔒 ')+v+' %'; e.classList.toggle('on',oui); e.onclick=()=>oui?prend(i):openMsg((ok?"Récompense déjà reçue : {0}.":"Récompense à venir : {0}.").replace('{0}',PRIX[i]),[{label:"OK"}]); L.appendChild(e); }); }
+  let dernier=null; function veille(){ const a=attend(); if(dernier===false&&a) Recu.note('📖',"Monstrodex","Ouvre-le pour la récupérer","Récompense à prendre"); dernier=a; }
+  return {part,attend,prend,dessine,veille,total,n,raz(){ dernier=null; }}; })();
 function renderPokedexScreen(){
+  Dex.dessine();
   const caught = POKEDEX_ENTRIES.filter(e=>state.pokedex[e.key] && state.pokedex[e.key].caught).length;
   const seen = POKEDEX_ENTRIES.filter(e=>state.pokedex[e.key] && state.pokedex[e.key].seen).length;
   document.getElementById('pokedexCount').textContent = seen+"/"+POKEDEX_ENTRIES.length+" vus · "+caught+"/"+POKEDEX_ENTRIES.length+" capturés";
