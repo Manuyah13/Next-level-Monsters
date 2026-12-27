@@ -189,6 +189,7 @@
   #pauseListe button{flex:1 1 0; min-height:33px; max-height:46px; display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:transparent; border:0; box-shadow:none; border-radius:10px; padding:4px 10px; font-size:15.5px; color:#1d2648;} #pauseListe button i{font-style:normal; font-size:18px; width:24px; text-align:center;} #pauseListe button.vise,#pauseListe button:active{outline:0 !important; background:linear-gradient(#ffe58a,#ffc94a); box-shadow:inset 0 0 0 2px #c9801e !important; transform:none;} @media(hover:hover){ #pauseListe button:hover{background:#ffeeb4; filter:none;} }
   @media(max-width:600px) and (min-height:740px){ #pauseScreen{position:fixed; inset:6px 6px auto; height:500px; border-radius:6px;} } @media(max-width:420px){ .pc-haut canvas{width:48px; height:48px;} .pc-haut b{font-size:15px;} .pc-l{font-size:11.5px;} #pauseListe button{font-size:14px; gap:7px; padding:4px 6px;} #pauseScreen{padding:7px; gap:7px;} }
   /* « tu as reçu » */
+  #elan{position:absolute; left:50%; top:30%; transform:translate(-50%,0) scale(.7); z-index:70; opacity:0; pointer-events:none; transition:opacity .2s, transform .25s; width:86%; max-width:460px; box-sizing:border-box; text-align:center; padding:12px 16px; border-radius:14px; background:rgba(16,10,44,.93); border:3px solid #ffd24a; color:#fff; font:700 17px/1.35 'Trebuchet MS',Verdana,sans-serif;} #elan.show{opacity:1; transform:translate(-50%,0) scale(1);} #elan b{display:block; font-size:12.5px; color:#ffd24a; margin-bottom:3px;} #elan.gros{background:#ffd24a; color:#2a1a4a; border-color:#fff; font-size:25px;} #elan.gros b{color:#6a3a8a;}
   #recu{position:absolute; left:50%; top:52px; transform:translate(-50%,-14px); z-index:60; opacity:0; transition:opacity .25s, transform .25s; pointer-events:none; background:#fffbe8; color:#2a2438; border:3px solid #e0932a; border-radius:12px; padding:8px 14px; font:700 14px/1.3 'Trebuchet MS',Verdana,sans-serif; text-align:center; box-shadow:0 6px 16px rgba(4,8,28,.4); width:max-content; max-width:86%; box-sizing:border-box;} #recu.show{opacity:1; transform:translate(-50%,0);} #recu small{display:block; font-weight:600; font-size:12px; color:#7a5a2a;}
   #aide{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:6; opacity:0; transition:opacity .2s; pointer-events:none; background:rgba(14,18,42,.92); color:#fff; border:2px solid #7ab4f5; border-radius:10px; padding:7px 14px; font:700 14px/1.25 'Trebuchet MS',Verdana,sans-serif; width:max-content; max-width:86%;} #aide.show{opacity:1;}
   /* équipe et sac */
@@ -3874,6 +3875,50 @@ fr:["Feu",
 "Elle danse avec les courants et brille quand on lui parle doucement. La toucher sans prévenir est une mauvaise idée.",
 "Il a dormi des millions d'années dans la roche. Le monde a changé, mais pas son appétit.",
 "Sa laine garde le froid d'un temps très ancien. Il marche vers le nord, comme s'il cherchait encore son troupeau.",
+"\"Ces caisses ? De la marchandise. Des monstres, capturés puis conditionnés pour être vendus au plus offrant, dans le monde entier. Tu croyais qu'on faisait ça pour l'argent ?\"",
+"\"L'argent n'est qu'un moyen. Notre vraie ambition, c'est de bâtir une armée de monstres soumis, assez puissante pour dominer le monde. Une ville après l'autre, puis toutes à la fois.\"",
+"\"Et il existe une créature, au sommet de tout ça, qui veille sur tous les monstres depuis toujours. Le jour où nous mettrons la main dessus... plus rien ne pourra nous arrêter. Toi encore moins que le reste, {name}.\"",
+"« Je voulais être le plus fort. Aujourd'hui, je veux juste que tu gagnes. Sauve le monde, {name}. »",
+"« C'est moi qui ai ouvert la route à cet homme. Je n'ai pas réussi à la refermer. Fais-le pour moi, {name}. »",
+"« Mes fleurs sont couchées, mais leurs racines tiennent. Si tu gagnes, tout repoussera. »",
+"« Pompon est blessé, et il veut quand même y retourner... S'il te plaît, sauve-les tous. »",
+"« J'ai étudié toutes les possibilités, {name}. Il n'en reste qu'une, et c'est toi. »",
+"« Je ne sens plus mon bras, mais ça va. Ne t'arrête pas pour moi. Fonce ! »",
+"« J'ai perdu cette partie. Il reste un seul lancer de dé, et c'est le tien. Gagne, et le monde est sauvé. »",
+"EN AVANT !",
+"ASSEZ !",
+"Tous ensemble",
+"« ON DONNE TOUT ! »",
+"Derrière toi, tes amis se relèvent, un par un...",
+"Toute ton équipe retrouve des forces !",
+"« Tu es là... On a tenu tant qu'on a pu. Il n'a pas bougé d'un pas. »",
+"Le Vieux Goéland te dépose et repart aussitôt. Autour, des ouragans, des éclairs, des tourbillons. Tes amis sont arrivés avant toi, et ils se battent déjà.",
+"« {name} ! On l'a attaqué l'un après l'autre. Rien ne le touche. Il nous reste une chance : tous en même temps ! »",
+"« C'est ma dernière force, Zéro. Tous ensemble... MAINTENANT ! »",
+"« Dix dresseurs. Un seul geste. Et vous vouliez sauver le monde ? »",
+"Tes amis sont à terre, et leurs monstres aussi. Plus personne ne peut se battre. Il ne reste que toi.",
+"« On a tout essayé, {name}. Tout. Mes monstres ne se relèvent plus... et moi non plus. »",
+"« Au lever du jour, sa voix couvrira le monde entier. Si tu perds, il n'y aura plus personne pour l'arrêter. »",
+"« Ne t'inquiète pas pour nous. Regarde devant toi. Il faut gagner, pour sauver le monde. »",
+"Je vais gagner.",
+"Il tient à peine sur ses pattes, mais il saute de joie. Vous avez gagné !",
+"Il respire fort. Il essaie de se relever pour toi, mais ses pattes ne le portent plus.",
+"Tes amis se relèvent en se tenant par les épaules. Ils sont blessés, épuisés... et ils crient ton nom.",
+"On respire mieux depuis que la Team Mafia a quitté la région. Merci, {name}.",
+"Les hommes en noir ? Partis. Mes monstres dorment enfin la nuit, et moi aussi.",
+"On raconte que quelqu'un a ouvert toutes les cages de la Mafia. C'était toi, pas vrai ?",
+"« Avant, je voulais commander à tous les monstres du monde. Aujourd'hui, le plus petit du refuge décide de l'heure où je me lève. »",
+"« Je compte autre chose, maintenant : ceux qui viennent vers moi sans qu'on le leur ordonne. J'en suis à deux. »",
+"Zéro",
+"Va voir le gardien de la piste cyclable, au bout de la grande rue de Braiseval : il te donnera un vélo pour rejoindre Voltaplaine.",
+"Gagne le badge de l'Arène numéro {0}, à {1}.",
+"« Une flûte les a appelés, et ils se sont battus à tes côtés. J'ai entendu cette histoire enfant. Je ne pensais pas que ce serait la tienne. »",
+"« Prends aussi ce téléphone. Les dresseurs que tu rencontreras pourront t'y laisser leur numéro. »",
+"La plateforme : tes amis attaquent le Baron",
+"La plateforme, tes amis à terre",
+"Aura de niveau 100 : le compagnon à l'arrêt",
+"Aura de niveau 100 : en combat",
+"Une longue galerie sous la montagne, entre la Plaine Électrique et la Contrée du Combat. Il faut la Lampe frontale de Marvin pour y entrer.",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -7054,7 +7099,7 @@ en:["Fire",
 "Golden dust swirls around you. Your monsters rise again, all their strength restored. Before you, a path of light climbs to the summit.",
 "Path keeper",
 "Path keeper",
-"“The cike path starts here. Come back with the Ember Badge, and I'll give you a bike.”",
+"“The bike path starts here. Come back with the Ember Badge, and I'll give you a bike.”",
 "“The Ember Badge! Congratulations. The path is yours, but it's for bikes only.”",
 "“Here, this bike is for you. Keep it: you can use it anywhere outdoors, with the 🚲 button.”",
 "You receive a bike!",
@@ -7063,12 +7108,12 @@ en:["Fire",
 "SADDLE UP!",
 "Ding ding!",
 "1 Max Potion and 1 Elixir",
-"“Admiring the cike path? It links Braiseval and Voltaplaine. With the Ember Badge, the keeper at the gate will give you a bike: it's at the end of the street.”",
+"“Admiring the bike path? It links Braiseval and Voltaplaine. With the Ember Badge, the keeper at the gate will give you a bike: it's at the end of the street.”",
 "“Nice bike! Come back with the Ember Badge, and we'll race.”",
 "A treat so filling there's some left for later.",
 "You keep what's left: {0} Hyper Potion(s)!",
 "The whole team has sugar up to its ears, and it's in top shape! Granny Marshmallow slips 1 Boost Candy into your pocket.",
-"On the cike path, you stay on your bike. The exit is at the end, through the gate.",
+"On the bike path, you stay on your bike. The exit is at the end, through the gate.",
 "“There's more to life than football, you know! There's a whole world out there to explore.”",
 "“Your grandmother Nicole thinks you'll make a very good trainer. And so do I.”",
 "“Come down and give me a kiss, then go and see Professor Olise. Today you'll choose your first companion.”",
@@ -7189,6 +7234,50 @@ en:["Fire",
 "It dances with the currents and glows when spoken to softly. Touching it without warning is a bad idea.",
 "It slept for millions of years in the rock. The world has changed, but not its appetite.",
 "Its wool holds the cold of a very ancient time. It walks north, as if still looking for its herd.",
+"\"These crates? Merchandise. Monsters, captured and conditioned to be sold to the highest bidder, all over the world. Did you think we did it for the money?\"",
+"\"Money is only a means. Our true ambition is to build an army of obedient monsters, powerful enough to rule the world. One town after another, then all of them at once.\"",
+"\"And there is a creature, above all of this, that has always watched over every monster. The day we get our hands on it... nothing will be able to stop us. You least of all, {name}.\"",
+"“I wanted to be the strongest. Today, I just want you to win. Save the world, {name}.”",
+"“I am the one who opened the way for that man. I couldn't close it again. Do it for me, {name}.”",
+"“My flowers are down, but their roots are holding. If you win, everything will grow back.”",
+"“Pompom is hurt, and still wants to go back in... Please, save them all.”",
+"“I have studied every possibility, {name}. Only one is left, and it's you.”",
+"“I can't feel my arm, but I'm fine. Don't stop for me. Go!”",
+"“I lost this game. One roll of the dice is left, and it's yours. Win, and the world is saved.”",
+"CHARGE!",
+"ENOUGH!",
+"All together",
+"“WE GIVE IT ALL!”",
+"Behind you, your friends get back up, one by one...",
+"Your whole team gets its strength back!",
+"“You're here... We held on as long as we could. He hasn't moved an inch.”",
+"The Old Seagull drops you off and leaves at once. All around: hurricanes, lightning, whirlpools. Your friends got here before you, and they're already fighting.",
+"“{name}! We attacked him one after another. Nothing touches him. We have one chance left: everyone at once!”",
+"“This is the last of my strength, Zero. All together... NOW!”",
+"“Ten trainers. A single gesture. And you wanted to save the world?”",
+"Your friends are down, and so are their monsters. No one can fight anymore. Only you are left.",
+"“We tried everything, {name}. Everything. My monsters can't get up anymore... and neither can I.”",
+"“At daybreak, his voice will cover the whole world. If you lose, there will be no one left to stop him.”",
+"“Don't worry about us. Look ahead. You have to win, to save the world.”",
+"I will win.",
+"It can barely stand, but it's jumping for joy. You won!",
+"It is breathing hard. It tries to get up for you, but its legs won't hold it anymore.",
+"Your friends get up, holding each other by the shoulders. They are hurt, exhausted... and shouting your name.",
+"We can all breathe easier since Team Mafia left the region. Thank you, {name}.",
+"The men in black? Gone. My monsters finally sleep at night, and so do I.",
+"They say someone opened all of the Mafia's cages. That was you, wasn't it?",
+"“I used to want to command every monster in the world. Today, the smallest one in the refuge decides when I get up.”",
+"“I count something else now: the ones who come to me without being ordered to. I'm up to two.”",
+"Zero",
+"Go and see the bike path keeper, at the end of the main street in Braiseval: he'll give you a bike to reach Voltaplaine.",
+"Win the badge of Arena number {0}, in {1}.",
+"“A flute called them, and they fought at your side. I heard this story as a child. I never thought it would be yours.”",
+"“Take this phone too. The trainers you meet will be able to leave you their number.”",
+"The platform: your friends attack the Baron",
+"The platform, your friends down",
+"Level 100 aura: the companion standing still",
+"Level 100 aura: in battle",
+"A long gallery under the mountain, between the Electric Plain and the Fighting Lands. You need Marvin's Headlamp to enter.",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -10504,6 +10593,50 @@ es:["Fuego",
 "Baila con las corrientes y brilla cuando le hablan con dulzura. Tocarla sin avisar es mala idea.",
 "Durmió millones de años en la roca. El mundo ha cambiado, pero su apetito no.",
 "Su lana guarda el frío de un tiempo muy antiguo. Camina hacia el norte, como si aún buscara su manada.",
+"\"¿Estas cajas? Mercancía. Monstruos capturados y condicionados para venderlos al mejor postor, en el mundo entero. ¿Creías que lo hacíamos por el dinero?\"",
+"\"El dinero es solo un medio. Nuestra verdadera ambición es formar un ejército de monstruos sometidos, lo bastante poderoso para dominar el mundo. Una ciudad tras otra, y luego todas a la vez.\"",
+"\"Y existe una criatura, por encima de todo esto, que vela por todos los monstruos desde siempre. El día en que le pongamos las manos encima... nada podrá detenernos. Y tú menos que nadie, {name}.\"",
+"«Quería ser el más fuerte. Hoy solo quiero que ganes. Salva el mundo, {name}.»",
+"«Fui yo quien le abrió el camino a ese hombre. No he logrado cerrarlo. Hazlo por mí, {name}.»",
+"«Mis flores están caídas, pero sus raíces aguantan. Si ganas, todo volverá a crecer.»",
+"«Pompón está herido y aun así quiere volver... Por favor, sálvalos a todos.»",
+"«He estudiado todas las posibilidades, {name}. Solo queda una, y eres tú.»",
+"«Ya no siento el brazo, pero estoy bien. No te detengas por mí. ¡Adelante!»",
+"«He perdido esta partida. Queda una sola tirada, y es la tuya. Gana, y el mundo estará a salvo.»",
+"¡ADELANTE!",
+"¡BASTA!",
+"Todos juntos",
+"«¡LO DAMOS TODO!»",
+"Detrás de ti, tus amigos se levantan, uno a uno...",
+"¡Todo tu equipo recupera fuerzas!",
+"«Has venido... Aguantamos todo lo que pudimos. Él no se ha movido ni un paso.»",
+"El Viejo Gaviota te deja y se marcha enseguida. Alrededor, huracanes, relámpagos, remolinos. Tus amigos han llegado antes que tú y ya están luchando.",
+"«¡{name}! Lo hemos atacado uno tras otro. Nada lo toca. Nos queda una oportunidad: ¡todos a la vez!»",
+"«Es mi última fuerza, Cero. Todos juntos... ¡AHORA!»",
+"«Diez entrenadores. Un solo gesto. ¿Y querían salvar el mundo?»",
+"Tus amigos están en el suelo, y sus monstruos también. Ya nadie puede luchar. Solo quedas tú.",
+"«Lo hemos intentado todo, {name}. Todo. Mis monstruos ya no se levantan... y yo tampoco.»",
+"«Al amanecer, su voz cubrirá el mundo entero. Si pierdes, no quedará nadie para detenerlo.»",
+"«No te preocupes por nosotros. Mira hacia delante. Hay que ganar para salvar el mundo.»",
+"Voy a ganar.",
+"Apenas se tiene en pie, pero salta de alegría. ¡Habéis ganado!",
+"Respira con fuerza. Intenta levantarse por ti, pero sus patas ya no lo sostienen.",
+"Tus amigos se levantan, apoyándose unos en otros. Están heridos, agotados... y gritan tu nombre.",
+"Se respira mejor desde que el Team Mafia dejó la región. Gracias, {name}.",
+"¿Los hombres de negro? Se fueron. Mis monstruos por fin duermen de noche, y yo también.",
+"Dicen que alguien abrió todas las jaulas de la Mafia. Fuiste tú, ¿verdad?",
+"«Antes quería mandar sobre todos los monstruos del mundo. Hoy, el más pequeño del refugio decide a qué hora me levanto.»",
+"«Ahora cuento otra cosa: los que vienen a mí sin que nadie se lo ordene. Ya van dos.»",
+"Cero",
+"Ve a ver al guarda del carril bici, al final de la calle mayor de Braiseval: te dará una bici para llegar a Voltaplaine.",
+"Gana la insignia de la Arena número {0}, en {1}.",
+"«Una flauta los llamó, y lucharon a tu lado. Oí esta historia de niña. No pensaba que sería la tuya.»",
+"«Toma también este teléfono. Los entrenadores que conozcas podrán dejarte su número.»",
+"La plataforma: tus amigos atacan al Barón",
+"La plataforma, tus amigos en el suelo",
+"Aura de nivel 100: el compañero quieto",
+"Aura de nivel 100: en combate",
+"Una larga galería bajo la montaña, entre la Llanura Eléctrica y la Tierra del Combate. Hace falta la Linterna frontal de Marvin para entrar.",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -13819,6 +13952,50 @@ pt:["Fogo",
 "Dança com as correntes e brilha quando lhe falam com doçura. Tocá-la sem avisar é má ideia.",
 "Dormiu milhões de anos na rocha. O mundo mudou, mas o seu apetite não.",
 "Sua lã guarda o frio de um tempo muito antigo. Caminha para o norte, como se ainda procurasse seu rebanho.",
+"\"Estas caixas? Mercadoria. Monstros capturados e condicionados para serem vendidos a quem pagar mais, no mundo inteiro. Você achava que fazíamos isso por dinheiro?\"",
+"\"O dinheiro é só um meio. Nossa verdadeira ambição é formar um exército de monstros submissos, poderoso o bastante para dominar o mundo. Uma cidade após a outra, e depois todas de uma vez.\"",
+"\"E existe uma criatura, acima de tudo isso, que vela por todos os monstros desde sempre. No dia em que pusermos as mãos nela... nada poderá nos deter. Você menos ainda, {name}.\"",
+"“Eu queria ser o mais forte. Hoje, só quero que você vença. Salve o mundo, {name}.”",
+"“Fui eu quem abriu o caminho para esse homem. Não consegui fechá-lo. Faça isso por mim, {name}.”",
+"“Minhas flores caíram, mas as raízes resistem. Se você vencer, tudo vai crescer de novo.”",
+"“Pompom está ferido e mesmo assim quer voltar... Por favor, salve todos eles.”",
+"“Estudei todas as possibilidades, {name}. Só resta uma, e é você.”",
+"“Não sinto mais o braço, mas estou bem. Não pare por mim. Vá em frente!”",
+"“Perdi esta partida. Resta um único lance de dado, e é o seu. Vença, e o mundo estará salvo.”",
+"AVANTE!",
+"CHEGA!",
+"Todos juntos",
+"“VAMOS COM TUDO!”",
+"Atrás de você, seus amigos se levantam, um por um...",
+"Toda a sua equipe recupera as forças!",
+"“Você veio... Aguentamos o quanto pudemos. Ele não recuou nem um passo.”",
+"O Velho Gaivota deixa você e parte na mesma hora. Em volta, furacões, relâmpagos, redemoinhos. Seus amigos chegaram antes de você e já estão lutando.",
+"“{name}! Nós o atacamos um após o outro. Nada o atinge. Temos uma última chance: todos ao mesmo tempo!”",
+"“É a minha última força, Zero. Todos juntos... AGORA!”",
+"“Dez treinadores. Um único gesto. E vocês queriam salvar o mundo?”",
+"Seus amigos estão no chão, e os monstros deles também. Ninguém mais pode lutar. Só resta você.",
+"“Tentamos de tudo, {name}. De tudo. Meus monstros não se levantam mais... e nem eu.”",
+"“Ao amanhecer, a voz dele cobrirá o mundo inteiro. Se você perder, não haverá mais ninguém para detê-lo.”",
+"“Não se preocupe conosco. Olhe para a frente. É preciso vencer para salvar o mundo.”",
+"Eu vou vencer.",
+"Ele mal se aguenta em pé, mas pula de alegria. Vocês venceram!",
+"Ele respira com força. Tenta se levantar por você, mas as patas não o sustentam mais.",
+"Seus amigos se levantam, apoiando-se uns nos outros. Estão feridos, exaustos... e gritam o seu nome.",
+"Dá para respirar melhor desde que a Team Mafia deixou a região. Obrigado, {name}.",
+"Os homens de preto? Foram embora. Meus monstros enfim dormem à noite, e eu também.",
+"Dizem que alguém abriu todas as jaulas da Máfia. Foi você, não foi?",
+"“Antes, eu queria mandar em todos os monstros do mundo. Hoje, o menor do refúgio decide a que horas eu me levanto.”",
+"“Agora eu conto outra coisa: os que vêm até mim sem que ninguém mande. Já são dois.”",
+"Zero",
+"Vá ver o guarda da ciclovia, no fim da rua principal de Braiseval: ele lhe dará uma bicicleta para chegar a Voltaplaine.",
+"Ganhe a insígnia da Arena número {0}, em {1}.",
+"“Uma flauta os chamou, e eles lutaram ao seu lado. Ouvi essa história quando criança. Não pensei que seria a sua.”",
+"“Leve também este telefone. Os treinadores que você encontrar poderão deixar o número deles.”",
+"A plataforma: seus amigos atacam o Barão",
+"A plataforma, seus amigos no chão",
+"Aura de nível 100: o companheiro parado",
+"Aura de nível 100: em combate",
+"Uma longa galeria sob a montanha, entre a Planície Elétrica e a Terra do Combate. É preciso a Lanterna de cabeça de Marvin para entrar.",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -17134,6 +17311,50 @@ zh:["火",
 "它随海流起舞，轻声对它说话时会发光。突然碰它可不是好主意。",
 "它在岩石中沉睡了数百万年。世界变了，它的胃口却没变。",
 "它的长毛保存着远古的寒冷。它朝北走，仿佛还在寻找自己的族群。",
+"“这些箱子？都是货物。怪兽被抓来、驯服，再卖给全世界出价最高的人。你以为我们这么做是为了钱吗？”",
+"“钱只是手段。我们真正的野心，是建立一支顺从的怪兽大军，强大到足以统治世界。先是一座城接一座城，然后是所有城市。”",
+"“还有一只生灵，凌驾于这一切之上，自古以来守护着所有怪兽。等我们得到它的那一天……就再也没有什么能阻止我们了。你就更不可能了，{name}。”",
+"“我曾经想成为最强的人。今天，我只希望你赢。拯救世界吧，{name}。”",
+"“是我为那个人打开了道路，却没能把它关上。替我做到吧，{name}。”",
+"“我的花都倒下了，但根还在。只要你赢了，一切都会重新生长。”",
+"“绒绒受伤了，可它还想再上……求求你，救救大家。”",
+"“我研究了所有的可能性，{name}。只剩下一个，那就是你。”",
+"“我的胳膊没知觉了，不过没事。别为我停下。冲啊！”",
+"“这一局我输了。只剩最后一次掷骰，轮到你了。赢下来，世界就得救了。”",
+"冲啊！",
+"够了！",
+"所有人一起",
+"“全力以赴！”",
+"在你身后，朋友们一个接一个地站了起来……",
+"你的整支队伍恢复了力量！",
+"“你来了……我们尽力撑到了现在。他连一步都没退。”",
+"老海鸥号把你放下，立刻离开了。四周全是飓风、闪电和漩涡。朋友们比你先到，已经在战斗了。",
+"“{name}！我们一个接一个地进攻，什么都伤不到他。只剩一个机会：所有人一起上！”",
+"“这是我最后的力气了，零。所有人一起……就是现在！”",
+"“十个训练师，我只抬了抬手。就凭你们也想拯救世界？”",
+"你的朋友们倒下了，他们的怪兽也倒下了。再没有人能战斗，只剩下你。",
+"“我们什么都试过了，{name}。真的什么都试过了。我的怪兽站不起来了……我也一样。”",
+"“天一亮，他的声音就会笼罩整个世界。如果你输了，就再也没有人能阻止他了。”",
+"“别担心我们。看着前方。一定要赢，才能拯救世界。”",
+"我会赢的。",
+"它几乎站不稳，却高兴得直跳。你们赢了！",
+"它大口喘着气，想为你站起来，可腿已经撑不住了。",
+"朋友们互相搀扶着站了起来。他们受了伤，筋疲力尽……却在高喊你的名字。",
+"黑手党队离开这个地区以后，大家都松了一口气。谢谢你，{name}。",
+"那些黑衣人？走了。我的怪兽晚上终于能睡着了，我也是。",
+"听说有人打开了黑手党所有的笼子。是你吧？",
+"“以前我想命令全世界的怪兽。如今，收容所里最小的那只决定我几点起床。”",
+"“现在我数的是别的东西：没有人命令，却主动走向我的怪兽。已经有两只了。”",
+"零",
+"去炭火镇大街尽头找自行车道的管理员：他会送你一辆自行车，让你前往伏特原。",
+"赢得第{0}座道馆的徽章，地点：{1}。",
+"“一支笛子召唤了它们，它们与你并肩作战。这个故事我小时候就听过，没想到会是你的故事。”",
+"“把这部电话也带上。你遇到的训练师可以把号码留给你。”",
+"平台：朋友们进攻男爵",
+"平台：朋友们倒下了",
+"100级光环：静止的伙伴",
+"100级光环：战斗中",
+"山下的长长坑道，位于闪电平原和格斗之乡之间。需要Marvin的头灯才能进入。",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -18297,10 +18518,10 @@ const HISTOIRES = {
       "Tu y es enfin. Au fond de la salle, un homme en costume sombre t'attend, entouré de caisses métalliques verrouillées. \"Ah. {name}. Le dresseur dont tout le monde parle. J'imagine que tu es venu m'arrêter.\"",
       "Il fait tourner sa canne, sans se presser. \"Don Malvoro, pour te servir. Tu sais, moi aussi j'ai eu ton âge. Moi aussi j'avais un petit monstre qui dormait au pied de mon lit.\"",
       "\"Un hiver, il est tombé malade. Le remède existait. Il coûtait cher, voilà tout. Ce soir-là, j'ai compris comment tourne le monde : il y a ceux qui possèdent, et ceux qui pleurent.\"",
-      "\"Ces caisses ? De la marchandise. Des monstres, capturés puis conditionnés pour être vendus au plus offrant, dans toute la galaxie. Tu croyais qu'on faisait ça pour l'argent ?\"",
-      "\"L'argent n'est qu'un moyen. Notre vraie ambition, c'est de bâtir une armée de monstres soumis, assez puissante pour prendre le contrôle de cette planète — puis des suivantes, une à une.\"",
+      "\"Ces caisses ? De la marchandise. Des monstres, capturés puis conditionnés pour être vendus au plus offrant, dans le monde entier. Tu croyais qu'on faisait ça pour l'argent ?\"",
+      "\"L'argent n'est qu'un moyen. Notre vraie ambition, c'est de bâtir une armée de monstres soumis, assez puissante pour dominer le monde. Une ville après l'autre, puis toutes à la fois.\"",
       "Dans une caisse, quelque chose gémit. Malvoro ne tourne pas la tête, mais sa main se crispe sur la canne, juste une seconde."],
-    defi:"\"Et il existe une créature, au sommet de tout ça, qui veille sur notre galaxie depuis toujours. Le jour où nous mettrons la main dessus... plus rien ne pourra nous arrêter. Toi encore moins que le reste, {name}.\"",
+    defi:"\"Et il existe une créature, au sommet de tout ça, qui veille sur tous les monstres depuis toujours. Le jour où nous mettrons la main dessus... plus rien ne pourra nous arrêter. Toi encore moins que le reste, {name}.\"",
     apres:[
       "Malvoro s'écroule, à bout de souffle. \"Tu... tu ne sais pas à quoi tu t'attaques, {name}. Je ne suis qu'un exécutant. Au-dessus de moi, il y a des gens autrement plus dangereux, qui ne renonceront jamais à cette quête... Le monstre suprême les attend quelque part dans les étoiles, et un jour, quelqu'un mettra la main dessus.\"",
       "Les caisses s'ouvrent une à une. Un tout petit monstre s'approche de Malvoro et pose sa tête contre son genou. Le Don reste muet. Pour la première fois, il a l'air très fatigué.",
@@ -18810,7 +19031,7 @@ const RIVAL_BATTLES = RIVAL_GATE_TRANSITIONS.map((ti,idx)=>({
   team: buildTeam(REG_FAMILIES.filter(f=>f.tier<=[1,4,7][idx]), 3+idx, transitionMidLevel(ti)+[2,2,0][idx], idx*151+31)
 }));
 const RIVAL_FINAL = {id:"rivalFinal", name:"Rival "+RIVAL_NAME, isRival:true, rivalIndex:3,
-  team: buildTeam(REG_FAMILIES, 6, EF_LEVELS[1], 999)};
+  team: buildTeam(REG_FAMILIES, 6, EF_LEVELS[1]-5, 999)};
 /* Les combats de la grande histoire : Kaïro (trois fois), les gardes du repaire, le Conclave.
    onWin : ce qui se passe après la victoire ; help : Erosphère fatigue le premier adversaire. */
 const STORY_TR = (()=>{ const F=REG_FAMILIES.filter(f=>f.types.some(t=>["Combat","Ténèbres"].includes(t))), D=REG_FAMILIES.filter(f=>f.types.some(t=>["Psy","Dragon","Ténèbres","Glace"].includes(t))), A=REG_FAMILIES, L={isStory:true};
@@ -19692,15 +19913,42 @@ const Final=(()=>{
   const PLAN=["###################","###################","###################","######.......######","####...........####","##...............##","##...............##","##...............##","##...............##","##...............##","####...........####","######.......######","###################","###################"]; // le Baron est au centre exact ; les amis tout à gauche, ses monstres tout à droite
   const num=()=>HOUSES.findIndex(h=>h.finale), ici=()=>state.currentMap==='houseRoom'&&!!HOUSES[state.houseIndex||0].finale, ZERO={look:'zero',name:"Baron Zéro"}, BOSS=[9,7];
   const AMIS=[[5,5,'rivalF',"Erosphère"],[2,5,'mat',"Mat"],[5,9,'boss',"Don Malvoro"],[2,7,'gym0',"Flora"],[5,7,'nicole',"Nicole, ta grand-mère"],[4,8,'mere',"Nathalie, ta mère"],[4,6,'lila',"Lila"],[4,10,'prof',"Professeur Olise"],[4,4,'celeste',"Céleste"],[2,9,'thomas',"Thomas"]];
-  const CRIS=["« On compte sur toi {name} »","« Tu peux le faire {name} »","« C'est à toi de briller et de montrer que tu es devenu le number one {name} »"], GENTILS=[[2,3,0],[1,4,1],[1,8,3],[1,10,5],[2,11,9],[4,12,2]], MECHANTS=[[14,4],[16,5],[14,10],[16,7],[15,6],[16,9],[15,8],[16,3],[17,6],[16,11]];
+  const CRIS=["« On compte sur toi {name} »","« Tu peux le faire {name} »","« C'est à toi de briller et de montrer que tu es devenu le number one {name} »"], GENTILS=[[3,5,0],[3,7,1],[3,9,3],[2,6,5],[2,8,9],[5,10,2]], MECHANTS=[[14,4],[16,5],[14,10],[16,7],[15,6],[16,9],[15,8],[16,3],[17,6],[16,11]];
+  // chacun son mot, une fois à terre (même ordre que AMIS)
+  const APPELS=["« Je voulais être le plus fort. Aujourd'hui, je veux juste que tu gagnes. Sauve le monde, {name}. »",CRIS[2],"« C'est moi qui ai ouvert la route à cet homme. Je n'ai pas réussi à la refermer. Fais-le pour moi, {name}. »","« Mes fleurs sont couchées, mais leurs racines tiennent. Si tu gagnes, tout repoussera. »",CRIS[0],CRIS[1],"« Pompon est blessé, et il veut quand même y retourner... S'il te plaît, sauve-les tous. »","« J'ai étudié toutes les possibilités, {name}. Il n'en reste qu'une, et c'est toi. »","« Je ne sens plus mon bras, mais ça va. Ne t'arrête pas pour moi. Fonce ! »","« J'ai perdu cette partie. Il reste un seul lancer de dé, et c'est le tien. Gagne, et le monde est sauvé. »"], COUCHES=[8,9];
+  let acteurs={amis:[],betes:[]}, scn=0;
+  // un ami blessé : un genou à terre, un bandage, de la poussière ; deux d'entre eux ne se relèvent plus
+  function blesse(l,couche){ const src=scene.textures.get(lookTexture(l,'right')).getSourceImage(), W=src.width, H=src.height; return canvasTexture('final_mal_'+l+(couche?'_c':''),W,H,c=>{ c.imageSmoothingEnabled=false; const t=document.createElement('canvas'); t.width=W; t.height=H; const q=t.getContext('2d'); q.drawImage(src,0,0); const D=q.getImageData(0,0,W,H).data; let a=W,b=0,e=H,f=0; for(let j=0;j<H;j++) for(let i=0;i<W;i++) if(D[(j*W+i)*4+3]>60){ a=Math.min(a,i); b=Math.max(b,i); e=Math.min(e,j); f=Math.max(f,j); } const w=b-a+1, h=f-e+1, u=h/40;
+      q.globalCompositeOperation='source-atop'; q.save(); q.translate(a+w*.5,e+h*.17); q.rotate(-.16); q.fillStyle='#2a2438'; q.fillRect(-w,-2.9*u,w*2,5.8*u); q.fillStyle='#fff8ea'; q.fillRect(-w,-2*u,w*2,4*u); q.fillStyle='#e07a6a'; q.fillRect(w*.08,-1.2*u,3.4*u,2.4*u); q.restore();
+      [[.3,.62],[.66,.74],[.5,.9],[.74,.55]].forEach(([i,j])=>{ q.fillStyle='rgba(70,46,40,.6)'; q.beginPath(); q.ellipse(a+w*i,e+h*j,w*.1,h*.045,.4,0,7); q.fill(); }); q.fillStyle='rgba(30,16,50,.16)'; q.fillRect(0,0,W,H);
+      if(couche){ c.drawImage(t,0,0); return; } const cut=e+Math.round(h*.68), bas=f+1-cut, nb=Math.round(bas*.45), d=bas-nb; c.drawImage(t,0,cut,W,bas,0,cut+d,W,nb); c.drawImage(t,0,0,W,cut,0,d,W,cut); }); }
+  function tombe(s,i){ const l=AMIS[i][2], c=COUCHES.includes(i); scene.tweens.killTweensOf(s); s.setTexture(blesse(l,c)); if(c) s.setOrigin(.5,.5).setAngle(-90).setPosition(AMIS[i][0]*TILE+8,AMIS[i][1]*TILE+11); else { s.setPosition(AMIS[i][0]*TILE+8,AMIS[i][1]*TILE+16); const k=s.scaleY; scene.tweens.add({targets:s,scaleY:k*.955,duration:760+i*50,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); } }
+  const terre=(s,x,y)=>{ scene.tweens.killTweensOf(s); s.setOrigin(.5,.5).setAngle(96).setPosition(x*TILE+8,y*TILE+10).setTint(0xb8b0c8); scene.tweens.add({targets:s,angle:99,duration:900+x*60,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); };
+  // sous tes yeux, ils se jettent tous ensemble sur le Baron... et il les balaie d'un seul geste
+  function assaut(done){ const n=++scn, S=state.story, ok=()=>ici()&&n===scn&&!S.fin, bx=BOSS[0]*TILE+8, by=BOSS[1]*TILE+8, tw=q=>scene.tweens.add(q); state.rivalAmbushing=true; heldDir=null; AudioEngine.sfx('encounter');
+    acteurs.amis.forEach((s,i)=>tw({targets:s,x:s.x+5,duration:130,delay:i*30,yoyo:true,repeat:1})); popWord(4*TILE,3*TILE,"EN AVANT !",'#ffe27a');
+    acteurs.betes.forEach((s,i)=>{ scene.tweens.killTweensOf(s); tw({targets:s,x:bx-24-(i%2)*8,y:by+8+(i-2.5)*11,duration:430,delay:260+i*70,ease:'Quad.easeIn'}); });
+    setTimeout(()=>{ if(!ok()) return; popWord(bx,by-34,"ASSEZ !",'#d88aff'); AudioEngine.chime(48,.9,'sawtooth',.5); AudioEngine.chime(66,.7,'square',.3); try{ scene.cameras.main.shake(620,.016); scene.cameras.main.flash(420,170,70,240); }catch(e){}
+      [0,130,260].forEach((d,k)=>{ const g=scene.add.graphics({x:bx,y:by}).setDepth(12.4).setScale(.1); roomFx.push(g); g.lineStyle(k?3:6,[0xffffff,0xd08aff,0x8a3aff][k],.95); g.strokeEllipse(0,0,150,112); tw({targets:g,scale:2.4,alpha:0,duration:720,delay:d,ease:'Quad.easeOut',onComplete:()=>g.destroy()}); });
+      acteurs.betes.forEach((s,i)=>{ const [x,y]=GENTILS[i]; scene.tweens.killTweensOf(s); tw({targets:s,x:x*TILE+8,y:y*TILE+10,angle:-624,duration:560+i*40,ease:'Quad.easeOut',onComplete:()=>{ if(s.scene) terre(s,x,y); }}); });
+      acteurs.amis.forEach((s,i)=>{ scene.tweens.killTweensOf(s); tw({targets:s,x:AMIS[i][0]*TILE+3,duration:240,delay:60+i*28,ease:'Quad.easeOut',onComplete:()=>{ if(s.scene) tombe(s,i); }}); });
+      S.assaut=true; autosave(); },1230);
+    setTimeout(()=>{ if(n!==scn) return; state.rivalAmbushing=false; if(ok()) done(); },2900); }
+  // au moment où le Baron envoie son dernier monstre, tes amis trouvent la force de se relever
+  function elan(b,suite){ const box=document.getElementById('battleScreen'); let e=document.getElementById('elan'); if(!e){ e=document.createElement('div'); e.id='elan'; box.appendChild(e); }
+    const nom=state.characterName||'', L=[["Nicole, ta grand-mère",CRIS[0]],["Nathalie, ta mère",CRIS[1]],["Mat",CRIS[2]],["Tous ensemble","« ON DONNE TOUT ! »"]]; b.log.push("Derrière toi, tes amis se relèvent, un par un..."); renderBattle();
+    L.forEach(([q,t],i)=>setTimeout(()=>{ if(state.battle!==b) return; e.innerHTML=''; const h=document.createElement('b'), d=document.createElement('span'); h.textContent=traduire(q); d.textContent=traduire(t).replace('{name}',nom); e.append(h,d); e.className=i===3?'show gros':'show'; AudioEngine.chime(['E4','G4','B4','E5'][i],.3,'triangle',.5); if(i===3) AudioEngine.sfx('levelup'); },500+i*1500));
+    setTimeout(()=>{ e.className=''; if(state.battle!==b) return; const act=activeCreature(); state.party.forEach(c=>{ if(c.hp<=0&&c===act) return; c.hp=Math.min(c.maxHp,Math.max(0,c.hp)+Math.ceil(c.maxHp*.5)); c.status=null; }); BattleFX.levelUp('player'); b.log.push("Toute ton équipe retrouve des forces !"); renderBattle(); setTimeout(()=>{ if(state.battle===b) suite(); },900); },500+4*1500+300); }
   const nomG=n=>REG_FAMILIES[n].stages[0].name, nomM=n=>{ const F=REG_FAMILIES.filter(f=>f.tier>=4); const f=F[(n*5+3)%F.length]; return f.stages[Math.min(2,f.stages.length-1)].name; };
-  const assis=(x,y)=>PLAN[y]&&PLAN[y][x]==='.', props=()=>[...AMIS.map(([x,y])=>[x,y,'~']),...MECHANTS.filter(([x,y])=>assis(x,y)).map(([x,y])=>[x,y,'~']),[BOSS[0],BOSS[1],'~']];
-  let equipe=null; const chef=()=>equipe=equipe||{id:'ultime',isStory:true,story:true,ultime:true,name:"Baron Zéro",look:'zero',role:"Le nouveau chef de la Team Mafia",accent:'#6a1a9a',reward:20000,team:buildTeam(REG_FAMILIES.filter(f=>f.tier>=5&&!f.fishOnly&&f.types.some(t=>["Psy","Dragon","Ténèbres","Feu","Eau","Electrique"].includes(t))),6,74,29).map(c=>({...c,emprise:true,hp:Math.round(c.maxHp*1.1),maxHp:Math.round(c.maxHp*1.1),atk:Math.round(c.atk*1.08)})),onWin:()=>fin()};
-  function va(){ const S=state.story; fadeTransition(()=>{ placeInHouse(num(),{x:9,y:11}); playerAnim.dir='up'; playerSprite.setTexture('char_up_idle'); }); if(S.fin) return; setTimeout(()=>{ if(!ici()||state.battle) return; S.plate=true; autosave(); sayAll([["Le Vieux Goéland s'accroche à la plateforme et repart aussitôt. Autour, des ouragans, des éclairs, des tourbillons. Et pourtant, tu n'es pas seul."],["« Tu croyais qu'on allait rater ça ? On a tous pris la barque de Marin. Il y a eu un peu de mal de mer. Surtout moi. »",{look:'rivalF',name:"Erosphère"}],[CRIS[0],{look:'nicole',name:"Nicole, ta grand-mère"}],[CRIS[1],{look:'mere',name:"Nathalie, ta mère"}],[CRIS[2],{look:'mat',name:"Mat"}]]); },1100); }
+  const assis=(x,y)=>PLAN[y]&&PLAN[y][x]==='.', props=()=>[...AMIS.map(([x,y])=>[x,y,'~']),...GENTILS.map(([x,y])=>[x,y,'~']),...MECHANTS.filter(([x,y])=>assis(x,y)).map(([x,y])=>[x,y,'~']),[BOSS[0],BOSS[1],'~']];
+  let equipe=null; const chef=()=>equipe=equipe||{id:'ultime',isStory:true,story:true,ultime:true,name:"Baron Zéro",look:'zero',role:"Le nouveau chef de la Team Mafia",accent:'#6a1a9a',reward:20000,team:buildTeam(REG_FAMILIES.filter(f=>f.tier>=5&&!f.fishOnly&&f.types.some(t=>["Psy","Dragon","Ténèbres","Feu","Eau","Electrique"].includes(t))),6,74,29).map(c=>({...c,emprise:true})),onWin:()=>fin()};
+  function va(){ const S=state.story; fadeTransition(()=>{ placeInHouse(num(),{x:9,y:11}); playerAnim.dir='up'; playerSprite.setTexture('char_up_idle'); }); if(S.fin) return; setTimeout(()=>{ if(!ici()||state.battle) return; S.plate=true; autosave(); const q=(i,t)=>[t,{look:AMIS[i][2],name:AMIS[i][3]}];
+    if(S.assaut) return sayAll([q(0,"« Tu es là... On a tenu tant qu'on a pu. Il n'a pas bougé d'un pas. »"),q(4,CRIS[0])]);
+    sayAll([["Le Vieux Goéland te dépose et repart aussitôt. Autour, des ouragans, des éclairs, des tourbillons. Tes amis sont arrivés avant toi, et ils se battent déjà."],q(0,"« {name} ! On l'a attaqué l'un après l'autre. Rien ne le touche. Il nous reste une chance : tous en même temps ! »"),q(2,"« C'est ma dernière force, Zéro. Tous ensemble... MAINTENANT ! »")],()=>assaut(()=>sayAll([["« Dix dresseurs. Un seul geste. Et vous vouliez sauver le monde ? »",ZERO],["Tes amis sont à terre, et leurs monstres aussi. Plus personne ne peut se battre. Il ne reste que toi."],q(0,"« On a tout essayé, {name}. Tout. Mes monstres ne se relèvent plus... et moi non plus. »"),q(2,"« Au lever du jour, sa voix couvrira le monde entier. Si tu perds, il n'y aura plus personne pour l'arrêter. »"),q(5,"« Ne t'inquiète pas pour nous. Regarde devant toi. Il faut gagner, pour sauver le monde. »"),q(4,CRIS[0]),q(5,CRIS[1]),q(1,CRIS[2])]))); },1100); }
   function vie(){ if(!ici()) return; scene.cameras.main.setZoom(2.5); roomFx.push({destroy(){ if(!Cine.isOn()) scene.cameras.main.setZoom(4); }}); const beau=!!state.story.fin, add=o=>{ roomFx.push(o); return o; }, tw=q=>scene.tweens.add(q), R=(a,b)=>a+Math.random()*(b-a), W=19*TILE,H=14*TILE;
     const bete=(n,x,y,v,mal)=>{ const eau=!assis(x,y), ref=n+(mal?'§':''), Y=y*TILE+(eau?13:16), s=add(scene.add.image(x*TILE+8,Y,canvasTexture('final_'+ref+v,96,96,c=>{ const m=MonsterArt.get(ref,96,v); if(m) c.drawImage(m,0,0); })).setOrigin(.5,1).setScale(mal?.36:.32).setDepth(2)); if(eau) add(scene.add.ellipse(x*TILE+8,Y-1,20,6,0xe8f6ff,.45).setDepth(1.9)); tw({targets:s,y:Y-(mal?1.5:5),duration:mal?700:300+x*30+y*11,yoyo:true,repeat:-1,ease:mal?'Sine.easeInOut':'Quad.easeOut'}); if(mal){ const g=add(scene.add.image(x*TILE+8,Y-10,glowTexture()).setTint(0xb04aff).setScale(.95).setAlpha(.2).setBlendMode('ADD').setDepth(2.1)); tw({targets:g,alpha:.6,duration:520+y*40,yoyo:true,repeat:-1}); } return s; };
-    GENTILS.forEach(([x,y,n])=>bete(nomG(n),x,y,'droite')); MECHANTS.forEach(([x,y],n)=>bete(nomM(n),x,y,'gauche',!beau));
-    AMIS.forEach(([x,y,l])=>add(scene.add.image(x*TILE+8,y*TILE+16,lookTexture(l,beau?'down':x>BOSS[0]?'left':x===BOSS[0]?'up':'right')).setOrigin(.5,1).setScale(TrainerArt.LOOKS[l].custom?BOSS_SCALE:NPC_SCALE).setDepth(2+y*.01)));
+    const mal=!beau&&!!state.story.assaut; scn++; acteurs={amis:[],betes:GENTILS.map(([x,y,n])=>bete(nomG(n),x,y,'droite'))}; if(mal) acteurs.betes.forEach((s,i)=>terre(s,GENTILS[i][0],GENTILS[i][1])); MECHANTS.forEach(([x,y],n)=>bete(nomM(n),x,y,'gauche',!beau));
+    AMIS.forEach(([x,y,l],i)=>{ const s=add(scene.add.image(x*TILE+8,y*TILE+16,lookTexture(l,beau?'down':'right')).setOrigin(.5,1).setScale(TrainerArt.LOOKS[l].custom?BOSS_SCALE:NPC_SCALE).setDepth(2+y*.01)); acteurs.amis.push(s); if(mal) tombe(s,i); });
     if(!beau){ const o=add(scene.add.image(BOSS[0]*TILE+8,BOSS[1]*TILE+9,glowTexture()).setTint(0x9a3aff).setScale(3).setAlpha(.32).setBlendMode('ADD').setDepth(1.6)); tw({targets:o,alpha:.66,scale:3.7,duration:900,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); }
     add(scene.add.image(BOSS[0]*TILE+8,BOSS[1]*TILE+16,lookTexture('zero','down')).setOrigin(.5,1).setScale(TrainerArt.LOOKS.zero.custom?BOSS_SCALE:NPC_SCALE).setDepth(2));
     if(beau){ add(scene.add.particles(0,0,'particle_dot',{x:{min:0,max:W},y:-6,lifespan:5200,speedY:{min:18,max:34},speedX:{min:-10,max:10},frequency:70,scale:{start:.9,end:.5},alpha:{start:1,end:.2},tint:[0xffe27a,0xff8ab8,0x8ae0ff,0xa8f08a]}).setDepth(13)); return; }
@@ -19714,17 +19962,18 @@ const Final=(()=>{
     const to=canvasTexture('final_tourb',96,96,c=>{ c.lineCap='round'; for(let j=0;j<3;j++) [['rgba(8,16,40,.8)',9],['rgba(190,220,255,.85)',3]].forEach(([k,w])=>{ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); for(let i=0;i<=26;i++){ const a=i*.24+j*2.094,q=4+i*1.55; c.lineTo(48+Math.cos(a)*q,48+Math.sin(a)*q); } c.stroke(); }); }); [[22,H-26],[W-30,H-22],[W-14,94]].forEach(([x,y],i)=>{ const b=add(scene.add.container(x,y).setScale(1,.55).setDepth(1.3)), s=scene.add.image(0,0,to).setScale(i===2?.34:.5); b.add(s); tw({targets:s,angle:360,duration:1500+i*300,repeat:-1}); });
     const h=num(), ev=scene.time.addEvent({delay:2300,loop:true,callback:()=>{ if(!ici()||state.houseIndex!==h||state.battle||state.story.fin) return; const x=R(0,1)<.5?R(8,60):R(W-70,W-8), g=scene.add.graphics().setDepth(12.8); roomFx.push(g); let a=x,b=0; g.lineStyle(3,0xb8a0ff,.7); g.beginPath(); g.moveTo(a,b); const P=[[a,b]]; while(b<R(50,80)){ a+=R(-9,9); b+=R(8,14); g.lineTo(a,b); P.push([a,b]); } g.strokePath(); g.lineStyle(1.3,0xffffff,1); g.beginPath(); P.forEach(([m,n],i)=>i?g.lineTo(m,n):g.moveTo(m,n)); g.strokePath(); tw({targets:g,alpha:0,delay:90,duration:240}); try{ scene.cameras.main.flash(120,150,150,220); }catch(e){} AudioEngine.chime(50+Math.random()*12,.8,'sawtooth',.25); }}); roomFx.push({destroy(){ ev.remove(); }}); }
   function touche(x,y){ if(!ici()) return false; const a=AMIS.findIndex(q=>q[0]===x&&q[1]===y), S=state.story;
-    if(a>=0){ openMsg(S.fin?"« Le number one, c'est {name} ! Je l'ai toujours su. Enfin, presque toujours. »":CRIS[a%3],[{label:"Merci !"}],{look:AMIS[a][2],name:AMIS[a][3]}); return true; }
+    if(a>=0){ openMsg(S.fin?"« Le number one, c'est {name} ! Je l'ai toujours su. Enfin, presque toujours. »":APPELS[a],[{label:S.fin?"Merci !":"Je vais gagner."}],{look:AMIS[a][2],name:AMIS[a][3]}); return true; }
+    if(GENTILS.some(q=>q[0]===x&&q[1]===y)){ openMsg(S.fin?"Il tient à peine sur ses pattes, mais il saute de joie. Vous avez gagné !":"Il respire fort. Il essaie de se relever pour toi, mais ses pattes ne le portent plus.",[{label:"OK"}]); return true; }
     if(x===BOSS[0]&&y===BOSS[1]){ if(S.fin) openMsg("« Je croyais qu'il fallait commander pour ne plus être seul. Je me trompais. Merci, {name}. »",[{label:"OK"}],ZERO); else parle(); return true; }
     if(assis(x,y)&&MECHANTS.some(q=>q[0]===x&&q[1]===y)){ openMsg(S.fin?"Ses yeux sont redevenus normaux. Il te donne un petit coup de tête, comme pour dire pardon.":"Ses yeux brillent en violet. Il grogne, mais une larme coule sur sa joue. Il n'est pas méchant : il est prisonnier.",[{label:"OK"}]); return true; }
     return false; }
   function parle(){ const S=state.story, go=()=>openMsg("« Assez de mots. Mes monstres n'ont plus peur, plus mal, plus d'avis. Montre-moi ce que valent les tiens ! »",[{label:"Le combat ultime !",onClick:()=>Spirale.joue(()=>{ if(ici()) startTrainerBattle(chef()); })},{label:"Une seconde..."}],ZERO);
     if(S.ultVu) return go(); sayAll([["« Tu m'as pris ma cage, mon Conclave et ma machine. Mais j'ai gardé un éclat de sa voix. Juste assez pour eux. Regarde leurs yeux. »",ZERO],["« La Team Mafia n'avait plus de chef. Alors je me suis nommé. Demain, chaque monstre du monde m'obéira, et chaque ville avec. »",ZERO],["« C'est fini, Zéro. Ces monstres ne t'aiment pas : ils t'entendent, c'est tout. Et {name}, on l'écoute avec le cœur. »",{look:'boss',name:"Don Malvoro"}]],()=>{ S.ultVu=true; go(); }); }
   function fin(){ const S=state.story; if(!ici()) return; S.fin=true; autosave(); state.rivalAmbushing=true; AudioEngine.sfx('badge'); try{ scene.cameras.main.flash(900,255,250,225); }catch(e){} placeInHouse(num(),{x:state.player.x,y:state.player.y}); AMIS.slice(0,6).forEach(([x,y],i)=>setTimeout(()=>{ if(ici()) popWord(x*TILE+8,y*TILE-10,i%2?"OUAIS !":"♥",i%2?'#ffe27a':'#ff9ad0'); },300+i*260));
-    setTimeout(()=>{ state.rivalAmbushing=false; sayAll([["L'éclat se brise dans la main du Baron. Les yeux violets s'éteignent, un par un. Les ouragans se couchent sur la mer, et un rayon de soleil tombe pile sur toi."],["« Un partout... non. Deux à zéro. » Le Baron Zéro regarde un petit monstre se frotter contre sa botte. « Il est libre, et il reste ? Pourquoi est-ce qu'il reste ? »",ZERO],["« Parce que personne ne le lui a demandé. Viens, Zéro. J'ai un refuge à te montrer. Il y a beaucoup de poils à ramasser. »",{look:'boss',name:"Don Malvoro"}],["« Le monde est sauvé, et tu es le number one. Bon. Demain, on fait quoi ? »",{look:'rivalF',name:"Erosphère"}]],generique); },2200); }
+    setTimeout(()=>{ state.rivalAmbushing=false; sayAll([["L'éclat se brise dans la main du Baron. Les yeux violets s'éteignent, un par un. Les ouragans se couchent sur la mer, et un rayon de soleil tombe pile sur toi."],["Tes amis se relèvent en se tenant par les épaules. Ils sont blessés, épuisés... et ils crient ton nom."],["« Un partout... non. Deux à zéro. » Le Baron Zéro regarde un petit monstre se frotter contre sa botte. « Il est libre, et il reste ? Pourquoi est-ce qu'il reste ? »",ZERO],["« Parce que personne ne le lui a demandé. Viens, Zéro. J'ai un refuge à te montrer. Il y a beaucoup de poils à ramasser. »",{look:'boss',name:"Don Malvoro"}],["« Le monde est sauvé, et tu es le number one. Bon. Demain, on fait quoi ? »",{look:'rivalF',name:"Erosphère"}]],generique); },2200); }
   function retour(){ clearNurseSprite(); clearRoomSprites(); state.currentMap='world'; state.player={...DOCKS.plage}; buildMapLayer(WORLD,COLS,ROWS); clearFootprints(); positionInstant(state.player.x,state.player.y); setWorldSpritesVisible(true); lastZoneShown=-1; }
   function generique(){ fadeTransition(retour); setTimeout(()=>Cine.play(()=>{ autosave(); showMsg("FIN... ou presque. Le monde est à toi, {name} : il reste des légendes à croiser, des amis à défier et des siestes à faire.".replace('{name}',state.characterName||'')); },Cine.GENERIQUE()),900); }
-  return {PLAN,props,assis,num,ici,va,vie,touche,parle,fin,generique,chef,retour};
+  return {PLAN,props,assis,num,ici,va,vie,touche,parle,fin,generique,chef,retour,elan,stop:()=>{ scn++; }};
 })();
 // L'écran se referme en spirales, puis le combat ultime commence
 const Spirale=(()=>{ let n=0; function joue(done){ const m=++n, hote=document.getElementById('jeuScreen').parentNode, cv=document.createElement('canvas'), W=480; heldDir=null; state.rivalAmbushing=true; cv.id='spirale'; hote.appendChild(cv); const q=cv.getBoundingClientRect(), H=cv.height=Math.max(240,Math.round(W*(q.height/q.width||.9))); cv.width=W; const c=cv.getContext('2d'), R=Math.hypot(W,H)/2+20, N=6, t0=performance.now(); AudioEngine.sfx('encounter'); [0,1,2,3,4,5].forEach(i=>setTimeout(()=>AudioEngine.chime(90+i*46,.3,'sawtooth',.4),i*210));
@@ -20448,6 +20697,8 @@ function isSolid(x,y){ // vrai si on ne peut pas marcher sur cette case de la ca
   if(state.currentMap==="world") return Voyage.coque(x,y)||VILLAGER_BLOCK_SET.has(x+","+y)||trainerBlock(x,y)||!!guardAt(x,y)||!!storyAt(x,y);
   const o=roomOccupant(); return !!(o&&o.spot&&o.spot.x===x&&o.spot.y===y);
 }
+const PAIX=["On respire mieux depuis que la Team Mafia a quitté la région. Merci, {name}.","Les hommes en noir ? Partis. Mes monstres dorment enfin la nuit, et moi aussi.","On raconte que quelqu'un a ouvert toutes les cages de la Mafia. C'était toi, pas vrai ?"];
+const nouvelles=l=>state.malvoroDefeated&&/costumes? (noir|sombre)|hommes? en noir|Team Mafia|types bizarres|certains groupes|monstres vendus|caisses qu'on|des camions/.test(l)?PAIX[l.length%3]:l; // ce que disent les habitants suit l'histoire
 const trainerBlock=(x,y)=>{ const t=TRAINER_AT[x+","+y]; return !!(t&&!t.isSwimmer); }; // un dresseur ne se traverse pas
 /* La Team Mafia garde l'entrée des trois grottes des dragons, deux sbires par grotte. Tant que le
    joueur n'a pas la lampe frontale de Marvin, l'un d'eux bouche la porte ; ensuite ils s'écartent.
@@ -20543,6 +20794,7 @@ var STORY_FOLK=[
   {id:'don',x:522,y:10,look:'boss',facing:'down',show:()=>beatFinal()&&!state.story.conclave,talk:talkLeagueMalvoro},
   {id:'eros',x:522,y:10,look:'rivalF',facing:'down',show:()=>!!state.story.conclave&&!state.story.orn,talk:()=>openMsg("« Ornalys dort toujours là-haut. Il t'attend, ça se voit comme le nez au milieu de la figure. On y retourne ? »",[{label:"On y va !",onClick:()=>enterStarRoom()},{label:"Pas encore"}],EROS_POR)},
   {id:'refuge',x:23,y:14,look:'boss',facing:'down',show:()=>!!state.story.conclave,talk:()=>{ const S=state.story; S.ref=!S.ref; openMsg(S.ref?"« Bienvenue au Refuge de Perle. Ici, on ne vend rien, on n'enferme rien et on ramasse beaucoup de poils. »":"« Celui-ci ronfle, celui-là mord mes lacets. Je n'ai jamais aussi mal dormi, {name}, ni été aussi heureux. »",[{label:"OK"}],DON_POR); }},
+  {id:'zeroR',x:21,y:14,look:'zero',facing:'down',show:()=>!!state.story.fin,talk:()=>{ const S=state.story; S.refZ=!S.refZ; openMsg(S.refZ?"« Avant, je voulais commander à tous les monstres du monde. Aujourd'hui, le plus petit du refuge décide de l'heure où je me lève. »":"« Je compte autre chose, maintenant : ceux qui viennent vers moi sans qu'on le leur ordonne. J'en suis à deux. »",[{label:"OK"}],{look:'zero',name:"Zéro"}); }},
   ...[[22,4],[24,9]].map(([x,f])=>({id:'petit'+x,x,y:14,mon:REG_FAMILIES[f].stages[0].name,show:()=>!!state.story.conclave,talk:()=>{ popWord(x*TILE+8,14*TILE-8,'♥','#ff9ad0'); openMsg("Le petit monstre te renifle la main, bâille, et s'endort sur ta chaussure.",[{label:"OK"}]); }}))
 ];
 function storyAt(x,y){ return STORY_FOLK&&STORY_FOLK.find(f=>f.x===x&&f.y===y&&f.show())||null; }
@@ -20592,7 +20844,7 @@ function leaderStory(idx){ const S=state.story, who={look:'gym'+idx,name:HISTOIR
 function talkLeagueMalvoro(){ const S=state.story, last=()=>{ S.malv=true; if(state.legendaryChosen) openMsg("« Ton Éclat d'Étoile peut nous y emmener. Soigne bien ton équipe : là-haut, il n'y a ni boutique ni infirmière. On y va ? »",[{label:"On y va !",onClick:()=>enterStarRoom()},{label:"Pas encore"}],DON_POR); else openMsg("« Mais pour les suivre, il faut un Éclat d'Étoile. Un vrai, offert par un dragon. Va voir les trois grottes des Pics Glacés. Quand un dragon t'aura choisi, reviens. Je t'attendrai ici. »",[{label:"D'accord"}],DON_POR); };
   if(S.malv) last(); else sayAll([["« {name}... Tu ne me dois rien, alors écoute juste un instant. Tu te souviens de ceux dont je t'ai parlé ? Ceux au-dessus de moi. Ils s'appellent le Conclave. »",DON_POR],["« Madame Onyx et le Baron Zéro. Ils ont forcé la porte du ciel. Là-haut, dans les étoiles, ils construisent une cage de lumière pour enfermer Ornalys, le monstre suprême. »",DON_POR],["« Quand Ornalys chante, tous les monstres l'écoutent. S'ils volent sa voix, ils commanderont à tous les monstres du monde d'un seul mot. Les sauvages, ceux des Arènes... et les tiens. »",DON_POR],["« Celui qui tient les monstres tient les villes, les routes et la mer. Ils seront les maîtres du monde, {name}. Et plus personne n'aura d'ami pour les arrêter. »",DON_POR],["« J'ai aidé à fabriquer cette machine, {name}. Alors je vais t'aider à la casser. C'est la première bonne idée que j'ai depuis cinquante ans. »",DON_POR]],last); }
 // Le carnet : où en est l'histoire, et ce qu'on a promis
-function storyGoal(){ const S=state.story; if(!state.party.length) return "Choisis ton premier monstre chez le Professeur Olise."; if(!aCarte()) return "Va voir ta grand-mère Nicole, la maire du Thor : elle a une carte du monde pour toi."; const a=[0,1,2,3,4,5,6,7].find(i=>!state.badges.includes(i)); if(a===2&&!foretLibre()&&S.elfes!==2) return "De la fumée monte de la Forêt Dense, à l'est du Canyon. Va voir ce qui se passe au pied de l'arbre Millénaire."; if(a===2&&!foretLibre()) return state.story.scie?"Apporte la Grande Scie à Aulne et Ronce, les jumeaux de Haute-Ramure, pour dégager la Forêt Dense.":"Un arbre barre la Forêt Dense, à l'est du Canyon. Grimpe à l'échelle de corde et parle au maire de Haute-Ramure."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===1) return "Va au Sauze par la télécabine de Blanche-Cime, bats Céleste et descends la piste : il te rendra la guitare de Mat."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===2) return "Rapporte sa guitare à Mat, dans son igloo des Pics Glacés."; if(a===6&&!falaisesLibres()) return state.hasLamp?"Les Falaises sont bloquées. Traverse le Tunnel des Mineurs, au sud-est de Voltaplaine, jusqu'à la Contrée du Combat.":"Les Falaises sont bloquées, il faut passer par le Tunnel des Mineurs. Il te faut une lampe : va voir Marvin, dans les Pics Glacés."; if(a===4&&!coolOne()) return "Bats Mat dans son igloo des Pics Glacés et apprends la CS Résilience à un monstre : sans elle, personne ne traverse les Terres Ardentes."; if(a!==undefined) return "Gagne le badge de l'Arène numéro {0}.".replace('{0}',a+1); if(!state.malvoroDefeated) return "Entre dans le repaire de la Team Mafia, à l'est de la Cité Psychique.";
+function storyGoal(){ const S=state.story; if(!state.party.length) return "Choisis ton premier monstre chez le Professeur Olise."; if(!aCarte()) return "Va voir ta grand-mère Nicole, la maire du Thor : elle a une carte du monde pour toi."; const a=[0,1,2,3,4,5,6,7].find(i=>!state.badges.includes(i)); if(a===2&&!foretLibre()&&S.elfes!==2) return "De la fumée monte de la Forêt Dense, à l'est du Canyon. Va voir ce qui se passe au pied de l'arbre Millénaire."; if(a===2&&!foretLibre()) return state.story.scie?"Apporte la Grande Scie à Aulne et Ronce, les jumeaux de Haute-Ramure, pour dégager la Forêt Dense.":"Un arbre barre la Forêt Dense, à l'est du Canyon. Grimpe à l'échelle de corde et parle au maire de Haute-Ramure."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===1) return "Va au Sauze par la télécabine de Blanche-Cime, bats Céleste et descends la piste : il te rendra la guitare de Mat."; if(a===4&&!coolOne()&&!state.defeatedTrainers.includes('iceMaster')&&state.story.guitare===2) return "Rapporte sa guitare à Mat, dans son igloo des Pics Glacés."; if(a===6&&!falaisesLibres()) return state.hasLamp?"Les Falaises sont bloquées. Traverse le Tunnel des Mineurs, au sud-est de Voltaplaine, jusqu'à la Contrée du Combat.":"Les Falaises sont bloquées, il faut passer par le Tunnel des Mineurs. Il te faut une lampe : va voir Marvin, dans les Pics Glacés."; if(a===4&&!coolOne()) return "Bats Mat dans son igloo des Pics Glacés et apprends la CS Résilience à un monstre : sans elle, personne ne traverse les Terres Ardentes."; if(a===5&&!state.hasBike) return "Va voir le gardien de la piste cyclable, au bout de la grande rue de Braiseval : il te donnera un vélo pour rejoindre Voltaplaine."; if(a!==undefined) return "Gagne le badge de l'Arène numéro {0}, à {1}.".replace('{0}',a+1).replace('{1}',VILLAGE_NAMES[a]); if(!state.malvoroDefeated) return "Entre dans le repaire de la Team Mafia, à l'est de la Cité Psychique.";
   if(!beatFinal()&&!state.badges.includes(8)&&!cercleOuvert()&&!S.ile&&!S.siphon) return "Va voir Maëlys devant l'Arène d'Oraclia : sa CS Siphon permet de traverser les courants de la mer.";
   if(!beatFinal()&&!state.badges.includes(8)&&!cercleOuvert()) return state.story.ile&&!state.story.cle9?"Ombeline est enfermée dans son phare. Trouve le Manoir des Jeux, par le tourniquet du Bois des Alizés, et gagne trois jeux : Thomas te rendra la clé.":state.story.ile?"Gagne le neuvième badge à l'Arène du Phare, sur l'Île des Lanternes.":"Le neuvième badge est sur l'Île des Lanternes : à l'est de la Ligue, traverse la plage et nage droit devant.";
   if(!beatFinal()) return "Affronte le Cercle des Quatre."; if(!S.conclave) return state.legendaryChosen?S.malv?"Empêche le Conclave de dominer le monde : Don Malvoro t'attend près de la Ligue pour ouvrir la porte du ciel.":"Don Malvoro t'attend près de la Ligue. Ton Éclat d'Étoile ouvrira la porte du ciel.":"Don Malvoro t'attend près de la Ligue. Il te faut l'Éclat d'un dragon des Pics Glacés."; if(!S.fin) return "Le Baron Zéro s'est enfui sur une plateforme, en pleine mer. À la plage de la Ligue, le Capitaine Armel peut t'y emmener."; return S.orn?"Tu as tout accompli. Le monde est à toi !":"Ornalys dort au sommet du Sanctuaire Stellaire. Près de la Ligue, Erosphère peut t'y emmener."; }
@@ -23210,6 +23462,10 @@ const BattleFX = (()=>{
     else if(kind==='astres'){ // Ornalys : les trois gemmes tournent autour de lui, de la poussière d'or monte
       for(let i=0;i<3;i++){ const q=i*2.0944+time*.9, pr=Math.sin(q); for(let j=5;j>=0;j--){ const u=q-j*.13, s=Math.sin(u); if((s>0)!==devant) continue; const X=Math.cos(u)*62, Y=-56+s*15+Math.cos(u)*14, r=(5.4-j*.75)*(1+s*.2); if(j) el(['#8a4cf0','#e8487a','#4ab8ff'][i],X,Y,r*.62,r*.62); else { el('#fff3c0',X,Y,r*1.5,r*1.5); pg(['#8a4cf0','#e8487a','#4ab8ff'][i],[X,Y-r*1.3,X+r,Y,X,Y+r*1.3,X-r,Y]); pg('#ffffff',[X-.6,Y-r*.8,X+r*.3,Y-r*.1,X-r*.5,Y+r*.1]); } } }
       for(let i=0;i<14;i++){ if((i%2===0)!==devant) continue; const u=(time*.22+hz(i+3))%1, X=(hz(i*7.7)-.5)*130+Math.sin(time*1.4+i)*5, Y=4-u*128, r=(1.2+hz(i)*1.8)*Math.sin(u*3.14); c.globalAlpha=a.alpha*Math.sin(u*3.14); pg(i%3?'#ffd84a':'#fffbe0',[X,Y-r*2,X+r*.6,Y-r*.6,X+r*2,Y,X+r*.6,Y+r*.6,X,Y+r*2,X-r*.6,Y+r*.6,X-r*2,Y,X-r*.6,Y-r*.6]); } }
+    else if(kind==='cent'){ // niveau 100 : un halo doré qui respire, un anneau au sol, quelques étincelles qui montent
+      const o=.5+.5*Math.sin(time*2.1); if(!devant){ const g=c.createRadialGradient(0,-52,6,0,-52,76); g.addColorStop(0,'rgba(255,224,120,'+(.34+.14*o)+')'); g.addColorStop(.6,'rgba(255,206,90,'+(.16+.08*o)+')'); g.addColorStop(1,'rgba(255,206,90,0)'); c.fillStyle=g; c.fillRect(-78,-130,156,156); }
+      c.beginPath(); c.ellipse(0,0,46+3*o,11+o,0,devant?0:Math.PI,devant?Math.PI:Math.PI*2); c.lineWidth=5; c.strokeStyle='rgba(255,196,70,.4)'; c.stroke(); c.lineWidth=1.8; c.strokeStyle='#fff3c0'; c.stroke();
+      for(let i=0;i<10;i++){ if((i%2===0)!==devant) continue; const u=(time*.34+hz(i+11))%1, X=(hz(i*5.3+2)-.5)*96, Y=2-u*112, r=(1.4+hz(i+4)*1.5)*Math.sin(u*3.14); c.globalAlpha=a.alpha*Math.sin(u*3.14); pg(i%3?'#ffdc6a':'#fffdf0',[X,Y-r*2.2,X+r*.6,Y-r*.6,X+r*2.2,Y,X+r*.6,Y+r*.6,X,Y+r*2.2,X-r*.6,Y+r*.6,X-r*2.2,Y,X-r*.6,Y-r*.6]); } }
     else for(let i=0;i<11;i++){ const q=i*.5712+time*(.75+i%3*.12), pr=Math.sin(q); if((pr>0)!==devant) continue; const R=46+i%4*6, X=Math.cos(q)*R, Y=-14-(i*37%92)+pr*9+Math.sin(time*2+i)*4, s=(4.2+i%3*1.9)*(1+pr*.22); c.save(); c.translate(X,Y); c.rotate(i+time*(i%2?.9:-.7)); const e=i%2?1.9:1.5, G=[-s*.7,-s*.3,s*.1,-s*e,s*.75,-s*.2,s*.3,s*e*.75,-s*.5,s*.5]; ln(['#ff7ac8','#ffd27a','#b48aff'][i%3],2.6,G.concat(G.slice(0,2))); pg(pr>0?'#5a4a78':'#3a2e58',G); pg(pr>0?'#b0a0d0':'#6a5a90',[-s*.7,-s*.3,s*.1,-s*e,s*.1,s*.1,-s*.5,s*.5]); c.restore(); }
     c.restore(); c.globalAlpha=1; }
   function drawActor(s){ const a=A[s], d=dirOf(s), Y=GY[s], S=Math.round(MS[s]*(((a.ref&&MonsterArt.cfg(a.ref))||{}).big||1)), z=S/128, tk=d>0?168:142;
@@ -23219,8 +23475,8 @@ const BattleFX = (()=>{
     c.fillStyle='rgba(6,12,30,.34)'; c.beginPath(); c.ellipse(X0[s]+a.x,Y+3+Math.min(0,a.y),Math.max(1,(34*a.sx+flt*.6)*z),9*z*Math.max(.2,a.sx),0,0,7); c.globalAlpha=a.alpha; c.fill();
     let src=im; const tint=cr.status==='burn'?['#ff7a3a',.22+.1*Math.sin(time*7)]:cr.status==='poison'?['#a04ad0',.28+.1*Math.sin(time*4)]:cr.status==='freeze'?['#a8ecff',.5]:cr.status==='paralysis'?['#fff07a',.14+.14*(Math.sin(time*22)>.7)]:null;
     if(a.white>.02||tint){ wc.globalCompositeOperation='source-over'; wc.globalAlpha=1; if(wcv.width!==S) wcv.width=wcv.height=S; wc.clearRect(0,0,S,S); wc.drawImage(im,0,0); wc.globalCompositeOperation='source-atop'; if(tint){ wc.globalAlpha=tint[1]; wc.fillStyle=tint[0]; wc.fillRect(0,0,S,S); } if(a.white>.02){ wc.globalAlpha=Math.min(1,a.white); wc.fillStyle='#fff'; wc.fillRect(0,0,S,S); } src=wcv; }
-    const myth=(MonsterArt.cfg(a.ref)||{}); if(myth.aura) aura(myth.aura,a,X0[s]+a.x,Y+4+a.y+flt,z,false);
-    c.globalAlpha=a.alpha; c.save(); c.translate(Math.round(X0[s]+a.x),Math.round(Y+4+a.y+flt)); if(a.roll){ c.translate(0,-S*.4); c.rotate(a.rot); c.translate(0,S*.4); } else c.rotate(a.rot); c.scale(a.sx*(1-br*.6),a.sy*(1+br)); if(myth.lisere) lisere(a.ref,S,d>0?'back':'front',myth.lisere); c.drawImage(src,-S/2,-S*.90); c.restore(); c.globalAlpha=1; if(myth.aura) aura(myth.aura,a,X0[s]+a.x,Y+4+a.y+flt,z,true);
+    const myth=(MonsterArt.cfg(a.ref)||{}), force=myth.aura||(cr.level>=100&&!cr.isLegendary?'cent':0); if(force) aura(force,a,X0[s]+a.x,Y+4+a.y+flt,z,false);
+    c.globalAlpha=a.alpha; c.save(); c.translate(Math.round(X0[s]+a.x),Math.round(Y+4+a.y+flt)); if(a.roll){ c.translate(0,-S*.4); c.rotate(a.rot); c.translate(0,S*.4); } else c.rotate(a.rot); c.scale(a.sx*(1-br*.6),a.sy*(1+br)); if(myth.lisere) lisere(a.ref,S,d>0?'back':'front',myth.lisere); c.drawImage(src,-S/2,-S*.90); c.restore(); c.globalAlpha=1; if(force) aura(force,a,X0[s]+a.x,Y+4+a.y+flt,z,true);
     if(cr.status==='burn'&&Math.random()<.1) P(X0[s]+rnd(-22,22)*z,Y-rnd(10,60)*z,0,-40,.5,'#ff9a3a',4); if(cr.status==='poison'&&Math.random()<.06) P(X0[s]+rnd(-22,22)*z,Y-rnd(20,60)*z,0,-26,.7,'#b86ae0',5,{shape:'cir'}); }
   function shapeOf(p){ const s=p.grow?p.s+p.grow*(1-p.life/p.max):p.s; c.fillStyle=p.col; const k=p.shape;
     if(k==='sq'){ c.fillRect(p.x-s/2|0,p.y-s/2|0,Math.ceil(s),Math.ceil(s)); return; }
@@ -25126,7 +25382,7 @@ function bumpTalk(x,y,dir){
   if(!VILLAGER_BLOCK_SET.has(x+","+y)) return;
   const v=VILLAGER_SPOTS.find(s=>s.x===x&&s.y===y), w=v&&(v.line?v:Object.values(VILLAGER_AT).find(a=>a.anchorX===x&&a.anchorY===y));
   if(w&&w.name==="Cueilleuse Odile"){ bumpHold=heldDir; talkOdile(); return; }
-  if(w){ bumpHold=heldDir; openMsg("\""+w.line+"\"",[{label:"OK"}],{look:v.look,name:w.name}); }
+  if(w){ bumpHold=heldDir; openMsg("\""+nouvelles(w.line)+"\"",[{label:"OK"}],{look:v.look,name:w.name}); }
 }
 const NEEDS_STARTER = new Set([3,4,5,6,7,10,11,12,13,14,15,16,17,21]);
 function spotTrainer(guard){
@@ -25269,7 +25525,7 @@ function handleTile(t,x,y){
   if(t===SPECIAL_IGLOO_TILE){ enterIceRoom(x,y); return; }
   {
     const villager = VILLAGER_AT[x+","+y];
-    if(villager){ openMsg("\""+villager.line+"\"", [{label:"OK"}], {look:villager.look, name:villager.name}); return; }
+    if(villager){ openMsg("\""+nouvelles(villager.line)+"\"", [{label:"OK"}], {look:villager.look, name:villager.name}); return; }
   }
   if(t===21){ enterCasino(); return; }
   if(t===LAB_TILE){ enterLab(); return; }
@@ -25653,6 +25909,11 @@ function talkToMarvin(){
    Il ne bloque jamais le passage : on échange simplement de place.
    ============================================================ */
 const Buddy=(()=>{
+  let auB=null,auF=null,auK=0; // la petite aura des compagnons de niveau 100, quand ils sont à l'arrêt
+  function halo(t,c){ const cent=c.level>=100&&!c.isLegendary&&!(MonsterArt.cfg(nomDe(c))||{}).aura; auK+=((cent&&!walking&&!state.moving&&!busy?1:0)-auK)*.07; if(auK<.02){ auB.clear(); auF.clear(); return; }
+    const m=mesure(nomDe(c),'bas'), H=Math.max(12,m?m.h*base:20), W=Math.max(8,Math.min(15,m?m.w*base*.55:11)), o=.5+.5*Math.sin(t*.0024); auB.clear(); auF.clear();
+    [[1,.1],[.76,.12],[.5,.14]].forEach(([k,a])=>{ auB.fillStyle(0xffd860,(a+.05*o)*auK); auB.fillEllipse(0,-H*.48,W*2.5*k,H*1.35*k); }); auB.lineStyle(1,0xffe9a0,(.6+.3*o)*auK); auB.strokeEllipse(0,-.5,W*2+o*1.5,6+o*.6);
+    for(let i=0;i<7;i++){ const u=(t*.00042+i*.37)%1, g=i%2?auF:auB, x=Math.sin(i*2.4)*W*1.05, y=1-u*(H+7), s=i%3?1:1.5; g.fillStyle(i%3?0xffdc6a:0xffffff,Math.sin(u*3.14)*auK); g.fillRect(x-s/2,y-s/2,s,s); if(i%3===0){ g.fillRect(x-s*1.3,y-.25,s*2.6,.5); g.fillRect(x-.25,y-s*1.3,.5,s*2.6); } } }
   let box=null,spr=null,sh=null,ball=null,x=0,y=0,dir='down',mood='suit',where='',shownKey='',walking=false,busy=false,carry=false,air=0,steps=0,base=.3;
   const mon=()=>state.buddyUid?state.party.find(c=>c.uid===state.buddyUid)||null:null;
   const room=()=>[state.currentMap,state.houseIndex||0,state.currentGymIndex,state.shopIndex||0,state.leagueRoomIndex].join();
@@ -25692,9 +25953,9 @@ const Buddy=(()=>{
     if(mood==='suit'&&!walking&&!busy&&!state.moving&&VUE[playerAnim.dir]!==goal&&t-turnT>160) look(playerAnim.dir); // à l'arrêt, il regarde du même côté que son dresseur
     if(ang!==goal&&t-turnT>38){ turnT=t; ang=(ang+(((goal-ang+8)%8)<=4?1:7))%8; } if(walking||state.moving) turnT=Math.max(turnT,t-100);
     paint(walking?[1,0,2,0][Math.floor(t/75)%4]:0);
-    const h=hovers(c)&&mood==='suit'?3+Math.sin(t*.004)*1.4:0, run=walking||busy&&air===0&&walking; spr.y=-h-air-(run?Math.abs(Math.sin(t*.021))*1.5:0); spr.setScale(base,base*(mood==='lie'?1+Math.sin(t*.002)*.03:run?1:1+Math.sin(t*.0035)*.022)); sh.setAlpha(.34-Math.min(.2,(h+air)*.012));
+    halo(t,c); const h=hovers(c)&&mood==='suit'?3+Math.sin(t*.004)*1.4:0, run=walking||busy&&air===0&&walking; spr.y=-h-air-(run?Math.abs(Math.sin(t*.021))*1.5:0); spr.setScale(base,base*(mood==='lie'?1+Math.sin(t*.002)*.03:run?1:1+Math.sin(t*.0035)*.022)); sh.setAlpha(.34-Math.min(.2,(h+air)*.012));
     box.setVisible(!hidden()).setDepth(box.y<playerContainer.y-1?Math.min(9.99,profondeur(box.y)):profondeur(box.y)+.002); if(carry&&ball) ball.setPosition(box.x+(dir==='left'?-6:dir==='right'?6:0),box.y-6).setDepth(dir==='up'?9.8:10.2); }
-  function init(){ sh=scene.add.ellipse(0,0,12,4.5,0x141a30,.34); spr=scene.add.sprite(0,0,'char_down_idle').setOrigin(.5,1); box=scene.add.container(0,0,[sh,spr]).setDepth(9.9).setVisible(false); scene.events.on('update',tick);
+  function init(){ sh=scene.add.ellipse(0,0,12,4.5,0x141a30,.34); spr=scene.add.sprite(0,0,'char_down_idle').setOrigin(.5,1); auB=scene.add.graphics(); auF=scene.add.graphics(); box=scene.add.container(0,0,[sh,auB,spr,auF]).setDepth(9.9).setVisible(false); scene.events.on('update',tick);
     // toucher le monstre à l'écran ouvre le menu du compagnon
     // (pointerup et non click : au doigt, le moteur du jeu avale parfois le click)
     let appui=null; game.canvas.addEventListener('pointerdown',e=>{ appui=[e.clientX,e.clientY]; });
@@ -26471,7 +26732,7 @@ function talkToFather(){
 // Un habitant chez lui : un cadeau à la première visite, une confidence ensuite.
 function talkAtHome(h){
   const who={look:h.look,name:h.name};
-  if(state.collectedItems.includes(h.id)){ openMsg("\""+h.line+"\"",[{label:"Au revoir"}],who); return; }
+  if(state.collectedItems.includes(h.id)){ openMsg("\""+nouvelles(h.line)+"\"",[{label:"Au revoir"}],who); return; }
   state.collectedItems.push(h.id); const got=[];
   for(const k in h.give){ const n=h.give[k]; if(k in state.inventory||k==='super'||k==='hyper'){ state.inventory[k]=(state.inventory[k]||0)+n; got.push(n+" Capsule"+(n>1?"s":"")+" "+(k==='super'?"Azur":"Ambre")); } else { state.items[k]=(state.items[k]||0)+n; got.push(n+" "+(k==='candy'?"Bonbon d'Élan":ITEM_DEFS[k].label)); } }
   updateHud(); openMsg("\""+h.gift+"\"\n(Tu reçois : "+got.join(", ")+")",[{label:"Merci !"}],who);
@@ -26491,7 +26752,7 @@ function enterDuelHouse(dh){
   const alreadyBeaten = state.defeatedTrainers.includes(dh.trainer.id);
   const opts = [];
   if(!alreadyBeaten && state.party.length) opts.push({label:"Le défier en duel", onClick:()=>startTrainerBattle(dh.trainer)});
-  opts.push({label:"Discuter", onClick:()=>showMsg(dh.chat)});
+  opts.push({label:"Discuter", onClick:()=>showMsg(nouvelles(dh.chat))});
   opts.push({label:"Partir"});
   openMsg(dh.greeting, opts, {look:TrainerArt.lookFor(dh.trainer), name:dh.trainer.name});
 }
@@ -26804,7 +27065,7 @@ const Thor=(()=>{
   function nicole(){ const N=NICOLE_POR, S=state.story;
     if(!state.party.length) return sayAll([["« Bonjour, {name}. Le Professeur Olise t'attend dans son laboratoire. »",N],["« Quand tu auras choisi ton compagnon, reviens me voir. J'ai quelque chose pour toi. »",N]]);
     if(!aCarte()) return sayAll([["« Voilà donc ton compagnon. Prenez bien soin l'un de l'autre. »",N],["« Voici la carte de la région. Les nuages s'écarteront à chaque endroit que tu visiteras. »",N],["« Bonne route, {name}. Tout le village est avec toi. »",N]],()=>{ S.plan=true; AudioEngine.sfx('catch'); updateHud(); autosave(); });
-    const n=state.badges.length; openMsg(beatFinal()?"« Te voilà Champion, {name}. Tout Le Thor est fier de toi, et moi la première. »":CONSEILS[Math.min(9,n)],[{label:"Merci mamie !"},{label:"Raconte-moi une légende",onClick:()=>sayAll([["« Il y a très longtemps, les elfes de Haute-Ramure ont donné la vie à trois monstres : l'un de foudre, l'un de feu, l'un d'eau. »",N],["« On dit qu'une flûte peut les appeler. Si tu l'entends un jour, arrête-toi, et écoute. »",N]])}],N); }
+    const n=state.badges.length; openMsg(beatFinal()?"« Te voilà Champion, {name}. Tout Le Thor est fier de toi, et moi la première. »":CONSEILS[Math.min(9,n)],[{label:"Merci mamie !"},{label:"Raconte-moi une légende",onClick:()=>sayAll([["« Il y a très longtemps, les elfes de Haute-Ramure ont donné la vie à trois monstres : l'un de foudre, l'un de feu, l'un d'eau. »",N],[S.elfes===2?"« Une flûte les a appelés, et ils se sont battus à tes côtés. J'ai entendu cette histoire enfant. Je ne pensais pas que ce serait la tienne. »":"« On dit qu'une flûte peut les appeler. Si tu l'entends un jour, arrête-toi, et écoute. »",N]])}],N); }
   const statue=()=>openMsg("« À Nicole, maire du Thor. Avec toute la reconnaissance du village. »",[{label:"OK"}]);
   // --- Enzo et le terrain de foot
   const ENZO={look:'trainerB',name:"Enzo, numéro 7"};
@@ -26869,7 +27130,7 @@ function confirmStarter(fam){
   updateHud();
   // la gemme choisie rejoint le joueur, les deux autres s'éteignent
   labGemSprites.forEach((s,i)=>{ if(!s.active) return; scene.tweens.killTweensOf(s); scene.tweens.add({targets:s, duration:i===pick?520:380, alpha:0, scale:i===pick?.3:.05, ...(i===pick?{x:playerContainer.x,y:playerContainer.y-8}:{}), ease:'Cubic.easeIn'}); });
-  openMsg("Bon choix. "+c.name+" t'a déjà adopté, ça se voit ! Prends-en bien soin : les hautes herbes te sont maintenant ouvertes.", [{label:"Merci Professeur !",onClick:()=>{ if(!aCarte()) openMsg("« Une dernière chose. Avant de partir à l'aventure, passe voir ta grand-mère Nicole, la maire du Thor. Sa maison est au bout de la rue, à droite, près du bois. Elle a la meilleure carte du monde. »",[{label:"J'y vais !"}],OLISE_PORTRAIT); }}], OLISE_PORTRAIT);
+  openMsg("Bon choix. "+c.name+" t'a déjà adopté, ça se voit ! Prends-en bien soin : les hautes herbes te sont maintenant ouvertes.", [{label:"Merci Professeur !",onClick:()=>{ if(!aCarte()) sayAll([["« Prends aussi ce téléphone. Les dresseurs que tu rencontreras pourront t'y laisser leur numéro. »",OLISE_PORTRAIT]],()=>openMsg("« Une dernière chose. Avant de partir à l'aventure, passe voir ta grand-mère Nicole, la maire du Thor. Sa maison est au bout de la rue, à droite, près du bois. Elle a la meilleure carte du monde. »",[{label:"J'y vais !"}],OLISE_PORTRAIT)); }}], OLISE_PORTRAIT);
 }
 document.querySelectorAll('[data-loadslot]').forEach(btn=>{
   btn.onclick=()=>loadGame(btn.dataset.loadslot);
@@ -27481,7 +27742,7 @@ let testPower = 'normal', testDefile = 0, testSaut = false; // testSaut : on est
 // Avant chaque saut : on arrête ce qui était en cours (combat, course, descente, cuisine, téléphone...),
 // pour pouvoir enchaîner les essais sans relancer le jeu.
 function testPropre(){
-  if(Cine.isOn()) Cine.end(); Course.stop(); Descente.stop(); Parc.stop(); Jeux.raz(); Foot.arrete(); Thor.range(); Emprise.stop(); Tel.raz(); state.battle=null; state.rivalAmbushing=false; state.moving=false; heldDir=null; chromaForce=false;
+  if(Cine.isOn()) Cine.end(); Course.stop(); Descente.stop(); Parc.stop(); Jeux.raz(); Foot.arrete(); Thor.range(); Emprise.stop(); Final.stop(); Tel.raz(); state.battle=null; state.rivalAmbushing=false; state.moving=false; heldDir=null; chromaForce=false;
   ['partyScreen','bagScreen','pcScreen','endGameScreen','optionsScreen','pokedexScreen','decoScreen','cuisineScreen','mapScreen','saveScreen','casinoScreen','evoScreen'].forEach(k=>document.getElementById(k).classList.add('hidden'));
   try{ scene.tweens.killTweensOf(playerContainer); scene.cameras.main.resetFX(); playerContainer.setAlpha(1).setVisible(true); }catch(e){}
 }
@@ -27567,8 +27828,8 @@ function renderTestScreen(){
       ...Object.keys(Jeux.LISTE).map(k=>[Jeux.LISTE[k][0]+" "+traduire(Jeux.LISTE[k][1]),jeu(k)]),["La porte secrète s'ouvre",der(0,()=>{ state.story.jeux={g:{...gagnes}}; })],["Thomas et la clé du phare",der(4,()=>{ state.badges=[0,1,2,3,4,5,6,7]; state.story.cle9=false; state.story.jeux={g:{...gagnes},ouvert:true}; })],["Thomas, le maître des jeux",der(4,()=>{ state.story.jeux={g:{...gagnes},ouvert:true}; })],["La Carte magique",parc(5,18,()=>{ Object.assign(state.story,{carteM:true,thomasBattu:true}); setTimeout(()=>Carte.regarde(),500); })]],
     cercle:[["Les 9 badges, devant le Cercle",()=>testJump(8,()=>{ state.badges.push(8); updateHud(); })],...ELITE_FOUR.map((e,i)=>['Salle '+(i+1)+' · '+e.name,()=>testJump(8,()=>{ for(let j=0;j<i;j++) bat('ef'+j); enterLeagueRoom(i,ELITE_ENTRANCE_X,8); })]),['Rival final',()=>testJump(8,()=>{ state.caveReturn={x:ELITE_ENTRANCE_X,y:8}; enterSpaceRoom(); })]],
     apres:[["La Tour de combat, sur la place",va(8,LEAGUE_X0+3,17,gagnant)],["À l'accueil de la Tour, avec 30 Jetons",()=>testJump(8,()=>{ gagnant(); state.story.tour={jet:30,solo:0,duo:0}; enterHouse(maison('tour')); })],["La Tour de combat, avec un ami",()=>testJump(8,()=>{ tous(); gagnant(); enterHouse(maison('tour')); })],["Malvoro près de la Ligue",()=>ligue({},()=>pose(521,12))],["Le Sanctuaire Stellaire",()=>ligue({malv:true},enterStarRoom)],["Les deux chefs du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1'); enterStarRoom({x:7,y:14}); })],
-      ["La machine du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],["L'alerte : Zéro s'est échappé",()=>ligue({conclave:true},()=>{ bat('con0','con1','onyx','zero'); pose(521,12); setTimeout(alerteZero,900); })],["La plateforme, dans la tempête",()=>ligue({conclave:true,alerte:true,ile:true},()=>Final.va())],["Le combat ultime",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,ultVu:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); setTimeout(()=>Final.parle(),700); })],["La plateforme, après la victoire",()=>ligue({conclave:true,alerte:true,ile:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); Final.fin(); })],["Le générique de fin",()=>ligue({conclave:true,alerte:true,ile:true,fin:true},()=>Final.generique())],["Le refuge de Malvoro",va(0,23,16,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true}; })]],
-    tout:[["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())],["Compagnon à trois cœurs (+2 % d'expérience)",()=>testJump(3,()=>{ state.party[0].lien=65; Buddy.set(state.party[0]); })],["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Des monstres visibles dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); },0))],["Un monstre chromatique dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); },0))],["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],
+      ["La machine du Conclave",()=>ligue({malv:true,sanct:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:12}); setTimeout(()=>Repaire.machine(),1500); })],["Devant Ornalys",()=>ligue({malv:true,sanct:true,conclave:true},()=>{ bat('con0','con1','onyx','zero'); enterStarRoom({x:7,y:7}); })],["L'alerte : Zéro s'est échappé",()=>ligue({conclave:true},()=>{ bat('con0','con1','onyx','zero'); pose(521,12); setTimeout(alerteZero,900); })],["La plateforme : tes amis attaquent le Baron",()=>ligue({conclave:true,alerte:true,ile:true},()=>Final.va())],["La plateforme, tes amis à terre",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true},()=>Final.va())],["Le combat ultime",()=>ligue({conclave:true,alerte:true,ile:true,plate:true,assaut:true,ultVu:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); setTimeout(()=>Final.parle(),700); })],["La plateforme, après la victoire",()=>ligue({conclave:true,alerte:true,ile:true},()=>{ placeInHouse(Final.num(),{x:9,y:8}); Final.fin(); })],["Le générique de fin",()=>ligue({conclave:true,alerte:true,ile:true,fin:true},()=>Final.generique())],["Le refuge de Malvoro",va(0,23,16,()=>{ state.malvoroDefeated=true; state.story={...fini,conclave:true,fin:true}; })]],
+    tout:[["Choisir le compagnon",()=>testJump(3,()=>Buddy.choose())],["Compagnon à trois cœurs (+2 % d'expérience)",()=>testJump(3,()=>{ state.party[0].lien=65; Buddy.set(state.party[0]); })],["Aura de niveau 100 : le compagnon à l'arrêt",()=>testJump(3,()=>{ state.party[0]=makeCreature(STARTER_FAMILIES[0],100); state.party[0].uid=++creatureUidCounter; Buddy.set(state.party[0]); updateHud(); })],["Aura de niveau 100 : en combat",()=>testJump(7,()=>{ state.party[0]=makeCreature(STARTER_FAMILIES[0],100); updateHud(); startFoe(makeCreature(REG_FAMILIES[7],100)); })],["Le téléphone, avec tous les numéros",()=>testJump(3,()=>{ tous(); Tel.ouvrir(); })],["Des monstres visibles dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); Rodeurs.place(CIME_X0+8,19,sauvageEn(CIME_X0+8)); },0))],["Un monstre chromatique dans l'herbe",va(2,CIME_X0+5,20,()=>setTimeout(()=>{ chromaForce=true; Rodeurs.place(CIME_X0+3,20,sauvageEn(CIME_X0+3)); },0))],["Un monstre chromatique, tout de suite",()=>testJump(2,()=>{ chromaForce=true; startFoe(sauvageEn(state.player.x)); })],
       ["Tous les objets à tenir",()=>testJump(3,()=>{ Object.keys(TENUS).forEach(k=>objAjoute(k)); Object.keys(TYPE_COLORS).forEach(t=>objAjoute('pend:'+t)); document.getElementById('btnParty').click(); })],["Toutes les CT dans le sac",()=>testJump(8,()=>document.getElementById('btnParty').click())],["Voler depuis la carte",()=>testJump(6,()=>RegionMap.open())]],
     gens:PERSONNAGES().map(p=>[p[1],()=>showCharacterSheet(p)])
   };
@@ -28531,6 +28792,7 @@ function xpEnSilence(b,c,x){
 function suiteVictoire(b){
   if(b.kind==="trainer"){
     b.teamIndex++;
+    if(b.trainer.ultime && !b.elan && b.teamIndex===b.trainer.team.length-1){ b.elan=true; b.teamIndex--; return Final.elan(b,()=>suiteVictoire(b)); } // tes amis se relèvent
     if(b.teamIndex < b.trainer.team.length){
       b.foe = freshFoe(b.trainer.team[b.teamIndex]);
       dexMarkSeen(b.foe.pokedexKey);
@@ -29204,7 +29466,7 @@ const RegionMap=(()=>{
     if(LIEUX[i]){ const q=LIEUX[i], la=ici===i, S=state.story;
       if(i==='cimes'&&canFly()&&!la){ if(state.currentMap!=='world') line('div',"Il faut être dehors pour pouvoir s'envoler."); else if(S.elfes!==2) line('div',"Tu pourras voler jusqu'ici une fois le village hors de danger."); else if(!flyer()) line('div',"Pour voler, apprends d'abord la CS Vol à un monstre Vol ou Dragon de ton équipe. Elle est dans ton sac 🎒."); else { const b=line('button',"🕊️ Voler jusqu'ici"); b.style.cssText='float:right;margin:2px 0 2px 8px;font-size:13px;padding:8px 12px'; b.onclick=()=>flyTo('cimes'); } }
       line('b',q.nom); if(la) line('div',"Tu es ici.");
-      line('div',i==='cimes'?"Le village des elfes, construit dans les arbres. On y monte par l'échelle de corde de la Forêt Dense, entre le désert et les marais.":i==='tunnel'?"Une longue galerie sous la montagne, entre la Plaine Électrique et les Falaises. Il faut la Lampe frontale de Marvin pour y entrer.":"La station de ski, au-dessus de Blanche-Cime. On y va en télécabine."); return; }
+      line('div',i==='cimes'?"Le village des elfes, construit dans les arbres. On y monte par l'échelle de corde de la Forêt Dense, entre le désert et les marais.":i==='tunnel'?"Une longue galerie sous la montagne, entre la Plaine Électrique et la Contrée du Combat. Il faut la Lampe frontale de Marvin pour y entrer.":"La station de ski, au-dessus de Blanche-Cime. On y va en télécabine."); return; }
     if(!connu(i,R)){ line('b',i===9?'Une île au large':'Terre inconnue'); line('div',i===9?"Une petite lumière clignote là-bas, toutes les nuits. Aucune route n'y mène : il faudrait y aller à la nage, depuis la plage de la Ligue.":i===8?'On raconte que les meilleurs dresseurs s’y affrontent. Il faut les 9 badges pour y entrer.':'Personne ne t’en a encore parlé. Gagne le '+BADGE_NAMES[i-1]+' pour ouvrir la route.'); return; }
     Carte.lignes(i).forEach(t=>{ line('div',t).style.color='#8a3ab8'; });
     if(canFly()&&i!==h){ if(state.currentMap!=='world') line('div',"Il faut être dehors pour pouvoir s'envoler."); else if(!flyer()) line('div',"Pour voler, apprends d'abord la CS Vol à un monstre Vol ou Dragon de ton équipe. Elle est dans ton sac 🎒."); else if(i===4&&!coolOne()&&i<=flyTop()) line('div',"Trop chaud pour s'y poser : il faut un monstre qui connaît Résilience dans ton équipe."); else if(flyOk(i)){ const b=line('button',"🕊️ Voler jusqu'ici"); b.style.cssText='float:right;margin:2px 0 2px 8px;font-size:13px;padding:8px 12px'; b.onclick=()=>flyTo(i); } else line('div',"Tu n'as pas encore visité ce village à pied."); }
