@@ -17,6 +17,8 @@
   #gardien{position:fixed; inset:0; z-index:9000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:rgba(8,10,28,.94); color:#eef0e4; font-family:'Trebuchet MS',Verdana,sans-serif;} #gardien h3{margin:0; font-size:20px;} #gardien p{margin:0; max-width:320px; font-size:15px; line-height:1.45;} #gardien button{min-height:48px; padding:0 28px; border:0; border-radius:12px; background:#6fd6c2; color:#10142c; font:800 16px 'Trebuchet MS',Verdana,sans-serif;}
   #reprise{position:fixed; inset:0; z-index:8000; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(8,10,28,.86); font-family:'Trebuchet MS',Verdana,sans-serif;} #reprise>div{width:100%; max-width:360px; max-height:100%; overflow:auto; padding:22px 18px 18px; border:2px solid #4a7cc4; border-radius:16px; background:#143260; color:#eef0e4; text-align:center;} #reprise h3{margin:0 0 10px; font-size:20px;} #reprise p{margin:0 0 12px; font-size:15px; line-height:1.45;} #reprise button{display:block; width:100%; min-height:48px; margin:8px 0 0; border:0; border-radius:12px; background:#6fd6c2; color:#10142c; font:800 16px 'Trebuchet MS',Verdana,sans-serif; box-shadow:none;} #reprise button.second{background:#2c5a96; color:#fff;}
   #souci{position:fixed; inset:0; z-index:9001; overflow:auto; padding:12px; background:#0c1024; color:#e8ecff;} #souci pre{margin:0; font:12px/1.45 monospace; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text;} #souci button{float:right; width:44px; height:44px; border:0; border-radius:10px; background:#39457c; color:#fff; font-size:18px;}
+  html,body{overscroll-behavior:none;} #dpad,#boutonsAB{touch-action:none;}
+  #retour{position:fixed; left:50%; bottom:28px; transform:translateX(-50%); z-index:7000; width:max-content; max-width:88vw; padding:12px 18px; border-radius:14px; background:#143260; border:2px solid #6fd6c2; color:#fff; font:700 15px/1.35 'Trebuchet MS',Verdana,sans-serif; text-align:center; pointer-events:none;}
   input, textarea{user-select:text; -webkit-user-select:text; -webkit-touch-callout:default;}
   body{
     margin:0; background:#0b0e20; color:var(--gb4);
@@ -18082,6 +18084,7 @@ const Lang=(()=>{
 const traduire=Lang.T;
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.86.0/phaser.min.js"></script>
+<script>window.Phaser||document.write('<script src="https://cdn.jsdelivr.net/npm/phaser@3.86.0/dist/phaser.min.js"><\/script>');</script>
 <script>
 /* ============================================================
    TYPES & EFFICACITÉ — vraie table façon RPG classique
@@ -24416,7 +24419,7 @@ const Gardien=(()=>{
   // un signe de vie régulier : s'il en reste un au lancement suivant, le jeu s'était arrêté net
   function pouls(){ if(!document.hidden) garde('vie',[new Date().toISOString().slice(5,19),Math.round(performance.now()/1000)+'s',ou()]); }
   const repos=()=>garde('vie',null);
-  function debut(){ const v=lit('vie',null); if(v) note('arrêt net la dernière fois',v.join(' ')); repos(); setInterval(pouls,3000); addEventListener('pagehide',repos); document.addEventListener('visibilitychange',()=>{ if(document.hidden) repos(); }); if(/[?&]souci/.test(location.search)) lire(); }
+  function debut(){ const v=lit('vie',null); if(v) note('arrêt net la dernière fois',v.join(' ')); if(document.wasDiscarded) note('page jetée par le téléphone','mémoire'); repos(); setInterval(pouls,3000); addEventListener('pagehide',()=>{ repos(); note('page quittée',''); }); document.addEventListener('visibilitychange',()=>{ if(document.hidden) repos(); }); if(/[?&]souci/.test(location.search)) lire(); }
   setTimeout(debut,0);
   return {moteur,veille,note,montre,lire,get perdu(){ return perdu; }};
 })();
@@ -28721,7 +28724,7 @@ const HomeArt=(()=>{
       c.save(); c.globalAlpha=va(2100,700); c.textAlign='center'; c.textBaseline='alphabetic'; c.lineJoin='round'; c.font="italic 700 "+(vh>p.v?21:16)+"px 'Trebuchet MS','Segoe UI',sans-serif"; c.strokeStyle='#150f3a'; c.lineWidth=5; c.strokeText('Edited by Manuyah',x,p.nom); c.fillStyle='#ffe9b0'; c.fillText('Edited by Manuyah',x,p.nom); c.restore();
       const n=1-va(0,500); if(n>0){ c.fillStyle='rgba(6,6,28,'+n+')'; c.fillRect(0,0,v,vh); }
     } finally { c=home; } }
-  function boucleIntro(t){ if(intro.classList.contains('hidden')) return; if(t-lastI>32){ lastI=t; try{ peindreIntro(t); }catch(e){ console.error('Intro',e); Lang.finIntro(); return; } } requestAnimationFrame(boucleIntro); }
+  function boucleIntro(t){ if(intro.classList.contains('hidden')){ fond=null; dim=''; icv.width=icv.height=1; return; } if(t-lastI>32){ lastI=t; try{ peindreIntro(t); }catch(e){ console.error('Intro',e); Lang.finIntro(); return; } } requestAnimationFrame(boucleIntro); }
   const cache=()=>!intro.classList.contains('hidden')||!langue.classList.contains('hidden'); let peint=false;
   function loop(t){ if(document.getElementById('titleScreen').classList.contains('hidden')){ on=false; return; } if(t-last>32&&!(peint&&cache())){ peint=true; last=t; try{ paint(t); }catch(e){ console.error('Accueil',e); on=false; return; } } requestAnimationFrame(loop); }
   // les parties sauvegardées : qui, combien de badges, quel niveau
@@ -28732,6 +28735,28 @@ const HomeArt=(()=>{
   return {show,saves,lancerIntro};
 })();
 { const p=readPerso(); if(p&&p.look){ state.characterDesign='perso'; state.characterLook=TrainerArt.clean(p.look); TrainerArt.setPerso(p.look); if(p.name) state.characterName=String(p.name).slice(0,12); rebuildCharacterFrames(); } HomeArt.show(); HomeArt.lancerIntro(); }
+/* ============================================================
+   LE TÉLÉPHONE — sur Android, un doigt qui glisse du bord fait « retour » et ferme
+   la page, juste à côté de la flèche gauche ; et l'écran s'éteint pendant les films.
+   ============================================================ */
+const Telephone=(()=>{
+  const MOT={fr:"Fais « retour » encore une fois pour quitter le jeu",en:"Go back once more to leave the game",es:"Vuelve atrás otra vez para salir del juego",pt:"Volte mais uma vez para sair do jogo",zh:"再返回一次即可退出游戏"}[Lang.cur];
+  let manette=-1e9, touche=Date.now(), arme=!!(history.state&&history.state.jeu), attente=0, mot=null, verrou=null, demande=false;
+  const enJeu=()=>document.getElementById('titleScreen').classList.contains('hidden');
+  function armer(){ if(arme) return; try{ history.pushState({jeu:1},''); arme=true; }catch(e){} }
+  function efface(){ if(mot){ mot.remove(); mot=null; } }
+  addEventListener('popstate',()=>{ if(history.state&&history.state.jeu) return; arme=false; clearTimeout(attente); if(!enJeu()) return; Reprise.garde();
+    if(performance.now()-manette<1500){ Gardien.note('geste retour','ignoré'); return armer(); } // le pouce a glissé depuis la manette : ce n'était pas voulu
+    efface(); mot=document.createElement('div'); mot.id='retour'; mot.textContent=MOT; document.body.appendChild(mot); attente=setTimeout(()=>{ efface(); armer(); },2600); });
+  // l'écran reste allumé tant que quelqu'un joue (trois minutes sans toucher : on le laisse s'éteindre)
+  async function veille(){ if(verrou||demande||document.hidden||!navigator.wakeLock||Date.now()-touche>180e3) return; demande=true; try{ verrou=await navigator.wakeLock.request('screen'); verrou.addEventListener('release',()=>{ verrou=null; }); }catch(e){} demande=false; }
+  addEventListener('pointerdown',e=>{ touche=Date.now(); if(e.target.closest&&e.target.closest('#controls')) manette=performance.now(); },true);
+  addEventListener('pointerup',e=>{ if(e.target.closest&&e.target.closest('#controls')) manette=performance.now(); if(enJeu()&&!mot) armer(); veille(); },true);
+  addEventListener('pointercancel',()=>{ if(heldDir) manette=performance.now(); },true);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(heldDir) stopHold(heldDir.dx,heldDir.dy); } else veille(); });
+  setInterval(()=>{ if(verrou&&Date.now()-touche>180e3){ try{ verrou.release(); }catch(e){} } },20000);
+  return {armer,get arme(){ return arme; },get mot(){ return !!mot; },get allume(){ return !!verrou; }};
+})();
 /* ============================================================
    LA REPRISE — Instagram, WhatsApp ou le téléphone peuvent fermer la page à tout
    moment. La partie est donc gardée toutes les quelques secondes dès que le joueur
