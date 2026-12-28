@@ -4,12 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Next Level Monsters — La Menace Mafia (Phaser)</title>
+<script>
+// Le jeu dessine plus de mille petites images : on les garde en mémoire ordinaire, pas dans la carte
+// graphique, sinon Android peut fermer la page. Seules les images affichées (elles ont un id) y restent.
+{ const o=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(k,a){ return k==='2d'&&!this.id?o.call(this,k,Object.assign({willReadFrequently:true},a)):o.call(this,k,a); }; }
+</script>
 <style>
   :root{
     --gb1:#1b2142; --gb2:#46538c; --gb3:#6fd6c2; --gb4:#eef0e4;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
   #gardien{position:fixed; inset:0; z-index:9000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:rgba(8,10,28,.94); color:#eef0e4; font-family:'Trebuchet MS',Verdana,sans-serif;} #gardien h3{margin:0; font-size:20px;} #gardien p{margin:0; max-width:320px; font-size:15px; line-height:1.45;} #gardien button{min-height:48px; padding:0 28px; border:0; border-radius:12px; background:#6fd6c2; color:#10142c; font:800 16px 'Trebuchet MS',Verdana,sans-serif;}
+  #reprise{position:fixed; inset:0; z-index:8000; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(8,10,28,.86); font-family:'Trebuchet MS',Verdana,sans-serif;} #reprise>div{width:100%; max-width:360px; max-height:100%; overflow:auto; padding:22px 18px 18px; border:2px solid #4a7cc4; border-radius:16px; background:#143260; color:#eef0e4; text-align:center;} #reprise h3{margin:0 0 10px; font-size:20px;} #reprise p{margin:0 0 12px; font-size:15px; line-height:1.45;} #reprise button{display:block; width:100%; min-height:48px; margin:8px 0 0; border:0; border-radius:12px; background:#6fd6c2; color:#10142c; font:800 16px 'Trebuchet MS',Verdana,sans-serif; box-shadow:none;} #reprise button.second{background:#2c5a96; color:#fff;}
   #souci{position:fixed; inset:0; z-index:9001; overflow:auto; padding:12px; background:#0c1024; color:#e8ecff;} #souci pre{margin:0; font:12px/1.45 monospace; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text;} #souci button{float:right; width:44px; height:44px; border:0; border-radius:10px; background:#39457c; color:#fff; font-size:18px;}
   input, textarea{user-select:text; -webkit-user-select:text; -webkit-touch-callout:default;}
   body{
@@ -24386,7 +24392,9 @@ const Gardien=(()=>{
     const L=lit('journal',[]); L.push([new Date().toISOString().slice(5,19),Math.round(performance.now()/1000)+'s',ou(),m.slice(0,160),String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\S*\//,'').slice(0,60)).join(' < ')]); garde('journal',L.slice(-25)); }
   const sur=(obj,nom,quoi)=>{ const f=obj[nom]; obj[nom]=function(...a){ try{ return f.apply(this,a); }catch(e){ note(quoi,e); } }; };
   // avant la création du moteur : une animation ou un minuteur fautif n'arrête plus rien
-  function moteur(){ sur(Phaser.Tweens.Tween.prototype,'dispatchEvent','animation'); sur(Phaser.Tweens.TweenData.prototype,'dispatchEvent','animation'); sur(Phaser.Time.Clock.prototype,'update','minuteur'); }
+  function moteur(){ // le moteur gardait une deuxième copie de chaque image : on lui en donne une d'un point
+    const TM=Phaser.Textures.TextureManager.prototype, f=TM.addCanvas, point=new ImageData(1,1); TM.addCanvas=function(k,cv,...r){ const c=cv.getContext('2d'); c.getImageData=()=>point; try{ return f.call(this,k,cv,...r); }finally{ delete c.getImageData; } };
+    sur(Phaser.Tweens.Tween.prototype,'dispatchEvent','animation'); sur(Phaser.Tweens.TweenData.prototype,'dispatchEvent','animation'); sur(Phaser.Time.Clock.prototype,'update','minuteur'); }
   function veille(){
     sur(game.scene,'update','image'); sur(game.scene,'render','dessin');
     const raf=game.loop.raf, dem=raf.start; raf.start=function(f,...a){ return dem.call(this,t=>{ if(dernier&&t-dernier>4000&&!document.hidden) note('blocage',Math.round((t-dernier)/1000)+' s'); dernier=t; try{ f(t); }catch(e){ note('boucle',e); } },...a); };
@@ -24418,6 +24426,7 @@ function initPhaser(){
     parent: 'phaserContainer',
     width: 640, height: 576, // vue de 160x144 affichée avec un zoom x4
     pixelArt: true,
+    disablePreFX: true, disablePostFX: true, audio: {noAudio:true}, // effets et son du moteur : jamais utilisés, et gourmands
     backgroundColor: '#141a30',
     scene: { create: createScene }
   };
@@ -28723,6 +28732,42 @@ const HomeArt=(()=>{
   return {show,saves,lancerIntro};
 })();
 { const p=readPerso(); if(p&&p.look){ state.characterDesign='perso'; state.characterLook=TrainerArt.clean(p.look); TrainerArt.setPerso(p.look); if(p.name) state.characterName=String(p.name).slice(0,12); rebuildCharacterFrames(); } HomeArt.show(); HomeArt.lancerIntro(); }
+/* ============================================================
+   LA REPRISE — Instagram, WhatsApp ou le téléphone peuvent fermer la page à tout
+   moment. La partie est donc gardée toutes les quelques secondes dès que le joueur
+   est tranquille, et le lancement suivant propose de repartir du même endroit.
+   ============================================================ */
+const Reprise=(()=>{
+  const CLE='reprise', DUREE=6*3600e3, UA=navigator.userAgent, appli=/Instagram/i.test(UA)?'Instagram':/FBAN|FBAV|FB_IAB|Messenger/i.test(UA)?'Facebook':/musical_ly|Bytedance|TikTok/i.test(UA)?'TikTok':/Snapchat/i.test(UA)?'Snapchat':'', android=/Android/i.test(UA);
+  let fini=false, avant='', boite=null, protege=null; const marque=v=>{ try{ v===null?localStorage.removeItem(SAVE_PREFIX+CLE):localStorage.setItem(SAVE_PREFIX+CLE,v); }catch(e){} };
+  const cache=id=>document.getElementById(id).classList.contains('hidden');
+  const pret=()=>phaserReady&&cache('titleScreen')&&cache('charCreateScreen')&&!cache('bottomBar')&&!state.battle&&!state.moving&&!fading&&!flying&&!state.rivalAmbushing&&!Cine.isOn()&&!Emprise.enCours&&!msgBusy();
+  const auto=()=>{ try{ return JSON.parse(localStorage.getItem(SAVE_PREFIX+'autosave')); }catch(e){ return null; } };
+  function garde(){ if(fini||storageMode!=='local'||!pret()) return false;
+    if(!state.party.length){ if(protege===null){ const d=auto(); protege=!!(d&&d.party&&d.party.length); } if(protege) return false; } // une nouvelle aventure à peine commencée n'efface pas l'ancienne
+    try{ const s=JSON.stringify(snapshotState()); if(s!==avant){ localStorage.setItem(SAVE_PREFIX+'autosave',s); avant=s; } marque(Date.now()); return true; }catch(e){ return false; } }
+  function quitte(){ fini=true; marque(null); } // le joueur est revenu à l'accueil exprès
+  setInterval(()=>{ if(!document.hidden) garde(); },4000);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) garde(); }); addEventListener('pagehide',garde);
+  const T={
+    fr:{r:["Ta partie t'attend","Le jeu s'est fermé, mais rien n'est perdu. Tu repars d'où tu étais.","Reprendre","Aller à l'accueil"],n:["Tu joues dans {0}","{0} peut fermer le jeu quand un message arrive. Ta partie est gardée toute seule. Mais tu seras plus tranquille dans ton navigateur.","Ouvrir dans Chrome","Copier le lien","Continuer ici","Touche les trois petits points en haut, puis « Ouvrir dans le navigateur ».","Lien copié !"]},
+    en:{r:["Your game is waiting","The game was closed, but nothing is lost. You start again from where you were.","Resume","Go to the home screen"],n:["You are playing inside {0}","{0} may close the game when a message arrives. Your game is saved automatically. But it runs better in your browser.","Open in Chrome","Copy the link","Continue here","Tap the three dots at the top, then “Open in browser”.","Link copied!"]},
+    es:{r:["Tu partida te espera","El juego se cerró, pero no se ha perdido nada. Sigues desde donde estabas.","Continuar","Ir al inicio"],n:["Estás jugando dentro de {0}","{0} puede cerrar el juego cuando llega un mensaje. Tu partida se guarda sola. Pero irá mejor en tu navegador.","Abrir en Chrome","Copiar el enlace","Seguir aquí","Toca los tres puntos de arriba y luego «Abrir en el navegador».","¡Enlace copiado!"]},
+    pt:{r:["Seu jogo está esperando","O jogo foi fechado, mas nada se perdeu. Você volta para onde estava.","Continuar","Ir para o início"],n:["Você está jogando dentro do {0}","O {0} pode fechar o jogo quando chega uma mensagem. Seu jogo é salvo sozinho. Mas funciona melhor no navegador.","Abrir no Chrome","Copiar o link","Continuar aqui","Toque nos três pontinhos no alto e depois em “Abrir no navegador”.","Link copiado!"]},
+    zh:{r:["你的游戏在等你","游戏被关闭了，但进度没有丢失。你会从原来的地方继续。","继续","回到主页"],n:["你正在 {0} 里玩","收到消息时，{0} 可能会关闭游戏。进度会自动保存。但在浏览器里玩更稳定。","用 Chrome 打开","复制链接","在这里继续","点击上方的三个点，然后选择“在浏览器中打开”。","链接已复制！"]}
+  }[Lang.cur];
+  function ferme(){ if(boite){ boite.remove(); boite=null; } }
+  function ouvre(titre,texte,boutons){ ferme(); boite=document.createElement('div'); boite.id='reprise'; const d=document.createElement('div'), h=document.createElement('h3'); h.textContent=titre; d.append(h,...texte.map(s=>{ const q=document.createElement('p'); q.textContent=s; return q; })); boutons.forEach(([nom,f],i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=nom; if(i) b.className='second'; b.onclick=()=>f(b); d.appendChild(b); }); boite.appendChild(d); document.body.appendChild(boite); }
+  const adresse=()=>location.origin+location.pathname;
+  function navigateur(){ const m=s=>s.split('{0}').join(appli), n=T.n; ouvre(m(n[0]),[m(n[1]),n[5]],[...(android?[[n[2],()=>{ location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'; }]]:[]),[n[3],b=>{ const ok=()=>{ b.textContent=n[6]; }, vieux=()=>{ const i=document.createElement('textarea'); i.value=adresse(); document.body.appendChild(i); i.select(); try{ if(document.execCommand('copy')) ok(); }catch(e){} i.remove(); }; try{ navigator.clipboard.writeText(adresse()).then(ok,vieux); }catch(e){ vieux(); } }],[n[4],()=>{ try{ sessionStorage.setItem('ici','1'); }catch(e){} ferme(); }]]); }
+  // au lancement : la partie interrompue d'abord ; sinon, le conseil à ceux qui arrivent d'une messagerie
+  async function lance(){ let t=0; try{ t=+localStorage.getItem(SAVE_PREFIX+CLE)||0; }catch(e){} const d=t&&Date.now()-t<DUREE?auto():null;
+    if(d&&d.player&&Array.isArray(d.party)){ Lang.finIntro(); document.getElementById('langScreen').classList.add('hidden'); ouvre(T.r[0],[T.r[1]],[[T.r[2],b=>{ b.disabled=true; const q=setInterval(()=>{ if(!phaserReady) return; clearInterval(q); ferme(); loadGame('auto'); },80); }],[T.r[3],()=>{ marque(null); ferme(); }]]); }
+    else { let ici=false; try{ ici=!!sessionStorage.getItem('ici'); }catch(e){} if(appli&&!ici){ const q=setInterval(()=>{ if(cache('titleScreen')) return clearInterval(q); if(cache('introScreen')&&cache('langScreen')){ clearInterval(q); navigateur(); } },200); } }
+    const v=setInterval(()=>{ if(!boite) return; if(cache('titleScreen')) ferme(); },300); }
+  setTimeout(lance,0);
+  return {garde,quitte,pret,navigateur,get ouverte(){ return !!boite; }};
+})();
 if(TEST_MODE){ document.body.classList.add('essai'); ['btnTest','btnTestTitle','testFlot'].forEach(id=>{ const b=document.getElementById(id); b.classList.remove('hidden'); b.onclick=()=>{ const box=document.getElementById('testScreen'), y=testDefile; document.getElementById('mapScreen').classList.add('hidden'); renderTestScreen(); box.classList.remove('hidden'); box.scrollTop=y; box.onscroll=()=>{ testDefile=box.scrollTop; }; }; }); }
 document.getElementById('closeSave').onclick=()=>{
   document.getElementById('saveScreen').classList.add('hidden');
@@ -30013,7 +30058,7 @@ const Pause=(()=>{ const box=document.getElementById('pauseScreen'), carte=docum
   function choix(){ const b=state.battle; if(b) return [['👾',"Équipe et attaques",()=>b.duo?Fiche.open(b.mine,b.quel):Fiche.open(state.party,Math.max(0,state.party.indexOf(activeCreature())))],['🎒',"Sac",()=>{ close(); openBattleItemMenu(); }],['📖',"Monstres",()=>bouton('btnPokedex').click()],['⚙️',"Options",()=>bouton('btnOptions').click()],['▶️',"Reprendre",close]];
     return [state.party.length&&['👾',"Équipe",()=>bouton('btnTeam').click()],['🎒',"Sac",()=>bouton('btnParty').click()],['📖',"Monstres",()=>bouton('btnPokedex').click()],la('btnMap')&&['🗺️',"Carte",()=>bouton('btnMap').click()],['📜',"Carnet d'aventure",openNotebook],state.party.length&&['🐾',"Compagnon",()=>{ close(); Buddy.menu(); }],state.party.length&&['📞',"Téléphone",()=>{ close(); bouton('btnTel').click(); }],['💾',"Sauver",()=>bouton('btnSave').click()],['⚙️',"Options",()=>bouton('btnOptions').click()],['🏠',"Écran d'accueil",accueil],['▶️',"Reprendre",close]].filter(Boolean); }
   const lieu=()=>{ const x=(state.currentMap==='world'?state.player:(state.caveReturn||state.player)).x, l=placeFor(x), N={cimes:"Haute-Ramure",tunnel:"Tunnel des Mineurs",sauze:"Le Sauze",mer:"Au large",ile:"Île des Lanternes",parc:"Bois des Alizés",bateau:"Le Vieux Goéland"}; return N[l]||(x>=LEAGUE_X0?"Ligue des Monstres":ZONE_NAMES[zoneIndexForX(x)]); };
-  function accueil(){ openMsg("Sauver la partie et revenir à l'écran d'accueil ?",[{label:"Oui",onClick:()=>autosave().then(()=>{ try{ window.name='nlm-accueil'; }catch(e){} location.reload(); })},{label:"Non"}]); }
+  function accueil(){ openMsg("Sauver la partie et revenir à l'écran d'accueil ?",[{label:"Oui",onClick:()=>autosave().then(()=>{ Reprise.quitte(); try{ window.name='nlm-accueil'; }catch(e){} location.reload(); })},{label:"Non"}]); }
   function dessine(){ carte.innerHTML=''; const h=el('div','pc-haut','',carte), cv=el('canvas','','',h), d=el('div','','',h); cv.width=cv.height=44; const c=cv.getContext('2d'); c.imageSmoothingEnabled=false; c.drawImage(TrainerArt.frame(heroLook(),'down',0),0,0,32,32,6,6,32,32); el('b','',state.characterName||"Dresseur",d); el('small','',lieu(),d);
     [["Argent",state.money+' 💰'],["Badges",state.badges.length+' / 9'],["Monstres attrapés",Object.values(state.pokedex).filter(q=>q&&q.caught).length+' / '+POKEDEX_ENTRIES.length],["Temps de jeu",formatPlaytime()]].forEach(([a,b])=>{ const l=el('div','pc-l','',carte); el('i','',a,l); el('b','',b,l); });
     if(!state.battle){ const q=el('div','pc-but','',carte); el('b','',"Ton but",q); el('span','',storyGoal(),q); }
