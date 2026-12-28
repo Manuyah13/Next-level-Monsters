@@ -4052,6 +4052,8 @@ fr:["Feu",
 "Récompense à venir : {0}.",
 "Ouvre-le pour la récupérer",
 "Récompense à prendre",
+"Fermer les rideaux",
+"Ouvrir les rideaux",
 "\"{0}\"",
 "« {0} »",
 "Taille : {1} · Poids : {2}",
@@ -7537,6 +7539,8 @@ en:["Fire",
 "Upcoming reward: {0}.",
 "Open it to collect it",
 "Reward to collect",
+"Close the curtains",
+"Open the curtains",
 "\"{0}\"",
 "“{0}”",
 "Height: {1} · Weight: {2}",
@@ -11022,6 +11026,8 @@ es:["Fuego",
 "Próxima recompensa: {0}.",
 "Ábrelo para recogerla",
 "Recompensa por recoger",
+"Cerrar las cortinas",
+"Abrir las cortinas",
 "\"{0}\"",
 "«{0}»",
 "Altura: {1} · Peso: {2}",
@@ -14507,6 +14513,8 @@ pt:["Fogo",
 "Próxima recompensa: {0}.",
 "Abra para pegar",
 "Recompensa para pegar",
+"Fechar as cortinas",
+"Abrir as cortinas",
 "\"{0}\"",
 "“{0}”",
 "Altura: {1} · Peso: {2}",
@@ -17992,6 +18000,8 @@ zh:["火",
 "即将获得的奖励：{0}。",
 "打开图鉴领取",
 "可领取的奖励",
+"拉上窗帘",
+"拉开窗帘",
 "“{0}”",
 "“{0}”",
 "身高：{1} · 体重：{2}",
@@ -20681,7 +20691,7 @@ function villageDuel(){ return Object.values(DUEL_HOUSE_AT).find(d=>d.trainer.id
   sign(8,6,"Maison de {name}.");
   sign(14,6,"Laboratoire du Professeur Olise. « Chaque monstre a une histoire, la vôtre commence ici. »");
   sign(19,6,"Maison de Mira."); sign(8,20,"Maison de Basile, collectionneur."); sign(20,20,"Maison des duels. Entrez, si vous l'osez !");
-  sign(23,6,"Maison de Nicole, maire du Thor. Entrez, la porte est toujours ouverte."); sign(24,6,"BOIS DE MOUSSE. Un raccourci vers l'Arène... mais l'herbe y est haute et les monstres nombreux !");
+  sign(23,6,"Maison de Nicole, maire du Thor. Entrez, la porte est toujours ouverte."); sign(26,8,"BOIS DE MOUSSE. Un raccourci vers l'Arène... mais l'herbe y est haute et les monstres nombreux !");
   sign(20,16,"LE THOR. À l'est par la rue du bas : la route fleurie, puis l'Arène. Par la rue du haut : le Bois de Mousse.");
   sign(33,11,"ARÈNE DU THOR, spécialité Plante. Conseil aux dresseurs : le Feu et le Vol font des merveilles.");
   sign(41,11,"Par ici, le Désert puis le Canyon Aride. Seuls les détenteurs du Badge Germination peuvent passer.");
@@ -20841,7 +20851,7 @@ const REGIONS=[null,
   solids:{lanterne:[[8,11],[8,15],[14,17],[27,17],[14,11],[27,11],[42,12],[32,21],[42,14],[13,19]],champi:[[2,18],[10,18],[28,22]],nichoir:[[19,7],[22,7],[32,6],[42,6],[42,21]],bancV:[[17,16],[24,16]],tonneau:[[37,16]],poubelle:[[18,10]],fleurB:[[14,14],[27,14],[36,8],[41,8]]},
   extra:[[2,20,'ITEM_POTION'],[42,18,'ITEM_SUPERBALL'],[28,19,'ITEM_POTION']], items:[],
   vill:[[25,12,'down','villagerF',"Grimpeuse Églantine","Le premier jour, on a peur de regarder en bas. Le deuxième, on a peur de redescendre."],[7,20,'right','trainerC',"Petit Sureau","J'ai fait tomber ma chaussure du pont, hier. Une dame du marais me l'a rapportée. Elle avait l'air fâchée, la chaussure."]],
-  signs:[[6,11,"HAUTE-RAMURE, le village dans les arbres. Altitude : assez. Merci de ne pas sauter sur les passerelles."],[13,20,"JARDIN SUSPENDU. Les baies sont à tout le monde. Les vers de terre aussi."],[36,18,"LA GRANDE MARMITE. On cuisine ce que tu apportes. Même les chaussettes, mais on ne conseille pas."]] },
+  signs:[[6,11,"HAUTE-RAMURE, le village dans les arbres. Altitude : assez. Merci de ne pas sauter sur les passerelles."],[13,20,"JARDIN SUSPENDU. Les baies sont à tout le monde. Les vers de terre aussi."],[40,19,"LA GRANDE MARMITE. On cuisine ce que tu apportes. Même les chaussettes, mais on ne conseille pas."]] },
 { // 14. Le Parc des Merveilles, caché dans le Bois des Alizés : la grande roue, le manège, le grand huit, le labyrinthe, et le manoir de Thomas
   o:PARC_X0, end:WORLD_END, carve:[[2,14,31,22],[8,13,31,13],[17,8,19,13],[27,9,33,12],[33,10,47,22],[34,8,46,9],[32,19,32,19]], foret:[[2,21,3,22],[30,21,31,22]],
   way:[[4,18,32,19],[12,13,13,18],[22,13,24,18],[29,9,30,18],[31,9,33,9],[40,8,40,10]], pave:[[8,14,28,17],[34,8,46,9]],
@@ -21015,8 +21025,8 @@ const HOUSES_EXTRA=[]; // rangées après toutes les autres : les sauvegardes re
     { // Le Thor : la chambre du héros, au-dessus de la cuisine, et la maison de Nicole, sa grand-mère, maire du village
       const h0=HOUSES[0], n=HOUSES.length; h0.alt="LE SALON"; h0.stairs={"6,1":[n,9,2]};
       HOUSES.push({x:h0.x,y:h0.y,door:{...h0.door},tex:'home',look:null,name:"Ta chambre",spot:{x:-1,y:-1},talk:null,alt:"TA CHAMBRE",dims:{c:11,r:9},style:{...h0.style,etage:1,wall:'#6f98d8',trim:'#f4faff',vitrine:'chambre'},stairs:{"9,1":[-n,6,2]},
-        props:[[9,1,'escD'],[1,2,'litG'],[2,2,'~'],[1,3,'~'],[2,3,'~'],[3,2,'chevetL'],[4,1,'afficheF'],[5,1,'bureauG'],[6,1,'~'],[7,1,'shelf'],[1,6,'lunette'],[7,6,'trainJ'],[8,6,'~'],[4,6,'ballonF'],[1,5,'coffreJ'],[9,7,'plant']],
-        bump:{"1,2":"Ton lit, encore tiède.","2,2":"Ton lit, encore tiède.","1,3":"Ton lit, encore tiède.","2,3":"Ton lit, encore tiède.","3,2":"Ta lampe de chevet. Tu lis souvent très tard.","4,1":"L'affiche de ton joueur préféré.","5,1":"Ton ordinateur. Sur l'écran, un reportage sur les grands dresseurs de la Ligue.","6,1":"Ton ordinateur. Sur l'écran, un reportage sur les grands dresseurs de la Ligue.","7,1":"Tes livres sur les monstres. Celui sur les dragons est le plus usé.","1,6":"Ton télescope. Par temps clair, on voit les Pics Glacés.","7,6":"Ton petit train fait le tour de la forêt.","8,6":"Ton petit train fait le tour de la forêt.","4,6":"Ton ballon de foot.","1,5":"Ton coffre à jouets. Une peluche en dépasse."}});
+        props:[[9,1,'escD'],[1,2,'litG'],[2,2,'~'],[1,3,'~'],[2,3,'~'],[3,2,'chevetL'],[4,1,'afficheF'],[5,1,'bureauG'],[6,1,'~'],[7,1,'shelf'],[1,7,'lunette'],[7,6,'trainJ'],[8,6,'~'],[4,6,'ballonF'],[1,5,'coffreJ'],[9,7,'plant']],
+        bump:{"1,2":"Ton lit, encore tiède.","2,2":"Ton lit, encore tiède.","1,3":"Ton lit, encore tiède.","2,3":"Ton lit, encore tiède.","3,2":"Ta lampe de chevet. Tu lis souvent très tard.","4,1":"L'affiche de ton joueur préféré.","5,1":"Ton ordinateur. Sur l'écran, un reportage sur les grands dresseurs de la Ligue.","6,1":"Ton ordinateur. Sur l'écran, un reportage sur les grands dresseurs de la Ligue.","7,1":"Tes livres sur les monstres. Celui sur les dragons est le plus usé.","1,7":"Ton télescope. Par temps clair, on voit les Pics Glacés.","7,6":"Ton petit train fait le tour de la forêt.","8,6":"Ton petit train fait le tour de la forêt.","4,6":"Ton ballon de foot.","1,5":"Ton coffre à jouets. Une peluche en dépasse."}});
       const x=20,y=6; for(let b=y-2;b<=y;b++) for(let a=x;a<x+3;a++){ WORLD[b][a]=TOWN_SOLID_TILE; V.kind[a+","+b]='build'; } WORLD[y][x+1]=HOUSE_DOOR_TILE; V.builds.push({tex:'nicole',x,y,w:3}); V.deco=V.deco.filter(d=>d[0]<x||d[0]>x+2||d[1]<y-2||d[1]>y);
       HOUSES.push({x,y,door:{x:x+1,y},tex:'nicole',nicole:1,look:'nicole',name:"Nicole, ta grand-mère",spot:{x:4,y:2},talk:()=>Thor.nicole(),style:{col:'#ffd070',f1:'#b8845a',f2:'#aa784e',wall:'#6a4a8a',trim:'#ffe8b0',rug:'#8a3a6a',wood:1,home:1},props:[[1,1,'biblioJ'],[2,1,'biblioJ'],[6,1,'carteG'],[7,1,'biblioJ'],[1,4,'sofa'],[7,4,'globeN'],[1,6,'plant'],[7,6,'plant'],[5,4,'table']],
         bump:{"1,1":"Une belle bibliothèque, bien rangée.","2,1":"« Histoire du Thor », en plusieurs volumes.","7,1":"Un rayon sur les légendes de la région : des dragons, des elfes, et trois monstres anciens.","6,1":"Une grande carte de la région, avec quelques petits drapeaux.","7,4":"Un vieux globe terrestre."}}); }
@@ -25011,6 +25021,19 @@ function dressCave(grid,cols,rows){ const i=['caveA','caveB','caveC'].indexOf(st
     for(let k=0;k<(L==='lune'?80:44);k++){ const x=(rnd()*220|0),y=(rnd()*62|0)*4; c.fillStyle={encre:['#3a2a78','#5a46a8','#120c28'],abime:['#1a1030','#281644','#06030c'],lune:['#2c6a9c','#4a94c0','#163c68']}[L][k%3]; c.fillRect(x,y,14+rnd()*22,4); if(L==='lune'&&k%5===0){ c.fillStyle='#b8e8f8'; c.fillRect(x+4,y,8,4); } } });
   [[.1,1,1,64,16000],[.2,.35,1.6,-64,11000]].forEach(([d,a,s,n,ms])=>{ const t=scene.add.tileSprite(cols*8,rows*8,(cols-2)*16,(rows-2)*16,tex).setTileScale(ART_SCALE*s).setDepth(d).setAlpha(a); roomFx.push(t); scene.tweens.add({targets:t,tilePositionX:n*4,duration:ms*4,repeat:-1}); });
 }
+// Les rideaux de la chambre : on les ferme ou on les ouvre, fenêtre par fenêtre, et la pièce s'assombrit.
+const Rideaux=(()=>{ const FEN=[[24,16],[129,12]], NOIR=[0,.26,.5]; let toiles=[], rayons=[], voile=null, lampe=null, ecoute=false, appui=null;
+  const etat=()=>state.story.rideaux||(state.story.rideaux=[0,0]), ici=()=>state.currentMap==='houseRoom'&&HOUSES[state.houseIndex||0].style.vitrine==='chambre';
+  const tissu=(w,g)=>canvasTexture('rideau_'+w+g,w*4,46,c=>{ const W=w*4; for(let x=0;x<W;x+=2){ const q=(Math.sin((g?x:W-x)*.42)+1)/2; c.fillStyle=mixHex('#a8342c','#e8685a',q); c.fillRect(x,0,2,42+Math.round(q*2)); } c.fillStyle='rgba(60,12,16,.28)'; c.fillRect(0,0,W,4); c.fillStyle='#f0c050'; c.fillRect(0,37,W,2); c.fillStyle='rgba(70,14,18,.55)'; c.fillRect(g?W-2:0,0,2,43); });
+  function pose(r){ rayons=r; const put=o=>{ roomFx.push(o); return o; }; toiles=FEN.map(([x,w])=>{ const d=w/2+2; return [put(scene.add.image(x-2,2,tissu(d,1)).setOrigin(0,0)),put(scene.add.image(x+w+2,2,tissu(d,0)).setOrigin(1,0))].map(o=>o.setScale(ART_SCALE).setDepth(1.65)); });
+    voile=put(scene.add.rectangle(88,72,900,900,0x0a0c2c,1).setDepth(12.9)); lampe=put(scene.add.image(3*16+8,2*16-5,glowTexture()).setTint(0xffc870).setScale(1.7).setBlendMode('ADD').setDepth(12.95)); regle(0);
+    if(!ecoute){ ecoute=true; const cv=game.canvas; cv.addEventListener('pointerdown',e=>{ appui=[e.clientX,e.clientY]; }); cv.addEventListener('pointerup',e=>{ const a=appui; appui=null; if(!a||!ici()||msgBusy()||fading||state.moving||Math.hypot(e.clientX-a[0],e.clientY-a[1])>24) return; const q=cv.getBoundingClientRect(), v=scene.cameras.main.getWorldPoint((e.clientX-q.left)/q.width*640,(e.clientY-q.top)/q.height*576), i=FEN.findIndex(([x,w])=>v.x>x-4&&v.x<x+w+4&&v.y>-2&&v.y<15); if(i>=0) bascule(i); }); } }
+  function regle(ms){ const E=etat(), n=E[0]+E[1]; toiles.forEach((t,i)=>t.forEach(o=>{ const s=E[i]?ART_SCALE:ART_SCALE*.22; o.setVisible(true); scene.tweens.killTweensOf(o); if(ms) scene.tweens.add({targets:o,scaleX:s,duration:ms,ease:'Sine.easeInOut',onComplete:()=>o.setVisible(!!E[i])}); else { o.scaleX=s; o.setVisible(!!E[i]); } }));
+    [[voile,NOIR[n]],[lampe,[0,.26,.42][n]]].forEach(([o,a])=>{ scene.tweens.killTweensOf(o); if(ms) scene.tweens.add({targets:o,alpha:a,duration:ms}); else o.setAlpha(a); }); rayons.forEach((g,i)=>{ if(g) g.setVisible(!E[i]); }); }
+  function bascule(i){ if(!ici()) return; const E=etat(); E[i]=E[i]?0:1; AudioEngine.sfx('select'); regle(420); autosave(); }
+  // contre la fenêtre de droite, le rideau bouge tout de suite ; celle de gauche est derrière le lit
+  function touche(x,y){ if(!ici()) return false; if(x===8&&y===0){ bascule(1); return true; } if((x===1||x===2)&&(y===2||y===3)){ openMsg("Ton lit, encore tiède.",[{label:etat()[0]?"Ouvrir les rideaux":"Fermer les rideaux",onClick:()=>bascule(0)},{label:"Laisser"}]); return true; } return false; }
+  return {pose,touche,bascule,etat,get ombre(){ return voile&&voile.scene?voile.alpha:0; },get toiles(){ return toiles; }}; })();
 function dressRoom(grid,cols,rows){
   dressCave(grid,cols,rows); const S=roomStyle(); if(!S) return; const m=state.currentMap, props=ROOM_PROPS[m][S.i]||[], key='room_'+m+'_'+S.i+(S.grotte&&Labo.ouvert(S.n)?'o':S.plateforme&&state.story.fin?'f':'');
   canvasTexture(key,cols*64,rows*64,c=>{ c.scale(4,4); paintRoom(c,grid,cols,rows,S,props); });
@@ -25023,14 +25046,14 @@ function dressRoom(grid,cols,rows){
   const glow=(x,y,s,col,a,b,d)=>{ const g=scene.add.image(x,y,glowTexture()).setTint(parseInt(col.slice(1),16)).setScale(s).setAlpha(a).setBlendMode('ADD').setDepth(1.6); roomFx.push(g); scene.tweens.add({targets:g,alpha:b,duration:d,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); };
   if(S.lamp){ const xs=S.field?[1.5,cols-1.5]:[2.5,cols-2.5]; xs.forEach((x,i)=>{ addFlame(x*16,12,.22,m==='mafiaRoom'?0xff7a7a:null); glow(x*16,10,.8,S.lamp,.3,.5,380+i*70); }); }
   if(S.vitrine&&S.vitrine!=='poste'){ const add=o=>{ roomFx.push(o); return o; }, tw=q=>scene.tweens.add(q), nuit=nightLevel>.5;
-    const rayon=(x,w)=>{ if(nuit) return; const g=add(scene.add.image(x,14,canvasTexture('vitrine_rayon'+w,128,200,c=>{ const l=c.createLinearGradient(0,0,0,200); l.addColorStop(0,'rgba(255,244,190,.62)'); l.addColorStop(1,'rgba(255,244,190,0)'); c.fillStyle=l; c.beginPath(); c.moveTo(40,0); c.lineTo(40+w*2,0); c.lineTo(110,200); c.lineTo(6,200); c.fill(); })).setOrigin(.45,0).setScale(.42).setAlpha(.34).setBlendMode('ADD').setDepth(1.7)); tw({targets:g,alpha:.5,duration:2600,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); };
+    const rayon=(x,w)=>{ if(nuit) return; const g=add(scene.add.image(x,14,canvasTexture('vitrine_rayon'+w,128,200,c=>{ const l=c.createLinearGradient(0,0,0,200); l.addColorStop(0,'rgba(255,244,190,.62)'); l.addColorStop(1,'rgba(255,244,190,0)'); c.fillStyle=l; c.beginPath(); c.moveTo(40,0); c.lineTo(40+w*2,0); c.lineTo(110,200); c.lineTo(6,200); c.fill(); })).setOrigin(.45,0).setScale(.42).setAlpha(.34).setBlendMode('ADD').setDepth(1.7)); tw({targets:g,alpha:.5,duration:2600,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); return g; };
     add(scene.add.particles(0,0,'particle_dot',{x:{min:20,max:cols*16-20},y:{min:20,max:rows*16-24},lifespan:4200,frequency:260,scale:{start:.32,end:.1},alpha:{start:.5,end:0},speedY:{min:-4,max:3},speedX:{min:-4,max:4},tint:0xfff0b8}).setDepth(12));
-    if(S.vitrine==='salon'){ rayon(121,14); rayon(153,14); const fx=4*16; [[-6,.36],[0,.46],[6,.36]].forEach(([d,s])=>addFlame(fx+d,29.4,s)); glow(fx,27,1.3,'#ff9a3a',.3,.6,420); glow(fx,44,2,'#ffb050',.08,.2,640); add(scene.add.particles(fx,24,'particle_dot',{x:{min:-6,max:6},lifespan:700,frequency:150,scale:{start:.4,end:0},speedY:{min:-20,max:-8},tint:[0xffe08a,0xff8a3a]}).setDepth(2.6));
+    if(S.vitrine==='salon'){ rayon(121,14); rayon(153,14); const fx=4*16; [[-6,.15],[6,.15],[-3.2,.2],[3.2,.2],[0,.25]].forEach(([d,s])=>addFlame(fx+d,28.8,s)); glow(fx,25,.62,'#ff9a3a',.3,.6,420); glow(fx,44,2,'#ffb050',.08,.2,640); add(scene.add.particles(fx,26,'particle_dot',{x:{min:-6,max:6},lifespan:600,frequency:170,scale:{start:.28,end:0},speedY:{min:-12,max:-5},tint:[0xffe08a,0xff8a3a]}).setDepth(2.6));
       add(scene.add.particles(10*16+4,13,'particle_dot',{x:{min:-2,max:2},lifespan:1500,frequency:190,scale:{start:.5,end:1.2},alpha:{start:.55,end:0},speedY:{min:-10,max:-6},speedX:{min:-2,max:2},tint:0xffffff}).setDepth(3));
       const pend=add(scene.add.image(5*16+8,16,canvasTexture('vitrine_pendule',16,40,c=>{ c.fillStyle='#ffd86a'; c.fillRect(7,0,2,28); c.beginPath(); c.arc(8,31,6,0,7); c.fill(); c.fillStyle='#fff4c0'; c.fillRect(5,28,3,3); })).setOrigin(.5,0).setScale(.24).setDepth(2)); pend.angle=-14; tw({targets:pend,angle:14,duration:900,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
       const n=REG_FAMILIES[2].stages[0].name, v=add(scene.add.image(4*16+10,2*16+15,canvasTexture('refuge_'+n,96,96,c=>{ const q=MonsterArt.get(n,96,'bas'); if(q) c.drawImage(q,0,0); })).setOrigin(.5,1).setScale(.32,.29).setDepth(2)); tw({targets:v,scaleY:.31,duration:1500,yoyo:true,repeat:-1,ease:'Sine.easeInOut'}); add(scene.add.ellipse(4*16+10,2*16+14.6,17,5,0x000000,.22).setDepth(1.9));
       const zz=scene.time.addEvent({delay:2600,loop:true,callback:()=>{ if(v.scene&&!msgBusy()) popWord(v.x+9,v.y-26,'z','#ffffff'); }}); add({destroy(){ zz.remove(); }}); }
-    else { rayon(32,16); rayon(135,14); glow(3*16+8,2*16-6,.6,'#ffe49a',.25,.42,1500); const w=add(scene.add.image(0,0,canvasTexture('vitrine_wagon',32,20,c=>{ c.fillStyle='#17202c'; c.fillRect(1,3,30,13); c.fillStyle='#e8483f'; c.fillRect(3,5,26,9); c.fillStyle='#ffd23a'; c.fillRect(20,1,7,8); c.fillStyle='#17202c'; [6,14,23].forEach(x=>{ c.beginPath(); c.arc(x,17,3,0,7); c.fill(); }); })).setScale(.24).setDepth(2)), o={a:0}; tw({targets:o,a:6.283,duration:5200,repeat:-1,onUpdate:()=>{ if(!w.scene) return; w.setPosition(8*16+Math.cos(o.a)*17,6*16+10+Math.sin(o.a)*9); w.setFlipX(Math.sin(o.a)>0); }}); }
+    else { Rideaux.pose([rayon(32,16),rayon(135,14)]); glow(3*16+8,2*16-6,.6,'#ffe49a',.25,.42,1500); const w=add(scene.add.image(0,0,canvasTexture('vitrine_wagon',32,20,c=>{ c.fillStyle='#17202c'; c.fillRect(1,3,30,13); c.fillStyle='#e8483f'; c.fillRect(3,5,26,9); c.fillStyle='#ffd23a'; c.fillRect(20,1,7,8); c.fillStyle='#17202c'; [6,14,23].forEach(x=>{ c.beginPath(); c.arc(x,17,3,0,7); c.fill(); }); })).setScale(.24).setDepth(2)), o={a:0}; tw({targets:o,a:6.283,duration:5200,repeat:-1,onUpdate:()=>{ if(!w.scene) return; w.setPosition(8*16+Math.cos(o.a)*17,6*16+10+Math.sin(o.a)*9); w.setFlipX(Math.sin(o.a)>0); }}); }
   }
   if(S.labo){ glow(10.4*16,1.4*16,.35,'#4ad0f0',.15,.6,900); glow(11.4*16,1.4*16,.35,'#4ad0f0',.55,.15,1100); glow(3*16,1.2*16,.6,'#7affc8',.25,.6,1300); glow(9*16,1.1*16,.55,'#6ab4ff',.3,.6,760);
     labGemSprites=[]; if(!state.party.length) LAB_GEMS.forEach((G,i)=>{ const gx=G.x*16+8, gy=G.y*16+1; glow(gx,gy,.75,G.col,.3,.75,800+i*130);
@@ -26027,7 +26050,7 @@ function bumpTalk(x,y,dir){
   if(["mafiaRoom","leagueRoom","spaceRoom","gymInterior"].includes(state.currentMap)){ const o=roomOccupant(); if(o&&o.spot&&o.spot.x===x&&o.spot.y===y){ bumpHold=heldDir; o.talk(); return; } } // on peut relancer la discussion sans reculer
   if(state.currentMap==="houseRoom" && HOUSES[state.houseIndex||0].base){ bumpHold=heldDir; Base.touche(x,y); return; }
   if(!["world","gymInterior"].includes(state.currentMap) && RoomLife.bump(x,y,dir)) return;
-  if(Labo.touche(x,y)||Final.touche(x,y)){ bumpHold=heldDir; return; }
+  if(Labo.touche(x,y)||Final.touche(x,y)||Rideaux.touche(x,y)){ bumpHold=heldDir; return; }
   if(state.currentMap==="houseRoom"){ const h=HOUSES[state.houseIndex||0], g=h.lab&&!state.party.length?LAB_GEMS.findIndex(q=>q.x===x&&q.y===y):-1;
     if(g>=0){ bumpHold=heldDir; presentStarter(STARTER_FAMILIES[g]); } else if(h.spot.x===x&&h.spot.y===y){ bumpHold=heldDir; h.talk(); } else if(h.manoir&&Manoir.touche(h,x,y)){ bumpHold=heldDir; } else if(h.bump&&h.bump[x+","+y]){ bumpHold=heldDir; showMsg(h.bump[x+","+y]); }
     return; }
