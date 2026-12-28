@@ -174,6 +174,8 @@
   #controls{display:flex; justify-content:space-between; align-items:center; width:100%; max-width:680px; box-sizing:border-box; padding:4px 14px 12px; background:#0b0e20; flex:0 0 auto;}
   #dpad{--d:46px; display:grid; grid-template-columns:repeat(3,var(--d)); grid-template-rows:repeat(3,var(--d)); gap:2px;}
   #dpad{gap:0;} #dpad span:nth-child(5){background:#39457c; box-shadow:0 4px 0 #0b0e22;} #btnUp{border-radius:12px 12px 0 0;} #btnDown{border-radius:0 0 12px 12px;} #btnLeft{border-radius:12px 0 0 12px;} #btnRight{border-radius:0 12px 12px 0;} #dpad button{padding:0; font-size:16px; color:#dfe6ff; border:0; background:linear-gradient(#4a5894,#39457c); box-shadow:0 4px 0 #0b0e22, inset 0 0 0 2px rgba(255,255,255,.07); touch-action:none; user-select:none; -webkit-user-select:none;}
+  /* flèches dessinées : l'iPhone remplace les caractères gauche et droite par des emojis */
+  #dpad button::before{content:''; display:block; width:15px; height:13px; margin:auto; background:#dfe6ff; clip-path:polygon(50% 0,100% 100%,0 100%);} #btnRight::before{transform:rotate(90deg);} #btnDown::before{transform:rotate(180deg);} #btnLeft::before{transform:rotate(-90deg);}
   #boutonsAB{display:flex; gap:16px; align-items:center;} #boutonsAB button{width:64px; height:64px; padding:0; border-radius:50%; font:800 24px/1 'Trebuchet MS',Verdana,sans-serif; color:#fff; background:radial-gradient(circle at 35% 28%,#f0688e,#b8285a 70%); border:3px solid #4a0c24; box-shadow:0 4px 0 #4a0c24; touch-action:none; user-select:none; -webkit-user-select:none;} #btnA{margin-bottom:34px;} #btnB{margin-top:34px;} #boutonsAB button:active{transform:translateY(3px); box-shadow:none;}
   @media(max-height:700px){ #dpad{--d:36px;} #boutonsAB button{width:52px; height:52px; font-size:20px;} #btnA{margin-bottom:22px;} #btnB{margin-top:22px;} #btnMenu{padding:7px 12px; font-size:12px;} #hudGrid button{width:34px; height:34px; font-size:16px;} } @media(max-width:380px){ #controls{padding-left:8px; padding-right:8px;} #boutonsAB{gap:8px;} #boutonsAB button{width:56px; height:56px;} #btnMenu{padding:8px 10px; font-size:11px;} #btnMenu i{display:none;} }
   /* téléphone debout : MENU au centre sous la manette, vélo à sa gauche, canne à pêche à sa droite */
@@ -550,9 +552,9 @@
 </div>
 <div id="controls">
   <div id="dpad">
-    <span></span><button id="btnUp">▲</button><span></span>
-    <button id="btnLeft">◀</button><span></span><button id="btnRight">▶</button>
-    <span></span><button id="btnDown">▼</button><span></span>
+    <span></span><button id="btnUp" aria-label="Haut"></button><span></span>
+    <button id="btnLeft" aria-label="Gauche"></button><span></span><button id="btnRight" aria-label="Droite"></button>
+    <span></span><button id="btnDown" aria-label="Bas"></button><span></span>
   </div>
   <div id="centre">
     <button id="btnMenu" type="button"><i></i><span>MENU</span></button>
