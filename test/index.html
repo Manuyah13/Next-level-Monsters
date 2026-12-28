@@ -9,6 +9,8 @@
     --gb1:#1b2142; --gb2:#46538c; --gb3:#6fd6c2; --gb4:#eef0e4;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  #gardien{position:fixed; inset:0; z-index:9000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:rgba(8,10,28,.94); color:#eef0e4; font-family:'Trebuchet MS',Verdana,sans-serif;} #gardien h3{margin:0; font-size:20px;} #gardien p{margin:0; max-width:320px; font-size:15px; line-height:1.45;} #gardien button{min-height:48px; padding:0 28px; border:0; border-radius:12px; background:#6fd6c2; color:#10142c; font:800 16px 'Trebuchet MS',Verdana,sans-serif;}
+  #souci{position:fixed; inset:0; z-index:9001; overflow:auto; padding:12px; background:#0c1024; color:#e8ecff;} #souci pre{margin:0; font:12px/1.45 monospace; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text;} #souci button{float:right; width:44px; height:44px; border:0; border-radius:10px; background:#39457c; color:#fff; font-size:18px;}
   input, textarea{user-select:text; -webkit-user-select:text; -webkit-touch-callout:default;}
   body{
     margin:0; background:#0b0e20; color:var(--gb4);
@@ -24370,6 +24372,46 @@ function addFootprintAt(px,py,dir){
   });
 }
 
+/* ============================================================
+   LE GARDIEN — le moteur s'arrête pour de bon à la première erreur : ici, on
+   l'attrape, on la note, et l'image continue. Si la carte graphique décroche,
+   on le dit au joueur et il peut reprendre. Le journal reste dans le téléphone ;
+   on le lit en ajoutant ?souci à l'adresse du jeu.
+   ============================================================ */
+const Gardien=(()=>{
+  const cle=k=>SAVE_PREFIX+k, lit=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(cle(k)))||d; }catch(e){ return d; } }, garde=(k,v)=>{ try{ v===null?localStorage.removeItem(cle(k)):localStorage.setItem(cle(k),JSON.stringify(v)); }catch(e){} };
+  const ou=()=>{ try{ return state.currentMap+' '+state.player.x+','+state.player.y+(state.battle?' combat':'')+(typeof Cine!=='undefined'&&Cine.isOn()?' film '+Cine.at():''); }catch(e){ return '?'; } };
+  const vus={}; let perdu=0, boite=null, image=-1, fige=0, dernier=0;
+  function note(quoi,e){ const m=quoi+' : '+(e&&e.message||e||''); vus[m]=(vus[m]||0)+1; if(vus[m]>1) return; if(e&&e.stack) console.error('Gardien',quoi,e);
+    const L=lit('journal',[]); L.push([new Date().toISOString().slice(5,19),Math.round(performance.now()/1000)+'s',ou(),m.slice(0,160),String(e&&e.stack||'').split('\n').slice(1,4).map(s=>s.trim().replace(/https?:\S*\//,'').slice(0,60)).join(' < ')]); garde('journal',L.slice(-25)); }
+  const sur=(obj,nom,quoi)=>{ const f=obj[nom]; obj[nom]=function(...a){ try{ return f.apply(this,a); }catch(e){ note(quoi,e); } }; };
+  // avant la création du moteur : une animation ou un minuteur fautif n'arrête plus rien
+  function moteur(){ sur(Phaser.Tweens.Tween.prototype,'dispatchEvent','animation'); sur(Phaser.Tweens.TweenData.prototype,'dispatchEvent','animation'); sur(Phaser.Time.Clock.prototype,'update','minuteur'); }
+  function veille(){
+    sur(game.scene,'update','image'); sur(game.scene,'render','dessin');
+    const raf=game.loop.raf, dem=raf.start; raf.start=function(f,...a){ return dem.call(this,t=>{ if(dernier&&t-dernier>4000&&!document.hidden) note('blocage',Math.round((t-dernier)/1000)+' s'); dernier=t; try{ f(t); }catch(e){ note('boucle',e); } },...a); };
+    if(raf.isRunning){ const f=raf.callback; raf.stop(); raf.start(f,raf.isSetTimeOut,raf.delay); }
+    const ecoute=()=>{ const cv=game.canvas; if(!cv) return setTimeout(ecoute,200);
+      cv.addEventListener('webglcontextlost',()=>{ perdu=Date.now(); note('carte graphique','décrochée'); });
+      cv.addEventListener('webglcontextrestored',()=>{ perdu=0; note('carte graphique','revenue'); if(boite){ boite.remove(); boite=null; } }); }; ecoute();
+    setInterval(()=>{ if(document.hidden){ fige=0; dernier=0; if(perdu) perdu=Date.now(); return; }
+      if(perdu&&Date.now()-perdu>4000) return montre();
+      const n=game.loop.frame; if(!phaserReady||n!==image){ image=n; fige=0; return; }
+      if(++fige===4){ note('image','arrêtée, relancée'); const l=game.loop; l.raf.stop(); l.running=false; l.wake(); fige=0; } },1000);
+  }
+  const MOTS={fr:["L'image s'est arrêtée","Ton téléphone a manqué de mémoire. Touche le bouton pour reprendre à ta dernière sauvegarde.","Reprendre"],en:["The picture has stopped","Your phone ran out of memory. Tap the button to go back to your last save.","Resume"],es:["La imagen se ha detenido","A tu teléfono le ha faltado memoria. Toca el botón para volver a tu última partida guardada.","Continuar"],pt:["A imagem parou","Faltou memória no seu celular. Toque no botão para voltar ao último jogo salvo.","Continuar"],zh:["画面停止了","手机内存不足。点击按钮，从上次存档继续。","继续"]};
+  function montre(){ if(boite) return; const q=MOTS[Lang.cur]||MOTS.fr; boite=document.createElement('div'); boite.id='gardien'; const h=document.createElement('h3'), t=document.createElement('p'), b=document.createElement('button'); h.textContent=q[0]; t.textContent=q[1]; b.textContent=q[2]; b.type='button';
+    b.onclick=()=>{ b.disabled=true; const va=()=>{ try{ window.name='nlm-accueil'; }catch(e){} location.reload(); }; setTimeout(va,2500); try{ Promise.resolve(phaserReady&&!state.battle&&state.party.length?autosave():0).then(va,va); }catch(e){ va(); } }; boite.append(h,t,b); document.body.appendChild(boite); }
+  function lire(){ let gpu='?'; try{ const g=document.createElement('canvas').getContext('webgl'), x=g.getExtension('WEBGL_debug_renderer_info'); gpu=g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER); }catch(e){ gpu='aucune : '+e.message; }
+    const L=lit('journal',[]), d=document.createElement('div'), t=document.createElement('pre'), b=document.createElement('button'); d.id='souci'; t.textContent=['JOURNAL DU JEU',navigator.userAgent,'Écran '+innerWidth+'x'+innerHeight+' x'+devicePixelRatio+' · mémoire '+(navigator.deviceMemory||'?')+' Go',gpu,'',...(L.length?L.slice().reverse().map(q=>q.join(' | ')):['Aucun souci noté.'])].join('\n'); b.type='button'; b.textContent='✕'; b.onclick=()=>d.remove(); d.append(b,t); document.body.appendChild(d); }
+  addEventListener('error',e=>{ if(e.error||e.message) note('erreur',e.error||e.message); }); addEventListener('unhandledrejection',e=>note('promesse',e.reason));
+  // un signe de vie régulier : s'il en reste un au lancement suivant, le jeu s'était arrêté net
+  function pouls(){ if(!document.hidden) garde('vie',[new Date().toISOString().slice(5,19),Math.round(performance.now()/1000)+'s',ou()]); }
+  const repos=()=>garde('vie',null);
+  function debut(){ const v=lit('vie',null); if(v) note('arrêt net la dernière fois',v.join(' ')); repos(); setInterval(pouls,3000); addEventListener('pagehide',repos); document.addEventListener('visibilitychange',()=>{ if(document.hidden) repos(); }); if(/[?&]souci/.test(location.search)) lire(); }
+  setTimeout(debut,0);
+  return {moteur,veille,note,montre,lire,get perdu(){ return perdu; }};
+})();
 function initPhaser(){
   const config = {
     type: Phaser.AUTO,
@@ -24379,7 +24421,7 @@ function initPhaser(){
     backgroundColor: '#141a30',
     scene: { create: createScene }
   };
-  game = new Phaser.Game(config);
+  Gardien.moteur(); game = new Phaser.Game(config); Gardien.veille();
 }
 function createScene(){
   scene = this;
